@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Raymond Chiu
 
-//! Git repositories, read with the user's own `git` program (ADR-000160).
+//! Git repositories, read with the user's own `git` program (ADR-000172).
 //! No UI. Everything here blocks: call it from a worker.
 
 mod actions;

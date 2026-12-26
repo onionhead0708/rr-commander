@@ -20,6 +20,7 @@ use crate::{
     dialog::{Dialog, MenuAt},
     format,
     i18n::{tr, tr_command, trf},
+    line_icons::{device_pixels, line_icon},
     location::{Location, home_dir},
     panel::FilePanel,
     style,
@@ -46,19 +47,21 @@ fn under(button: &Rc<Cell<Bounds<Pixels>>>) -> MenuAt {
     MenuAt::below(button.get().bottom_left())
 }
 
-fn drive_icon(drive: Option<&Drive>, cx: &mut Context<Workspace>) -> gpui::AnyElement {
+fn drive_icon(drive: Option<&Drive>, scale: f32, cx: &mut Context<Workspace>) -> gpui::AnyElement {
     let name = match drive {
         None => "drive-plugins",
         Some(drive) if drive.is_network() => "drive-network",
         Some(drive) if drive.removable => "drive-removable",
         Some(_) => "drive-disk",
     };
-    named_icon(name, cx)
+    named_icon(name, scale, cx)
 }
 
-fn named_icon(name: &str, cx: &App) -> gpui::AnyElement {
-    let size = px(14.0);
-    match crate::line_icons::line_icon(name, cx.theme().mode.is_dark()) {
+/// The line icon `name` in a window of `scale`, in whole device pixels.
+fn named_icon(name: &str, scale: f32, cx: &App) -> gpui::AnyElement {
+    let pixels = device_pixels(14.0, scale);
+    let size = px(pixels as f32 / scale);
+    match line_icon(name, cx.theme().mode.is_dark(), pixels) {
         Some(image) => gpui::img(image).flex_none().size(size).into_any_element(),
         None => div().size(size).into_any_element(),
     }
@@ -283,6 +286,7 @@ impl Workspace {
     pub(crate) fn render_drive_list(
         &self,
         list: &DriveList,
+        scale: f32,
         cx: &mut Context<Self>,
     ) -> gpui::AnyElement {
         let theme = cx.theme().clone();
@@ -326,7 +330,7 @@ impl Workspace {
         };
         let icons: Vec<_> = (0..rows.len())
             .map(|index| {
-                let icon = drive_icon(list.drives.get(index), cx);
+                let icon = drive_icon(list.drives.get(index), scale, cx);
                 cell(index, false).border_r_0().child(icon)
             })
             .collect();
@@ -413,6 +417,7 @@ impl Workspace {
     pub(crate) fn render_drive_bar(
         &self,
         id: SideId,
+        scale: f32,
         cx: &mut Context<Self>,
     ) -> impl IntoElement + use<> {
         let theme = cx.theme().clone();
@@ -428,7 +433,7 @@ impl Workspace {
                     Some(drive) => (drive.label.clone(), drive.path.display().to_string()),
                     None => (PLUGINS.into(), tr("File system plugins").to_owned()),
                 };
-                let icon = drive_icon(drive, cx);
+                let icon = drive_icon(drive, scale, cx);
                 div()
                     .id(("drive-bar", id as usize * 1000 + index))
                     .flex_none()
@@ -635,6 +640,7 @@ impl Workspace {
         &self,
         id: SideId,
         location: &Location,
+        scale: f32,
         cx: &mut Context<Self>,
     ) -> impl IntoElement + use<> {
         let theme = cx.theme().clone();
@@ -682,8 +688,8 @@ impl Workspace {
             place => self.drive_index(&place),
         };
         let icon = match shown {
-            Some(index) => drive_icon(self.drives.get(index), cx),
-            None => named_icon("drive-network", cx),
+            Some(index) => drive_icon(self.drives.get(index), scale, cx),
+            None => named_icon("drive-network", scale, cx),
         };
         let drive = button(
             "drive",

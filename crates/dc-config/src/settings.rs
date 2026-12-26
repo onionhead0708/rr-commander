@@ -118,7 +118,7 @@ pub struct Settings {
     pub behavior: Behavior,
     /// Tooltips over files (upstream `ToolTips`).
     pub tooltips: Tooltips,
-    /// Git repositories (ADR-000160).
+    /// Git repositories (ADR-000172).
     pub git: Git,
     /// Width of the Path column the flat view adds to a set without one
     /// (0: the default).
@@ -274,7 +274,7 @@ impl Default for Log {
     }
 }
 
-/// Git repositories in the panels (ADR-000160; upstream has none).
+/// Git repositories in the panels (ADR-000172; upstream has none).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct Git {

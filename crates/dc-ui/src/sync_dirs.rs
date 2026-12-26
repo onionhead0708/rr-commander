@@ -30,6 +30,7 @@ use gpui_component::{
 };
 
 use crate::{
+    buttons::{ButtonIcon, ButtonRow, icon_button},
     config::Config,
     dialog::button,
     format,
@@ -1067,10 +1068,15 @@ impl Render for SyncWindow {
         let busy = self.control.is_some();
         let actions = row()
             .child(
-                button(
+                icon_button(
                     &theme,
-                    "compare".into(),
-                    if busy { tr("Stop") } else { tr("Compare") }.into(),
+                    "compare",
+                    if busy {
+                        ButtonIcon::Stop
+                    } else {
+                        ButtonIcon::Compare
+                    },
+                    if busy { tr("Stop") } else { tr("Compare") },
                     true,
                 )
                 .on_click(cx.listener(|this, _: &ClickEvent, window, cx| {
@@ -1085,12 +1091,19 @@ impl Render for SyncWindow {
             )
             .child(div().flex_1())
             .child(
-                button(&theme, "sync".into(), tr("Synchronize").into(), false)
-                    .on_click(cx.listener(|this, _: &ClickEvent, _, cx| this.ask_synchronize(cx))),
-            )
-            .child(
-                button(&theme, "close".into(), tr("Close").into(), false)
-                    .on_click(cx.listener(|_, _: &ClickEvent, window, _| window.remove_window())),
+                ButtonRow::new()
+                    .accept(
+                        icon_button(&theme, "sync", ButtonIcon::Sync, tr("Synchronize"), false)
+                            .on_click(
+                                cx.listener(|this, _: &ClickEvent, _, cx| this.ask_synchronize(cx)),
+                            ),
+                    )
+                    .cancel(
+                        icon_button(&theme, "close", ButtonIcon::Cross, tr("Close"), false)
+                            .on_click(
+                                cx.listener(|_, _: &ClickEvent, window, _| window.remove_window()),
+                            ),
+                    ),
             );
 
         let paths = row()
@@ -1313,23 +1326,30 @@ impl Render for SyncWindow {
                     cx,
                 ))
                 .child(
-                    row()
-                        .child(div().flex_1())
-                        .child(
-                            button(&theme, "c-ok".into(), tr("OK").into(), true).on_click(
-                                cx.listener(|this, _: &ClickEvent, window, cx| {
-                                    this.synchronize(window, cx)
-                                }),
+                    row().child(div().flex_1()).child(
+                        ButtonRow::new()
+                            .accept(
+                                icon_button(&theme, "c-ok", ButtonIcon::Check, tr("OK"), true)
+                                    .on_click(cx.listener(|this, _: &ClickEvent, window, cx| {
+                                        this.synchronize(window, cx)
+                                    })),
+                            )
+                            .cancel(
+                                icon_button(
+                                    &theme,
+                                    "c-cancel",
+                                    ButtonIcon::Cross,
+                                    tr("Cancel"),
+                                    false,
+                                )
+                                .on_click(cx.listener(
+                                    |this, _: &ClickEvent, _, cx| {
+                                        this.confirm = None;
+                                        cx.notify();
+                                    },
+                                )),
                             ),
-                        )
-                        .child(
-                            button(&theme, "c-cancel".into(), tr("Cancel").into(), false).on_click(
-                                cx.listener(|this, _: &ClickEvent, _, cx| {
-                                    this.confirm = None;
-                                    cx.notify();
-                                }),
-                            ),
-                        ),
+                    ),
                 )
         });
 

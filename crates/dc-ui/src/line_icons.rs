@@ -198,13 +198,32 @@ fn coloured(svg: &[u8], colour: &str) -> Vec<u8> {
         .into_bytes()
 }
 
-/// Our icon for `icon` in a dark or light theme, if we have one.
-pub(crate) fn line_icon(icon: &str, dark: bool) -> Option<Arc<Image>> {
+/// `size` logical pixels in whole device pixels at the window's `scale`.
+pub(crate) fn device_pixels(size: f32, scale: f32) -> u32 {
+    (size * scale).round().max(1.0) as u32
+}
+
+/// `svg`, a Lucide icon, for a picture `pixels` wide and high. GPUI makes
+/// the bitmap of an SVG image at twice the size the SVG gives, whatever
+/// size it is shown at, and the GPU shrinks it without mipmaps: the 48 px of
+/// a Lucide icon look rough at 16. So the SVG says half of what is shown.
+fn sized(svg: &[u8], pixels: u32) -> Vec<u8> {
+    let half = f64::from(pixels) / f64::from(gpui::SMOOTH_SVG_SCALE_FACTOR);
+    // The first of each is of the `<svg>` element.
+    String::from_utf8_lossy(svg)
+        .replacen(r#"width="24""#, &format!(r#"width="{half}""#), 1)
+        .replacen(r#"height="24""#, &format!(r#"height="{half}""#), 1)
+        .into_bytes()
+}
+
+/// Our icon for `icon` in a dark or light theme, if we have one. Show it
+/// exactly `pixels` device pixels wide, or it gets blurred.
+pub(crate) fn line_icon(icon: &str, dark: bool, pixels: u32) -> Option<Arc<Image>> {
     let (name, colour) = lookup(icon, dark)?;
     let svg = lucide(name)?;
     Some(Arc::new(Image::from_bytes(
         ImageFormat::Svg,
-        coloured(svg, colour),
+        coloured(&sized(svg, pixels), colour),
     )))
 }
 
@@ -218,6 +237,34 @@ mod tests {
             let svg = lucide(name).unwrap_or_else(|| panic!("{command}: no Lucide icon {name}"));
             assert!(String::from_utf8_lossy(svg).contains("currentColor"));
         }
+    }
+
+    /// The bitmap GPUI makes is as big as what is shown.
+    #[test]
+    fn bitmaps_have_the_size_shown() {
+        let renderer = gpui::SvgRenderer::new(Arc::new(()));
+        for (command, _, _) in ICONS {
+            for pixels in [14, 16, 18, 20, 21, 24, 25, 28, 32, 48] {
+                let bitmap = line_icon(command, false, pixels)
+                    .unwrap()
+                    .to_image_data(renderer.clone())
+                    .unwrap();
+                let size = bitmap.size(0);
+                assert_eq!(
+                    (size.width.0, size.height.0),
+                    (pixels as i32, pixels as i32),
+                    "{command}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn whole_device_pixels() {
+        assert_eq!(device_pixels(16.0, 1.0), 16);
+        assert_eq!(device_pixels(16.0, 1.25), 20);
+        assert_eq!(device_pixels(14.0, 1.25), 18);
+        assert_eq!(device_pixels(14.0, 2.0), 28);
     }
 
     #[test]

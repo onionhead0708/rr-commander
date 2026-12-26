@@ -37,6 +37,7 @@ use gpui_component::{
 
 use crate::{
     actions::param,
+    buttons::{ButtonIcon, ButtonRow, icon_button},
     config::Config,
     dialog::button,
     i18n::{tr, trf},
@@ -1245,14 +1246,25 @@ impl Render for PluginsEditor {
                             .child(SharedString::from(status)),
                     )
                     .child(
-                        button(&theme, "save".into(), tr("Save").into(), true).on_click(
-                            cx.listener(|this, _: &ClickEvent, window, cx| this.save(window, cx)),
-                        ),
-                    )
-                    .child(
-                        button(&theme, "cancel".into(), tr("Cancel").into(), false).on_click(
-                            cx.listener(|_, _: &ClickEvent, window, _| window.remove_window()),
-                        ),
+                        ButtonRow::new()
+                            .accept(
+                                icon_button(&theme, "save", ButtonIcon::Save, tr("Save"), true)
+                                    .on_click(cx.listener(|this, _: &ClickEvent, window, cx| {
+                                        this.save(window, cx)
+                                    })),
+                            )
+                            .cancel(
+                                icon_button(
+                                    &theme,
+                                    "cancel",
+                                    ButtonIcon::Cross,
+                                    tr("Cancel"),
+                                    false,
+                                )
+                                .on_click(cx.listener(
+                                    |_, _: &ClickEvent, window, _| window.remove_window(),
+                                )),
+                            ),
                     ),
             )
     }

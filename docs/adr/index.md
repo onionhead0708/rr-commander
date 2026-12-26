@@ -162,7 +162,7 @@ One line per decision; newest last. Add a new decision as
 - [ADR-000157](adr-000157.md): People see "Ferris Commander"; the program, files and settings stay dblcmdr. (Superseded by 158.)
 - [ADR-000158](adr-000158.md): The name people see is "RR Commander"; the rest of ADR-000157 stays.
 - [ADR-000159](adr-000159.md): Credits name Raymond Chiu; the public repository is `rr-commander`, linked from About.
-- [ADR-000160](adr-000160.md): Git status on the icons, read with the user's git; nothing a foreign repository names is run unasked.
+- [ADR-000160](adr-000160.md): Dialog buttons in the order of the desktop (macOS, GNOME: OK last; Windows, KDE: OK first), with icons of our own.
 - [ADR-000161](adr-000161.md): Comparing the working, staged and committed versions of a file in the external diff tool.
 - [ADR-000162](adr-000162.md): Staging, unstaging, and discarding with a copy in the trash.
 - [ADR-000163](adr-000163.md): A State column in git folders, in words.
@@ -174,3 +174,4 @@ One line per decision; newest last. Add a new decision as
 - [ADR-000169](adr-000169.md): git's stash: nothing half brought back, and switching branches with changes in the way.
 - [ADR-000170](adr-000170.md): A commit as a read-only folder, and comparing folders with it.
 - [ADR-000171](adr-000171.md): The history of a file: comparing with old versions and bringing them back.
+- [ADR-000172](adr-000172.md): Git status on the icons, read with the user's git; nothing a foreign repository names is run unasked.

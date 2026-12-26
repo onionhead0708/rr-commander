@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Raymond Chiu
 
-//! The repositories the panels are in (ADR-000160). Each has one
+//! The repositories the panels are in (ADR-000172). Each has one
 //! [`Repository`], shared by all panels, that reads its status off the UI
 //! thread and again when something changes.
 

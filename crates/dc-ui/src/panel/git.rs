@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Raymond Chiu
 
-//! What a panel shows of git (ADR-000160).
+//! What a panel shows of git (ADR-000172).
 
 use std::{
     collections::HashSet,

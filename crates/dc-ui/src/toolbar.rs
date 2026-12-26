@@ -28,6 +28,7 @@ use crate::{
     config::Config,
     dialog::MenuAt,
     i18n::{tr, tr_command, trf},
+    line_icons::{device_pixels, line_icon},
     location::Location,
     workspace::{SideId, Workspace},
 };
@@ -186,25 +187,23 @@ fn is_file_icon(icon: &str) -> bool {
     icon.contains(['/', '\\']) || icon.starts_with(['~', '%', '$'])
 }
 
-/// The icon for `icon` at `size` logical pixels: our line icons first
+/// The icon for `icon` at `size` logical pixels in a window of `scale`: our line icons first
 /// (ADR-000088), then upstream's own theme, then the desktop's, then a file
 /// path. `None` while it is looked up or
 /// when there is none (the view is notified when a lookup ends).
 fn tool_icon<V: 'static>(
     icon: &str,
     size: u32,
-    scale: u32,
+    scale: f32,
     cx: &mut Context<V>,
 ) -> Option<ToolIcon> {
     if icon.is_empty() {
         return None;
     }
     let dark = cx.theme().mode.is_dark();
+    let pixels = device_pixels(size as f32, scale);
     // The line icons differ by theme.
-    let key = (
-        format!("{icon}{}", if dark { "#dark" } else { "" }),
-        size * scale,
-    );
+    let key = (format!("{icon}{}", if dark { "#dark" } else { "" }), pixels);
     if !cx.has_global::<ToolIcons>() {
         cx.set_global(ToolIcons::default());
     }
@@ -216,8 +215,7 @@ fn tool_icon<V: 'static>(
         return None;
     }
     if !is_file_icon(icon)
-        && let Some(image) =
-            crate::line_icons::line_icon(icon, dark).or_else(|| embedded_icon(icon, size * scale))
+        && let Some(image) = line_icon(icon, dark, pixels).or_else(|| embedded_icon(icon, pixels))
     {
         let found = Some(ToolIcon::Embedded(image));
         cx.global_mut::<ToolIcons>()
@@ -229,6 +227,8 @@ fn tool_icon<V: 'static>(
     let file = is_file_icon(icon)
         .then(|| Config::get(cx).with_path_vars(|vars| dc_config::hotlist::expanded(icon, vars)));
     let name = icon.to_owned();
+    // Icon themes know whole scales only.
+    let scale = scale.ceil().max(1.0) as u32;
     let lookup = crate::location::file_task(move || match file {
         Some(path) => path.is_file().then_some(path),
         None => dc_platform::icons::IconTheme::system().lookup(&name, size, scale),
@@ -261,7 +261,7 @@ impl Workspace {
             return None;
         }
         let theme = cx.theme().clone();
-        let scale = window.scale_factor().ceil().max(1.0) as u32;
+        let scale = window.scale_factor();
         let size = toolbar.button_size.max(toolbar.icon_size + 4) as f32;
         let mut row = div()
             .id("toolbar")
@@ -297,12 +297,14 @@ impl Workspace {
         item: &ToolItem,
         toolbar: &Toolbar,
         size: f32,
-        scale: u32,
+        scale: f32,
         cx: &mut Context<Self>,
     ) -> AnyElement {
         let theme = cx.theme().clone();
         let button = item.button().cloned().unwrap_or_default();
         let icon = tool_icon(&button.icon, toolbar.icon_size, scale, cx);
+        // Whole device pixels, as the line icons are drawn for them.
+        let icon_size = device_pixels(toolbar.icon_size as f32, scale) as f32 / scale;
         let label = label(item);
         let hint = hint(item);
         let (enabled, action) = match item {
@@ -325,7 +327,7 @@ impl Workspace {
             .flex_col()
             .items_center()
             .justify_center()
-            .children(icon.map(|i| i.element(toolbar.icon_size as f32)));
+            .children(icon.map(|i| i.element(icon_size)));
         if show_text {
             content = content.child(
                 div()

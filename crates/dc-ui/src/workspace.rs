@@ -1611,7 +1611,12 @@ impl Workspace {
 
     // --- drawing ----------------------------------------------------------------
 
-    fn render_side(&mut self, id: SideId, cx: &mut Context<Self>) -> impl IntoElement + use<> {
+    fn render_side(
+        &mut self,
+        id: SideId,
+        scale: f32,
+        cx: &mut Context<Self>,
+    ) -> impl IntoElement + use<> {
         let theme = cx.theme().clone();
         let active_side = self.active == id;
         let side = &self.sides[id as usize];
@@ -1623,7 +1628,7 @@ impl Workspace {
         let has_own_view = panel.read(cx).has_folder_view(cx);
         self.update_drive_space(id, cx);
         let pane = self.pane_over(id, cx);
-        let drive_line = self.render_drive_line(id, &location_value, cx);
+        let drive_line = self.render_drive_line(id, &location_value, scale, cx);
         let side = &mut self.sides[id as usize];
         if side.tab_shown != Some(side.active) {
             side.tab_shown = Some(side.active);
@@ -1902,7 +1907,7 @@ impl Workspace {
             .flex()
             .flex_col()
             .when(layout.drive_bar && layout.two_drive_bars, |side| {
-                side.child(self.render_drive_bar(id, cx))
+                side.child(self.render_drive_bar(id, scale, cx))
             })
             .child(drive_line)
             .when(
@@ -2272,11 +2277,12 @@ impl Workspace {
 impl Render for Workspace {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let theme = cx.theme().clone();
-        let left = self.render_side(SideId::Left, cx);
-        let right = self.render_side(SideId::Right, cx);
+        let scale = window.scale_factor();
+        let left = self.render_side(SideId::Left, scale, cx);
+        let right = self.render_side(SideId::Right, scale, cx);
         let dir = self.active_panel().read(cx).location().to_string();
         let message = self.message.clone();
-        let dialog = self.render_dialog(cx);
+        let dialog = self.render_dialog(scale, cx);
         let operations = self.render_operations(cx);
         // The system title bar (or ours) shows the active directory
         // (upstream `gShowCurDirTitleBar`).
@@ -2886,7 +2892,7 @@ impl Render for Workspace {
             .children(toolbar)
             // Upstream without `DriveBar2`: one bar, for the active panel.
             .when(layout.drive_bar && !layout.two_drive_bars, |ws| {
-                ws.child(self.render_drive_bar(self.active, cx))
+                ws.child(self.render_drive_bar(self.active, scale, cx))
             })
             .child(self.render_with_tree(
                 left.into_any_element(),

@@ -591,7 +591,7 @@ action names → hotkey files and toolbars can be imported.
   - [ ] public repository `rr-commander`, a trial of `release.yml`
 - [x] Git: status icons, stage/commit/pull/push, comparing with the repository.
       *Design and phases: [docs/git-integration.md](docs/git-integration.md). Done: G1,
-      status icons, ignored files paler, branch (ADR-000160); G2, comparing (ADR-000161);
+      status icons, ignored files paler, branch (ADR-000172); G2, comparing (ADR-000161);
       G3, stage, unstage, discard (ADR-000162). A State column (ADR-000163).
       G4, the commit window (ADR-000164). G5, fetch, pull and push
       (ADR-000165). G6.1 to G6.4: switching branches (ADR-000166), changed files,

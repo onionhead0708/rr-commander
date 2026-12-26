@@ -32,6 +32,7 @@ use gpui_component::{
 };
 
 use crate::{
+    buttons::{ButtonIcon, ButtonRow, icon_button},
     config::Config,
     dialog::button,
     fonts::{Place, UiFont},
@@ -2515,7 +2516,7 @@ impl OptionsWindow {
             .into_any_element()
     }
 
-    /// Git repositories (ADR-000160); upstream has no such page.
+    /// Git repositories (ADR-000172); upstream has no such page.
     fn render_git(&self, cx: &mut Context<Self>) -> gpui::AnyElement {
         let theme = cx.theme().clone();
         let git = &self.git;
@@ -3030,27 +3031,31 @@ impl Render for OptionsWindow {
                     .children(status),
             )
             .child(
-                button(&theme, "ok".into(), tr("OK").into(), true).on_click(cx.listener(
-                    |this, _: &ClickEvent, window, cx| {
-                        if this.apply(cx) {
-                            crate::style::apply(window, cx);
-                            window.remove_window();
-                        }
-                    },
-                )),
-            )
-            .child(
-                button(&theme, "cancel".into(), tr("Cancel").into(), false)
-                    .on_click(cx.listener(|_, _: &ClickEvent, window, _| window.remove_window())),
-            )
-            .child(
-                button(&theme, "apply".into(), tr("Apply").into(), false).on_click(cx.listener(
-                    |this, _: &ClickEvent, window, cx| {
-                        if this.apply(cx) {
-                            crate::style::apply(window, cx);
-                        }
-                    },
-                )),
+                ButtonRow::new()
+                    .accept(
+                        icon_button(&theme, "ok", ButtonIcon::Check, tr("OK"), true).on_click(
+                            cx.listener(|this, _: &ClickEvent, window, cx| {
+                                if this.apply(cx) {
+                                    crate::style::apply(window, cx);
+                                    window.remove_window();
+                                }
+                            }),
+                        ),
+                    )
+                    .cancel(
+                        icon_button(&theme, "cancel", ButtonIcon::Cross, tr("Cancel"), false)
+                            .on_click(
+                                cx.listener(|_, _: &ClickEvent, window, _| window.remove_window()),
+                            ),
+                    )
+                    .apply(
+                        icon_button(&theme, "apply", ButtonIcon::Apply, tr("Apply"), false)
+                            .on_click(cx.listener(|this, _: &ClickEvent, window, cx| {
+                                if this.apply(cx) {
+                                    crate::style::apply(window, cx);
+                                }
+                            })),
+                    ),
             );
         div()
             .id("options")

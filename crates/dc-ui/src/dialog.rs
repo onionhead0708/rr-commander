@@ -24,6 +24,7 @@ use gpui_component::{
 
 use crate::{
     actions::dialog::ToggleCheck,
+    buttons::{ButtonIcon, ButtonRow, Role, icon_button},
     file_box::{self, FileBox},
     format,
     i18n::{self, tr, trf},
@@ -160,6 +161,15 @@ pub(crate) fn button(
     label: SharedString,
     primary: bool,
 ) -> gpui::Stateful<gpui::Div> {
+    button_frame(theme, id, primary).child(label)
+}
+
+/// A dialog button without its text.
+pub(crate) fn button_frame(
+    theme: &gpui_component::Theme,
+    id: SharedString,
+    primary: bool,
+) -> gpui::Stateful<gpui::Div> {
     div()
         .id(id)
         .px_3()
@@ -174,7 +184,18 @@ pub(crate) fn button(
         .when(!primary, |b| {
             b.bg(theme.secondary).hover(|b| b.bg(theme.secondary_hover))
         })
-        .child(label)
+}
+
+/// The place of `choice` among the buttons of `question`: the default goes on,
+/// Cancel and Abort leave, or No where there is neither.
+fn choice_role(choice: Choice, question: &dc_core::ask::Question) -> Role {
+    let leaves = |c: &Choice| matches!(c, Choice::Cancel | Choice::Abort);
+    match choice {
+        c if c == question.default => Role::Accept,
+        c if leaves(&c) => Role::Cancel,
+        Choice::No if !question.choices.iter().any(leaves) => Role::Cancel,
+        _ => Role::Other,
+    }
 }
 
 /// Upstream button captions (`rsDlgButton*`).
@@ -893,12 +914,13 @@ impl Workspace {
         }
     }
 
-    pub(crate) fn render_dialog(&self, cx: &mut Context<Self>) -> Option<gpui::AnyElement> {
+    pub(crate) fn render_dialog(
+        &self,
+        scale: f32,
+        cx: &mut Context<Self>,
+    ) -> Option<gpui::AnyElement> {
         let dialog = self.dialog.as_ref()?;
         let theme = cx.theme().clone();
-        let button = |id: SharedString, label: SharedString, primary: bool| {
-            button(&theme, id, label, primary)
-        };
         let body =
             div()
                 .id("dialog")
@@ -943,18 +965,25 @@ impl Workspace {
                 form,
                 ..
             } => {
-                let mut buttons = div().flex().flex_row().gap_2().justify_end().child(
-                    button("ok".into(), tr("OK").into(), true).on_click(cx.listener(
-                        |this, _: &ClickEvent, window, cx| this.submit_prompt(false, window, cx),
-                    )),
+                let mut buttons = ButtonRow::new().accept(
+                    icon_button(&theme, "ok", ButtonIcon::Check, tr("OK"), true).on_click(
+                        cx.listener(|this, _: &ClickEvent, window, cx| {
+                            this.submit_prompt(false, window, cx)
+                        }),
+                    ),
                 );
                 if *queue {
-                    buttons = buttons.child(
-                        button("queue".into(), tr("Queue (Shift+Enter)").into(), false).on_click(
-                            cx.listener(|this, _: &ClickEvent, window, cx| {
-                                this.submit_prompt(true, window, cx)
-                            }),
-                        ),
+                    buttons = buttons.other(
+                        icon_button(
+                            &theme,
+                            "queue",
+                            ButtonIcon::Queue,
+                            tr("Queue (Shift+Enter)"),
+                            false,
+                        )
+                        .on_click(cx.listener(
+                            |this, _: &ClickEvent, window, cx| this.submit_prompt(true, window, cx),
+                        )),
                     );
                 }
                 body.child(title.clone())
@@ -976,13 +1005,14 @@ impl Workspace {
                     }))
                     .children(options.clone())
                     .children(form.clone())
-                    .child(buttons.child(
-                        button("cancel".into(), tr("Cancel").into(), false).on_click(cx.listener(
-                            |this, _: &ClickEvent, window, cx| {
-                                this.cancel_dialog(window, cx);
-                            },
-                        )),
-                    ))
+                    .child(
+                        buttons.cancel(
+                            icon_button(&theme, "cancel", ButtonIcon::Cross, tr("Cancel"), false)
+                                .on_click(cx.listener(|this, _: &ClickEvent, window, cx| {
+                                    this.cancel_dialog(window, cx);
+                                })),
+                        ),
+                    )
             }
             Dialog::Choose {
                 rows,
@@ -1053,7 +1083,7 @@ impl Workspace {
                             }))
                     })),
             ),
-            Dialog::Drives(list) => return Some(self.render_drive_list(list, cx)),
+            Dialog::Drives(list) => return Some(self.render_drive_list(list, scale, cx)),
             Dialog::About(about) => self.render_about(about, body, cx),
             Dialog::Commands(list) => self.render_commands(list, body, cx),
             Dialog::Pick(list) => self.render_pick_list(list, body, cx),
@@ -1062,27 +1092,26 @@ impl Workspace {
             Dialog::Properties(p) => self.render_properties(p, body, cx),
             Dialog::Server(question) => self.render_server_question(question, body, cx),
             Dialog::Plugin(question) => self.render_plugin_question(question, body, cx),
-            Dialog::Confirm { title, files, .. } => body
-                .child(title.clone())
-                .children(files.as_ref().map(|(files, _)| files.render(&theme)))
-                .children(files.as_ref().map(|(_, note)| note.clone()))
-                .child(
-                    div()
-                        .flex()
-                        .flex_row()
-                        .gap_2()
-                        .justify_end()
-                        .child(
-                            button("yes".into(), tr("Yes").into(), true).on_click(cx.listener(
-                                |this, _: &ClickEvent, window, cx| this.confirm(true, window, cx),
-                            )),
-                        )
-                        .child(
-                            button("no".into(), tr("No").into(), false).on_click(cx.listener(
-                                |this, _: &ClickEvent, window, cx| this.confirm(false, window, cx),
-                            )),
-                        ),
-                ),
+            Dialog::Confirm { title, files, .. } => {
+                body.child(title.clone())
+                    .children(files.as_ref().map(|(files, _)| files.render(&theme)))
+                    .children(files.as_ref().map(|(_, note)| note.clone()))
+                    .child(
+                        ButtonRow::new()
+                            .accept(
+                                icon_button(&theme, "yes", ButtonIcon::Check, tr("Yes"), true)
+                                    .on_click(cx.listener(|this, _: &ClickEvent, window, cx| {
+                                        this.confirm(true, window, cx)
+                                    })),
+                            )
+                            .cancel(
+                                icon_button(&theme, "no", ButtonIcon::No, tr("No"), false)
+                                    .on_click(cx.listener(|this, _: &ClickEvent, window, cx| {
+                                        this.confirm(false, window, cx)
+                                    })),
+                            ),
+                    )
+            }
             Dialog::Question {
                 operation,
                 pending,
@@ -1094,18 +1123,23 @@ impl Workspace {
                 };
                 let question = &pending.question;
                 let offers_rename = question.choices.contains(&Choice::RenameSource);
-                let buttons = div().flex().flex_row().flex_wrap().gap_2().children(
-                    question.choices.iter().map(|&choice| {
-                        button(
-                            format!("choice-{choice:?}").into(),
-                            choice_label(choice).into(),
-                            choice == question.default,
+                let mut buttons = ButtonRow::new();
+                for &choice in &question.choices {
+                    let primary = choice == question.default;
+                    buttons = buttons.button(
+                        choice_role(choice, question),
+                        icon_button(
+                            &theme,
+                            format!("choice-{choice:?}"),
+                            ButtonIcon::of_choice(choice),
+                            choice_label(choice),
+                            primary,
                         )
                         .on_click(cx.listener(
                             move |this, _: &ClickEvent, window, cx| this.answer(choice, window, cx),
-                        ))
-                    }),
-                );
+                        )),
+                    );
+                }
                 body.child(
                     div()
                         .text_color(theme.muted_foreground)
