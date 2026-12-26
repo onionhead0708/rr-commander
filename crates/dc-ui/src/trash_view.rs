@@ -36,7 +36,8 @@ mod list {
 
     use super::{Context, Window, Workspace};
     use crate::{
-        dialog::{Dialog, button},
+        buttons::{ButtonIcon, ButtonRow, icon_button},
+        dialog::Dialog,
         format,
         i18n::{tr, trf},
         location::file_task,
@@ -248,27 +249,21 @@ mod list {
                     ),
                 };
                 return body.child(question).child(
-                    div()
-                        .flex()
-                        .flex_row()
-                        .gap_2()
-                        .justify_end()
-                        .child(
-                            button(&theme, "trash-yes".into(), tr("Delete").into(), true).on_click(
-                                cx.listener(|this, _: &ClickEvent, window, cx| {
+                    ButtonRow::new()
+                        .accept(
+                            icon_button(&theme, "trash-yes", ButtonIcon::Trash, tr("Delete"), true)
+                                .on_click(cx.listener(|this, _: &ClickEvent, window, cx| {
                                     this.purge_asked(window, cx)
-                                }),
-                            ),
+                                })),
                         )
-                        .child(
-                            button(&theme, "trash-no".into(), tr("Cancel").into(), false).on_click(
-                                cx.listener(|this, _: &ClickEvent, _, cx| {
+                        .cancel(
+                            icon_button(&theme, "trash-no", ButtonIcon::Cross, tr("Cancel"), false)
+                                .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
                                     if let Some(Dialog::Trash(list)) = &mut this.dialog {
                                         list.asking = None;
                                         cx.notify();
                                     }
-                                }),
-                            ),
+                                })),
                         ),
                 );
             }
@@ -351,27 +346,25 @@ mod list {
             .track_scroll(&list.scroll)
             .h(px(400.0));
             body.child(head).child(rows_view).child(
-                div()
-                    .flex()
-                    .flex_row()
-                    .gap_2()
-                    .justify_end()
-                    .child(
-                        button(
+                ButtonRow::new()
+                    .accept(
+                        icon_button(
                             &theme,
-                            "trash-restore".into(),
-                            tr("Put back (Enter)").into(),
+                            "trash-restore",
+                            ButtonIcon::PutBack,
+                            tr("Put back (Enter)"),
                             true,
                         )
                         .on_click(cx.listener(
                             |this, _: &ClickEvent, window, cx| this.restore_trashed(window, cx),
                         )),
                     )
-                    .child(
-                        button(
+                    .other(
+                        icon_button(
                             &theme,
-                            "trash-delete".into(),
-                            tr("Delete… (Del)").into(),
+                            "trash-delete",
+                            ButtonIcon::Trash,
+                            tr("Delete… (Del)"),
                             false,
                         )
                         .on_click(cx.listener(
@@ -383,11 +376,12 @@ mod list {
                             },
                         )),
                     )
-                    .child(
-                        button(
+                    .other(
+                        icon_button(
                             &theme,
-                            "trash-empty".into(),
-                            tr("Empty the trash…").into(),
+                            "trash-empty",
+                            ButtonIcon::Trash,
+                            tr("Empty the trash…"),
                             false,
                         )
                         .on_click(cx.listener(
@@ -399,11 +393,12 @@ mod list {
                             },
                         )),
                     )
-                    .child(
-                        button(
+                    .cancel(
+                        icon_button(
                             &theme,
-                            "trash-close".into(),
-                            tr("Close (Esc)").into(),
+                            "trash-close",
+                            ButtonIcon::Cross,
+                            tr("Close (Esc)"),
                             false,
                         )
                         .on_click(cx.listener(

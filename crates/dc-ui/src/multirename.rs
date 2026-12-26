@@ -52,6 +52,7 @@ use gpui_component::{
 use futures::{StreamExt as _, channel::mpsc};
 
 use crate::{
+    buttons::{ButtonIcon, ButtonRow, icon_button},
     config::Config,
     content,
     dialog::button,
@@ -1353,15 +1354,15 @@ impl MultiRenameWindow {
             .border_1()
             .border_color(theme.primary)
             .rounded_md();
-        let action = |id: &'static str, text: &'static str, primary: bool| {
-            button(&theme, id.into(), text.into(), primary)
+        let action = |id: &'static str, icon: ButtonIcon, text: &'static str, primary: bool| {
+            icon_button(&theme, id, icon, text, primary)
         };
-        let ok = |text: &'static str| {
-            action("prompt-ok", text, true).on_click(
+        let ok = |icon: ButtonIcon, text: &'static str| {
+            action("prompt-ok", icon, text, true).on_click(
                 cx.listener(|this, _: &ClickEvent, window, cx| this.prompt_ok(window, cx)),
             )
         };
-        let cancel = action("prompt-cancel", tr("Cancel"), false).on_click(
+        let cancel = action("prompt-cancel", ButtonIcon::Cross, tr("Cancel"), false).on_click(
             cx.listener(|this, _: &ClickEvent, window, cx| this.prompt_cancel(window, cx)),
         );
         match prompt {
@@ -1373,25 +1374,27 @@ impl MultiRenameWindow {
                         tr("Save preset as")
                     })
                     .child(div().w(px(260.0)).child(Input::new(input)))
-                    .child(ok(tr("OK")))
-                    .child(cancel);
+                    .child(
+                        ButtonRow::new()
+                            .accept(ok(ButtonIcon::Check, tr("OK")))
+                            .cancel(cancel),
+                    );
             }
             Prompt::Confirm { text, action: what } => {
-                bar = bar
-                    .child(div().flex_1().child(text.clone()))
-                    .child(ok(tr("Yes")));
-                if matches!(what, Confirm::SaveModified(_)) {
-                    bar = bar.child(action("prompt-no", tr("No"), false).on_click(
-                        cx.listener(|this, _: &ClickEvent, window, cx| this.prompt_no(window, cx)),
-                    ));
+                let buttons = ButtonRow::new().accept(ok(ButtonIcon::Check, tr("Yes")));
+                let no = action("prompt-no", ButtonIcon::No, tr("No"), false);
+                let buttons = if matches!(what, Confirm::SaveModified(_)) {
+                    buttons
+                        .other(no.on_click(cx.listener(|this, _: &ClickEvent, window, cx| {
+                            this.prompt_no(window, cx)
+                        })))
+                        .cancel(cancel)
                 } else {
-                    bar = bar.child(action("prompt-no", tr("No"), false).on_click(cx.listener(
-                        |this, _: &ClickEvent, window, cx| this.prompt_cancel(window, cx),
-                    )));
-                }
-                if matches!(what, Confirm::SaveModified(_)) {
-                    bar = bar.child(cancel);
-                }
+                    buttons.cancel(no.on_click(cx.listener(|this, _: &ClickEvent, window, cx| {
+                        this.prompt_cancel(window, cx)
+                    })))
+                };
+                bar = bar.child(div().flex_1().child(text.clone())).child(buttons);
             }
             Prompt::Variables { fields } => {
                 for (name, input) in fields {
@@ -1399,15 +1402,22 @@ impl MultiRenameWindow {
                         .child(trf!("Value for \"{name}\"", name))
                         .child(div().w(px(200.0)).child(Input::new(input)));
                 }
-                bar = bar.child(ok(tr("Rename"))).child(cancel);
+                bar = bar.child(
+                    ButtonRow::new()
+                        .accept(ok(ButtonIcon::Rename, tr("Rename")))
+                        .cancel(cancel),
+                );
             }
             Prompt::Editor { .. } => {
                 bar = bar
                     .child(div().flex_1().child(tr(
                         "Edit the names in the text editor (one per line), save, then Load.",
                     )))
-                    .child(ok(tr("Load")))
-                    .child(cancel);
+                    .child(
+                        ButtonRow::new()
+                            .accept(ok(ButtonIcon::Check, tr("Load")))
+                            .cancel(cancel),
+                    );
             }
         }
         Some(bar.into_any_element())
@@ -1692,29 +1702,51 @@ impl Render for MultiRenameWindow {
                             ),
                     )
                     .child(
-                        row()
-                            .justify_end()
-                            .child(
-                                button(&theme, "reset".into(), tr("Reset (Ctrl+R)").into(), false)
-                                    .on_click(cx.listener(|this, _: &ClickEvent, window, cx| {
-                                        this.command(Command::Reset, window, cx)
-                                    })),
-                            )
-                            .child(
-                                button(&theme, "rename".into(), tr("Rename (F9)").into(), true)
-                                    .on_click(cx.listener(|this, _: &ClickEvent, window, cx| {
-                                        if this.prompt.is_none() {
-                                            this.rename(window, cx)
-                                        }
-                                    })),
-                            )
-                            .child(
-                                button(&theme, "close".into(), tr("Close").into(), false).on_click(
-                                    cx.listener(|this, _: &ClickEvent, window, cx| {
-                                        this.close(window, cx)
-                                    }),
+                        row().justify_end().child(
+                            ButtonRow::new()
+                                .other(
+                                    icon_button(
+                                        &theme,
+                                        "reset",
+                                        ButtonIcon::Again,
+                                        tr("Reset (Ctrl+R)"),
+                                        false,
+                                    )
+                                    .on_click(cx.listener(
+                                        |this, _: &ClickEvent, window, cx| {
+                                            this.command(Command::Reset, window, cx)
+                                        },
+                                    )),
+                                )
+                                .accept(
+                                    icon_button(
+                                        &theme,
+                                        "rename",
+                                        ButtonIcon::Rename,
+                                        tr("Rename (F9)"),
+                                        true,
+                                    )
+                                    .on_click(cx.listener(
+                                        |this, _: &ClickEvent, window, cx| {
+                                            if this.prompt.is_none() {
+                                                this.rename(window, cx)
+                                            }
+                                        },
+                                    )),
+                                )
+                                .cancel(
+                                    icon_button(
+                                        &theme,
+                                        "close",
+                                        ButtonIcon::Cross,
+                                        tr("Close"),
+                                        false,
+                                    )
+                                    .on_click(cx.listener(
+                                        |this, _: &ClickEvent, window, cx| this.close(window, cx),
+                                    )),
                                 ),
-                            ),
+                        ),
                     ),
             )
             .children(prompt)

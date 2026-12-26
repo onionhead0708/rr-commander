@@ -162,3 +162,4 @@ One line per decision; newest last. Add a new decision as
 - [ADR-000157](adr-000157.md): People see "Ferris Commander"; the program, files and settings stay dblcmdr. (Superseded by 158.)
 - [ADR-000158](adr-000158.md): The name people see is "RR Commander"; the rest of ADR-000157 stays.
 - [ADR-000159](adr-000159.md): Credits name Raymond Chiu; the public repository is `rr-commander`, linked from About.
+- [ADR-000160](adr-000160.md): Dialog buttons in the order of the desktop (macOS, GNOME: OK last; Windows, KDE: OK first), with icons of our own.

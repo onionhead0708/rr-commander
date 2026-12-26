@@ -12,8 +12,8 @@ use dc_config::network::{Certificate, Site};
 use dc_vfs_net::{ChannelPrompter, Network, PendingPrompt, Profile, Prompt, Reply, Server};
 use futures::{StreamExt as _, channel::mpsc};
 use gpui::{
-    App, AppContext as _, BorrowAppContext as _, ClickEvent, Context, Entity, SharedString, Task,
-    Window, div, prelude::*,
+    App, AppContext as _, BorrowAppContext as _, ClickEvent, Context, Entity, Task, Window, div,
+    prelude::*,
 };
 use gpui_component::{
     ActiveTheme as _,
@@ -22,8 +22,9 @@ use gpui_component::{
 };
 
 use crate::{
+    buttons::{ButtonIcon, ButtonRow, Role, icon_button},
     config::Config,
-    dialog::{Dialog, button},
+    dialog::Dialog,
     i18n::{tr, trf},
     location::{Location, home_dir},
     panel::FilePanel,
@@ -397,7 +398,7 @@ impl Workspace {
                 .map(|line| div().child(line.to_owned()))
                 .collect::<Vec<_>>(),
         );
-        let mut buttons = div().flex().flex_row().gap_2().justify_end();
+        let mut buttons = ButtonRow::new();
         if let Prompt::Secret { is_password, .. } = &question.pending.prompt {
             body = body
                 .child(Input::new(&question.input))
@@ -414,28 +415,40 @@ impl Workspace {
                             })),
                     )
                 });
-            buttons = buttons.child(
-                button(&theme, "server-ok".into(), tr("OK").into(), true).on_click(
+            buttons = buttons.accept(
+                icon_button(&theme, "server-ok", ButtonIcon::Check, tr("OK"), true).on_click(
                     cx.listener(|this, _: &ClickEvent, window, cx| this.submit_secret(window, cx)),
                 ),
             );
         }
         for (label, reply) in replies {
-            buttons = buttons.child(
-                button(&theme, SharedString::from(label), label.into(), false).on_click(
-                    cx.listener(move |this, _: &ClickEvent, window, cx| {
+            let (role, icon) = match reply {
+                Reply::Once => (Role::Accept, ButtonIcon::Connect),
+                _ => (Role::Other, ButtonIcon::Trust),
+            };
+            buttons = buttons.button(
+                role,
+                icon_button(&theme, label, icon, label, false).on_click(cx.listener(
+                    move |this, _: &ClickEvent, window, cx| {
                         this.reply_server(reply.clone(), window, cx)
-                    }),
-                ),
+                    },
+                )),
             );
         }
-        body.child(buttons.child(
-            button(&theme, "server-cancel".into(), tr("Cancel").into(), false).on_click(
-                cx.listener(|this, _: &ClickEvent, window, cx| {
+        body.child(
+            buttons.cancel(
+                icon_button(
+                    &theme,
+                    "server-cancel",
+                    ButtonIcon::Cross,
+                    tr("Cancel"),
+                    false,
+                )
+                .on_click(cx.listener(|this, _: &ClickEvent, window, cx| {
                     this.cancel_dialog(window, cx);
-                }),
+                })),
             ),
-        ))
+        )
     }
 
     // --- commands ---------------------------------------------------------------

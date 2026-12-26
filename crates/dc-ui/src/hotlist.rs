@@ -29,6 +29,7 @@ use gpui_component::{
 };
 
 use crate::{
+    buttons::{ButtonIcon, ButtonRow, icon_button},
     config::Config,
     dialog::button,
     hotlist_tools::FileOp,
@@ -1230,16 +1231,20 @@ impl Render for HotlistEditor {
                 .child(div().text_color(theme.muted_foreground).child(op.caption()))
                 .child(div().flex_1().child(Input::new(&self.file_path)))
                 .child(
-                    button(&theme, "file-ok".into(), "OK".into(), true).on_click(cx.listener(
-                        |this, _: &ClickEvent, window, cx| this.submit_file_path(window, cx),
-                    )),
-                )
-                .child(
-                    button(&theme, "file-cancel".into(), "Cancel".into(), false).on_click(
-                        cx.listener(|this, _: &ClickEvent, window, cx| {
-                            this.cancel_file_path(window, cx)
-                        }),
-                    ),
+                    ButtonRow::new()
+                        .accept(
+                            icon_button(&theme, "file-ok", ButtonIcon::Check, "OK", true).on_click(
+                                cx.listener(|this, _: &ClickEvent, window, cx| {
+                                    this.submit_file_path(window, cx)
+                                }),
+                            ),
+                        )
+                        .cancel(
+                            icon_button(&theme, "file-cancel", ButtonIcon::Cross, "Cancel", false)
+                                .on_click(cx.listener(|this, _: &ClickEvent, window, cx| {
+                                    this.cancel_file_path(window, cx)
+                                })),
+                        ),
                 )
         });
         let style_options = row()
@@ -1389,13 +1394,20 @@ impl Render for HotlistEditor {
                             })
                             .child(status),
                     )
-                    .child(button(&theme, "save".into(), "Save".into(), true).on_click(
-                        cx.listener(|this, _: &ClickEvent, window, cx| this.save(window, cx)),
-                    ))
                     .child(
-                        button(&theme, "cancel".into(), "Cancel".into(), false).on_click(
-                            cx.listener(|_, _: &ClickEvent, window, _| window.remove_window()),
-                        ),
+                        ButtonRow::new()
+                            .accept(
+                                icon_button(&theme, "save", ButtonIcon::Save, "Save", true)
+                                    .on_click(cx.listener(|this, _: &ClickEvent, window, cx| {
+                                        this.save(window, cx)
+                                    })),
+                            )
+                            .cancel(
+                                icon_button(&theme, "cancel", ButtonIcon::Cross, "Cancel", false)
+                                    .on_click(cx.listener(|_, _: &ClickEvent, window, _| {
+                                        window.remove_window()
+                                    })),
+                            ),
                     ),
             )
     }

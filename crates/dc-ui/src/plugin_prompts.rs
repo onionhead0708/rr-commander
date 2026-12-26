@@ -17,13 +17,16 @@ use dc_plugins::{
     prompts::{Button, ChoicePrompt, InputPrompt, MessagePrompt, VolumePrompt},
 };
 use futures::{StreamExt as _, channel::mpsc};
-use gpui::{AppContext as _, ClickEvent, Context, Entity, Task, Window, div, prelude::*};
+use gpui::{
+    AppContext as _, ClickEvent, Context, Entity, SharedString, Task, Window, div, prelude::*,
+};
 use gpui_component::{
     ActiveTheme as _,
     input::{Input, InputEvent, InputState},
 };
 
 use crate::{
+    buttons::{ButtonIcon, ButtonRow, Role, icon_button},
     dialog::{Dialog, button},
     i18n::tr,
     workspace::Workspace,
@@ -39,6 +42,13 @@ enum Reply {
     Button(usize),
 }
 
+/// A button of a question: its text, and what it does unless a plugin or a
+/// script made it up.
+struct AskButton {
+    label: String,
+    standard: Option<Button>,
+}
+
 /// A question as the dialog shows it.
 struct Ask {
     title: String,
@@ -46,7 +56,7 @@ struct Ask {
     /// The field: its text and whether it is a secret.
     field: Option<(String, bool)>,
     /// The buttons; a field has OK and Cancel instead.
-    buttons: Vec<String>,
+    buttons: Vec<AskButton>,
     /// The button for Enter.
     default: Option<usize>,
 }
@@ -113,6 +123,18 @@ fn label(button: Button) -> &'static str {
     }
 }
 
+/// Icon and place of a standard button.
+fn look(button: Button) -> (ButtonIcon, Role) {
+    match button {
+        Button::Ok | Button::Yes => (ButtonIcon::Check, Role::Accept),
+        Button::Retry => (ButtonIcon::Again, Role::Accept),
+        Button::Ignore => (ButtonIcon::Skip, Role::Other),
+        Button::No => (ButtonIcon::No, Role::Other),
+        Button::Cancel => (ButtonIcon::Cross, Role::Cancel),
+        Button::Abort => (ButtonIcon::Stop, Role::Cancel),
+    }
+}
+
 impl PluginPrompts for Prompter {
     fn input(&self, prompt: InputPrompt, control: &Control) -> Option<String> {
         let ask = Ask {
@@ -133,7 +155,14 @@ impl PluginPrompts for Prompter {
             title: title(&prompt.plugin, &prompt.caption),
             text: prompt.text,
             field: None,
-            buttons: prompt.buttons.iter().map(|b| label(*b).into()).collect(),
+            buttons: prompt
+                .buttons
+                .iter()
+                .map(|&b| AskButton {
+                    label: label(b).into(),
+                    standard: Some(b),
+                })
+                .collect(),
             default: prompt.buttons.iter().position(|b| *b == prompt.default),
         };
         match self.ask(ask, control) {
@@ -147,7 +176,14 @@ impl PluginPrompts for Prompter {
             title: title(&prompt.plugin, &prompt.caption),
             text: prompt.text,
             field: None,
-            buttons: prompt.buttons,
+            buttons: prompt
+                .buttons
+                .into_iter()
+                .map(|label| AskButton {
+                    label,
+                    standard: None,
+                })
+                .collect(),
             default: prompt.default,
         };
         match self.ask(ask, control)? {
@@ -307,34 +343,46 @@ impl Workspace {
                     .map(|line| div().child(line.to_owned()))
                     .collect::<Vec<_>>(),
             );
-        let mut buttons = div().flex().flex_row().flex_wrap().gap_2().justify_end();
+        let mut buttons = ButtonRow::new();
         if ask.field.is_some() {
             body = body.child(Input::new(&question.input));
             buttons = buttons
-                .child(
-                    button(&theme, "plugin-ok".into(), tr("OK").into(), true).on_click(
+                .accept(
+                    icon_button(&theme, "plugin-ok", ButtonIcon::Check, tr("OK"), true).on_click(
                         cx.listener(|this, _: &ClickEvent, window, cx| {
                             this.plugin_question_enter(window, cx)
                         }),
                     ),
                 )
-                .child(
-                    button(&theme, "plugin-cancel".into(), tr("Cancel").into(), false).on_click(
-                        cx.listener(|this, _: &ClickEvent, window, cx| {
+                .cancel(
+                    icon_button(
+                        &theme,
+                        "plugin-cancel",
+                        ButtonIcon::Cross,
+                        tr("Cancel"),
+                        false,
+                    )
+                    .on_click(cx.listener(
+                        |this, _: &ClickEvent, window, cx| {
                             this.cancel_dialog(window, cx);
-                        }),
-                    ),
+                        },
+                    )),
                 );
         }
-        for (i, label) in ask.buttons.iter().enumerate() {
-            buttons = buttons.child(
-                button(
-                    &theme,
-                    format!("plugin-button-{i}").into(),
-                    label.clone().into(),
-                    ask.default == Some(i),
-                )
-                .on_click(cx.listener(move |this, _: &ClickEvent, window, cx| {
+        for (i, choice) in ask.buttons.iter().enumerate() {
+            let id = SharedString::from(format!("plugin-button-{i}"));
+            let primary = ask.default == Some(i);
+            // Made-up buttons stay in the order given.
+            let (role, button) = match choice.standard.map(look) {
+                Some((icon, role)) => (role, icon_button(&theme, id, icon, &choice.label, primary)),
+                None => (
+                    Role::Other,
+                    button(&theme, id, choice.label.clone().into(), primary),
+                ),
+            };
+            buttons = buttons.button(
+                role,
+                button.on_click(cx.listener(move |this, _: &ClickEvent, window, cx| {
                     this.reply_plugin(Reply::Button(i), window, cx)
                 })),
             );

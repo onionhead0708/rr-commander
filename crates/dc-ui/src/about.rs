@@ -18,7 +18,8 @@ use gpui_component::{
 
 use crate::{
     APP_NAME,
-    dialog::{Dialog, button},
+    buttons::{ButtonIcon, icon_button},
+    dialog::Dialog,
     i18n::tr,
     location::off_ui,
     workspace::Workspace,
@@ -139,23 +140,23 @@ impl Workspace {
             .children(facts.into_iter().map(|line| div().text_sm().child(line)))
             .child(div().flex_1())
             .child(
-                button(
+                icon_button(
                     &theme,
-                    "about-copy".into(),
-                    tr("Copy to clipboard").into(),
+                    "about-copy",
+                    ButtonIcon::CopyText,
+                    tr("Copy to clipboard"),
                     false,
                 )
-                .text_center()
                 .on_click(move |_: &ClickEvent, _, cx| {
                     cx.write_to_clipboard(ClipboardItem::new_string(copied.clone()))
                 }),
             )
             .child(
-                button(&theme, "about-close".into(), tr("Close").into(), true)
-                    .text_center()
-                    .on_click(cx.listener(|this, _: &ClickEvent, window, cx| {
+                icon_button(&theme, "about-close", ButtonIcon::Cross, tr("Close"), true).on_click(
+                    cx.listener(|this, _: &ClickEvent, window, cx| {
                         this.cancel_dialog(window, cx);
-                    })),
+                    }),
+                ),
             );
         let right = div()
             .flex_1()
