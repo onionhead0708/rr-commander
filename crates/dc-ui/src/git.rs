@@ -14,7 +14,8 @@ use std::{
 };
 
 use dc_core::WatchEvent;
-use dc_git::{Activity, Git, GitError, Mark, Repo, Status};
+use dc_dnd::Staging;
+use dc_git::{Activity, Git, GitError, Mark, Repo, Status, Version};
 use dc_vfs_local::watch::LocalWatch;
 use futures::{StreamExt as _, channel::mpsc};
 use gpui::{
@@ -202,6 +203,10 @@ impl Repository {
             .ok();
         })
         .detach();
+    }
+
+    pub(crate) fn is_untrusted(&self) -> bool {
+        self.problem == Some(Problem::NotTrusted)
     }
 
     /// For the line under the panel: the branch, or what is wrong.
@@ -392,7 +397,112 @@ impl Sign {
     }
 }
 
+const NO_REPOSITORY: &str = "This folder is not in a git repository";
+const NO_GIT: &str = "git is not installed, or not found";
+
+/// What to compare.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Comparison {
+    /// The working file with the last commit.
+    Head,
+    /// The working file with what is staged.
+    Index,
+    /// What is staged with the last commit.
+    Staged,
+}
+
+/// The two files to compare, the older one first; `None` if they are equal.
+fn sides(
+    git: &Git,
+    repo: &Repo,
+    trusted: bool,
+    comparison: Comparison,
+    file: &Path,
+    working: PathBuf,
+    staging: &Staging,
+) -> Result<Option<[PathBuf; 2]>, String> {
+    let dir = staging.session_dir(uuid::Uuid::new_v4());
+    let made = (|| {
+        crate::copies::make_private_dir(&dir).map_err(|err| err.to_string())?;
+        let extract = |version| {
+            git.extract(repo, trusted, version, file, &dir)
+                .map_err(|err| match err {
+                    GitError::NotTrusted => tr("git: not trusted").to_owned(),
+                    err => err.to_string(),
+                })
+        };
+        let pair = match comparison {
+            Comparison::Head => [extract(Version::Head)?, working],
+            Comparison::Index => [extract(Version::Staged)?, working],
+            Comparison::Staged => [extract(Version::Head)?, extract(Version::Staged)?],
+        };
+        let equal = same_contents(&pair[0], &pair[1]).map_err(|err| err.to_string())?;
+        Ok((!equal).then_some(pair))
+    })();
+    if !matches!(made, Ok(Some(_))) {
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+    made
+}
+
+fn same_contents(a: &Path, b: &Path) -> std::io::Result<bool> {
+    use std::io::{BufReader, Read as _};
+    let (a, b) = (std::fs::File::open(a)?, std::fs::File::open(b)?);
+    if a.metadata()?.len() != b.metadata()?.len() {
+        return Ok(false);
+    }
+    let (mut a, mut b) = (BufReader::new(a).bytes(), BufReader::new(b).bytes());
+    loop {
+        match (a.next().transpose()?, b.next().transpose()?) {
+            (None, None) => return Ok(true),
+            (x, y) if x != y => return Ok(false),
+            _ => {}
+        }
+    }
+}
+
 impl Workspace {
+    /// `cm_GitDiffHead`, `cm_GitDiffIndex`, `cm_GitDiffStaged`: versions of
+    /// the file under the cursor in the external diff tool.
+    pub(crate) fn git_compare(&mut self, comparison: Comparison, cx: &mut Context<Self>) {
+        let panel = self.active_panel().read(cx);
+        let (Some(repository), Some(dir)) = (panel.repository(), panel.location().local_dir())
+        else {
+            return self.show_message(tr(NO_REPOSITORY).into(), cx);
+        };
+        let file = panel
+            .model()
+            .cursor_row()
+            .filter(|row| !row.entry.is_dir_like())
+            .map(|row| dir.join(&row.entry.name));
+        let (Some(working), Some((file, _))) = (file, panel.git_file(cx)) else {
+            return self.show_message(tr("Put the cursor on a file to compare").into(), cx);
+        };
+        let repo = repository.read(cx).repo.clone();
+        let settings = &Config::get(cx).settings.git;
+        let trusted = is_trusted(settings, &repo.root);
+        let program = settings.program.clone();
+        let name = working
+            .file_name()
+            .map(|name| name.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        let work = crate::location::file_task(move || {
+            let git = git(&program).ok_or_else(|| tr(NO_GIT).to_owned())?;
+            let staging = Staging::default_location();
+            sides(&git, &repo, trusted, comparison, &file, working, &staging)
+        });
+        cx.spawn(async move |this, cx| {
+            let sides = work.await;
+            this.update(cx, |this, cx| match sides {
+                Ok(Some(paths)) => this.run_differ(&paths, false, cx),
+                Ok(None) => this.show_message(trf!("{name}: no differences", name), cx),
+                Err(err) => this.show_message(format!("{name}: {err}"), cx),
+            })
+            .ok();
+        })
+        .detach();
+    }
+
     /// A click on the line of [`Repository::line`]: what is wrong, and the
     /// question whether to trust the repository.
     pub(crate) fn show_git_problem(
@@ -403,12 +513,13 @@ impl Workspace {
     ) {
         let panel = self.side_panel(side).clone();
         let Some(repository) = panel.read(cx).repository().cloned() else {
-            return;
+            return self.show_message(tr(NO_REPOSITORY).into(), cx);
         };
         let read = repository.read(cx);
         let root = read.root().to_owned();
         match read.problem.clone() {
-            None | Some(Problem::NoGit) => {}
+            None => self.show_message(tr("This repository needs no permission").into(), cx),
+            Some(Problem::NoGit) => self.show_message(tr(NO_GIT).into(), cx),
             Some(Problem::Refused(text)) => self.show_message(text, cx),
             Some(Problem::NotTrusted) => {
                 let Some(name) = root.to_str().map(str::to_owned) else {
@@ -471,6 +582,51 @@ mod tests {
         assert_eq!(gap(Duration::from_millis(20)), SHORTEST_GAP);
         assert_eq!(gap(Duration::from_secs(2)), Duration::from_secs(10));
         assert_eq!(gap(Duration::from_secs(60)), LONGEST_GAP);
+    }
+
+    #[test]
+    fn the_sides_of_a_comparison() {
+        let temp = tempfile::tempdir().unwrap();
+        let root = temp.path().join("project");
+        let run = |args: &[&str]| {
+            let done = std::process::Command::new("git")
+                .arg("-C")
+                .arg(&root)
+                .args(["-c", "user.name=t", "-c", "user.email=t@example.com"])
+                .args(["-c", "commit.gpgsign=false", "-c", "core.autocrlf=false"])
+                .args(args)
+                .output()
+                .unwrap();
+            assert!(done.status.success(), "git {args:?}");
+        };
+        std::fs::create_dir(&root).unwrap();
+        let file = root.join("a");
+        run(&["init", "-q"]);
+        std::fs::write(&file, "one").unwrap();
+        run(&["add", "."]);
+        run(&["commit", "-qm", "one"]);
+        std::fs::write(&file, "two").unwrap();
+
+        let git = Git::locate("").unwrap();
+        let repo = dc_git::find(&root).unwrap().repo;
+        let staging = Staging::at(temp.path().join("staging"));
+        let texts = |comparison| {
+            let name = Path::new("a");
+            let sides = sides(&git, &repo, false, comparison, name, file.clone(), &staging);
+            let read = |path: PathBuf| std::fs::read_to_string(path).unwrap();
+            sides.unwrap().map(|pair| pair.map(read))
+        };
+        let pair = |a: &str, b: &str| Some([a.to_owned(), b.to_owned()]);
+        assert_eq!(texts(Comparison::Staged), None);
+        // Nothing is left of a comparison there was no need for.
+        assert_eq!(std::fs::read_dir(staging.root()).unwrap().count(), 0);
+        assert_eq!(texts(Comparison::Head), pair("one", "two"));
+        run(&["add", "a"]);
+        assert_eq!(texts(Comparison::Index), None);
+        std::fs::write(&file, "three").unwrap();
+        assert_eq!(texts(Comparison::Head), pair("one", "three"));
+        assert_eq!(texts(Comparison::Index), pair("two", "three"));
+        assert_eq!(texts(Comparison::Staged), pair("one", "two"));
     }
 
     #[cfg(target_os = "linux")]

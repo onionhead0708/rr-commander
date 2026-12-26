@@ -1,7 +1,7 @@
 # Git integration — analysis, design and plan
 
-Status: **G1 is built** (2026-12-26, [ADR-000160](adr/adr-000160.md)), the rest
-proposed. The choices marked *(user)* were made by the user on that day.
+Status: **G1 and G2 are built** (2026-12-26, [ADR-000160](adr/adr-000160.md),
+[161](adr/adr-000161.md)), the rest proposed. The choices marked *(user)* were made by the user on that day.
 
 ## 1. What was asked
 
@@ -129,7 +129,7 @@ New commands, for the menu, hotkeys and toolbar like any other. The prefix is
 | `cm_GitCommit` | opens the commit window | repository |
 | `cm_GitPull` | fetch, then fast-forward or a question | repository |
 | `cm_GitPush` | `git push` | repository |
-| `cm_GitDiffHead`, `cm_GitDiffIndex`, `cm_GitDiffStaged` | section 6 | cursor or selection |
+| `cm_GitDiffHead`, `cm_GitDiffIndex`, `cm_GitDiffStaged` | section 6 | cursor |
 
 They are in a **Git** submenu of the right-click menu, only inside a
 repository and only those that apply. No default hotkeys at first.
@@ -203,7 +203,7 @@ is not killed halfway.
 | Compare staged with last commit | `HEAD` | staged |
 
 - The old version is written to a private temporary folder, read-only, as
-  `…/HEAD/src/panel.rs` or `…/staged/src/panel.rs`, so the tool's title tells
+  `…/HEAD/panel.rs` or `…/staged/panel.rs`, so the tool's title tells
   which is which. Then the existing `run_differ`.
 - It is read with `git cat-file --filters`, not `git show`: only then are line
   ends converted as in the working file. Tested: with `git show`, a file with
@@ -233,8 +233,7 @@ help here.
 the user says once that they trust this repository; it is remembered by path.
 Filters from the user's own configuration (a usual `git lfs install`) are not
 affected. The same question comes before comparing and before the first
-operation, since hooks would run. Until that is built, only the status is
-guarded.
+operation, since hooks would run. Built so far: status and comparing.
 
 git's refusal of folders of other users is shown as it is. We never change
 `safe.directory`.
@@ -282,7 +281,7 @@ Each can be used and released by itself.
 | | Content | Size |
 |---|---|---|
 | **G1** Icons *(done)* | `dc-git` with status and trust, marks in all views, ignored files dimmed, branch in the status line, settings | large |
-| **G2** Compare | the three comparisons for single files, Git submenu | small |
+| **G2** Compare *(done)* | the three comparisons for single files, Git submenu | small |
 | **G3** Local operations | stage, unstage, discard | medium |
 | **G4** Commit | commit window, amend | large |
 | **G5** Remote | fetch, pull, push, abort merge/rebase, run in terminal | medium |

@@ -185,6 +185,30 @@ impl FilePanel {
         state().unwrap_or_default()
     }
 
+    /// The file under the cursor from the repository's root, and its state.
+    pub(crate) fn git_file(&self, cx: &gpui::App) -> Option<(PathBuf, State)> {
+        let name = Path::new(&self.model.cursor_row()?.entry.name);
+        let path = self.git.as_ref()?.prefix.as_ref()?.join(name);
+        Some((path, self.git_state(name, cx)))
+    }
+
+    /// Git's commands that make sense for the file under the cursor.
+    pub(crate) fn git_commands(&self, cx: &gpui::App) -> Vec<&'static str> {
+        let Some(repository) = self.repository() else {
+            return Vec::new();
+        };
+        if repository.read(cx).is_untrusted() {
+            return vec!["cm_GitTrust"];
+        }
+        let row = self.model.cursor_row();
+        match row.is_some_and(|row| !row.entry.is_dir_like()) {
+            true => self
+                .git_file(cx)
+                .map_or_else(Vec::new, |(_, state)| comparisons(state)),
+            false => Vec::new(),
+        }
+    }
+
     /// The sign on the icon of row `index`.
     pub(super) fn sign(&self, index: usize, cx: &gpui::App) -> Option<Sign> {
         if !Config::get(cx).settings.git.marks {
@@ -210,5 +234,42 @@ impl FilePanel {
         };
         Config::get(cx).settings.git.dim_ignored
             && self.git_state(Path::new(&row.entry.name), cx).ignored
+    }
+}
+
+/// The comparisons that show something for a file in `state`.
+fn comparisons(state: State) -> Vec<&'static str> {
+    let mut commands = Vec::new();
+    if state.conflict || state.changed || state.staged {
+        commands.push("cm_GitDiffHead");
+    }
+    // Without anything staged it is the same as the one before.
+    if state.changed && state.staged {
+        commands.push("cm_GitDiffIndex");
+    }
+    if state.staged {
+        commands.push("cm_GitDiffStaged");
+    }
+    commands
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_comparisons_that_show_something() {
+        let state = |changed, staged| State {
+            changed,
+            staged,
+            ..State::default()
+        };
+        assert!(comparisons(State::default()).is_empty());
+        assert_eq!(comparisons(state(true, false)), ["cm_GitDiffHead"]);
+        assert_eq!(
+            comparisons(state(false, true)),
+            ["cm_GitDiffHead", "cm_GitDiffStaged"]
+        );
+        assert_eq!(comparisons(state(true, true)).len(), 3);
     }
 }

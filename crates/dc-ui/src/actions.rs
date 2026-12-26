@@ -153,6 +153,11 @@ dc_commands![
     cm_EditComment,
     cm_Search,
     cm_CompareContents,
+    // Ours (ADR-000161).
+    cm_GitDiffHead,
+    cm_GitDiffIndex,
+    cm_GitDiffStaged,
+    cm_GitTrust,
     cm_CompareDirectories,
     cm_SyncDirs,
     cm_ExecuteScript,

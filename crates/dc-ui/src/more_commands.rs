@@ -16,6 +16,7 @@ use gpui::{App, BorrowAppContext as _, Context, InteractiveElement, Window};
 use crate::{
     actions::{self, *},
     config::Config,
+    git::Comparison,
     i18n::{tr, trf},
     location::{Location, file_task},
     model::{Sort, SortColumn},
@@ -190,6 +191,10 @@ impl Workspace {
             cm_AddToStash => |this, p, cx| this.add_to_stash(cx),
             cm_RemoveFromStash => |this, p, cx| this.remove_from_stash(cx),
             cm_EmptyStash => |this, p, cx| this.empty_stash(cx),
+            // Git
+            cm_GitDiffHead => |this, p, cx| this.git_compare(Comparison::Head, cx),
+            cm_GitDiffIndex => |this, p, cx| this.git_compare(Comparison::Index, cx),
+            cm_GitDiffStaged => |this, p, cx| this.git_compare(Comparison::Staged, cx),
             cm_ShellExecute => |this, p, cx| this.shell_execute(p, cx),
             // Names
             cm_CopyPathOfFilesToClip => |this, p, cx| this.paths_to_clipboard(true, cx),
@@ -341,6 +346,9 @@ impl Workspace {
         .on_action(
             cx.listener(|this, _: &cm_ClearLogFile, window, cx| this.clear_log_file(window, cx)),
         )
+        .on_action(cx.listener(|this, _: &cm_GitTrust, window, cx| {
+            this.show_git_problem(this.active, window, cx)
+        }))
         // Searches and tabs
         .on_action(cx.listener(|this, a: &cm_AddNewSearch, window, cx| {
             this.open_find(&a.params, window, cx)

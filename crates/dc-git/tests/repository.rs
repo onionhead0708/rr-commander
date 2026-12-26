@@ -9,7 +9,7 @@ use std::{
     process::Command,
 };
 
-use dc_git::{Activity, Git, GitError, Mark, Place, State, Status, find, is_repository};
+use dc_git::{Activity, Git, GitError, Mark, Place, State, Status, Version, find, is_repository};
 
 struct Folder {
     _temp: tempfile::TempDir,
@@ -139,6 +139,11 @@ fn a_merge_with_a_conflict() {
     assert!(!repo.try_git(&["merge", "-q", "other"]));
     let status = repo.status();
     assert!(state(&status, "dir/a").conflict);
+    assert_eq!(old(&repo, Version::Head, "dir/a").unwrap(), "ours\n");
+    assert!(matches!(
+        old(&repo, Version::Staged, "dir/a"),
+        Err(GitError::Conflict)
+    ));
     assert_eq!(state(&status, "dir").mark(true), Some(Mark::Conflict));
     assert_eq!(status.activity, Some(Activity::Merge));
 }
@@ -235,6 +240,62 @@ fn a_broken_repository_is_not_taken_for_the_one_around_it() {
     ));
 }
 
+/// `version` of `file`, as extracted.
+fn old(repo: &Folder, version: Version, file: &str) -> Result<String, GitError> {
+    let dir = Folder::new();
+    let place = repo.place();
+    let path = git().extract(&place.repo, false, version, Path::new(file), &dir.path)?;
+    assert!(fs::metadata(&path).unwrap().permissions().readonly());
+    Ok(fs::read_to_string(path).unwrap())
+}
+
+#[test]
+fn earlier_versions_of_a_file() {
+    let repo = Folder::repository(&["sub/ü [a]*", "same"]);
+    repo.write("sub/ü [a]*", "staged\n");
+    repo.git(&["add", "."]);
+    repo.write("sub/ü [a]*", "working\n");
+    repo.write("sub/ü a", "not this one\n");
+    let file = "sub/ü [a]*";
+    assert_eq!(old(&repo, Version::Head, file).unwrap(), "one\n");
+    assert_eq!(old(&repo, Version::Staged, file).unwrap(), "staged\n");
+    // git does not know it.
+    assert_eq!(old(&repo, Version::Head, "sub/ü a").unwrap(), "");
+    assert_eq!(old(&repo, Version::Staged, "sub/ü a").unwrap(), "");
+    for version in [Version::Head, Version::Staged] {
+        assert!(matches!(
+            old(&repo, version, "sub"),
+            Err(GitError::NotAFile)
+        ));
+    }
+}
+
+#[test]
+fn a_renamed_file_has_its_old_version() {
+    let repo = Folder::new();
+    repo.git(&["init", "-q", "-b", "main"]);
+    repo.write("new", "x\n");
+    repo.git(&["add", "."]);
+    assert_eq!(old(&repo, Version::Head, "new").unwrap(), "");
+    let text = "some text\nthat git knows\nagain\n";
+    repo.write("dir/before", text);
+    repo.git(&["add", "."]);
+    repo.git(&["commit", "-qm", "one"]);
+    repo.git(&["mv", "dir/before", "after"]);
+    assert_eq!(old(&repo, Version::Head, "after").unwrap(), text);
+}
+
+#[test]
+fn line_ends_are_those_of_the_working_folder() {
+    let repo = Folder::repository(&[]);
+    repo.write(".gitattributes", "*.txt text eol=crlf\n");
+    repo.write("a.txt", "1\r\n2\r\n");
+    repo.git(&["add", "."]);
+    repo.git(&["commit", "-qm", "two"]);
+    assert_eq!(old(&repo, Version::Head, "a.txt").unwrap(), "1\r\n2\r\n");
+    assert_eq!(old(&repo, Version::Staged, "a.txt").unwrap(), "1\r\n2\r\n");
+}
+
 /// Programs a repository from somewhere else can name. Each test first sees
 /// that git by itself does run it.
 #[cfg(unix)]
@@ -292,6 +353,30 @@ mod foreign {
             assert!(state(&repo.read(true).unwrap(), "a").changed);
             assert!(sprung.exists());
         }
+    }
+
+    #[test]
+    fn a_filter_for_reading_is_run_only_when_trusted() {
+        let repo = Folder::repository(&["a"]);
+        let (sprung, program) = trap(&repo, "cat");
+        repo.git(&["config", "filter.f.smudge", &program]);
+        repo.write(".git/info/attributes", "* filter=f\n");
+        assert!(matches!(
+            old(&repo, Version::Head, "a"),
+            Err(GitError::NotTrusted)
+        ));
+        assert!(!sprung.exists());
+        let dir = Folder::new();
+        git()
+            .extract(
+                &repo.place().repo,
+                true,
+                Version::Head,
+                Path::new("a"),
+                &dir.path,
+            )
+            .unwrap();
+        assert!(sprung.exists());
     }
 
     #[test]

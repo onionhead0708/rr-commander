@@ -22,6 +22,8 @@ enum Item {
     Open(std::path::PathBuf, bool),
     OpenWith(dc_platform::apps::DesktopEntry, std::path::PathBuf),
     CopyPath(String),
+    /// The sub-menu of git's commands.
+    Git(Vec<&'static str>),
     /// One of the user's own, for this file or for the selection.
     Action(dc_config::FileAction, Option<std::path::PathBuf>),
     /// The Options page with this file's type.
@@ -92,6 +94,7 @@ impl Workspace {
             .map(|action| Item::Action(action.clone(), (!selected).then(|| path.clone())))
             .collect();
         let is_archive = !is_dir && crate::archives::is_archive(&name);
+        let git = panel.git_commands(cx);
         let file = path.clone();
         let apps = crate::location::file_task(move || dc_platform::apps::apps_for_file(&file));
         cx.spawn_in(window, async move |this, cx| {
@@ -111,6 +114,9 @@ impl Workspace {
                     items.push(Item::Command("cm_OpenDirInNewTab"));
                 } else {
                     items.extend([Item::Command("cm_View"), Item::Command("cm_Edit")]);
+                }
+                if !git.is_empty() {
+                    items.extend([Item::Separator, Item::Git(git)]);
                 }
                 items.extend([
                     Item::Separator,
@@ -167,6 +173,12 @@ impl Workspace {
                 let is_dir = first.entry.is_dir_like();
                 let shown = first.entry.name.to_string_lossy();
                 items.extend([Item::Command("cm_View"), Item::Command("cm_Edit")]);
+                // No sub-menus of ours in there.
+                let git = panel.git_commands(cx);
+                if !git.is_empty() {
+                    items.push(Item::Separator);
+                    items.extend(git.into_iter().map(Item::Command));
+                }
                 let actions = dc_config::file_types::menu_actions(types, &shown, is_dir);
                 if !actions.is_empty() {
                     items.push(Item::Separator);
@@ -324,6 +336,7 @@ impl Workspace {
             Item::OpenWith(app, _) => (trf!("Open with {}", app.name), String::new()),
             Item::CopyPath(_) => (tr("Copy path").to_owned(), String::new()),
             Item::Action(action, _) => (action.name.replace('&', ""), String::new()),
+            Item::Git(_) => ("Git".to_owned(), "▸".to_owned()),
             Item::Configure => (tr("Actions for this file type…").to_owned(), String::new()),
         }
     }
@@ -339,6 +352,10 @@ impl Workspace {
             }
             Item::Open(path, false) => this.open_by_type(path.clone(), window, cx),
             Item::Action(action, file) => this.run_file_action(action, file.clone(), window, cx),
+            Item::Git(commands) => {
+                let items = commands.iter().copied().map(Item::Command).collect();
+                this.show_items("Git".to_owned(), items, None, window, cx);
+            }
             Item::Configure => this.open_file_types(window, cx),
             Item::OpenWith(app, path) => {
                 let (app, file) = (app.clone(), path.clone());

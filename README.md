@@ -63,7 +63,7 @@ drop as a core feature rather than an add-on.
 - Background, queueable file operations with pause / resume
 - Archives (zip, tar, 7z) and remote file systems (SFTP, SCP, FTP, Windows shares) as folders
 - Total Commander plugins: WCX (archivers), WFX (file systems), WDX (columns), DSX (search)
-- Git status on the icons of files and folders
+- Git status on the icons of files and folders, comparing with the last commit
 - Find files, multi-rename, synchronize directories; viewing, editing and
   comparing in external programs
 - Import of existing Double Commander settings and hotkeys

@@ -23,6 +23,11 @@ pub enum GitError {
     /// git refuses folders of other users (`safe.directory`).
     #[error("{0}")]
     OtherOwner(String),
+    /// A folder, a link or a submodule.
+    #[error("only files can be compared")]
+    NotAFile,
+    #[error("the file is in conflict: there is no staged version")]
+    Conflict,
     #[error("git cannot be started: {0}")]
     Start(#[from] io::Error),
     /// What git printed.
@@ -88,7 +93,7 @@ impl Git {
     /// A git command in `repo` that only looks. It asks nothing, connects to
     /// nothing and does not write, so that a git at work elsewhere is not
     /// disturbed.
-    fn look(&self, repo: &Repo) -> Command {
+    pub(crate) fn look(&self, repo: &Repo) -> Command {
         let mut command = Command::new(&self.program);
         command
             .current_dir(&repo.root)
@@ -121,18 +126,18 @@ impl Git {
         command
     }
 
-    fn output(command: Command) -> io::Result<Output> {
+    pub(crate) fn output(command: Command) -> io::Result<Output> {
         let mut command = host::command(command, Lifetime::Ours);
         command.stdin(Stdio::null()).output()
     }
 
     /// Whether the repository's own configuration, or a file that includes,
-    /// names filter programs (`filter.*.clean`). Filters of the user's own
+    /// names filter programs (`filter.*.clean` and others). Filters of the user's own
     /// configuration do not count. Reading the configuration runs nothing.
     fn names_programs(&self, repo: &Repo) -> Result<bool, GitError> {
         let mut command = self.look(repo);
         command.args(["config", "--includes", "--null", "--show-scope"]);
-        command.args(["--get-regexp", r"^filter\..*\.(clean|process)$"]);
+        command.args(["--get-regexp", r"^filter\..*\.(clean|smudge|process)$"]);
         let out = Self::output(command)?;
         match out.status.code() {
             Some(0) => Ok(has_own_scope(&out.stdout)),
@@ -142,13 +147,18 @@ impl Git {
         }
     }
 
+    pub(crate) fn check_trust(&self, repo: &Repo, trusted: bool) -> Result<(), GitError> {
+        match !trusted && self.names_programs(repo)? {
+            true => Err(GitError::NotTrusted),
+            false => Ok(()),
+        }
+    }
+
     /// The status of the whole repository. Unless `trusted`, it is
     /// [`GitError::NotTrusted`] if reading it would run programs the
     /// repository names.
     pub fn status(&self, repo: &Repo, trusted: bool) -> Result<Status, GitError> {
-        if !trusted && self.names_programs(repo)? {
-            return Err(GitError::NotTrusted);
-        }
+        self.check_trust(repo, trusted)?;
         let mut command = self.look(repo);
         command.args([
             "status",
@@ -180,7 +190,7 @@ fn has_own_scope(output: &[u8]) -> bool {
         .any(|scope| !matches!(scope, b"" | b"system" | b"global" | b"command"))
 }
 
-fn failed(out: &Output) -> GitError {
+pub(crate) fn failed(out: &Output) -> GitError {
     let text = String::from_utf8_lossy(&out.stderr).trim().to_owned();
     if text.contains("safe.directory") {
         GitError::OtherOwner(text)

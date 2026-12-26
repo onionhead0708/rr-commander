@@ -99,6 +99,16 @@ const MAIN_MENU: &[(&str, &[(&str, &str)])] = &[
             ("cm_RemoveFromStash", "Remove Stash Items"),
             ("cm_EmptyStash", "Empty Stash"),
             ("}", ""),
+            // Ours.
+            ("{", "Git"),
+            ("cm_GitDiffHead", "Compare with last commit"),
+            ("cm_GitDiffIndex", "Compare with staged version"),
+            (
+                "cm_GitDiffStaged",
+                "Compare staged version with last commit",
+            ),
+            ("cm_GitTrust", "Trust this git repository..."),
+            ("}", ""),
             ("cm_Exchange", "Swap &Panels"),
             ("cm_TargetEqualSource", "Target &= Source"),
             ("-", ""),
