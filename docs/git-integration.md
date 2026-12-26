@@ -52,7 +52,7 @@ Oldest git to support: 2.26 (2020), for `--pathspec-from-file`.
 
 ## 4. Status icons
 
-Only what needs attention gets a mark *(user)*. Shape and colour both differ,
+Only what needs attention gets a mark, and ignored files are dimmed *(user)*. Shape and colour both differ,
 so that they can be told apart without seeing colours.
 
 | Status | Mark | In a folder's mark |
@@ -62,7 +62,8 @@ so that they can be told apart without seeing colours.
 | Staged and changed again | half green, half orange | 2nd, as "changed" |
 | Staged | green tick | 3rd |
 | Untracked | grey-blue `+` | 4th |
-| Unchanged, ignored | none | none |
+| Ignored | none, the row is dimmed | none |
+| Unchanged | none | none |
 
 - 7 logical pixels over the 16-pixel icon, with a thin edge in the background
   colour; in thumbnails 14 pixels in the corner of the frame.
@@ -71,6 +72,12 @@ so that they can be told apart without seeing colours.
 - A folder that is itself a repository gets a small git mark. That needs only
   a look for `.git` in it. Its status is not read: a folder of 200 projects
   would start 200 processes.
+- **Ignored** files and folders (`.gitignore`, `.git/info/exclude`, the user's
+  global list) are drawn paler, icon and text, in all views. They keep the
+  colour of their file type, only fainter. Selected rows and the cursor's row
+  keep their full text colour, so that they stay readable. Inside an ignored
+  folder (`target`, `node_modules`) everything is dimmed. A tracked file is
+  never dimmed, even if a pattern matches it. An option turns it off.
 - The tooltip says it in words ("Staged, changed again").
 - The line under the panel gets the branch and its distance:
   `main ↑2 ↓1`, or `merging`, `rebasing`.
@@ -79,7 +86,8 @@ so that they can be told apart without seeing colours.
 
 ```
 git --no-optional-locks -c core.fsmonitor=false status
-    --porcelain=v2 -z --branch --ignore-submodules=dirty
+    --porcelain=v2 -z --branch --ignored=matching
+    --ignore-submodules=dirty
 ```
 
 - We look for `.git` upwards ourselves (a folder, or a file in worktrees and
@@ -89,6 +97,9 @@ git --no-optional-locks -c core.fsmonitor=false status
 - `--no-optional-locks` matters: a plain `git status` rewrites the index,
   which would wake our own watcher again and again, and could get in the way of
   a git running in a terminal. Tested: with the option the index stays.
+- `--ignored=matching` names an ignored folder once (`! target/`) and not every
+  file in it. It took no longer in the test above (0.10 s), though nothing was
+  ignored there; to be measured with a big `node_modules`.
 - The listing never waits. Marks appear when they are known; the old ones stay
   until then.
 - One run at a time per repository; changes during it cause one more.
@@ -253,7 +264,8 @@ crates/dc-ui/src/git_commit.rs   the commit window
 crates/dc-config                 [git] settings
 ```
 
-Settings, on an Options page "Git": use git (on), marks (on), on network drives
+Settings, on an Options page "Git": use git (on), marks (on), dim ignored files (on),
+on network drives
 (off), path of git (empty: search), trusted repositories.
 
 Tests: the parser on fixed bytes; everything else on real repositories in
@@ -267,7 +279,7 @@ Each can be used and released by itself.
 
 | | Content | Size |
 |---|---|---|
-| **G1** Icons | `dc-git` with status and trust, marks in all views, branch in the status line, settings | large |
+| **G1** Icons | `dc-git` with status and trust, marks in all views, ignored files dimmed, branch in the status line, settings | large |
 | **G2** Compare | the three comparisons for single files, Git submenu | small |
 | **G3** Local operations | stage, unstage, discard | medium |
 | **G4** Commit | commit window, amend | large |
@@ -284,7 +296,7 @@ Good value for little work:
   results are shown today. Copy, view, pack only what changed.
 - **Git status column**, to sort by status.
 - **Switch branch** by a click on the branch name.
-- **Add to .gitignore**; colour ignored files paler.
+- **Add to .gitignore**.
 - **Mark changed files** in the panel, for use with every other command.
 - **Copy the web address** of a file (GitHub, GitLab).
 - **Clone** into the current folder.
