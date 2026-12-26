@@ -368,6 +368,18 @@ pub fn flat_path_column(width: u32) -> ColumnLayout {
     })
 }
 
+/// The column with git's state (ADR-000163); its texts are the panel's.
+/// `width` 0 is the default.
+pub fn state_column(width: u32) -> ColumnLayout {
+    ColumnLayout {
+        title: "State".into(),
+        parts: Vec::new(),
+        width: if width == 0 { 130.0 } else { width as f32 },
+        align: Align::Left,
+        sort: Some(SortColumn::State),
+    }
+}
+
 /// The compiled sets of the settings, looked up by name.
 #[derive(Clone, Debug)]
 pub struct Layouts {

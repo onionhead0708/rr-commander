@@ -165,3 +165,4 @@ One line per decision; newest last. Add a new decision as
 - [ADR-000160](adr-000160.md): Git status on the icons, read with the user's git; nothing a foreign repository names is run unasked.
 - [ADR-000161](adr-000161.md): Comparing the working, staged and committed versions of a file in the external diff tool.
 - [ADR-000162](adr-000162.md): Staging, unstaging, and discarding with a copy in the trash.
+- [ADR-000163](adr-000163.md): A State column in git folders, in words.

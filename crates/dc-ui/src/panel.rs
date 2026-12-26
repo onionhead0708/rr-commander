@@ -1139,7 +1139,7 @@ impl FilePanel {
     }
 
     /// The columns to draw: the set's, plus a Path column in a flat view
-    /// when the set has none (ADR-000044).
+    /// when the set has none (ADR-000044), and one for git's state.
     fn shown_columns(&self, cx: &App) -> Vec<Shown> {
         let (layout, stretch) = self.layout(cx);
         let mut shown: Vec<Shown> = layout
@@ -1155,6 +1155,26 @@ impl FilePanel {
                 sizing: Sizing::Set(i),
             })
             .collect();
+        let git = &Config::get(cx).settings.git;
+        if git.column && self.has_git_status(cx) {
+            // Beside the name, or in a narrow panel it would be out of sight.
+            let after = layout
+                .columns
+                .iter()
+                .rposition(|c| c.shows_name() || c.shows_ext());
+            let column = crate::columns::state_column(git.column_width);
+            shown.insert(
+                after.map_or(0, |at| at + 1),
+                Shown {
+                    width: match &self.resize {
+                        Some(r) if r.column == Sizing::State => r.width,
+                        _ => column.width,
+                    },
+                    column,
+                    sizing: Sizing::State,
+                },
+            );
+        }
         if self.flat && !layout.columns.iter().any(|c| c.shows_path()) {
             let column = crate::columns::flat_path_column(Config::get(cx).settings.flat_path_width);
             shown.insert(
@@ -1187,11 +1207,18 @@ impl FilePanel {
         let line = |row: &crate::model::Row| {
             shown
                 .iter()
-                .map(|c| c.column.text(RowRef::Entry(row)))
+                .map(|c| self.cell_text(c, RowRef::Entry(row), cx))
                 .collect::<Vec<_>>()
                 .join("\t")
         };
         Some(targets.into_iter().map(line).collect())
+    }
+
+    fn cell_text(&self, shown: &Shown, row: RowRef, cx: &App) -> String {
+        match (shown.sizing, row) {
+            (Sizing::State, RowRef::Entry(row)) => self.state_text(row, cx).to_owned(),
+            _ => shown.column.text(row),
+        }
     }
 
     // --- plugin columns (ADR-000071) --------------------------------------
@@ -1359,7 +1386,11 @@ impl FilePanel {
         let unsaved = self.unsaved_column_set(cx);
         cx.update_global::<Config, _>(|config, _| {
             let Sizing::Set(index) = resize.column else {
-                config.settings.flat_path_width = resize.width as u32;
+                let width = match resize.column {
+                    Sizing::State => &mut config.settings.git.column_width,
+                    _ => &mut config.settings.flat_path_width,
+                };
+                *width = resize.width as u32;
                 if let Err(err) = config.save() {
                     tracing::warn!("saving column width: {err}");
                 }
@@ -1933,7 +1964,7 @@ impl FilePanel {
     ) -> impl IntoElement + use<> {
         let icon = self.row_icon(index, (crate::icons::ICON_SIZE, scale), cx);
         let texts: Vec<String> = match self.model.row(index) {
-            Some(row) => shown.iter().map(|c| c.column.text(row)).collect(),
+            Some(row) => shown.iter().map(|c| self.cell_text(c, row, cx)).collect(),
             None => Vec::new(),
         };
         let field = self.rename_field(index, cx);
@@ -2113,6 +2144,8 @@ enum Sizing {
     Set(usize),
     /// The Path column the flat view adds.
     FlatPath,
+    /// The State column in a git repository.
+    State,
 }
 
 /// A column as the panel draws it.
@@ -2192,6 +2225,7 @@ impl Render for FilePanel {
             self.font = font;
         }
         self.check_rename(window, cx);
+        self.sort_by_state(cx);
         let active = self.active;
         let scale = window.scale_factor().ceil().max(1.0) as u32;
         let count = self.model.len();

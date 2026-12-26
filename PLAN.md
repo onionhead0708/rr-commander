@@ -592,8 +592,8 @@ action names → hotkey files and toolbars can be imported.
 - [ ] Git: status icons, stage/commit/pull/push, comparing with the repository.
       *Design and phases: [docs/git-integration.md](docs/git-integration.md). Done: G1,
       status icons, ignored files paler, branch (ADR-000160); G2, comparing (ADR-000161);
-      G3, stage, unstage, discard (ADR-000162). To do: G4 to G6, and a State column
-      in the panel (wanted by the user).*
+      G3, stage, unstage, discard (ADR-000162). A State column (ADR-000163).
+      To do: G4 to G6.*
 
 ---
 

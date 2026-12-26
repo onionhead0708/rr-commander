@@ -42,6 +42,9 @@ pub struct Row {
     pub comment: Option<std::sync::Arc<str>>,
     /// What content plugins said about it, as far as it was asked for.
     pub values: Vec<(PluginField, Value)>,
+    /// The place of git's state in a sort by it; only kept up while the
+    /// panel is sorted so.
+    pub state: u8,
     /// In a flat view, the folder below the panel's directory, with a
     /// trailing `/` (`sub/dir/`); empty for top-level entries.
     pub path: String,
@@ -66,6 +69,7 @@ impl Row {
             dir_size: None,
             comment: None,
             values: Vec::new(),
+            state: 0,
             path,
         }
     }
@@ -142,6 +146,8 @@ pub enum SortColumn {
     Group,
     /// By link target (`GETFILELINKTO`).
     LinkTo,
+    /// By what git says ([`Row::state`]), what needs attention first.
+    State,
     /// By a field of a content plugin.
     Plugin(PluginField),
 }
@@ -161,6 +167,7 @@ impl SortColumn {
             Self::Owner => "owner",
             Self::Group => "group",
             Self::LinkTo => "linkto",
+            Self::State => "state",
             Self::Plugin(field) => return field.name().to_string().into(),
         };
         key.into()
@@ -186,6 +193,7 @@ impl SortColumn {
             Self::Owner,
             Self::Group,
             Self::LinkTo,
+            Self::State,
         ]
         .into_iter()
         .find(|c| c.key() == key)
@@ -516,6 +524,19 @@ impl PanelModel {
                 row.values.retain(|(f, _)| *f != field);
                 row.values.push((field, value));
             }
+        }
+    }
+
+    /// Sets [`Row::state`] of all rows, and sorts again if that changes any.
+    /// `states` are in the order of [`Self::entries`].
+    pub fn set_states(&mut self, states: impl IntoIterator<Item = u8>) {
+        let mut changed = false;
+        for (row, new) in self.entries.iter_mut().zip(states) {
+            changed |= row.state != new;
+            row.state = new;
+        }
+        if changed {
+            self.sort_again();
         }
     }
 
@@ -1280,6 +1301,7 @@ fn by_column(a: &Row, b: &Row, column: SortColumn, rules: SortRules) -> Key {
             };
             target(a).cmp(&target(b))
         }
+        SortColumn::State => a.state.cmp(&b.state),
         SortColumn::Plugin(field) => {
             // Files not asked yet wait at the end, either way round.
             match (a.value(field), b.value(field)) {
@@ -1330,6 +1352,38 @@ mod path_tests {
             .map(|r| r.entry.name.to_string_lossy().into_owned())
             .collect();
         assert_eq!(order, ["top", "A/z", "a/y", "b/x"]);
+    }
+
+    #[test]
+    fn states_sort_the_rows_again() {
+        let entry = |name: &str| FileEntry {
+            name: name.into(),
+            kind: dc_core::EntryKind::File,
+            size: 0,
+            modified: None,
+            accessed: None,
+            created: None,
+            mode: None,
+            uid: None,
+            gid: None,
+            attributes: None,
+        };
+        let mut model = PanelModel::default();
+        model.replace(vec![entry("a"), entry("b"), entry("c")]);
+        model.set_sort(Sort::default().toggled(SortColumn::State));
+        let order = |model: &PanelModel| -> String {
+            (0..model.len())
+                .filter_map(|i| model.entry_row(i))
+                .map(|row| row.name.clone())
+                .collect()
+        };
+        assert_eq!(order(&model), "abc");
+        model.set_states([2, 2, 1]);
+        assert_eq!(order(&model), "cab");
+        let revision = model.revision();
+        model.set_states([2, 2, 1]);
+        assert_eq!(model.revision(), revision);
+        assert_eq!(SortColumn::from_key("state"), Some(SortColumn::State));
     }
 }
 

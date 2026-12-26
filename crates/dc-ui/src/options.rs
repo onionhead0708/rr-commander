@@ -2537,6 +2537,13 @@ impl OptionsWindow {
                         |g| &mut g.dim_ignored,
                     ))
                     .child(check(
+                        "git-column",
+                        tr("A State column in git folders"),
+                        git.column,
+                        !git.enabled,
+                        |g| &mut g.column,
+                    ))
+                    .child(check(
                         "git-network",
                         tr("Also on network drives (can be slow)"),
                         git.network,

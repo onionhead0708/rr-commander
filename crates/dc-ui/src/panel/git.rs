@@ -7,12 +7,15 @@ use std::{
     collections::HashSet,
     ffi::OsString,
     path::{Path, PathBuf},
+    sync::Arc,
 };
 
-use dc_git::State;
+use dc_git::{Mark, State, Status};
 use gpui::{Context, Entity, Subscription};
 
 use super::{FilePanel, RowRef};
+use crate::i18n::tr;
+use crate::model::{Row, SortColumn};
 use crate::{
     config::Config,
     git::{Repository, Sign, on_network, repository},
@@ -25,8 +28,14 @@ pub(super) struct InRepository {
     /// goes elsewhere. The repository is kept until it is known whether the
     /// new place is in it, or its status would have to be read again.
     prefix: Option<PathBuf>,
+    /// What the rows were last sorted for.
+    sorted: Option<Sorted>,
     _observed: Subscription,
 }
+
+/// The status, the panel's folder, its rows and how many repositories are
+/// among them.
+type Sorted = (Option<Arc<Status>>, Option<PathBuf>, u64, usize);
 
 impl FilePanel {
     /// The repository shown, if any.
@@ -79,6 +88,7 @@ impl FilePanel {
                             _observed: cx.observe(&repository, |_, _, cx| cx.notify()),
                             repository,
                             prefix: Some(place.prefix),
+                            sorted: None,
                         });
                     }
                 }
@@ -248,6 +258,61 @@ impl FilePanel {
         })
     }
 
+    /// Whether there is something to say in a State column. Not asked of
+    /// [`Self::repository`]: the column would flicker from folder to folder.
+    pub(super) fn has_git_status(&self, cx: &gpui::App) -> bool {
+        let git = self.git.as_ref();
+        git.is_some_and(|git| git.repository.read(cx).status().is_some())
+    }
+
+    fn word(&self, row: &Row, cx: &gpui::App) -> Word {
+        let name = &row.entry.name;
+        let state = self.git_state(Path::new(name), cx);
+        Word::of(
+            state,
+            row.entry.is_dir_like(),
+            self.repositories.contains(name),
+        )
+    }
+
+    pub(super) fn state_text(&self, row: &Row, cx: &gpui::App) -> &'static str {
+        self.word(row, cx).text()
+    }
+
+    /// Keeps the order right when the panel is sorted by State and there is
+    /// a new status, or new files.
+    pub(super) fn sort_by_state(&mut self, cx: &gpui::App) {
+        if self.model.sort().place(SortColumn::State).is_none() {
+            return;
+        }
+        let Some(git) = &self.git else {
+            return self.model.set_states(std::iter::repeat(0));
+        };
+        let status = git.repository.read(cx).status().cloned();
+        // On the way to another folder: the old rows may as well stay.
+        if git.prefix.is_none() {
+            return;
+        }
+        let same = |(old, prefix, revision, inner): &Sorted| {
+            old.as_ref().map(Arc::as_ptr) == status.as_ref().map(Arc::as_ptr)
+                && *prefix == git.prefix
+                && *revision == self.model.revision()
+                && *inner == self.repositories.len()
+        };
+        if git.sorted.as_ref().is_some_and(same) {
+            return;
+        }
+        let ranks: Vec<u8> = {
+            let rows = self.model.entries().iter();
+            rows.map(|row| self.word(row, cx) as u8).collect()
+        };
+        self.model.set_states(ranks);
+        let (revision, inner) = (self.model.revision(), self.repositories.len());
+        if let Some(git) = &mut self.git {
+            git.sorted = Some((status, git.prefix.clone(), revision, inner));
+        }
+    }
+
     /// Whether git leaves out the file in row `index`, which is then drawn
     /// paler.
     pub(super) fn is_ignored(&self, index: usize, cx: &gpui::App) -> bool {
@@ -256,6 +321,49 @@ impl FilePanel {
         };
         Config::get(cx).settings.git.dim_ignored
             && self.git_state(Path::new(&row.entry.name), cx).ignored
+    }
+}
+
+/// What the State column says, in the order it is sorted by.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+enum Word {
+    Conflict,
+    Changed,
+    Mixed,
+    Staged,
+    Untracked,
+    Repository,
+    Unchanged,
+    Ignored,
+}
+
+impl Word {
+    /// `repository`: the row is a folder with a repository of its own.
+    fn of(state: State, folder: bool, repository: bool) -> Self {
+        match state.mark(folder) {
+            Some(Mark::Conflict) => Self::Conflict,
+            Some(Mark::Changed) => Self::Changed,
+            Some(Mark::Mixed) => Self::Mixed,
+            Some(Mark::Staged) => Self::Staged,
+            Some(Mark::Untracked) => Self::Untracked,
+            None if state.ignored => Self::Ignored,
+            None if repository => Self::Repository,
+            None => Self::Unchanged,
+        }
+    }
+
+    fn text(self) -> &'static str {
+        match self {
+            Self::Conflict => tr("conflict"),
+            Self::Changed => tr("changed"),
+            Self::Mixed => tr("staged + changed"),
+            Self::Staged => tr("staged"),
+            Self::Untracked => tr("untracked"),
+            Self::Repository => tr("repository"),
+            // The user's choice, as with the icons.
+            Self::Unchanged => "",
+            Self::Ignored => tr("ignored"),
+        }
     }
 }
 
@@ -293,6 +401,23 @@ fn comparisons(state: State) -> Vec<&'static str> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn words_for_states() {
+        let of = |text: &[u8], name: &str, folder| {
+            Word::of(Status::parse(text).state(Path::new(name)), folder, false)
+        };
+        let both = b"1 MM N... 1 1 1 a b d/f";
+        assert_eq!(of(both, "d/f", false).text(), "staged + changed");
+        assert_eq!(of(both, "d", true).text(), "changed");
+        assert_eq!(of(both, "other", false).text(), "");
+        assert_eq!(of(b"! out/", "out", true).text(), "ignored");
+        assert_eq!(of(b"? new/", "new/x", false).text(), "untracked");
+        let inner = Word::of(State::default(), true, true);
+        assert_eq!(inner.text(), "repository");
+        // What needs attention first, then files as they were.
+        assert!(Word::Conflict < Word::Changed && Word::Untracked < Word::Unchanged);
+    }
 
     #[test]
     fn only_comparisons_that_show_something() {

@@ -282,6 +282,11 @@ pub struct Git {
     pub marks: bool,
     /// Files left out by `.gitignore` are drawn paler.
     pub dim_ignored: bool,
+    /// A column with the state in words.
+    pub column: bool,
+    /// Its width (0: the default).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub column_width: u32,
     /// Also on network drives.
     pub network: bool,
     /// The program; empty: the installed one.
@@ -297,6 +302,8 @@ impl Default for Git {
             enabled: true,
             marks: true,
             dim_ignored: true,
+            column: true,
+            column_width: 0,
             network: false,
             program: String::new(),
             trusted: Vec::new(),
