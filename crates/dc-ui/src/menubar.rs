@@ -105,6 +105,8 @@ const MAIN_MENU: &[(&str, &[(&str, &str)])] = &[
             ("cm_GitUnstage", "Unstage"),
             ("cm_GitDiscard", "Discard changes..."),
             ("-", ""),
+            ("cm_GitCommit", "Commit..."),
+            ("-", ""),
             ("cm_GitDiffHead", "Compare with last commit"),
             ("cm_GitDiffIndex", "Compare with staged version"),
             (

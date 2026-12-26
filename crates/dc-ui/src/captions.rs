@@ -167,6 +167,7 @@ pub const CAPTIONS: &[(&str, &str, &str)] = &[
         "Focus on tree view",
         "Switch between current file list and tree view (if enabled)",
     ),
+    ("cm_GitCommit", "Commit...", ""),
     ("cm_GitDiffHead", "Compare with last commit", ""),
     ("cm_GitDiffIndex", "Compare with staged version", ""),
     (

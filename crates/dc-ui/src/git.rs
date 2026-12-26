@@ -429,7 +429,6 @@ fn sides(
     trusted: bool,
     comparison: Comparison,
     file: &Path,
-    working: PathBuf,
     staging: &Staging,
 ) -> Result<Option<[PathBuf; 2]>, String> {
     let dir = staging.session_dir(uuid::Uuid::new_v4());
@@ -439,9 +438,19 @@ fn sides(
             git.extract(repo, trusted, version, file, &dir)
                 .map_err(error_text)
         };
+        let working = || {
+            let path = repo.root.join(file);
+            if path.symlink_metadata().is_ok() {
+                return Ok(path);
+            }
+            // Deleted: an empty one stands for it.
+            let empty = dir.join(file.file_name().unwrap_or_default());
+            std::fs::write(&empty, "").map_err(|err| err.to_string())?;
+            Ok::<_, String>(empty)
+        };
         let pair = match comparison {
-            Comparison::Head => [extract(Version::Head)?, working],
-            Comparison::Index => [extract(Version::Staged)?, working],
+            Comparison::Head => [extract(Version::Head)?, working()?],
+            Comparison::Index => [extract(Version::Staged)?, working()?],
             Comparison::Staged => [extract(Version::Head)?, extract(Version::Staged)?],
         };
         let equal = same_contents(&pair[0], &pair[1]).map_err(|err| err.to_string())?;
@@ -469,36 +478,57 @@ fn same_contents(a: &Path, b: &Path) -> std::io::Result<bool> {
     }
 }
 
+/// Gets the two files for `comparison` of `file` (from the root) ready, off
+/// the UI thread.
+pub(crate) fn compare_task(
+    repo: &Repo,
+    comparison: Comparison,
+    file: PathBuf,
+    cx: &App,
+) -> impl Future<Output = Result<Option<[PathBuf; 2]>, String>> + use<> {
+    let settings = &Config::get(cx).settings.git;
+    let trusted = is_trusted(settings, &repo.root);
+    let (program, repo) = (settings.program.clone(), repo.clone());
+    crate::location::file_task(move || {
+        let git = git(&program).ok_or_else(|| tr(NO_GIT).to_owned())?;
+        let staging = Staging::default_location();
+        sides(&git, &repo, trusted, comparison, &file, &staging)
+    })
+}
+
+/// Remembers that the user trusts the repository at `root`.
+pub(crate) fn trust(root: &Path, cx: &mut App) -> Result<(), String> {
+    let name = root.to_str().map(str::to_owned).ok_or_else(|| {
+        tr("The name of this folder is not valid text; it cannot be trusted").to_owned()
+    })?;
+    cx.update_global::<Config, _>(|config, _| {
+        let trusted = &mut config.settings.git.trusted;
+        if !trusted.contains(&name) {
+            trusted.push(name);
+        }
+        config.save()
+    })
+    .map_err(|err| trf!("Not saved: {err}", err))
+}
+
 impl Workspace {
     /// `cm_GitDiffHead`, `cm_GitDiffIndex`, `cm_GitDiffStaged`: versions of
     /// the file under the cursor in the external diff tool.
     pub(crate) fn git_compare(&mut self, comparison: Comparison, cx: &mut Context<Self>) {
         let panel = self.active_panel().read(cx);
-        let (Some(repository), Some(dir)) = (panel.repository(), panel.location().local_dir())
-        else {
+        let Some(repository) = panel.repository() else {
             return self.show_message(tr(NO_REPOSITORY).into(), cx);
         };
-        let file = panel
-            .model()
-            .cursor_row()
-            .filter(|row| !row.entry.is_dir_like())
-            .map(|row| dir.join(&row.entry.name));
-        let (Some(working), Some((file, _))) = (file, panel.git_file(cx)) else {
+        let row = panel.model().cursor_row();
+        let is_file = row.is_some_and(|row| !row.entry.is_dir_like());
+        let Some((file, _)) = panel.git_file(cx).filter(|_| is_file) else {
             return self.show_message(tr("Put the cursor on a file to compare").into(), cx);
         };
-        let repo = repository.read(cx).repo.clone();
-        let settings = &Config::get(cx).settings.git;
-        let trusted = is_trusted(settings, &repo.root);
-        let program = settings.program.clone();
-        let name = working
+        let name = file
             .file_name()
             .map(|name| name.to_string_lossy().into_owned())
             .unwrap_or_default();
-        let work = crate::location::file_task(move || {
-            let git = git(&program).ok_or_else(|| tr(NO_GIT).to_owned())?;
-            let staging = Staging::default_location();
-            sides(&git, &repo, trusted, comparison, &file, working, &staging)
-        });
+        let work = compare_task(repository.read(cx).repo(), comparison, file, cx);
         cx.spawn(async move |this, cx| {
             let sides = work.await;
             this.update(cx, |this, cx| match sides {
@@ -530,11 +560,7 @@ impl Workspace {
             Some(Problem::NoGit) => self.show_message(tr(NO_GIT).into(), cx),
             Some(Problem::Refused(text)) => self.show_message(text, cx),
             Some(Problem::NotTrusted) => {
-                let Some(name) = root.to_str().map(str::to_owned) else {
-                    let text =
-                        tr("The name of this folder is not valid text; it cannot be trusted");
-                    return self.show_message(text.into(), cx);
-                };
+                let name = root.display().to_string();
                 let question = trf!(
                     "Trust the repository {name}? Its configuration names programs that git \
                      would run to read the status. Only say yes if you know where it is from.",
@@ -543,15 +569,8 @@ impl Workspace {
                 self.open_confirm(
                     question,
                     move |this, _, cx| {
-                        let saved = cx.update_global::<Config, _>(|config, _| {
-                            let trusted = &mut config.settings.git.trusted;
-                            if !trusted.contains(&name) {
-                                trusted.push(name.clone());
-                            }
-                            config.save()
-                        });
-                        if let Err(err) = saved {
-                            this.show_message(trf!("Not saved: {err}", err), cx);
+                        if let Err(err) = trust(&root, cx) {
+                            this.show_message(err, cx);
                         }
                         repository.update(cx, |repository, cx| repository.look(cx));
                     },
@@ -620,7 +639,7 @@ mod tests {
         let staging = Staging::at(temp.path().join("staging"));
         let texts = |comparison| {
             let name = Path::new("a");
-            let sides = sides(&git, &repo, false, comparison, name, file.clone(), &staging);
+            let sides = sides(&git, &repo, false, comparison, name, &staging);
             let read = |path: PathBuf| std::fs::read_to_string(path).unwrap();
             sides.unwrap().map(|pair| pair.map(read))
         };
@@ -635,6 +654,8 @@ mod tests {
         assert_eq!(texts(Comparison::Head), pair("one", "three"));
         assert_eq!(texts(Comparison::Index), pair("two", "three"));
         assert_eq!(texts(Comparison::Staged), pair("one", "two"));
+        std::fs::remove_file(&file).unwrap();
+        assert_eq!(texts(Comparison::Head), pair("one", ""));
     }
 
     #[cfg(target_os = "linux")]

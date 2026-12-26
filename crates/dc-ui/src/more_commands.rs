@@ -356,6 +356,9 @@ impl Workspace {
         .on_action(cx.listener(|this, _: &cm_GitDiscard, window, cx| {
             this.git_action(GitAction::Discard, window, cx)
         }))
+        .on_action(
+            cx.listener(|this, _: &cm_GitCommit, window, cx| this.open_commit_window(window, cx)),
+        )
         .on_action(cx.listener(|this, _: &cm_GitTrust, window, cx| {
             this.show_git_problem(this.active, window, cx)
         }))

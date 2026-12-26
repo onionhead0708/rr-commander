@@ -157,6 +157,7 @@ dc_commands![
     cm_GitStage,
     cm_GitUnstage,
     cm_GitDiscard,
+    cm_GitCommit,
     cm_GitDiffHead,
     cm_GitDiffIndex,
     cm_GitDiffStaged,

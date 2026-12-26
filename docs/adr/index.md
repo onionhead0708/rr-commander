@@ -166,3 +166,4 @@ One line per decision; newest last. Add a new decision as
 - [ADR-000161](adr-000161.md): Comparing the working, staged and committed versions of a file in the external diff tool.
 - [ADR-000162](adr-000162.md): Staging, unstaging, and discarding with a copy in the trash.
 - [ADR-000163](adr-000163.md): A State column in git folders, in words.
+- [ADR-000164](adr-000164.md): The commit window: ticks that stage, hooks only from trusted repositories.

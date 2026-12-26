@@ -528,6 +528,88 @@ fn what_cannot_be_restored_is_known_before() {
     assert!(matches!(try_it("a"), Err(GitError::Busy)));
 }
 
+impl Folder {
+    /// Commits as the user does, with a name set in the repository.
+    fn commit(&self, message: &str, amend: bool) -> Result<(), GitError> {
+        self.git(&["config", "user.name", "t"]);
+        self.git(&["config", "user.email", "t@example.com"]);
+        self.git(&["config", "commit.gpgsign", "false"]);
+        git().commit(&self.place().repo, false, message, amend)
+    }
+
+    fn last(&self) -> Option<dc_git::Last> {
+        git().last(&self.place().repo).unwrap()
+    }
+}
+
+#[test]
+fn committing_takes_what_is_staged_and_the_message_as_it_is() {
+    let repo = Folder::new();
+    repo.git(&["init", "-q", "-b", "main"]);
+    assert_eq!(repo.last(), None);
+    repo.write("a", "staged\n");
+    repo.write("b", "");
+    repo.git(&["add", "a"]);
+    repo.write("a", "later\n");
+    // Would take the line with `#` out.
+    repo.git(&["config", "commit.cleanup", "strip"]);
+    repo.commit("\nTitel ü\n\n#12 is fixed  \n\n\n", false)
+        .unwrap();
+    let last = repo.last().unwrap();
+    assert_eq!(last.message, "Titel ü\n\n#12 is fixed");
+    assert!(!last.pushed);
+    assert_eq!(repo.short(), [" M a", "?? b"]);
+
+    repo.git(&["add", "b"]);
+    repo.commit("Better", true).unwrap();
+    let amended = repo.last().unwrap();
+    assert_eq!(amended.message, "Better");
+    assert_ne!(amended.id, last.id);
+    assert_eq!(repo.short(), [" M a"]);
+    // Only the message.
+    repo.commit("Best", true).unwrap();
+
+    let Err(GitError::Failed(text)) = repo.commit("nothing", false) else {
+        panic!("there was nothing to commit");
+    };
+    assert!(!text.is_empty());
+    assert!(repo.commit(" \n", true).is_err());
+    assert_eq!(repo.last().unwrap().message, "Best");
+}
+
+#[test]
+fn a_pushed_commit_is_known() {
+    let server = Folder::new();
+    server.git(&["init", "-q", "--bare"]);
+    let repo = Folder::repository(&["a"]);
+    repo.git(&["remote", "add", "origin", server.path.to_str().unwrap()]);
+    assert!(!repo.last().unwrap().pushed);
+    repo.git(&["push", "-q", "origin", "main"]);
+    assert!(repo.last().unwrap().pushed);
+}
+
+#[test]
+fn a_merge_has_its_message_ready() {
+    let repo = Folder::repository(&["a"]);
+    assert_eq!(repo.place().repo.prepared_message(), None);
+    repo.git(&["checkout", "-qb", "other"]);
+    repo.write("a", "theirs\n");
+    repo.git(&["commit", "-qam", "theirs"]);
+    repo.git(&["checkout", "-q", "main"]);
+    repo.write("a", "ours\n");
+    repo.git(&["commit", "-qam", "ours"]);
+    assert!(!repo.try_git(&["merge", "other"]));
+    let message = repo.place().repo.prepared_message().unwrap();
+    assert_eq!(message, "Merge branch 'other'");
+    assert!(repo.commit(&message, false).is_err());
+    // As it was before: a merge may well change nothing.
+    repo.write("a", "ours\n");
+    repo.stage(&["a"]);
+    repo.commit(&message, false).unwrap();
+    assert_eq!(repo.last().unwrap().message, message);
+    assert_eq!(repo.status().activity, None);
+}
+
 /// Programs a repository from somewhere else can name. Each test first sees
 /// that git by itself does run it.
 #[cfg(unix)]
@@ -630,6 +712,36 @@ mod foreign {
         // They would be.
         repo.write("a", "two\n");
         repo.git(&["add", "a"]);
+        assert!(sprung.exists());
+    }
+
+    #[test]
+    fn hooks_run_for_a_commit_only_when_trusted() {
+        let repo = Folder::repository(&["a"]);
+        let (sprung, program) = trap(&repo, "echo '\x1b[31mno good'; exit 1");
+        repo.write("a", "two\n");
+        repo.stage(&["a"]);
+        let hooks = repo.path.join(".git/hooks");
+        fs::create_dir_all(&hooks).unwrap();
+        fs::copy(&program, hooks.join("pre-commit")).unwrap();
+        let would_run = |repo: &Folder| match repo.commit("x", false) {
+            Err(GitError::WouldRun(programs)) => programs,
+            other => panic!("{other:?}"),
+        };
+        assert_eq!(would_run(&repo), ["pre-commit"]);
+        repo.git(&["config", "gpg.ssh.program", &program]);
+        assert_eq!(would_run(&repo), ["gpg.ssh.program", "pre-commit"]);
+        repo.git(&["config", "core.hooksPath", "tools"]);
+        assert_eq!(would_run(&repo), ["gpg.ssh.program"]);
+        fs::create_dir(repo.path.join("tools")).unwrap();
+        fs::copy(&program, repo.path.join("tools/commit-msg")).unwrap();
+        assert_eq!(would_run(&repo), ["gpg.ssh.program", "commit-msg"]);
+        assert!(!sprung.exists());
+        let place = repo.place().repo;
+        let Err(GitError::Failed(text)) = git().commit(&place, true, "x", false) else {
+            panic!("the hook says no");
+        };
+        assert_eq!(text, "no good");
         assert!(sprung.exists());
     }
 

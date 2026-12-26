@@ -35,6 +35,7 @@ mod fonts;
 pub mod format;
 mod git;
 mod git_actions;
+mod git_commit;
 mod history;
 mod hotkeys_page;
 mod hotlist;

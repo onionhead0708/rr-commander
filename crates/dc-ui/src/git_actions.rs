@@ -9,7 +9,7 @@ use dc_core::{OpContext, OpError, OpOutcome, Operation};
 use dc_dnd::Staging;
 use dc_git::{Change, Discard, Git, GitError, Kind, Repo};
 use dc_vfs_trash::{TrashOperation, TrashOptions};
-use gpui::{Context, Entity, Window};
+use gpui::{App, Context, Entity, Window};
 
 use crate::{
     config::Config,
@@ -105,20 +105,16 @@ impl Workspace {
             };
             return self.show_message(text.into(), cx);
         }
-        let conflicts: Vec<Change> = changes
-            .iter()
-            .filter(|change| change.kind == Kind::Conflict)
-            .cloned()
-            .collect();
+        let conflicts = conflicts(&changes);
         if conflicts.is_empty() {
             return self.git_write(&job, changes, Git::stage, cx);
         }
-        // Easily done by staging a folder, and git then no longer knows.
-        let files = FileBox::new(conflicts.iter().map(|change| ("", change.path.as_path())));
+        let files = FileBox::new(conflicts.into_iter().map(|path| ("", path)));
+        let (question, note) = resolve_question();
         self.git_ask(
-            tr("Mark these files as resolved?").into(),
+            question,
             files,
-            tr("They were in conflict. Staging tells git that this is solved.").into(),
+            note,
             move |this, _, cx| this.git_write(&job, changes.clone(), Git::stage, cx),
             window,
             cx,
@@ -166,40 +162,29 @@ impl Workspace {
     ) {
         let what = Discard::of(changes, &job.wanted);
         if what.is_empty() {
-            let text = if what.only_staged > 0 {
-                tr("These changes are staged. Unstage them first to discard them")
-            } else if what.left_out > 0 {
-                tr("Files in conflict and repositories are not discarded")
-            } else {
-                tr("Nothing to discard here")
-            };
+            let text = nothing_to_discard(&what);
             return self.show_message(text.into(), cx);
         }
         let (question, note) = question(&what);
         let files = FileBox::new(listed(&what));
         let panel = self.active_panel().clone();
         let run = move |this: &mut Self, _: &mut Window, cx: &mut Context<Self>| {
-            let planned = Planned {
-                name: tr("Discard changes").to_owned(),
-                operation: Box::new(DiscardOperation {
-                    program: job.program.clone(),
-                    repo: job.repo.clone(),
-                    trusted: job.trusted,
-                    what: what.clone(),
-                    staging: Staging::default_location(),
-                    trash: Box::new(|paths| {
-                        let options = TrashOptions {
-                            // The question was asked already.
-                            confirm_read_only_hidden: false,
-                            ..TrashOptions::default()
-                        };
-                        TrashOperation::new(paths, options)
-                    }),
-                }),
-            };
+            let planned = plan_discard(job.repo.clone(), what.clone(), cx);
             this.start_operation(planned, false, Some(panel.clone()), None, cx);
         };
         self.git_ask(question, files, note, run, window, cx);
+    }
+
+    /// Discards `what` without a question; `done` runs when that has ended.
+    pub(crate) fn discard_then(
+        &mut self,
+        repo: Repo,
+        what: Discard,
+        done: impl FnOnce(&mut App) + 'static,
+        cx: &mut Context<Self>,
+    ) {
+        let planned = plan_discard(repo, what, cx);
+        self.start_operation_then(planned, Box::new(done), cx);
     }
 
     /// Asks Yes/No, unless something else was opened while git was working.
@@ -219,8 +204,56 @@ impl Workspace {
     }
 }
 
+fn plan_discard(repo: Repo, what: Discard, cx: &App) -> Planned {
+    let settings = &Config::get(cx).settings.git;
+    Planned {
+        name: tr("Discard changes").to_owned(),
+        operation: Box::new(DiscardOperation {
+            program: settings.program.clone(),
+            trusted: is_trusted(settings, &repo.root),
+            repo,
+            what,
+            staging: Staging::default_location(),
+            trash: Box::new(|paths| {
+                let options = TrashOptions {
+                    // The question was asked already.
+                    confirm_read_only_hidden: false,
+                    ..TrashOptions::default()
+                };
+                TrashOperation::new(paths, options)
+            }),
+        }),
+    }
+}
+
+pub(crate) fn conflicts(changes: &[Change]) -> Vec<&Path> {
+    let conflict = |change: &&Change| change.kind == Kind::Conflict;
+    let paths = changes.iter().filter(conflict);
+    paths.map(|change| change.path.as_path()).collect()
+}
+
+/// What stands above and below files in conflict that are to be staged.
+/// That is easily done with a folder, and git then no longer knows.
+pub(crate) fn resolve_question() -> (String, String) {
+    (
+        tr("Mark these files as resolved?").to_owned(),
+        tr("They were in conflict. Staging tells git that this is solved.").to_owned(),
+    )
+}
+
+/// Why, if [`Discard::is_empty`].
+pub(crate) fn nothing_to_discard(what: &Discard) -> &'static str {
+    if what.only_staged > 0 {
+        tr("These changes are staged. Unstage them first to discard them")
+    } else if what.left_out > 0 {
+        tr("Files in conflict and repositories are not discarded")
+    } else {
+        tr("Nothing to discard here")
+    }
+}
+
 /// The files of the question, with what is the matter with each.
-fn listed(what: &Discard) -> impl Iterator<Item = (&'static str, &Path)> {
+pub(crate) fn listed(what: &Discard) -> impl Iterator<Item = (&'static str, &Path)> {
     [
         (tr("changed"), &what.changed),
         (tr("deleted"), &what.gone),
@@ -231,7 +264,7 @@ fn listed(what: &Discard) -> impl Iterator<Item = (&'static str, &Path)> {
 }
 
 /// What stands above and below the files.
-fn question(what: &Discard) -> (String, String) {
+pub(crate) fn question(what: &Discard) -> (String, String) {
     let question = match listed(what).count() {
         1 => tr("Discard the changes in this file?").to_owned(),
         count => trf!("Discard the changes in these {count} files?", count),

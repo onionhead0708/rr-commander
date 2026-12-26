@@ -20,6 +20,9 @@ pub enum GitError {
     /// status would run.
     #[error("the repository's configuration names programs to run")]
     NotTrusted,
+    /// Committing would run these, which the repository brings along.
+    #[error("this runs programs of the repository: {}", .0.join(", "))]
+    WouldRun(Vec<String>),
     /// git refuses folders of other users (`safe.directory`).
     #[error("{0}")]
     OtherOwner(String),
@@ -96,20 +99,27 @@ impl Git {
     /// nothing and does not write, so that a git at work elsewhere is not
     /// disturbed.
     pub(crate) fn look(&self, repo: &Repo) -> Command {
-        let mut command = Command::new(&self.program);
+        let mut command = self.command(repo);
         command
-            .current_dir(&repo.root)
             // A plain `git status` writes the index, which would also wake
             // whoever watches it.
             .arg("--no-optional-locks")
-            // A program the repository can name, run by every status.
-            .args(["-c", "core.fsmonitor=false"])
             // In a partial clone a missing object is fetched, with a program
             // or an address the repository can name.
             .env("GIT_ALLOW_PROTOCOL", "")
             .env("GIT_NO_LAZY_FETCH", "1")
-            .env("GIT_TERMINAL_PROMPT", "0")
             .env("LC_ALL", "C");
+        command
+    }
+
+    /// A git command in `repo`. There is no terminal to ask questions in.
+    pub(crate) fn command(&self, repo: &Repo) -> Command {
+        let mut command = Command::new(&self.program);
+        command
+            .current_dir(&repo.root)
+            // A program the repository can name, run by every status.
+            .args(["-c", "core.fsmonitor=false"])
+            .env("GIT_TERMINAL_PROMPT", "0");
         // With a broken `.git` it would take a repository further up.
         if let Some(parent) = repo.root.parent() {
             command.env("GIT_CEILING_DIRECTORIES", parent);
@@ -137,14 +147,21 @@ impl Git {
     /// names filter programs (`filter.*.clean` and others). Filters of the user's own
     /// configuration do not count. Reading the configuration runs nothing.
     fn names_programs(&self, repo: &Repo) -> Result<bool, GitError> {
+        let own = self.own_settings(repo, r"^filter\..*\.(clean|smudge|process)$")?;
+        Ok(!own.is_empty())
+    }
+
+    /// The settings like `pattern` that the repository's own configuration
+    /// has, or a file that includes.
+    pub(crate) fn own_settings(&self, repo: &Repo, pattern: &str) -> Result<Vec<String>, GitError> {
         let mut command = self.look(repo);
         command.args(["config", "--includes", "--null", "--show-scope"]);
-        command.args(["--get-regexp", r"^filter\..*\.(clean|smudge|process)$"]);
+        command.args(["--get-regexp", pattern]);
         let out = Self::output(command)?;
         match out.status.code() {
-            Some(0) => Ok(has_own_scope(&out.stdout)),
+            Some(0) => Ok(own_keys(&out.stdout)),
             // Nothing found.
-            Some(1) => Ok(false),
+            Some(1) => Ok(Vec::new()),
             _ => Err(failed(&out)),
         }
     }
@@ -183,13 +200,23 @@ impl Git {
     }
 }
 
-/// `scope NUL key LF value NUL …`: whether a scope is the repository's.
-fn has_own_scope(output: &[u8]) -> bool {
-    output
-        .split(|b| *b == 0)
-        .step_by(2)
-        // A scope git adds later is better not trusted.
-        .any(|scope| !matches!(scope, b"" | b"system" | b"global" | b"command"))
+/// `scope NUL key LF value NUL …`: the keys whose scope is the repository's.
+fn own_keys(output: &[u8]) -> Vec<String> {
+    let fields: Vec<&[u8]> = output.split(|b| *b == 0).collect();
+    let (pairs, _) = fields.as_chunks::<2>();
+    pairs
+        .iter()
+        .filter(|[scope, _]| is_own_scope(scope))
+        .map(|[_, setting]| {
+            let key = setting.split(|b| *b == b'\n').next().unwrap_or_default();
+            String::from_utf8_lossy(key).into_owned()
+        })
+        .collect()
+}
+
+/// A scope git adds later is better not trusted.
+pub(crate) fn is_own_scope(scope: &[u8]) -> bool {
+    !matches!(scope, b"" | b"system" | b"global" | b"command")
 }
 
 pub(crate) fn failed(out: &Output) -> GitError {
@@ -209,13 +236,18 @@ mod tests {
 
     #[test]
     fn scopes() {
-        assert!(!has_own_scope(b""));
-        assert!(!has_own_scope(
-            b"system\0filter.lfs.clean\ngit-lfs clean\0global\0filter.x.clean\nlocal\0"
-        ));
-        assert!(has_own_scope(
-            b"system\0filter.lfs.clean\nx\0local\0filter.e.clean\nsh\0"
-        ));
-        assert!(has_own_scope(b"worktree\0filter.e.process\nsh\0"));
+        assert!(own_keys(b"").is_empty());
+        assert!(
+            own_keys(b"system\0filter.lfs.clean\ngit-lfs clean\0global\0filter.x.clean\nlocal\0")
+                .is_empty()
+        );
+        assert_eq!(
+            own_keys(b"system\0filter.lfs.clean\nx\0local\0filter.e.clean\nsh\0"),
+            ["filter.e.clean"]
+        );
+        assert_eq!(
+            own_keys(b"worktree\0filter.e.process\nsh\0"),
+            ["filter.e.process"]
+        );
     }
 }

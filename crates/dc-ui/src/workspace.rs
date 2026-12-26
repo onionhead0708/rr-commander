@@ -1159,6 +1159,14 @@ impl Workspace {
         cx.notify();
     }
 
+    pub(crate) fn message(&self) -> Option<&str> {
+        self.message.as_deref()
+    }
+
+    pub(crate) fn clear_message(&mut self) {
+        self.message = None;
+    }
+
     /// [`Self::show_message`] until `panel` goes elsewhere.
     pub(crate) fn show_panel_message(
         &mut self,

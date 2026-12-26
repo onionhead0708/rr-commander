@@ -11,7 +11,7 @@ use std::{
     fs,
     io::Write as _,
     path::{Path, PathBuf},
-    process::Stdio,
+    process::{Output, Stdio},
     sync::Mutex,
 };
 
@@ -30,6 +30,10 @@ pub enum Kind {
     /// git knows it.
     Tracked {
         staged: bool,
+        /// What is staged is a new file.
+        added: bool,
+        /// What is staged is that the file is gone.
+        removed: bool,
         /// Different from what is staged.
         changed: bool,
         /// Not in the working folder.
@@ -230,7 +234,7 @@ impl Git {
     }
 
     /// Files renamed since the last commit, if that is staged: old, new.
-    pub(crate) fn renames(&self, repo: &Repo) -> Result<Vec<(PathBuf, PathBuf)>, GitError> {
+    pub fn renames(&self, repo: &Repo) -> Result<Vec<(PathBuf, PathBuf)>, GitError> {
         if !self.has_commit(repo)? {
             return Ok(Vec::new());
         }
@@ -287,9 +291,22 @@ impl Git {
             input.extend_from_slice(git_name(path).as_encoded_bytes());
             input.push(0);
         }
-        let mut child = host::command(command, Lifetime::Ours)
+        let mut command = host::command(command, Lifetime::Ours);
+        command.stdout(Stdio::null());
+        let out = Self::talk(command, input)?;
+        match out.status.success() {
+            true => Ok(()),
+            false => Err(failed(&out)),
+        }
+    }
+
+    /// Runs `command` with `input`, and takes what it prints.
+    pub(crate) fn talk(
+        mut command: std::process::Command,
+        input: Vec<u8>,
+    ) -> std::io::Result<Output> {
+        let mut child = command
             .stdin(Stdio::piped())
-            .stdout(Stdio::null())
             .stderr(Stdio::piped())
             .spawn()?;
         let stdin = child.stdin.take();
@@ -300,10 +317,7 @@ impl Git {
         });
         let out = child.wait_with_output()?;
         let _ = writer.join();
-        match out.status.success() {
-            true => Ok(()),
-            false => Err(failed(&out)),
-        }
+        Ok(out)
     }
 }
 
@@ -344,6 +358,8 @@ fn parse(output: &[u8]) -> Vec<Change> {
                     let submodule = fields.next()?.first() == Some(&b'S');
                     let kind = Kind::Tracked {
                         staged: x != b'.',
+                        added: x == b'A',
+                        removed: x == b'D',
                         changed: y != b'.',
                         gone: y == b'D',
                         no_contents: submodule || y == b'A',

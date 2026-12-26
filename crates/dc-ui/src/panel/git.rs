@@ -228,6 +228,7 @@ impl FilePanel {
         {
             commands.extend(comparisons(all));
         }
+        commands.push("cm_GitCommit");
         commands
     }
 
