@@ -29,9 +29,18 @@ certificate, so Windows and macOS warn before the first start:
 - **Windows** ("Windows protected your PC"): choose *More info*, then *Run
   anyway*. The installer needs no administrator rights. The portable copy keeps
   its settings in its own `settings` folder.
-- **macOS** ("RR Commander" was not opened): unpack the zip and move
-  `RR Commander.app` to *Applications*. Open it once and close the message,
-  then choose *Open Anyway* in *System Settings ▸ Privacy & Security*.
+- **macOS** ("RR Commander" was not opened):
+  1. Unpack the zip and move `RR Commander.app` to *Applications*.
+  2. Run this in *Terminal*. It removes the mark macOS puts on downloaded
+     files, so that the program opens without the warning:
+
+     ```sh
+     xattr -dr com.apple.quarantine "/Applications/RR Commander.app"
+     ```
+  3. Open *RR Commander*.
+
+  Without Terminal: open it once and close the message, then choose *Open
+  Anyway* in *System Settings ▸ Privacy & Security*.
 - **Ubuntu, Debian:** `sudo apt install ./dblcmdr_*_amd64.deb`
 - **Flatpak:** `flatpak install --user ./dblcmdr_*.flatpak`. It has access to
   all files and starts programs outside the sandbox. The system's `/usr` and
