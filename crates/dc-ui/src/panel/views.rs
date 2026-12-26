@@ -26,7 +26,7 @@ use crate::{
 };
 
 /// Room kept free for the scrollbar.
-const SCROLLBAR: f32 = 16.0;
+pub(super) const SCROLLBAR: f32 = 16.0;
 /// Text size of the rows.
 const TEXT_SIZE: f32 = 13.0;
 /// What a thumbnail's cell is larger than the picture (upstream
@@ -238,8 +238,8 @@ impl FilePanel {
                         panel.viewport = bounds.size;
                         if panel.view != PanelView::Columns {
                             panel.reveal.set(true);
-                            cx.notify();
                         }
+                        cx.notify();
                     })
                 })
             },

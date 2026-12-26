@@ -25,7 +25,10 @@ use gpui::{
     Point, Render, ScrollHandle, ScrollStrategy, SharedString, Size, Stateful, Task,
     UniformListScrollHandle, Window, div, prelude::*, px, uniform_list,
 };
-use gpui_component::ActiveTheme as _;
+use gpui_component::{
+    ActiveTheme as _,
+    scroll::{Scrollbar, ScrollbarMode},
+};
 
 use crate::{
     actions::panel as act,
@@ -2170,10 +2173,35 @@ const ICON_COLUMN: f32 = crate::icons::ICON_SIZE as f32 + 4.0;
 /// The rows' horizontal padding (`px_1` on both sides).
 const ROW_PADDING: f32 = 8.0;
 
-/// Width of a row: the columns, or the panel when that is wider.
-fn row_width(shown: &[Shown], viewport: f32) -> f32 {
-    let columns: f32 = shown.iter().map(|c| c.width).sum();
-    (ICON_COLUMN + ROW_PADDING + columns).max(viewport)
+/// How the rows and their scrollbars share the place of the list.
+#[derive(Clone, Copy, Debug, PartialEq)]
+struct Room {
+    /// The width of a row.
+    row: f32,
+    /// The columns are wider than the panel: a scrollbar has a strip of its
+    /// own below the rows, or it would cover the last one.
+    sideways: bool,
+}
+
+impl Room {
+    /// For columns `columns` wide and rows `rows` high together.
+    fn new(columns: f32, rows: f32, viewport: Size<Pixels>) -> Self {
+        let (width, height) = (f32::from(viewport.width), f32::from(viewport.height));
+        let columns = ICON_COLUMN + ROW_PADDING + columns;
+        // Columns stretched to the panel may be a rounding error wider.
+        let sideways = columns > width + 0.5;
+        let tall = rows > height - views::SCROLLBAR;
+        Self {
+            row: match sideways {
+                // Scrolled to the end, the last column is clear of the
+                // other scrollbar.
+                true if tall => columns + views::SCROLLBAR,
+                true => columns,
+                false => width,
+            },
+            sideways,
+        }
+    }
 }
 
 impl Shown {
@@ -2256,13 +2284,19 @@ impl Render for FilePanel {
         if self.model.sort().by_plugin() {
             self.want_shown_values(0..0, &[], cx);
         }
-        let viewport = f32::from(self.scroll.0.borrow().base_handle.bounds().size.width);
-        let width = row_width(&shown, viewport);
+        let room = Room::new(
+            shown.iter().map(|c| c.width).sum(),
+            count as f32 * self.row_height(),
+            self.viewport,
+        );
+        let width = room.row;
         let list = match self.view {
             PanelView::Brief => self.render_brief(active, scale, window, cx),
             PanelView::Thumbnails => self.render_thumbnails(active, scale, cx),
             PanelView::Columns => div()
                 .size_full()
+                .flex()
+                .flex_col()
                 .child(
                     uniform_list(
                         "rows",
@@ -2282,12 +2316,25 @@ impl Render for FilePanel {
                     .with_horizontal_sizing_behavior(
                         gpui::ListHorizontalSizingBehavior::Unconstrained,
                     )
-                    .size_full(),
+                    .w_full()
+                    .flex_1()
+                    .min_h_0(),
                 )
-                .child(
-                    gpui_component::scroll::Scrollbar::new(&self.scroll)
-                        .mode(gpui_component::scroll::ScrollbarMode::Always),
-                )
+                .child(Scrollbar::vertical(&self.scroll).mode(ScrollbarMode::Always))
+                .when(room.sideways, |list| {
+                    list.child(
+                        div()
+                            .relative()
+                            .flex_none()
+                            .w_full()
+                            .h(px(views::SCROLLBAR))
+                            .child(
+                                Scrollbar::horizontal(&self.scroll)
+                                    .viewport_from_layout()
+                                    .mode(ScrollbarMode::Always),
+                            ),
+                    )
+                })
                 .into_any_element(),
         };
         div()
@@ -2737,4 +2784,24 @@ fn changes(dir: &Path, events: Vec<WatchEvent>) -> Loaded {
     // A name both removed and re-created (rename onto it) stays.
     removed.retain(|name| !upserts.iter().any(|entry: &FileEntry| &entry.name == name));
     Loaded::Changes { upserts, removed }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn scrollbars_do_not_cover_files() {
+        let view = gpui::size(px(500.0), px(200.0));
+        // The columns fit: the rows are as wide as the panel.
+        let fits = Room::new(400.0, 1000.0, view);
+        assert_eq!((fits.row, fits.sideways), (500.0, false));
+        let start = ICON_COLUMN + ROW_PADDING;
+        assert!(!Room::new(500.0 - start, 1000.0, view).sideways);
+        // They do not, with few files and with many.
+        let few = Room::new(600.0, 100.0, view);
+        assert_eq!((few.row, few.sideways), (600.0 + start, true));
+        let many = Room::new(600.0, 1000.0, view);
+        assert_eq!(many.row, 600.0 + start + views::SCROLLBAR);
+    }
 }
