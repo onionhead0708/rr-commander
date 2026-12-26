@@ -594,7 +594,8 @@ action names → hotkey files and toolbars can be imported.
       status icons, ignored files paler, branch (ADR-000160); G2, comparing (ADR-000161);
       G3, stage, unstage, discard (ADR-000162). A State column (ADR-000163).
       G4, the commit window (ADR-000164). G5, fetch, pull and push
-      (ADR-000165). To do: G6.*
+      (ADR-000165). To do: G6, planned in eight
+      steps (section 13).*
 
 ---
 

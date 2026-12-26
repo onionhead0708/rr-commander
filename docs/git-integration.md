@@ -286,7 +286,7 @@ Each can be used and released by itself.
 | **G3** Local operations *(done)* | stage, unstage, discard | medium |
 | **G4** Commit *(done)* | commit window, amend | large |
 | **G5** Remote *(done)* | fetch, pull, push, Commit & Push, abort merge/rebase, run in terminal | medium |
-| **G6** More | folder comparison, then from section 11 | open |
+| **G6** More | in steps G6.1 to G6.8, section 13 *(user)* | large |
 
 G2 comes before G3 because one wants to see a change before staging or
 discarding it.
@@ -324,3 +324,119 @@ push. Git clients do these better; a command to open the user's own is enough.
 | Programs run by foreign repositories | section 7 |
 | Changes deep in subfolders seen late | read again when the window becomes active |
 | git's messages change or are translated | decide by exit code and porcelain output with `LC_ALL=C`, not by text |
+
+## 13. Phase G6 *(user)*
+
+The user chose all of the below, the small ones first, folders compared in
+Synchronize directories, and an external program for conflicts. Each step can
+be released by itself.
+
+| | Content | Size |
+|---|---|---|
+| **G6.1** | Switch branch | small |
+| **G6.2** | Show changed files, mark changed files | small |
+| **G6.3** | Add to `.gitignore` | small |
+| **G6.4** | Clone, copy web address | small |
+| **G6.5** | External merge tool for conflicts | medium |
+| **G6.6** | git's stash | medium |
+| **G6.7** | Commit, branch or tag as a folder; compare folders with it | large |
+| **G6.8** | History of a file | medium |
+
+G6.5 comes early because pulls (G5) bring conflicts now. G6.8 comes last
+because it opens old versions, which G6.7 makes possible.
+
+### G6.1 Switch branch
+
+`cm_GitSwitch`, or a click on the branch under the panel (which still asks for
+trust in a repository not trusted). A list with the last used branches first,
+then those that only a server has, and "New branch...". `git switch`, never
+with `--force` or `--discard-changes`: if changes are in the way git refuses,
+and its message is shown, with G6.6 also an offer to stash. A branch of a server
+gets one here that follows it. Refused during a merge or rebase. Runs filters
+and `post-checkout`, so it asks for trust as pull does.
+
+### G6.2 Show and mark changed files
+
+`cm_GitShowChanged` puts them all in the panel through
+`FilePanel::show_results`, as Find Files does; `cm_GitMarkChanged` selects those
+of the current folder. Deleted files cannot be shown; the message says how many
+there are, and they are in the commit window.
+
+### G6.3 Add to .gitignore
+
+For untracked files: this file, all with this extension, or this folder.
+Written to the `.gitignore` at the root, with a question that shows the lines.
+Special characters (`*?[\!#`, spaces at the end) are escaped, the line ends of
+the file are kept. For tracked files it says that ignoring has no effect.
+
+### G6.4 Clone and web address
+
+- `cm_GitClone` asks for the address (filled in from the clipboard if that has
+  one) and the folder, and runs as an operation like fetch. A clone that was
+  stopped is removed only if the folder is ours. `--no-recurse-submodules`.
+- `cm_GitCopyWebAddress`: from the server's address, for GitHub, GitLab,
+  Bitbucket and Codeberg, with the current commit so that the link stays valid.
+  Not possible if that commit is not pushed, which it says. No connection is
+  made.
+
+### G6.5 External merge tool
+
+git keeps three versions of a file in conflict (base, ours, theirs). We write
+them to temporary files, as for comparing (`dc_git::blob`), and start the
+program with them and the user's file as the place for the result. What is
+needed:
+
+- **Its arguments.** Every program wants them differently, so each known one
+  gets its own, as in git's `mergetools`: Meld `--output=RESULT OURS BASE
+  THEIRS`, KDiff3 `-o RESULT BASE OURS THEIRS`, WinMerge `-u -e OURS THEIRS
+  RESULT`. To be checked for OxideMerge. For others, a setting **Options ▸ Tools
+  ▸ Merge** with `{base} {ours} {theirs} {result}`; empty means the differ, if
+  that is one we know. `[merge]` of the user's git configuration is not run.
+- **Waiting.** `run_differ` starts a program and forgets it. Here we wait for
+  its end, off the UI thread. Some hand over to a running window and end at
+  once, so the end alone proves nothing: if the file was changed and has no
+  conflict marks left, we ask "Mark as resolved?", else nothing happens.
+- **Safety.** The file as it was goes to the temporary folder first.
+- **No three versions.** If one side deleted the file, there is nothing to
+  merge: we ask "Keep the file" or "Delete it".
+- During a rebase "ours" and "theirs" are the other way round. We name the
+  branch or commit in the titles, where the program can show them.
+
+In the menu of a file in conflict, and as Enter in the commit window.
+
+### G6.6 git's stash
+
+- `cm_GitStashSave`: a message, and "with new files" (on). `git stash push`.
+- `cm_GitStashList`: the entries with date and message; Apply, Apply and
+  remove, Delete (asks; it cannot be brought back).
+- A conflict while applying leaves the entry there, as git does.
+- "Stash" is already our file collection. These are always called **git stash**.
+
+### G6.7 A commit as a folder
+
+- `cm_GitOpenVersion`: choose a branch, tag, one of the last commits, or type a
+  name. The panel shows `git://REPOSITORY@VERSION/folder`, read-only.
+- A new crate-internal file source over `git ls-tree` and one running
+  `git cat-file --batch`, and a new `Location::Git`. The version is resolved to
+  its commit when it is opened, so it does not change below the user.
+- Works as with archives: F3, F5 out, Find Files, comparing a file, Synchronize
+  directories. Not F4, F6, F7, F8.
+- **Not through an archive** (`git archive`, then our zip): tried; it leaves out
+  what has `export-ignore`, changes files with `export-subst`, and packs
+  everything first (141 MB and 1 s for 50,000 files, against 8 ms for one
+  folder with `ls-tree`).
+- git has no times for files. All get the time of the commit, so Synchronize
+  directories has to compare by content here.
+- Line ends: files come out as git would check them out (`--filters`), or every
+  file differs on Windows. That can run filter programs: trust, as in section 7.
+- **Compare a folder:** "Compare folder with last commit" opens Synchronize
+  directories with both sides filled in, by content. Copying goes only from the
+  commit to the folder.
+
+### G6.8 History of a file
+
+A window with the commits that changed the file (`git log --follow`, read in
+parts): date, author, title. Enter compares that version with the user's file,
+another key with the version before it. "Bring back" writes the old version
+over the file; the user's goes to the trash first, as with Discard. "Open that
+version as a folder" uses G6.7.
