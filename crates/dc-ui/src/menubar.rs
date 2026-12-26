@@ -111,6 +111,8 @@ const MAIN_MENU: &[(&str, &[(&str, &str)])] = &[
             ("-", ""),
             ("cm_GitCommit", "Commit..."),
             ("cm_GitSwitch", "Switch branch..."),
+            ("cm_GitStashSave", "Put changes in git stash..."),
+            ("cm_GitStashList", "git stash..."),
             ("cm_GitFetch", "Fetch"),
             ("cm_GitPull", "Pull"),
             ("cm_GitPush", "Push"),

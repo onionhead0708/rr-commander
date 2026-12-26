@@ -57,6 +57,13 @@ pub enum GitError {
     /// The current commit is on no branch.
     #[error("the current commit is on no branch")]
     Loose,
+    /// Files that bringing back a stash entry would write over.
+    #[error("these files are in the way: {}", list(.0))]
+    InTheWay(Vec<PathBuf>),
+    #[error("there are no changes")]
+    NoChanges,
+    #[error("this is not in git's stash any more")]
+    NotStashed,
     #[error("the last commit does not have this file")]
     NotCommitted,
     #[error("the server does not have the last commit")]
@@ -74,6 +81,11 @@ pub enum GitError {
     /// What git printed.
     #[error("{0}")]
     Failed(String),
+}
+
+fn list(files: &[PathBuf]) -> String {
+    let names: Vec<_> = files.iter().map(|f| f.display().to_string()).collect();
+    names.join(", ")
 }
 
 /// The git program.

@@ -473,7 +473,7 @@ impl Git {
         }
     }
 
-    fn has_conflicts(&self, repo: &Repo) -> Result<bool, GitError> {
+    pub(crate) fn has_conflicts(&self, repo: &Repo) -> Result<bool, GitError> {
         let mut command = self.look(repo);
         command.args(["ls-files", "--unmerged", "-z"]);
         let out = Self::output(command)?;

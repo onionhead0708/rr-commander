@@ -393,6 +393,12 @@ impl Workspace {
         .on_action(
             cx.listener(|this, _: &cm_GitCopyWebAddress, _, cx| this.git_copy_web_address(cx)),
         )
+        .on_action(
+            cx.listener(|this, _: &cm_GitStashSave, window, cx| this.git_stash_save(window, cx)),
+        )
+        .on_action(
+            cx.listener(|this, _: &cm_GitStashList, window, cx| this.git_stash_list(window, cx)),
+        )
         .on_action(cx.listener(|this, _: &cm_GitClone, window, cx| this.git_clone(window, cx)))
         .on_action(cx.listener(|this, _: &cm_GitTrust, window, cx| {
             this.show_git_problem(this.active, window, cx)

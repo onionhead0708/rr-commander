@@ -294,6 +294,8 @@ impl FilePanel {
                 "cm_GitPull",
                 "cm_GitPush",
                 "cm_GitSwitch",
+                "cm_GitStashSave",
+                "cm_GitStashList",
                 "cm_GitShowChanged",
             ],
         }

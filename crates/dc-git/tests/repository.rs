@@ -910,6 +910,131 @@ fn the_address_of_a_file_on_the_web() {
 }
 
 #[test]
+fn stashing() {
+    use dc_git::Applied;
+    let repo = Folder::repository(&["a", "b", "c"]);
+    let place = repo.place().repo;
+    let stash = |new| quietly(|talk| git().stash(&place, false, "-x: my\nwork", new, talk));
+    let entries = || git().stashes(&place).unwrap();
+    let back = |remove| {
+        let entry = &entries()[0];
+        quietly(|talk| git().unstash(&place, false, entry, remove, talk))
+    };
+    assert!(entries().is_empty());
+    assert!(matches!(stash(true), Err(GitError::NoChanges)));
+
+    repo.write("a", "staged");
+    repo.git(&["add", "a"]);
+    repo.write("a", "changed again");
+    fs::remove_file(repo.path.join("b")).unwrap();
+    repo.write("new/ü", "new");
+    let changed = [" D b", "?? new/ü", "MM a"];
+    assert_eq!(repo.short(), changed);
+    stash(false).unwrap();
+    assert_eq!(repo.short(), ["?? new/ü"]);
+    assert_eq!(back(true).unwrap(), Applied::Done);
+    assert_eq!(repo.short(), changed);
+    stash(true).unwrap();
+    assert!(repo.short().is_empty());
+    assert_eq!(entries()[0].text, "On main: -x: my work");
+    let files = git().stashed_files(&place, &entries()[0]).unwrap();
+    assert_eq!(files, ["a", "b", "new/ü"].map(PathBuf::from));
+
+    // Nothing is written if something is in the way.
+    repo.write("new/ü", "other");
+    let blocked = |file: &str| match back(false) {
+        Err(GitError::InTheWay(files)) => assert_eq!(files, [PathBuf::from(file)]),
+        other => panic!("{other:?}"),
+    };
+    blocked("new/ü");
+    assert_eq!(repo.short(), ["?? new/ü"]);
+    fs::remove_dir_all(repo.path.join("new")).unwrap();
+    repo.write("new", "a file");
+    blocked("new/ü");
+    fs::remove_file(repo.path.join("new")).unwrap();
+    repo.write("a", "mine");
+    blocked("a");
+    assert_eq!(repo.short(), [" M a"]);
+    repo.git(&["restore", "a"]);
+    // Others are not.
+    repo.write("c", "mine");
+    assert_eq!(back(false).unwrap(), Applied::Done);
+    assert_eq!(repo.short(), [" D b", " M c", "?? new/ü", "MM a"]);
+    repo.git(&["reset", "-q", "--hard"]);
+    fs::remove_dir_all(repo.path.join("new")).unwrap();
+
+    // The file is another one by now.
+    repo.write("a", "more\n");
+    repo.git(&["commit", "-qam", "more"]);
+    assert_eq!(back(true).unwrap(), Applied::Conflicts);
+    assert_eq!(entries().len(), 1);
+    repo.git(&["reset", "-q", "--hard"]);
+    fs::remove_dir_all(repo.path.join("new")).unwrap();
+
+    // Of several the right one goes.
+    let old = entries().remove(0);
+    repo.write("c", "newer");
+    stash(false).unwrap();
+    git().drop_stashed(&place, false, &old).unwrap();
+    assert_eq!(entries().len(), 1);
+    assert_ne!(entries()[0], old);
+    let again = git().drop_stashed(&place, false, &old);
+    assert!(matches!(again, Err(GitError::NotStashed)));
+    assert_eq!(back(true).unwrap(), Applied::Done);
+    assert_eq!(repo.short(), [" M c"]);
+    assert!(entries().is_empty());
+}
+
+#[test]
+fn stashing_where_the_staged_does_not_fit() {
+    use dc_git::Applied;
+    let repo = Folder::new();
+    repo.git(&["init", "-q", "-b", "main"]);
+    repo.write("a", "1\n2\n3\n4\n5\n6\n7\n8\n9\n");
+    repo.write(".gitignore", "*.o\n");
+    repo.git(&["add", "."]);
+    repo.git(&["commit", "-qm", "1"]);
+    let place = repo.place().repo;
+    let stash = || quietly(|talk| git().stash(&place, false, "", true, talk));
+    let back = || {
+        let entry = &git().stashes(&place).unwrap()[0];
+        quietly(|talk| git().unstash(&place, false, entry, true, talk))
+    };
+    // The end is staged, and then taken back in the file.
+    repo.write("a", "1\n2\n3\n4\n5\n6\n7\n8\nstaged\n");
+    repo.git(&["add", "a"]);
+    repo.write("a", "first\n2\n3\n4\n5\n6\n7\n8\n9\n");
+    stash().unwrap();
+    repo.write("a", "1\n2\n3\n4\n5\n6\n7\n8\nother\n");
+    repo.git(&["commit", "-qam", "2"]);
+    assert_eq!(back().unwrap(), Applied::Unstaged);
+    assert_eq!(repo.short(), [" M a"]);
+    let text = fs::read_to_string(repo.path.join("a")).unwrap();
+    assert_eq!(text, "first\n2\n3\n4\n5\n6\n7\n8\nother\n");
+    repo.git(&["reset", "-q", "--hard"]);
+
+    // An ignored file is not written over either.
+    repo.write("x.o", "theirs");
+    repo.git(&["add", "-f", "x.o"]);
+    stash().unwrap();
+    repo.write("x.o", "precious");
+    assert!(matches!(back(), Err(GitError::InTheWay(_))));
+    assert_eq!(
+        fs::read_to_string(repo.path.join("x.o")).unwrap(),
+        "precious"
+    );
+    fs::remove_file(repo.path.join("x.o")).unwrap();
+
+    // Not in the middle of a merge, which git would forget.
+    repo.git(&["switch", "-qc", "topic"]);
+    repo.git(&["commit", "-q", "--allow-empty", "-m", "topic"]);
+    repo.git(&["switch", "-q", "main"]);
+    repo.git(&["merge", "-q", "--no-ff", "--no-commit", "topic"]);
+    repo.write("a", "x");
+    assert!(matches!(stash(), Err(GitError::Unfinished(_))));
+}
+
+#[test]
 fn the_sides_of_a_conflict() {
     use dc_git::Sides;
     let repo = Folder::repository(&["a", "gone"]);
@@ -1001,6 +1126,21 @@ mod foreign {
         springs(&repo, &sprung);
         repo.read(true).unwrap();
         assert!(!sprung.exists());
+    }
+
+    #[test]
+    fn stashing_runs_no_hook_unasked() {
+        let repo = Folder::repository(&["a"]);
+        let (sprung, program) = trap(&repo, "");
+        fs::create_dir_all(repo.path.join(".git/hooks")).unwrap();
+        fs::copy(&program, repo.path.join(".git/hooks/post-index-change")).unwrap();
+        repo.write("a", "2");
+        let place = repo.place().repo;
+        let stash = |trusted| quietly(|talk| git().stash(&place, trusted, "", true, talk));
+        assert!(matches!(stash(false), Err(GitError::WouldRun(_))));
+        assert!(!sprung.exists());
+        stash(true).unwrap();
+        assert!(sprung.exists());
     }
 
     #[test]

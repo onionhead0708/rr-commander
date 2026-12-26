@@ -40,6 +40,7 @@ mod git_commit;
 mod git_merge;
 mod git_more;
 mod git_remote;
+mod git_stash;
 mod history;
 mod hotkeys_page;
 mod hotlist;

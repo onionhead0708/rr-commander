@@ -11,8 +11,8 @@ use std::{
 
 use dc_core::{OpContext, OpError, OpOutcome, Operation, Progress};
 use dc_git::{
-    Activity, Destination, Git, GitError, Join, Joined, Pulled, Push, Pushed, Repo, Switch, Talk,
-    Upstream,
+    Activity, Applied, Destination, Git, GitError, Join, Joined, Pulled, Push, Pushed, Repo,
+    Stashed, Switch, Talk, Upstream,
 };
 use gpui::{Context, Entity, Window};
 
@@ -25,7 +25,8 @@ use crate::{
     workspace::Workspace,
 };
 
-/// What to do with the server, or to finish what that began.
+/// What to do with the server, to finish what that began, or another work of
+/// git that can take a while.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(crate) enum Remote {
     Fetch,
@@ -35,6 +36,17 @@ pub(crate) enum Remote {
     PushTo(Destination),
     Join(Upstream, Join),
     Switch(Switch),
+    /// Puts the changes in git's stash, `new` files too.
+    Stash {
+        message: String,
+        new: bool,
+    },
+    StashAndSwitch(Switch),
+    Unstash {
+        entry: Stashed,
+        remove: bool,
+    },
+    DropStashed(Stashed),
     Continue,
     Abort,
 }
@@ -48,7 +60,10 @@ impl Remote {
             Self::PushTo(to) => trf!("Push to {}", to.name()),
             Self::Join(upstream, Join::Merge) => trf!("Merge {}", upstream.name()),
             Self::Join(upstream, Join::Rebase) => trf!("Rebase onto {}", upstream.name()),
-            Self::Switch(to) => trf!("Switch to {}", to.name()),
+            Self::Switch(to) | Self::StashAndSwitch(to) => trf!("Switch to {}", to.name()),
+            Self::Stash { .. } | Self::Unstash { .. } | Self::DropStashed(_) => {
+                tr("git's stash").to_owned()
+            }
             Self::Continue => tr("Continue").to_owned(),
             Self::Abort => tr("Abort").to_owned(),
         }
@@ -61,7 +76,7 @@ impl Remote {
             Self::Fetch => args(&["fetch"]),
             Self::Pull => args(&["pull", "--ff-only"]),
             Self::PushTo(to) => Some(to.args()),
-            Self::Push | Self::Join(..) | Self::Switch(_) | Self::Continue | Self::Abort => None,
+            _ => None,
         }
     }
 }
@@ -74,6 +89,9 @@ enum End {
     Pushed(Pushed),
     Joined(Joined),
     Switched,
+    Stashed,
+    Unstashed(Applied),
+    Dropped,
     Aborted,
 }
 
@@ -125,6 +143,21 @@ fn work(
         Remote::Switch(to) => {
             git.switch(repo, trusted, to, talk)?;
             End::Switched
+        }
+        Remote::Stash { message, new } => {
+            git.stash(repo, trusted, message, *new, talk)?;
+            End::Stashed
+        }
+        Remote::StashAndSwitch(to) => {
+            crate::git_stash::switch_without_changes(git, repo, trusted, to, talk)?;
+            End::Switched
+        }
+        Remote::Unstash { entry, remove } => {
+            End::Unstashed(git.unstash(repo, trusted, entry, *remove, talk)?)
+        }
+        Remote::DropStashed(entry) => {
+            git.drop_stashed(repo, trusted, entry)?;
+            End::Dropped
         }
         Remote::Continue => End::Joined(git.go_on(repo, trusted, talk)?),
         Remote::Abort => {
@@ -428,8 +461,8 @@ impl Workspace {
                 );
             }
             // Mostly changes that are in the way.
-            GitError::Local(text) if matches!(what, Remote::Switch(_)) => {
-                let new = matches!(what, Remote::Switch(Switch::New(_)));
+            GitError::Local(text) if let Remote::Switch(to) = &what => {
+                let new = matches!(to, Switch::New(_));
                 let changed = repository
                     .read(cx)
                     .status()
@@ -437,10 +470,16 @@ impl Workspace {
                 if new || !changed {
                     return self.show_message(format!("{}: {text}", what.name()), cx);
                 }
+                self.git_switch_blocked(repository, to.clone(), &text, window, cx);
+            }
+            GitError::InTheWay(files) => {
                 self.open_confirm_files(
-                    trf!("{}: not done. Show the changed files?", what.name()),
-                    lines(text.lines()),
-                    tr("Your files are as before. Commit or discard the changes, then try again."),
+                    tr("These files are changed here too. Show the changed files?"),
+                    FileBox::new(files.iter().map(|file| ("", file.as_path()))),
+                    tr(
+                        "Nothing was brought back. Commit or discard the changes, or put them \
+                         aside too, then try again.",
+                    ),
                     |this, window, cx| this.git_show_changed(window, cx),
                     window,
                     cx,
@@ -548,8 +587,26 @@ fn said(what: &Remote, end: &End, repository: &Entity<Repository>, cx: &gpui::Ap
         },
         End::Switched => match what {
             Remote::Switch(to) => trf!("Switched to {}", to.name()),
+            Remote::StashAndSwitch(to) => trf!(
+                "Switched to {}. Your changes are in git's stash: Commands ▸ Git ▸ git stash",
+                to.name()
+            ),
             _ => String::new(),
         },
+        End::Stashed => {
+            tr("Your changes are in git's stash. Commands ▸ Git ▸ git stash brings them back")
+                .to_owned()
+        }
+        End::Unstashed(Applied::Done) => tr("Your changes are back").to_owned(),
+        End::Unstashed(Applied::Unstaged) => {
+            tr("Your changes are back, but nothing of them is staged any more").to_owned()
+        }
+        End::Unstashed(Applied::Conflicts) => tr(
+            "There are conflicts. Solve them with Git ▸ Solve conflict. The changes are still in \
+             git's stash too",
+        )
+        .to_owned(),
+        End::Dropped => tr("Deleted from git's stash").to_owned(),
         End::Aborted => tr("Aborted. The files are as before").to_owned(),
     }
 }
@@ -576,6 +633,8 @@ pub(crate) fn explain(err: GitError) -> String {
         GitError::NotPushed => {
             tr("The last commit is not on the server yet. Push it first").to_owned()
         }
+        GitError::NoChanges => tr("There are no changes to put aside").to_owned(),
+        GitError::NotStashed => tr("This is not in git's stash any more").to_owned(),
         GitError::NoWebsite => tr("The website of this server is not known").to_owned(),
         err => error_text(err),
     }

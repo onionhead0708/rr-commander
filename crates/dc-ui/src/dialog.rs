@@ -550,6 +550,7 @@ impl Workspace {
                 at
             }
         };
+        self.choose_scroll.scroll_to_item(selected);
         self.dialog = Some(Dialog::Choose {
             title: title.into(),
             selected,
@@ -853,6 +854,7 @@ impl Workspace {
                         if let Some(Dialog::Choose { selected, .. }) = &mut self.dialog {
                             *selected = next;
                         }
+                        self.choose_scroll.scroll_to_item(next);
                         cx.notify();
                     }
                     _ => {}
@@ -1008,44 +1010,49 @@ impl Workspace {
                 selected,
                 at: None,
                 ..
-            } => body
-                .child(title.clone())
-                .children(rows.iter().enumerate().map(|(index, (label, detail))| {
-                    let current = index == *selected;
-                    div()
-                        .id(("choose", index))
-                        .flex()
-                        .flex_row()
-                        .gap_3()
-                        .px_2()
-                        .cursor_pointer()
-                        .when(current, |row| {
-                            row.bg(theme.list_active)
-                                .border_1()
-                                .border_color(theme.list_active_border)
-                        })
-                        .when(!current, |row| row.hover(|row| row.bg(theme.list_hover)))
-                        .child(
-                            div()
-                                .w(px(240.0))
-                                .flex_none()
-                                .overflow_hidden()
-                                .whitespace_nowrap()
-                                .child(label.clone()),
-                        )
-                        .child(
-                            div()
-                                .flex_1()
-                                .overflow_hidden()
-                                .whitespace_nowrap()
-                                .text_ellipsis()
-                                .text_color(theme.muted_foreground)
-                                .child(detail.clone()),
-                        )
-                        .on_click(cx.listener(move |this, _: &ClickEvent, window, cx| {
-                            this.choose(index, window, cx)
-                        }))
-                })),
+            } => body.child(title.clone()).child(
+                div()
+                    .id("choose-rows")
+                    .max_h(px(400.0))
+                    .overflow_y_scroll()
+                    .track_scroll(&self.choose_scroll)
+                    .children(rows.iter().enumerate().map(|(index, (label, detail))| {
+                        let current = index == *selected;
+                        div()
+                            .id(("choose", index))
+                            .flex()
+                            .flex_row()
+                            .gap_3()
+                            .px_2()
+                            .cursor_pointer()
+                            .when(current, |row| {
+                                row.bg(theme.list_active)
+                                    .border_1()
+                                    .border_color(theme.list_active_border)
+                            })
+                            .when(!current, |row| row.hover(|row| row.bg(theme.list_hover)))
+                            .child(
+                                div()
+                                    .w(px(240.0))
+                                    .flex_none()
+                                    .overflow_hidden()
+                                    .whitespace_nowrap()
+                                    .child(label.clone()),
+                            )
+                            .child(
+                                div()
+                                    .flex_1()
+                                    .overflow_hidden()
+                                    .whitespace_nowrap()
+                                    .text_ellipsis()
+                                    .text_color(theme.muted_foreground)
+                                    .child(detail.clone()),
+                            )
+                            .on_click(cx.listener(move |this, _: &ClickEvent, window, cx| {
+                                this.choose(index, window, cx)
+                            }))
+                    })),
+            ),
             Dialog::Drives(list) => return Some(self.render_drive_list(list, cx)),
             Dialog::About(about) => self.render_about(about, body, cx),
             Dialog::Commands(list) => self.render_commands(list, body, cx),

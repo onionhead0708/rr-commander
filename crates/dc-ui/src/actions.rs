@@ -168,6 +168,8 @@ dc_commands![
     cm_GitDiffIndex,
     cm_GitDiffStaged,
     cm_GitSwitch,
+    cm_GitStashSave,
+    cm_GitStashList,
     cm_GitShowChanged,
     cm_GitMarkChanged,
     cm_GitIgnore,

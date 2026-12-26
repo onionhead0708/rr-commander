@@ -170,6 +170,8 @@ pub struct Workspace {
     pub(crate) command_line: Entity<InputState>,
     pub(crate) dialog: Option<Dialog>,
     pub(crate) dialog_focus: FocusHandle,
+    /// Of a list in a dialog.
+    pub(crate) choose_scroll: gpui::ScrollHandle,
     /// The popup menus under the open one (cascading sub-menus).
     pub(crate) menu_parents: Vec<crate::dialog::ParentMenu>,
     /// Set while a sub-menu row runs its callback: where the sub-menu goes.
@@ -373,6 +375,7 @@ impl Workspace {
             command_line,
             dialog: None,
             dialog_focus: cx.focus_handle(),
+            choose_scroll: gpui::ScrollHandle::new(),
             menu_parents: Vec::new(),
             submenu_at: None,
             no_shell_menu: false,

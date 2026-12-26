@@ -338,7 +338,7 @@ be released by itself.
 | **G6.3** *(done)* | Add to `.gitignore` | small |
 | **G6.4** *(done)* | Clone, copy web address | small |
 | **G6.5** *(done)* | External merge tool for conflicts | medium |
-| **G6.6** | git's stash | medium |
+| **G6.6** *(done)* | git's stash | medium |
 | **G6.7** | Commit, branch or tag as a folder; compare folders with it | large |
 | **G6.8** | History of a file | medium |
 
@@ -411,6 +411,7 @@ In the menu of a file in conflict, and as Enter in the commit window.
 - `cm_GitStashList`: the entries with date and message; Apply, Apply and
   remove, Delete (asks; it cannot be brought back).
 - A conflict while applying leaves the entry there, as git does.
+- Switching a branch offers it when changes are in the way.
 - "Stash" is already our file collection. These are always called **git stash**.
 
 ### G6.7 A commit as a folder

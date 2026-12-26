@@ -171,3 +171,4 @@ One line per decision; newest last. Add a new decision as
 - [ADR-000166](adr-000166.md): Switching branches from a list; never forced, and no commit is left behind.
 - [ADR-000167](adr-000167.md): Showing and marking changed files, adding to .gitignore, web addresses, cloning.
 - [ADR-000168](adr-000168.md): Solving conflicts in an external merge tool, and how we know that it is done.
+- [ADR-000169](adr-000169.md): git's stash: nothing half brought back, and switching branches with changes in the way.

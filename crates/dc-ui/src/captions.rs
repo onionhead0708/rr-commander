@@ -188,6 +188,8 @@ pub const CAPTIONS: &[(&str, &str, &str)] = &[
     ("cm_GitResolve", "Solve conflict...", ""),
     ("cm_GitShowChanged", "Show changed files", ""),
     ("cm_GitStage", "Stage", ""),
+    ("cm_GitStashList", "git stash...", ""),
+    ("cm_GitStashSave", "Put changes in git stash...", ""),
     ("cm_GitSwitch", "Switch branch...", ""),
     ("cm_GitTrust", "Trust this git repository...", ""),
     ("cm_GitUnstage", "Unstage", ""),
