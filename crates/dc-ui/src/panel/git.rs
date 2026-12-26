@@ -202,6 +202,35 @@ impl FilePanel {
         Some((path, self.git_state(name, cx)))
     }
 
+    /// The file under the cursor from the repository's root, or the folder
+    /// shown.
+    pub(crate) fn git_place(&self) -> Option<PathBuf> {
+        let folder = self.git.as_ref()?.prefix.as_ref()?;
+        Some(match self.model.cursor_row() {
+            Some(row) => folder.join(&row.entry.name),
+            None => folder.clone(),
+        })
+    }
+
+    /// Selects the changed files, but no folders with some in them. `None`
+    /// outside of a repository.
+    pub(crate) fn mark_changed(&mut self, cx: &mut Context<Self>) -> Option<usize> {
+        self.repository()?;
+        let names: HashSet<OsString> = self
+            .model
+            .entries()
+            .iter()
+            .filter(|row| !row.entry.is_dir_like())
+            .map(|row| &row.entry.name)
+            .filter(|name| self.git_state(Path::new(name), cx).mark(false).is_some())
+            .cloned()
+            .collect();
+        self.update_model(cx, |model| {
+            model.select_where(true, |row| names.contains(&row.entry.name))
+        });
+        Some(names.len())
+    }
+
     /// Git's commands that make sense for the selection.
     pub(crate) fn git_commands(&self, cx: &gpui::App) -> Vec<&'static str> {
         let Some(repository) = self.repository() else {
@@ -228,9 +257,16 @@ impl FilePanel {
         {
             commands.extend(comparisons(all));
         }
+        if all.untracked && !all.changed && !all.staged && !all.conflict {
+            commands.push("cm_GitIgnore");
+        }
+        let online = targets.len() == 1 && !all.untracked && !cfg!(windows);
         // Explorer's menu has no submenu for ours, and is long already.
         let all = if cfg!(windows) { 1 } else { usize::MAX };
         commands.extend(self.repository_commands(cx).into_iter().take(all));
+        if online {
+            commands.push("cm_GitCopyWebAddress");
+        }
         commands
     }
 
@@ -250,7 +286,13 @@ impl FilePanel {
             ) => {
                 vec!["cm_GitCommit", "cm_GitContinue", "cm_GitAbort"]
             }
-            _ => vec!["cm_GitCommit", "cm_GitPull", "cm_GitPush"],
+            _ => vec![
+                "cm_GitCommit",
+                "cm_GitPull",
+                "cm_GitPush",
+                "cm_GitSwitch",
+                "cm_GitShowChanged",
+            ],
         }
     }
 

@@ -333,10 +333,10 @@ be released by itself.
 
 | | Content | Size |
 |---|---|---|
-| **G6.1** | Switch branch | small |
-| **G6.2** | Show changed files, mark changed files | small |
-| **G6.3** | Add to `.gitignore` | small |
-| **G6.4** | Clone, copy web address | small |
+| **G6.1** *(done)* | Switch branch | small |
+| **G6.2** *(done)* | Show changed files, mark changed files | small |
+| **G6.3** *(done)* | Add to `.gitignore` | small |
+| **G6.4** *(done)* | Clone, copy web address | small |
 | **G6.5** | External merge tool for conflicts | medium |
 | **G6.6** | git's stash | medium |
 | **G6.7** | Commit, branch or tag as a folder; compare folders with it | large |

@@ -11,7 +11,7 @@ use std::{
 
 use dc_git::{
     Activity, Change, Discard, Git, GitError, Join, Joined, Kind, Mark, Place, Pulled, Push,
-    Pushed, State, Status, Version, find, is_repository,
+    Pushed, State, Status, Switch, Version, find, is_repository,
 };
 
 struct Folder {
@@ -809,6 +809,122 @@ fn where_a_push_goes() {
     assert!(matches!(fetched, Err(GitError::NoRemote)));
 }
 
+#[test]
+fn switching_branches() {
+    let team = Team::new();
+    for name in ["old", "used", "topic/x"] {
+        team.we.git(&["branch", name]);
+    }
+    team.we.git(&["switch", "-q", "used"]);
+    team.we.git(&["switch", "-q", "main"]);
+    team.we
+        .git(&["push", "-q", "origin", "main:theirs", "main:old"]);
+    let repo = team.we.place().repo;
+    let switch = |to: &Switch| quietly(|talk| git().switch(&repo, false, to, talk));
+    let branches = git().branches(&repo).unwrap();
+    assert_eq!(branches[0], Switch::To("used".into()));
+    let theirs = Switch::From {
+        remote: "origin".into(),
+        name: "theirs".into(),
+    };
+    assert_eq!(branches[3], theirs);
+    assert_eq!(branches.len(), 4);
+
+    switch(&theirs).unwrap();
+    let head = team.we.status().head;
+    assert_eq!(head.branch.as_deref(), Some("theirs"));
+    assert_eq!(head.ahead_behind, Some((0, 0)));
+    // Goes along.
+    team.we.write("a", "mine");
+    switch(&Switch::New("new".into())).unwrap();
+    assert_eq!(team.we.short(), [" M a"]);
+    for bad in ["a b", "-f", "main"] {
+        let refused = switch(&Switch::New(bad.into()));
+        assert!(matches!(refused, Err(GitError::Local(_))), "{bad}");
+    }
+    // Would be overwritten.
+    team.we.git(&["commit", "-qam", "mine"]);
+    team.we.write("a", "again");
+    let refused = switch(&Switch::To("main".into()));
+    assert!(matches!(refused, Err(GitError::Local(_))));
+    assert_eq!(fs::read(team.we.path.join("a")).unwrap(), b"again");
+
+    team.we.git(&["checkout", "-q", "--detach"]);
+    team.we.git(&["commit", "-qam", "on no branch"]);
+    let refused = switch(&Switch::To("main".into()));
+    assert!(matches!(refused, Err(GitError::Loose)));
+    switch(&Switch::New("kept".into())).unwrap();
+    switch(&Switch::To("main".into())).unwrap();
+}
+
+#[test]
+fn ignoring_files_with_strange_names() {
+    let repo = Folder::repository(&["a"]);
+    // Windows allows none of `*?` and spaces at the end.
+    let mut names = vec!["[x].log", "#h", "!b", "a b", "ü"];
+    if cfg!(unix) {
+        names.extend(["x*y", "q?", "end  ", r"back\slash"]);
+    }
+    let place = repo.place().repo;
+    let paths = paths(&names);
+    for name in &names {
+        repo.write(name, "");
+    }
+    repo.write("other", "");
+    assert!(!git().follows_any(&place, &paths).unwrap());
+    assert!(git().follows_any(&place, &[PathBuf::from("a")]).unwrap());
+    let lines: Vec<_> = paths
+        .iter()
+        .map(|path| dc_git::ignore::line_for(path, false).unwrap())
+        .collect();
+    repo.write(".gitignore", "# ours\r\nold");
+    place.ignore(&lines).unwrap();
+    place.ignore(&lines).unwrap();
+    assert!(git().ignores_all(&place, &paths).unwrap());
+    let other = [PathBuf::from("other")];
+    assert!(!git().ignores_all(&place, &other).unwrap());
+    let text = fs::read_to_string(repo.path.join(".gitignore")).unwrap();
+    assert!(text.starts_with("# ours\r\nold\r\n/[") || text.starts_with("# ours\r\nold\r\n/\\["));
+    assert_eq!(text.lines().count(), 2 + names.len());
+    assert_eq!(text.matches("\r\n").count(), 2 + names.len());
+}
+
+#[test]
+fn the_address_of_a_file_on_the_web() {
+    let team = Team::new();
+    let repo = team.we.place().repo;
+    team.we
+        .git(&["config", "remote.origin.url", "git@github.com:me/x.git"]);
+    let head = team.we.last().unwrap();
+    let address = |path: &str| git().web_address(&repo, Path::new(path));
+    let shown = address("a").unwrap();
+    assert!(shown.starts_with(&format!("https://github.com/me/x/blob/{}", head.id)));
+    assert!(shown.ends_with("/a"));
+    assert!(address("").unwrap().contains("/tree/"));
+    assert!(matches!(address("new"), Err(GitError::NotCommitted)));
+    team.ours("dir/b", "");
+    assert!(matches!(address("dir/b"), Err(GitError::NotPushed)));
+    team.we
+        .git(&["config", "remote.origin.url", "https://example.com/x"]);
+    assert!(matches!(address("a"), Err(GitError::NoWebsite)));
+}
+
+#[test]
+fn cloning() {
+    let team = Team::new();
+    let into = Folder::new();
+    let url = team.server.path.to_str().unwrap();
+    let clone = |url: &str, name: &str| quietly(|talk| git().clone_to(&into.path, url, name, talk));
+    clone(url, "new").unwrap();
+    assert!(into.path.join("new/a").exists());
+    assert!(matches!(clone(url, "new"), Err(GitError::Local(_))));
+    assert!(matches!(
+        clone("ext::sh -c id", "x"),
+        Err(GitError::Failed(_))
+    ));
+    assert!(!into.path.join("x").exists());
+}
+
 /// Programs a repository from somewhere else can name. Each test first sees
 /// that git by itself does run it.
 #[cfg(unix)]
@@ -866,6 +982,21 @@ mod foreign {
             assert!(state(&repo.read(true).unwrap(), "a").changed);
             assert!(sprung.exists());
         }
+    }
+
+    #[test]
+    fn a_hook_is_run_by_switching_only_when_trusted() {
+        let folder = Folder::repository(&["a"]);
+        let (sprung, program) = trap(&folder, "");
+        fs::copy(program, folder.path.join(".git/hooks/post-checkout")).unwrap();
+        let repo = folder.place().repo;
+        let new = Switch::New("new".into());
+        let switch = |trusted| quietly(|talk| git().switch(&repo, trusted, &new, talk));
+        assert!(matches!(switch(false), Err(GitError::WouldRun(_))));
+        assert!(!sprung.exists());
+        assert_ne!(folder.status().head.branch.as_deref(), Some("new"));
+        switch(true).unwrap();
+        assert!(sprung.exists());
     }
 
     #[test]

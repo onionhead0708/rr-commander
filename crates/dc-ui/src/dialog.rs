@@ -131,6 +131,8 @@ pub(crate) enum Dialog {
     About(crate::about::About),
     /// `cm_DoAnyCmCommand`.
     Commands(crate::command_list::CommandList),
+    /// git's branches.
+    Branches(crate::git_branch::BranchList),
     /// `cm_OpenTrash`.
     #[cfg(not(target_os = "macos"))]
     Trash(crate::trash_view::TrashList),
@@ -730,7 +732,7 @@ impl Workspace {
         let stop = match &self.dialog {
             None => false,
             Some(Dialog::Prompt { .. } | Dialog::Server(_)) => key == "escape",
-            Some(Dialog::Commands(_) | Dialog::Drives(_)) => true,
+            Some(Dialog::Commands(_) | Dialog::Branches(_) | Dialog::Drives(_)) => true,
             #[cfg(not(target_os = "macos"))]
             Some(Dialog::Trash(_)) => true,
             // With buttons only, Enter comes here and not from the field.
@@ -746,6 +748,7 @@ impl Workspace {
         }
         match &self.dialog {
             Some(Dialog::Commands(_)) => self.on_command_key(event, window, cx),
+            Some(Dialog::Branches(_)) => self.on_branch_key(event, window, cx),
             Some(Dialog::Drives(_)) => self.on_drives_key(event, window, cx),
             #[cfg(not(target_os = "macos"))]
             Some(Dialog::Trash(_)) => self.on_trash_key(event, window, cx),
@@ -1046,6 +1049,7 @@ impl Workspace {
             Dialog::Drives(list) => return Some(self.render_drive_list(list, cx)),
             Dialog::About(about) => self.render_about(about, body, cx),
             Dialog::Commands(list) => self.render_commands(list, body, cx),
+            Dialog::Branches(list) => self.render_branches(list, body, cx),
             #[cfg(not(target_os = "macos"))]
             Dialog::Trash(list) => self.render_trash(list, body, cx),
             Dialog::Properties(p) => self.render_properties(p, body, cx),

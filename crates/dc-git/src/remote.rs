@@ -17,9 +17,9 @@ use crate::{
 
 /// Settings that name programs connecting to a server runs, or that allow
 /// addresses that are programs (`ext::`).
-const CONNECTORS: &str = r"core\.(sshcommand|gitproxy|askpass)|credential\.(.*\.)?helper|remote\..*\.(uploadpack|receivepack|vcs)|protocol\.(.*\.)?allow";
+pub(crate) const CONNECTORS: &str = r"core\.(sshcommand|gitproxy|askpass)|credential\.(.*\.)?helper|remote\..*\.(uploadpack|receivepack|vcs)|protocol\.(.*\.)?allow";
 /// Those that writing the files of a merge runs.
-const WRITERS: &str = r"filter\..*\.(clean|smudge|process)|merge\..*\.driver";
+pub(crate) const WRITERS: &str = r"filter\..*\.(clean|smudge|process)|merge\..*\.driver";
 
 const FETCH_HOOKS: &[&str] = &["reference-transaction", "pre-auto-gc"];
 const PUSH_HOOKS: &[&str] = &["pre-push", "reference-transaction"];
@@ -134,9 +134,9 @@ pub enum Pushed {
 }
 
 /// What git has kept about the current branch.
-struct Branch {
+pub(crate) struct Branch {
     name: String,
-    upstream: Option<Upstream>,
+    pub upstream: Option<Upstream>,
     push_remote: String,
     push_there: String,
 }
@@ -369,9 +369,38 @@ impl Git {
         }
     }
 
+    /// Clones `address` into the new folder `name` in `dir`. If it is stopped,
+    /// nothing is left of it.
+    pub fn clone_to(
+        &self,
+        dir: &Path,
+        address: &str,
+        name: &str,
+        talk: &mut Talk<'_>,
+    ) -> Result<(), GitError> {
+        let folder = dir.join(name);
+        // Else we could not tell what is ours when it is stopped.
+        if folder.symlink_metadata().is_ok() {
+            return Err(GitError::Local(format!(
+                "{} exists already",
+                folder.display()
+            )));
+        }
+        let mut command = self.command_in(dir);
+        command.args(["clone", "--progress", "--no-recurse-submodules"]);
+        command.args(["--", address, name]);
+        let said = Self::follow(command, talk);
+        if matches!(said, Err(GitError::Stopped)) {
+            // git does that itself if it is not killed.
+            let _ = std::fs::remove_dir_all(&folder);
+        }
+        let said = said?;
+        said.success.then_some(()).ok_or_else(|| said.error())
+    }
+
     // --- helpers ------------------------------------------------------------
 
-    fn check_idle(&self, repo: &Repo) -> Result<(), GitError> {
+    pub(crate) fn check_idle(&self, repo: &Repo) -> Result<(), GitError> {
         match repo.activity() {
             // Bisecting has no branch, which is said then.
             None | Some(Activity::Bisect) => Ok(()),
@@ -387,7 +416,7 @@ impl Git {
 
     /// [`GitError::WouldRun`] unless `trusted`, if the repository brings
     /// programs along, or is to be pushed to a folder, which can have hooks.
-    fn ask_first(
+    pub(crate) fn ask_first(
         &self,
         repo: &Repo,
         trusted: bool,
@@ -418,7 +447,7 @@ impl Git {
     }
 
     /// For commands that would open an editor for a message.
-    fn quiet_editor(&self, repo: &Repo) -> std::process::Command {
+    pub(crate) fn quiet_editor(&self, repo: &Repo) -> std::process::Command {
         let mut command = self.command(repo);
         command
             .args(["-c", "submodule.recurse=false"])
@@ -454,7 +483,7 @@ impl Git {
         }
     }
 
-    fn remotes(&self, repo: &Repo) -> Result<Vec<String>, GitError> {
+    pub(crate) fn remotes(&self, repo: &Repo) -> Result<Vec<String>, GitError> {
         let mut command = self.look(repo);
         command.arg("remote");
         let out = Self::output(command)?;
@@ -475,7 +504,7 @@ impl Git {
         Ok((out.status.success() && !value.is_empty()).then_some(value))
     }
 
-    fn branch(&self, repo: &Repo) -> Result<Branch, GitError> {
+    pub(crate) fn branch(&self, repo: &Repo) -> Result<Branch, GitError> {
         let mut command = self.look(repo);
         command.args(["symbolic-ref", "--quiet", "HEAD"]);
         let out = Self::output(command)?;
@@ -522,7 +551,7 @@ impl Git {
 }
 
 /// `talk` for what must not be stopped halfway.
-fn never<'a>(talk: &'a mut Talk<'_>) -> Talk<'a> {
+pub(crate) fn never<'a>(talk: &'a mut Talk<'_>) -> Talk<'a> {
     Talk {
         stopped: &|| false,
         said: &mut *talk.said,

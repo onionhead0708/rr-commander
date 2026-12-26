@@ -52,6 +52,15 @@ pub enum GitError {
     /// The server's branch that the current one follows is not there.
     #[error("{0} is not on the server")]
     Gone(String),
+    /// The current commit is on no branch.
+    #[error("the current commit is on no branch")]
+    Loose,
+    #[error("the last commit does not have this file")]
+    NotCommitted,
+    #[error("the server does not have the last commit")]
+    NotPushed,
+    #[error("the website of this server is not known")]
+    NoWebsite,
     /// The server has commits that are not here.
     #[error("{0} has commits that are not here")]
     Behind(String),
@@ -143,16 +152,22 @@ impl Git {
 
     /// A git command in `repo`. There is no terminal to ask questions in.
     pub(crate) fn command(&self, repo: &Repo) -> Command {
-        let mut command = Command::new(&self.program);
-        command
-            .current_dir(&repo.root)
-            // A program the repository can name, run by every status.
-            .args(["-c", "core.fsmonitor=false"])
-            .env("GIT_TERMINAL_PROMPT", "0");
+        let mut command = self.command_in(&repo.root);
         // With a broken `.git` it would take a repository further up.
         if let Some(parent) = repo.root.parent() {
             command.env("GIT_CEILING_DIRECTORIES", parent);
         }
+        command
+    }
+
+    /// The same in a folder that need not be a repository.
+    pub(crate) fn command_in(&self, dir: &std::path::Path) -> Command {
+        let mut command = Command::new(&self.program);
+        command
+            .current_dir(dir)
+            // A program the repository can name, run by every status.
+            .args(["-c", "core.fsmonitor=false"])
+            .env("GIT_TERMINAL_PROMPT", "0");
         for name in ELSEWHERE {
             command.env_remove(name);
         }

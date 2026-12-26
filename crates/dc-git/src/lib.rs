@@ -6,18 +6,23 @@
 
 mod actions;
 mod blob;
+mod branch;
 mod commit;
+pub mod ignore;
 mod remote;
 pub mod repo;
 pub mod run;
 pub mod status;
 mod talk;
+mod web;
 
 pub use actions::{Change, Discard, Kind};
 pub use blob::Version;
+pub use branch::Switch;
 pub use commit::Last;
 pub use remote::{Destination, Join, Joined, Pulled, Push, Pushed, Upstream};
 pub use repo::{Activity, Place, Repo, find, is_repository};
 pub use run::{Git, GitError};
 pub use status::{Head, Mark, State, Status};
 pub use talk::Talk;
+pub use web::{clone_name, repository_name};

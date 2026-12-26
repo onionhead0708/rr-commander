@@ -5,13 +5,14 @@
 //! copying, so they show how far they are and can be stopped.
 
 use std::{
-    path::Path,
+    path::{Path, PathBuf},
     sync::{Arc, Mutex},
 };
 
 use dc_core::{OpContext, OpError, OpOutcome, Operation, Progress};
 use dc_git::{
-    Activity, Destination, Git, GitError, Join, Joined, Pulled, Push, Pushed, Repo, Talk, Upstream,
+    Activity, Destination, Git, GitError, Join, Joined, Pulled, Push, Pushed, Repo, Switch, Talk,
+    Upstream,
 };
 use gpui::{Context, Entity, Window};
 
@@ -33,6 +34,7 @@ pub(crate) enum Remote {
     Push,
     PushTo(Destination),
     Join(Upstream, Join),
+    Switch(Switch),
     Continue,
     Abort,
 }
@@ -46,6 +48,7 @@ impl Remote {
             Self::PushTo(to) => trf!("Push to {}", to.name()),
             Self::Join(upstream, Join::Merge) => trf!("Merge {}", upstream.name()),
             Self::Join(upstream, Join::Rebase) => trf!("Rebase onto {}", upstream.name()),
+            Self::Switch(to) => trf!("Switch to {}", to.name()),
             Self::Continue => tr("Continue").to_owned(),
             Self::Abort => tr("Abort").to_owned(),
         }
@@ -58,7 +61,7 @@ impl Remote {
             Self::Fetch => args(&["fetch"]),
             Self::Pull => args(&["pull", "--ff-only"]),
             Self::PushTo(to) => Some(to.args()),
-            Self::Push | Self::Join(..) | Self::Continue | Self::Abort => None,
+            Self::Push | Self::Join(..) | Self::Switch(_) | Self::Continue | Self::Abort => None,
         }
     }
 }
@@ -70,43 +73,69 @@ enum End {
     Pulled(Pulled),
     Pushed(Pushed),
     Joined(Joined),
+    Switched,
     Aborted,
 }
 
-type Slot = Arc<Mutex<Option<Result<End, GitError>>>>;
+type Slot<T> = Arc<Mutex<Option<Result<T, GitError>>>>;
 
-struct RemoteOperation {
+type Work<T> = Box<dyn FnMut(&Git, &mut Talk<'_>) -> Result<T, GitError> + Send>;
+
+/// git at work as an operation.
+pub(crate) struct GitOperation<T> {
+    name: String,
     program: String,
-    repo: Repo,
-    trusted: bool,
-    what: Remote,
-    end: Slot,
+    work: Work<T>,
+    end: Slot<T>,
 }
 
-impl RemoteOperation {
-    fn work(&self, git: &Git, talk: &mut Talk<'_>) -> Result<End, GitError> {
-        let (repo, trusted) = (&self.repo, self.trusted);
-        Ok(match &self.what {
-            Remote::Fetch => {
-                git.fetch(repo, trusted, talk)?;
-                End::Fetched
-            }
-            Remote::Pull => End::Pulled(git.pull(repo, trusted, talk)?),
-            Remote::PushTo(to) => End::Pushed(git.push(repo, trusted, to, talk)?),
-            Remote::Join(upstream, how) => {
-                End::Joined(git.join(repo, trusted, upstream, *how, talk)?)
-            }
-            Remote::Continue => End::Joined(git.go_on(repo, trusted, talk)?),
-            Remote::Abort => {
-                git.abort(repo, trusted, talk)?;
-                End::Aborted
-            }
-            Remote::Push => unreachable!("is given a destination first"),
-        })
+impl<T: Send> GitOperation<T> {
+    /// The second gets how it ended, and nothing if it was stopped.
+    pub(crate) fn new(
+        name: String,
+        program: String,
+        work: impl FnMut(&Git, &mut Talk<'_>) -> Result<T, GitError> + Send + 'static,
+    ) -> (Self, Slot<T>) {
+        let end = Slot::default();
+        let operation = Self {
+            name,
+            program,
+            work: Box::new(work),
+            end: end.clone(),
+        };
+        (operation, end)
     }
 }
 
-impl Operation for RemoteOperation {
+fn work(
+    git: &Git,
+    repo: &Repo,
+    trusted: bool,
+    what: &Remote,
+    talk: &mut Talk<'_>,
+) -> Result<End, GitError> {
+    Ok(match what {
+        Remote::Fetch => {
+            git.fetch(repo, trusted, talk)?;
+            End::Fetched
+        }
+        Remote::Pull => End::Pulled(git.pull(repo, trusted, talk)?),
+        Remote::PushTo(to) => End::Pushed(git.push(repo, trusted, to, talk)?),
+        Remote::Join(upstream, how) => End::Joined(git.join(repo, trusted, upstream, *how, talk)?),
+        Remote::Switch(to) => {
+            git.switch(repo, trusted, to, talk)?;
+            End::Switched
+        }
+        Remote::Continue => End::Joined(git.go_on(repo, trusted, talk)?),
+        Remote::Abort => {
+            git.abort(repo, trusted, talk)?;
+            End::Aborted
+        }
+        Remote::Push => unreachable!("is given a destination first"),
+    })
+}
+
+impl<T: Send> Operation for GitOperation<T> {
     fn run(&mut self, ctx: &mut OpContext) -> Result<OpOutcome, OpError> {
         let git = git(&self.program).ok_or_else(|| OpError::Invalid(tr(NO_GIT).into()))?;
         let control = ctx.control().clone();
@@ -118,7 +147,7 @@ impl Operation for RemoteOperation {
                 ..Progress::default()
             });
         };
-        let end = self.work(
+        let end = (self.work)(
             &git,
             &mut Talk {
                 stopped: &|| control.is_cancelled(),
@@ -129,7 +158,7 @@ impl Operation for RemoteOperation {
             return Err(OpError::Aborted);
         }
         if let Err(err) = &end {
-            tracing::info!("{}: {err}", self.what.name());
+            tracing::info!("{}: {err}", self.name);
         }
         // The workspace says how it went, and may have a question.
         let complete = end.is_ok();
@@ -193,16 +222,16 @@ impl Workspace {
         repository.update(cx, |repository, _| repository.busy = true);
         let repo = repository.read(cx).repo().clone();
         let settings = &Config::get(cx).settings.git;
-        let end = Slot::default();
+        let trusted = is_trusted(settings, &repo.root);
+        let (operation, end) = {
+            let what = what.clone();
+            GitOperation::new(what.name(), settings.program.clone(), move |git, talk| {
+                work(git, &repo, trusted, &what, talk)
+            })
+        };
         let planned = Planned {
             name: what.name(),
-            operation: Box::new(RemoteOperation {
-                program: settings.program.clone(),
-                trusted: is_trusted(settings, &repo.root),
-                repo,
-                what: what.clone(),
-                end: end.clone(),
-            }),
+            operation: Box::new(operation),
         };
         let window = window.window_handle();
         self.start_then(planned, false, cx, move |_, _, cx| {
@@ -287,7 +316,7 @@ impl Workspace {
         );
     }
 
-    fn git_choose(
+    pub(crate) fn git_choose(
         &mut self,
         title: String,
         rows: Vec<(String, String)>,
@@ -383,11 +412,36 @@ impl Workspace {
             }
             GitError::Failed(text) if what.args().is_some() => {
                 let root = repository.read(cx).root().to_owned();
+                let args = what.args().unwrap_or_default();
+                self.offer_terminal(what.name(), &text, args, root, window, cx);
+            }
+            GitError::Loose => {
+                let question = tr(
+                    "The current commit is on no branch, and would be hard to find again. Make a \
+                     new branch for it first?",
+                );
+                self.open_confirm(
+                    question,
+                    move |this, window, cx| this.git_new_branch(repository.clone(), "", window, cx),
+                    window,
+                    cx,
+                );
+            }
+            // Mostly changes that are in the way.
+            GitError::Local(text) if matches!(what, Remote::Switch(_)) => {
+                let new = matches!(what, Remote::Switch(Switch::New(_)));
+                let changed = repository
+                    .read(cx)
+                    .status()
+                    .is_some_and(|status| !status.is_clean());
+                if new || !changed {
+                    return self.show_message(format!("{}: {text}", what.name()), cx);
+                }
                 self.open_confirm_files(
-                    trf!("{}: it did not work. Try it in a terminal?", what.name()),
+                    trf!("{}: not done. Show the changed files?", what.name()),
                     lines(text.lines()),
-                    tr("There git can ask for a password, or whether a server is the right one."),
-                    move |this, _, cx| this.git_in_terminal(&what, &root, cx),
+                    tr("Your files are as before. Commit or discard the changes, then try again."),
+                    |this, window, cx| this.git_show_changed(window, cx),
                     window,
                     cx,
                 );
@@ -396,13 +450,29 @@ impl Workspace {
         }
     }
 
-    fn git_in_terminal(&mut self, what: &Remote, root: &Path, cx: &mut Context<Self>) {
-        let Some(args) = what.args() else {
-            return;
-        };
+    /// What git said, and whether to try the same in a terminal.
+    pub(crate) fn offer_terminal(
+        &mut self,
+        name: String,
+        text: &str,
+        args: Vec<String>,
+        dir: PathBuf,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        self.open_confirm_files(
+            trf!("{name}: it did not work. Try it in a terminal?", name),
+            lines(text.lines()),
+            tr("There git can ask for a password, or whether a server is the right one."),
+            move |this, _, cx| this.git_in_terminal(args.clone(), dir.clone(), cx),
+            window,
+            cx,
+        );
+    }
+
+    fn git_in_terminal(&mut self, args: Vec<String>, root: PathBuf, cx: &mut Context<Self>) {
         let program = Config::get(cx).settings.git.program.clone();
         let terminals = crate::toolbar::Tools::get(cx).terminals().clone();
-        let root = root.to_owned();
         let start = move || {
             let git = git(&program).ok_or_else(|| std::io::Error::other(tr(NO_GIT)))?;
             let program = git.program().display().to_string();
@@ -418,7 +488,9 @@ impl Workspace {
 }
 
 fn lines<'a>(lines: impl Iterator<Item = &'a str>) -> FileBox {
-    FileBox::new(lines.map(|line| ("", Path::new(line))))
+    // git sets file names off with a tab, which has no sign of its own.
+    let lines: Vec<_> = lines.map(|line| line.replace('\t', "    ")).collect();
+    FileBox::new(lines.iter().map(|line| ("", Path::new(line))))
 }
 
 /// What stands above and below the programs that would run.
@@ -473,12 +545,16 @@ fn said(what: &Remote, end: &End, repository: &Entity<Repository>, cx: &gpui::Ap
             )
             .to_owned(),
         },
+        End::Switched => match what {
+            Remote::Switch(to) => trf!("Switched to {}", to.name()),
+            _ => String::new(),
+        },
         End::Aborted => tr("Aborted. The files are as before").to_owned(),
     }
 }
 
 /// Why not, and what to do about it.
-fn explain(err: GitError) -> String {
+pub(crate) fn explain(err: GitError) -> String {
     match err {
         GitError::Unfinished(activity) => match activity_name(activity) {
             Some(name) => trf!("Finish or abort the {name} first", name),
@@ -486,7 +562,7 @@ fn explain(err: GitError) -> String {
         },
         GitError::NothingOpen => tr("There is nothing to continue").to_owned(),
         GitError::NoBranch => tr("No branch is checked out here").to_owned(),
-        GitError::NoCommit => tr("There is no commit to push yet").to_owned(),
+        GitError::NoCommit => tr("There is no commit yet").to_owned(),
         GitError::NoRemote => tr("This repository has no server (git remote)").to_owned(),
         GitError::NoUpstream(name) => {
             trf!(
@@ -495,6 +571,11 @@ fn explain(err: GitError) -> String {
             )
         }
         GitError::Gone(name) => trf!("{name} is no longer on the server", name),
+        GitError::NotCommitted => tr("The last commit does not have this file").to_owned(),
+        GitError::NotPushed => {
+            tr("The last commit is not on the server yet. Push it first").to_owned()
+        }
+        GitError::NoWebsite => tr("The website of this server is not known").to_owned(),
         err => error_text(err),
     }
 }

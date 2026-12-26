@@ -208,6 +208,13 @@ impl Status {
         own.ignored |= state.ignored;
     }
 
+    /// Whether no file is changed, staged, untracked or in conflict.
+    pub fn is_clean(&self) -> bool {
+        self.states
+            .values()
+            .all(|state| state.mark(false).is_none())
+    }
+
     /// The state of the file or folder `path` (from the root).
     pub fn state(&self, path: &Path) -> State {
         if let Some(state) = self.states.get(path) {

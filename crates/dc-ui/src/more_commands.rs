@@ -379,6 +379,20 @@ impl Workspace {
         .on_action(cx.listener(|this, _: &cm_GitAbort, window, cx| {
             this.git_remote(Remote::Abort, window, cx)
         }))
+        .on_action(
+            cx.listener(|this, _: &cm_GitSwitch, window, cx| this.git_switch(None, window, cx)),
+        )
+        .on_action(
+            cx.listener(|this, _: &cm_GitShowChanged, window, cx| {
+                this.git_show_changed(window, cx)
+            }),
+        )
+        .on_action(cx.listener(|this, _: &cm_GitMarkChanged, _, cx| this.git_mark_changed(cx)))
+        .on_action(cx.listener(|this, _: &cm_GitIgnore, window, cx| this.git_ignore(window, cx)))
+        .on_action(
+            cx.listener(|this, _: &cm_GitCopyWebAddress, _, cx| this.git_copy_web_address(cx)),
+        )
+        .on_action(cx.listener(|this, _: &cm_GitClone, window, cx| this.git_clone(window, cx)))
         .on_action(cx.listener(|this, _: &cm_GitTrust, window, cx| {
             this.show_git_problem(this.active, window, cx)
         }))

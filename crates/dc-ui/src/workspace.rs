@@ -1948,7 +1948,7 @@ impl Workspace {
                                 .text_ellipsis()
                                 .child(line)
                                 .on_click(cx.listener(move |this, _, window, cx| {
-                                    this.show_git_problem(id, window, cx)
+                                    this.git_line_clicked(id, window, cx)
                                 }))
                         })),
                 )
