@@ -8,6 +8,7 @@ mod about;
 pub mod actions;
 mod archivers_page;
 pub mod archives;
+mod buttons;
 mod captions;
 mod chrome;
 pub mod colors;

@@ -21,6 +21,7 @@ use gpui_component::{
 };
 
 use crate::{
+    buttons::{ButtonIcon, ButtonRow, icon_button},
     config::Config,
     dialog::button,
     i18n::{tr, trf},
@@ -706,25 +707,39 @@ impl Render for NetworkWindow {
                             .child(status),
                     )
                     .child(
-                        button(&theme, "connect".into(), tr("Connect").into(), true).on_click(
-                            cx.listener(|this, _: &ClickEvent, window, cx| {
-                                this.connect(window, cx)
-                            }),
-                        ),
-                    )
-                    .child(
-                        button(&theme, "save".into(), tr("Save").into(), false).on_click(
-                            cx.listener(|this, _: &ClickEvent, window, cx| {
-                                if this.save(cx) {
-                                    window.remove_window();
-                                }
-                            }),
-                        ),
-                    )
-                    .child(
-                        button(&theme, "cancel".into(), tr("Cancel").into(), false).on_click(
-                            cx.listener(|_, _: &ClickEvent, window, _| window.remove_window()),
-                        ),
+                        ButtonRow::new()
+                            .accept(
+                                icon_button(
+                                    &theme,
+                                    "connect",
+                                    ButtonIcon::Connect,
+                                    tr("Connect"),
+                                    true,
+                                )
+                                .on_click(cx.listener(
+                                    |this, _: &ClickEvent, window, cx| this.connect(window, cx),
+                                )),
+                            )
+                            .other(
+                                icon_button(&theme, "save", ButtonIcon::Save, tr("Save"), false)
+                                    .on_click(cx.listener(|this, _: &ClickEvent, window, cx| {
+                                        if this.save(cx) {
+                                            window.remove_window();
+                                        }
+                                    })),
+                            )
+                            .cancel(
+                                icon_button(
+                                    &theme,
+                                    "cancel",
+                                    ButtonIcon::Cross,
+                                    tr("Cancel"),
+                                    false,
+                                )
+                                .on_click(cx.listener(
+                                    |_, _: &ClickEvent, window, _| window.remove_window(),
+                                )),
+                            ),
                     ),
             )
     }

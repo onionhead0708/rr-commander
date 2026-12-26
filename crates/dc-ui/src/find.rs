@@ -41,6 +41,7 @@ use gpui_component::{
 };
 
 use crate::{
+    buttons::{ButtonIcon, ButtonRow, icon_button},
     config::Config,
     content,
     dialog::button,
@@ -1770,49 +1771,70 @@ impl Render for FindWindow {
         )
         .track_scroll(&self.scroll)
         .flex_1();
-        let buttons = row()
-            .justify_end()
-            .child(if searching {
-                button(&theme, "cancel".into(), tr("Cancel (Esc)").into(), false).on_click(
-                    cx.listener(|this, _: &ClickEvent, _, cx| {
+        let buttons = row().justify_end().child(
+            ButtonRow::new()
+                .accept(if searching {
+                    icon_button(
+                        &theme,
+                        "cancel",
+                        ButtonIcon::Cross,
+                        tr("Cancel (Esc)"),
+                        false,
+                    )
+                    .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
                         this.cancel();
                         cx.notify();
-                    }),
+                    }))
+                } else {
+                    icon_button(
+                        &theme,
+                        "start",
+                        ButtonIcon::Search,
+                        tr("Start (Enter)"),
+                        self.page != Page::Templates,
+                    )
+                    .on_click(cx.listener(
+                        |this, _: &ClickEvent, window, cx| {
+                            if this.page == Page::Templates {
+                                this.page = Page::Search;
+                            }
+                            this.start_search(window, cx)
+                        },
+                    ))
+                })
+                .other(
+                    icon_button(&theme, "goto", ButtonIcon::GoTo, tr("Go to file"), false)
+                        .on_click(cx.listener(|this, _: &ClickEvent, _, cx| this.go_to_file(cx))),
                 )
-            } else {
-                button(
-                    &theme,
-                    "start".into(),
-                    tr("Start (Enter)").into(),
-                    self.page != Page::Templates,
-                )
-                .on_click(cx.listener(|this, _: &ClickEvent, window, cx| {
-                    if this.page == Page::Templates {
-                        this.page = Page::Search;
-                    }
-                    this.start_search(window, cx)
-                }))
-            })
-            .child(
-                button(&theme, "goto".into(), tr("Go to file").into(), false)
-                    .on_click(cx.listener(|this, _: &ClickEvent, _, cx| this.go_to_file(cx))),
-            )
-            .child(
-                button(&theme, "feed".into(), tr("Feed to panel").into(), false)
+                .other(
+                    icon_button(
+                        &theme,
+                        "feed",
+                        ButtonIcon::Panel,
+                        tr("Feed to panel"),
+                        false,
+                    )
                     .on_click(cx.listener(|this, _: &ClickEvent, _, cx| this.feed_to_panel(cx))),
-            )
-            .child(
-                button(&theme, "stash".into(), tr("Add to Stash").into(), false)
+                )
+                .other(
+                    icon_button(
+                        &theme,
+                        "stash",
+                        ButtonIcon::Stash,
+                        tr("Add to Stash"),
+                        false,
+                    )
                     .on_click(cx.listener(|this, _: &ClickEvent, _, cx| this.add_to_stash(cx))),
-            )
-            .child(
-                button(&theme, "close".into(), tr("Close").into(), false).on_click(cx.listener(
-                    |this, _: &ClickEvent, window, _| {
-                        this.cancel();
-                        window.remove_window();
-                    },
-                )),
-            );
+                )
+                .cancel(
+                    icon_button(&theme, "close", ButtonIcon::Cross, tr("Close"), false).on_click(
+                        cx.listener(|this, _: &ClickEvent, window, _| {
+                            this.cancel();
+                            window.remove_window();
+                        }),
+                    ),
+                ),
+        );
         let template_count = Self::templates(cx).len();
         let tab = |page: Page, text: String, cx: &mut Context<Self>| {
             button(

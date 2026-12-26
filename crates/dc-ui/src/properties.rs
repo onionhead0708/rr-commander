@@ -36,7 +36,8 @@ use gpui_component::{
 };
 
 use crate::{
-    dialog::{Dialog, button},
+    buttons::{ButtonIcon, ButtonRow, icon_button},
+    dialog::Dialog,
     format,
     i18n::{tr, trf},
     location::Location,
@@ -731,18 +732,20 @@ impl Workspace {
                 false => format!("{mode:04o}  {}", &dc_core::entry::mode_text(mode)[1..]),
             }
         };
-        let mut buttons = div().flex().flex_row().gap_2().justify_end();
+        let mut buttons = ButtonRow::new();
         if p.editable {
-            buttons = buttons.child(button(&theme, "ok".into(), tr("OK").into(), true).on_click(
-                cx.listener(|this, _: &ClickEvent, window, cx| this.apply_properties(window, cx)),
-            ));
+            buttons = buttons.accept(
+                icon_button(&theme, "ok", ButtonIcon::Check, tr("OK"), true).on_click(cx.listener(
+                    |this, _: &ClickEvent, window, cx| this.apply_properties(window, cx),
+                )),
+            );
         }
-        buttons = buttons.child(
-            button(&theme, "cancel".into(), tr("Close").into(), false).on_click(cx.listener(
-                |this, _: &ClickEvent, window, cx| {
+        buttons = buttons.cancel(
+            icon_button(&theme, "cancel", ButtonIcon::Cross, tr("Close"), false).on_click(
+                cx.listener(|this, _: &ClickEvent, window, cx| {
                     this.cancel_dialog(window, cx);
-                },
-            )),
+                }),
+            ),
         );
         body.child(
             div()

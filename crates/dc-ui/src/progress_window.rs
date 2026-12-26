@@ -18,7 +18,7 @@ use gpui::{
 use gpui_component::{ActiveTheme as _, Root, TitleBar};
 
 use crate::{
-    dialog::button,
+    buttons::{ButtonIcon, ButtonRow, icon_button},
     format,
     i18n::{tr, trf},
     operations::{OpSnapshot, WindowKey},
@@ -281,10 +281,10 @@ impl Render for ProgressWindow {
         } else {
             String::new()
         };
-        let pause_label = if snap.paused {
-            tr("Start")
+        let (pause_icon, pause_label) = if snap.paused {
+            (ButtonIcon::Play, tr("Start"))
         } else {
-            tr("Pause")
+            (ButtonIcon::Pause, tr("Pause"))
         };
         root.child(
             div()
@@ -312,35 +312,53 @@ impl Render for ProgressWindow {
                         .child(files),
                 )
                 .child(
-                    div()
-                        .mt_auto()
-                        .flex()
-                        .flex_row()
-                        .gap_2()
-                        .justify_end()
-                        .child(
-                            button(&theme, "to-panel".into(), tr("To panel").into(), false)
-                                .on_click(cx.listener(|this, _: &ClickEvent, window, cx| {
-                                    this.send_to_panel(window, cx)
-                                })),
-                        )
-                        .child(
-                            button(&theme, "view-all".into(), tr("View all").into(), false)
-                                .on_click(cx.listener(|this, _: &ClickEvent, window, cx| {
-                                    this.view_all(window, cx)
-                                })),
-                        )
-                        .child(
-                            button(&theme, "pause".into(), pause_label.to_owned().into(), false)
+                    div().mt_auto().child(
+                        ButtonRow::new()
+                            .other(
+                                icon_button(
+                                    &theme,
+                                    "to-panel",
+                                    ButtonIcon::Panel,
+                                    tr("To panel"),
+                                    false,
+                                )
+                                .on_click(cx.listener(
+                                    |this, _: &ClickEvent, window, cx| {
+                                        this.send_to_panel(window, cx)
+                                    },
+                                )),
+                            )
+                            .other(
+                                icon_button(
+                                    &theme,
+                                    "view-all",
+                                    ButtonIcon::List,
+                                    tr("View all"),
+                                    false,
+                                )
+                                .on_click(cx.listener(
+                                    |this, _: &ClickEvent, window, cx| this.view_all(window, cx),
+                                )),
+                            )
+                            .other(
+                                icon_button(&theme, "pause", pause_icon, pause_label, false)
+                                    .on_click(
+                                        cx.listener(|this, _: &ClickEvent, _, cx| this.pause(cx)),
+                                    ),
+                            )
+                            .cancel(
+                                icon_button(
+                                    &theme,
+                                    "cancel",
+                                    ButtonIcon::Cross,
+                                    tr("Cancel"),
+                                    true,
+                                )
                                 .on_click(
-                                    cx.listener(|this, _: &ClickEvent, _, cx| this.pause(cx)),
+                                    cx.listener(|this, _: &ClickEvent, _, cx| this.cancel(cx)),
                                 ),
-                        )
-                        .child(
-                            button(&theme, "cancel".into(), tr("Cancel").into(), true).on_click(
-                                cx.listener(|this, _: &ClickEvent, _, cx| this.cancel(cx)),
                             ),
-                        ),
+                    ),
                 ),
         )
     }

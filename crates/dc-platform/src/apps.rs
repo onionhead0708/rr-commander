@@ -226,6 +226,12 @@ fn desktops() -> Vec<String> {
         .collect()
 }
 
+/// Whether the desktop is KDE Plasma or LXQt, which have the buttons of a
+/// dialog in the order of Windows.
+pub fn is_kde() -> bool {
+    desktops().iter().any(|d| d == "kde" || d == "lxqt")
+}
+
 /// `mimeapps.list` files, most important first (spec, "File name and
 /// location").
 fn mimeapps_files() -> Vec<PathBuf> {
