@@ -153,7 +153,7 @@ impl Git {
         }
     }
 
-    fn has_commit(&self, repo: &Repo) -> Result<bool, GitError> {
+    pub(crate) fn has_commit(&self, repo: &Repo) -> Result<bool, GitError> {
         let mut command = self.look(repo);
         command.args(["rev-parse", "--quiet", "--verify", "HEAD^{commit}"]);
         Ok(Self::output(command)?.status.success())
@@ -162,29 +162,15 @@ impl Git {
     /// What the last commit calls `file`, if it was renamed since, and that
     /// is staged.
     fn name_before(&self, repo: &Repo, file: &Path) -> Result<Option<PathBuf>, GitError> {
-        if !self.has_commit(repo)? {
-            return Ok(None);
-        }
-        let mut command = self.look(repo);
-        command.args(["diff-index", "--cached", "--find-renames", "-z"]);
-        command.args(["--name-status", "--diff-filter=R", "HEAD", "--"]);
-        let out = Self::output(command)?;
-        if !out.status.success() {
-            return Err(failed(&out));
-        }
-        // "R100 NUL old NUL new NUL".
-        let fields: Vec<&[u8]> = out.stdout.split(|b| *b == 0).collect();
-        Ok(fields
-            .as_chunks::<3>()
-            .0
-            .iter()
-            .find(|rename| path(rename[2]).as_deref() == Some(file))
-            .and_then(|rename| path(rename[1])))
+        let renames = self.renames(repo)?;
+        Ok(renames
+            .into_iter()
+            .find_map(|(old, new)| (new == file).then_some(old)))
     }
 }
 
 /// `file` as git writes it: with `/` on Windows too.
-fn git_name(file: &Path) -> OsString {
+pub(crate) fn git_name(file: &Path) -> OsString {
     match cfg!(windows) {
         true => file.to_string_lossy().replace('\\', "/").into(),
         false => file.as_os_str().to_owned(),

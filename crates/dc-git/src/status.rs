@@ -38,7 +38,8 @@ pub enum Mark {
 }
 
 impl State {
-    fn add(&mut self, other: State) {
+    /// Takes in what `other` says; `ignored` stays as it is.
+    pub fn add(&mut self, other: State) {
         self.conflict |= other.conflict;
         self.changed |= other.changed;
         self.staged |= other.staged;

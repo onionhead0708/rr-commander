@@ -153,7 +153,10 @@ dc_commands![
     cm_EditComment,
     cm_Search,
     cm_CompareContents,
-    // Ours (ADR-000161).
+    // Ours (ADR-000161, 162).
+    cm_GitStage,
+    cm_GitUnstage,
+    cm_GitDiscard,
     cm_GitDiffHead,
     cm_GitDiffIndex,
     cm_GitDiffStaged,

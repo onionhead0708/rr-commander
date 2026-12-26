@@ -33,6 +33,7 @@ mod folder_views;
 mod fonts;
 pub mod format;
 mod git;
+mod git_actions;
 mod history;
 mod hotkeys_page;
 mod hotlist;

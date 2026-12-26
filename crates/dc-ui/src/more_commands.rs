@@ -17,6 +17,7 @@ use crate::{
     actions::{self, *},
     config::Config,
     git::Comparison,
+    git_actions::GitAction,
     i18n::{tr, trf},
     location::{Location, file_task},
     model::{Sort, SortColumn},
@@ -346,6 +347,15 @@ impl Workspace {
         .on_action(
             cx.listener(|this, _: &cm_ClearLogFile, window, cx| this.clear_log_file(window, cx)),
         )
+        .on_action(cx.listener(|this, _: &cm_GitStage, window, cx| {
+            this.git_action(GitAction::Stage, window, cx)
+        }))
+        .on_action(cx.listener(|this, _: &cm_GitUnstage, window, cx| {
+            this.git_action(GitAction::Unstage, window, cx)
+        }))
+        .on_action(cx.listener(|this, _: &cm_GitDiscard, window, cx| {
+            this.git_action(GitAction::Discard, window, cx)
+        }))
         .on_action(cx.listener(|this, _: &cm_GitTrust, window, cx| {
             this.show_git_problem(this.active, window, cx)
         }))

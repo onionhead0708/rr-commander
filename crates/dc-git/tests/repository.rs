@@ -9,7 +9,10 @@ use std::{
     process::Command,
 };
 
-use dc_git::{Activity, Git, GitError, Mark, Place, State, Status, Version, find, is_repository};
+use dc_git::{
+    Activity, Change, Discard, Git, GitError, Kind, Mark, Place, State, Status, Version, find,
+    is_repository,
+};
 
 struct Folder {
     _temp: tempfile::TempDir,
@@ -144,6 +147,13 @@ fn a_merge_with_a_conflict() {
         old(&repo, Version::Staged, "dir/a"),
         Err(GitError::Conflict)
     ));
+    assert_eq!(repo.discard(&["dir"]).left_out, 1);
+    // Would lose both sides.
+    repo.unstage(&["dir"]);
+    assert_eq!(repo.changes(&["dir"])[0].kind, Kind::Conflict);
+    repo.write("dir/a", "resolved\n");
+    repo.stage(&["dir"]);
+    assert_eq!(repo.short(), ["M  dir/a"]);
     assert_eq!(state(&status, "dir").mark(true), Some(Mark::Conflict));
     assert_eq!(status.activity, Some(Activity::Merge));
 }
@@ -296,6 +306,228 @@ fn line_ends_are_those_of_the_working_folder() {
     assert_eq!(old(&repo, Version::Staged, "a.txt").unwrap(), "1\r\n2\r\n");
 }
 
+impl Folder {
+    fn changes(&self, wanted: &[&str]) -> Vec<Change> {
+        let wanted: Vec<PathBuf> = wanted.iter().map(PathBuf::from).collect();
+        let mut changes = git().changes(&self.place().repo, false, &wanted).unwrap();
+        changes.sort_by(|a, b| a.path.cmp(&b.path));
+        changes
+    }
+
+    fn stage(&self, wanted: &[&str]) {
+        let repo = self.place().repo;
+        git().stage(&repo, false, &self.changes(wanted)).unwrap();
+    }
+
+    fn unstage(&self, wanted: &[&str]) {
+        let repo = self.place().repo;
+        git().unstage(&repo, false, &self.changes(wanted)).unwrap();
+    }
+
+    fn discard(&self, wanted: &[&str]) -> Discard {
+        let paths: Vec<PathBuf> = wanted.iter().map(PathBuf::from).collect();
+        Discard::of(&self.changes(wanted), &paths)
+    }
+
+    /// `git status --short`, sorted.
+    fn short(&self) -> Vec<String> {
+        let out = Command::new("git")
+            .current_dir(&self.path)
+            .args(["-c", "core.quotepath=false", "status", "--porcelain"])
+            .args(["--no-renames", "-uall"])
+            .output()
+            .unwrap();
+        let text = String::from_utf8(out.stdout).unwrap();
+        let mut lines: Vec<String> = text.lines().map(str::to_owned).collect();
+        lines.sort();
+        lines
+    }
+}
+
+fn paths(list: &[&str]) -> Vec<PathBuf> {
+    list.iter().map(PathBuf::from).collect()
+}
+
+#[test]
+fn staging_and_unstaging() {
+    let repo = Folder::repository(&["dir/a", "dir/gone", "other"]);
+    repo.write(".gitignore", "*.o\n");
+    repo.git(&["add", "."]);
+    repo.git(&["commit", "-qm", "two"]);
+    repo.write("dir/a", "two\n");
+    repo.write("dir/new/ü", "");
+    repo.write("dir/x.o", "");
+    repo.write("other", "two\n");
+    fs::remove_file(repo.path.join("dir/gone")).unwrap();
+    repo.stage(&["dir"]);
+    let staged = ["A  dir/new/ü", "D  dir/gone", "M  dir/a", " M other"];
+    let sorted = |list: &[&str]| {
+        let mut list: Vec<String> = list.iter().map(|s| (*s).to_owned()).collect();
+        list.sort();
+        list
+    };
+    let quoted = |list: Vec<String>| -> Vec<String> {
+        list.iter().map(|line| line.replace('"', "")).collect()
+    };
+    assert_eq!(quoted(repo.short()), sorted(&staged));
+    // Nothing chosen is not everything.
+    repo.stage(&["dir/x.o"]);
+    repo.unstage(&["other"]);
+    assert_eq!(quoted(repo.short()), sorted(&staged));
+    repo.unstage(&["dir/new", "dir/gone"]);
+    assert_eq!(
+        quoted(repo.short()),
+        sorted(&["?? dir/new/ü", " D dir/gone", "M  dir/a", " M other"])
+    );
+    assert_eq!(
+        fs::read_to_string(repo.path.join("dir/a")).unwrap(),
+        "two\n"
+    );
+}
+
+#[test]
+fn unstaging_before_the_first_commit() {
+    let repo = Folder::new();
+    repo.git(&["init", "-q", "-b", "main"]);
+    repo.write("a", "");
+    repo.stage(&["a"]);
+    assert_eq!(repo.short(), ["A  a"]);
+    repo.unstage(&["a"]);
+    assert_eq!(repo.short(), ["?? a"]);
+}
+
+#[test]
+fn unstaging_a_renamed_file_takes_its_old_name_along() {
+    let repo = Folder::repository(&["old", "other"]);
+    repo.git(&["mv", "old", "new"]);
+    repo.unstage(&["new"]);
+    assert_eq!(repo.short(), [" D old", "?? new"]);
+}
+
+#[cfg(unix)]
+#[test]
+fn files_folders_and_links_in_place_of_each_other() {
+    let repo = Folder::repository(&["file", "folder/x", "folder2/x", "[a]", "a"]);
+    fs::remove_file(repo.path.join("file")).unwrap();
+    repo.write("file/inner", "");
+    for folder in ["folder", "folder2"] {
+        fs::remove_dir_all(repo.path.join(folder)).unwrap();
+    }
+    std::os::unix::fs::symlink("file", repo.path.join("folder")).unwrap();
+    repo.write("folder2", "");
+    repo.write("[a]", "two\n");
+    repo.write("a", "two\n");
+    repo.stage(&["file", "folder", "folder2", "[a]"]);
+    assert_eq!(
+        repo.short(),
+        [
+            " M a",
+            "A  file/inner",
+            "A  folder",
+            "A  folder2",
+            "D  file",
+            "D  folder/x",
+            "D  folder2/x",
+            "M  [a]",
+        ]
+    );
+}
+
+#[test]
+fn a_repository_inside_is_left_alone() {
+    let repo = Folder::repository(&["a"]);
+    repo.write("new/file", "");
+    repo.write("new/inner/file", "");
+    let inner = repo.path.join("new/inner");
+    assert!(repo.try_git(&["init", "-q", inner.to_str().unwrap()]));
+    let found = repo.changes(&["new"]);
+    let kinds: Vec<Kind> = found.iter().map(|change| change.kind).collect();
+    assert_eq!(kinds, [Kind::Untracked, Kind::Repository]);
+    let discard = repo.discard(&["new"]);
+    assert_eq!(discard.untracked, paths(&["new/file"]));
+    assert_eq!(discard.left_out, 1);
+    repo.stage(&["new"]);
+    assert_eq!(repo.short(), ["?? new/inner/", "A  new/file"]);
+}
+
+#[test]
+fn what_is_discarded() {
+    let files = ["changed", "staged", "both", "sub/gone", "sub/same"];
+    let repo = Folder::repository(&files);
+    repo.write(".gitignore", "*.o\n");
+    repo.git(&["add", "."]);
+    repo.git(&["commit", "-qm", "two"]);
+    for file in ["changed", "staged", "both"] {
+        repo.write(file, "two\n");
+    }
+    repo.git(&["add", "staged", "both"]);
+    repo.write("both", "three\n");
+    fs::remove_file(repo.path.join("sub/gone")).unwrap();
+    repo.write("sub/new", "");
+    repo.write("whole/1", "");
+    repo.write("whole/deep/2", "");
+    repo.write("mixed/1", "");
+    repo.write("mixed/x.o", "");
+    repo.write("mixed/deep/2", "");
+    let all = [
+        "changed", "staged", "both", "sub", "whole", "mixed", "missing",
+    ];
+    let discard = repo.discard(&all);
+    assert_eq!(discard.changed, paths(&["both", "changed"]));
+    assert_eq!(discard.gone, paths(&["sub/gone"]));
+    // Not the ignored file, so not its folder.
+    let untracked = ["mixed/1", "mixed/deep", "sub/new", "whole"];
+    assert_eq!(discard.untracked, paths(&untracked));
+    assert_eq!((discard.left_out, discard.only_staged), (0, 1));
+    // Only what was chosen.
+    assert_eq!(
+        repo.discard(&["whole/deep"]).untracked,
+        paths(&["whole/deep"])
+    );
+    assert_eq!(repo.discard(&["whole/1"]).untracked, paths(&["whole/1"]));
+    assert!(repo.discard(&["staged"]).is_empty());
+}
+
+#[test]
+fn restoring_brings_back_the_staged_version_and_overwrites_nothing() {
+    let repo = Folder::repository(&["a", "dir/b", "m", "deep/x"]);
+    repo.write("a", "staged\n");
+    repo.git(&["add", "a"]);
+    let place = repo.place().repo;
+    let gone = paths(&["a", "dir/b", "m", "deep/x"]);
+    let scratch = Folder::new();
+    git()
+        .try_restore(&place, false, &gone, &scratch.path)
+        .unwrap();
+    assert!(scratch.path.join("dir/b").exists());
+    fs::remove_file(repo.path.join("a")).unwrap();
+    fs::remove_dir_all(repo.path.join("dir")).unwrap();
+    // git would delete the folder.
+    fs::remove_file(repo.path.join("m")).unwrap();
+    repo.write("m/precious", "mine");
+    // And this file.
+    fs::remove_dir_all(repo.path.join("deep")).unwrap();
+    repo.write("deep", "mine");
+    let left = git().restore(&place, false, &gone).unwrap();
+    assert_eq!(left, paths(&["m", "deep/x"]));
+    let read = |file: &str| fs::read_to_string(repo.path.join(file)).unwrap();
+    assert_eq!(read("a"), "staged\n");
+    assert_eq!(read("dir/b"), "one\n");
+    assert_eq!(read("m/precious"), "mine");
+    assert_eq!(read("deep"), "mine");
+}
+
+#[test]
+fn what_cannot_be_restored_is_known_before() {
+    let repo = Folder::repository(&["a"]);
+    let place = repo.place().repo;
+    let scratch = Folder::new();
+    let try_it = |file| git().try_restore(&place, false, &paths(&[file]), &scratch.path);
+    assert!(matches!(try_it("unknown"), Err(GitError::Failed(_))));
+    repo.write(".git/index.lock", "");
+    assert!(matches!(try_it("a"), Err(GitError::Busy)));
+}
+
 /// Programs a repository from somewhere else can name. Each test first sees
 /// that git by itself does run it.
 #[cfg(unix)]
@@ -376,6 +608,28 @@ mod foreign {
                 &dir.path,
             )
             .unwrap();
+        assert!(sprung.exists());
+    }
+
+    #[test]
+    fn hooks_are_not_run() {
+        let repo = Folder::repository(&["a"]);
+        let (sprung, program) = trap(&repo, "exit 1");
+        for hook in ["post-index-change", "post-checkout"] {
+            let to = repo.path.join(".git/hooks").join(hook);
+            fs::create_dir_all(to.parent().unwrap()).unwrap();
+            fs::copy(&program, to).unwrap();
+        }
+        repo.write("a", "two\n");
+        repo.stage(&["a"]);
+        repo.unstage(&["a"]);
+        fs::remove_file(repo.path.join("a")).unwrap();
+        let place = repo.place().repo;
+        git().restore(&place, false, &paths(&["a"])).unwrap();
+        assert!(!sprung.exists());
+        // They would be.
+        repo.write("a", "two\n");
+        repo.git(&["add", "a"]);
         assert!(sprung.exists());
     }
 

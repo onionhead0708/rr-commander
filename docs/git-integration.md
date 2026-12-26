@@ -1,7 +1,7 @@
 # Git integration — analysis, design and plan
 
-Status: **G1 and G2 are built** (2026-12-26, [ADR-000160](adr/adr-000160.md),
-[161](adr/adr-000161.md)), the rest proposed. The choices marked *(user)* were made by the user on that day.
+Status: **G1 to G3 are built** (2026-12-26, [ADR-000160](adr/adr-000160.md),
+[161](adr/adr-000161.md), [162](adr/adr-000162.md)), the rest proposed. The choices marked *(user)* were made by the user on that day.
 
 ## 1. What was asked
 
@@ -233,7 +233,8 @@ help here.
 the user says once that they trust this repository; it is remembered by path.
 Filters from the user's own configuration (a usual `git lfs install`) are not
 affected. The same question comes before comparing and before the first
-operation, since hooks would run. Built so far: status and comparing.
+commit, since hooks run then. Staging, unstaging and discarding switch hooks
+off instead.
 
 git's refusal of folders of other users is shown as it is. We never change
 `safe.directory`.
@@ -282,7 +283,7 @@ Each can be used and released by itself.
 |---|---|---|
 | **G1** Icons *(done)* | `dc-git` with status and trust, marks in all views, ignored files dimmed, branch in the status line, settings | large |
 | **G2** Compare *(done)* | the three comparisons for single files, Git submenu | small |
-| **G3** Local operations | stage, unstage, discard | medium |
+| **G3** Local operations *(done)* | stage, unstage, discard | medium |
 | **G4** Commit | commit window, amend | large |
 | **G5** Remote | fetch, pull, push, abort merge/rebase, run in terminal | medium |
 | **G6** More | folder comparison, then from section 11 | open |

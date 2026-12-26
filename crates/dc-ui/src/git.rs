@@ -115,6 +115,10 @@ impl Repository {
         }
     }
 
+    pub(crate) fn repo(&self) -> &Repo {
+        &self.repo
+    }
+
     pub(crate) fn root(&self) -> &Path {
         &self.repo.root
     }
@@ -148,7 +152,7 @@ impl Repository {
         }));
     }
 
-    fn look_now(&mut self, cx: &mut Context<Self>) {
+    pub(crate) fn look_now(&mut self, cx: &mut Context<Self>) {
         if self.running {
             self.again = true;
             return;
@@ -250,13 +254,13 @@ fn head_line(status: &Status) -> String {
     line
 }
 
-fn is_trusted(settings: &dc_config::Git, root: &Path) -> bool {
+pub(crate) fn is_trusted(settings: &dc_config::Git, root: &Path) -> bool {
     root.to_str()
         .is_some_and(|root| settings.trusted.iter().any(|t| t == root))
 }
 
 /// The git program, looked for until there is one.
-fn git(configured: &str) -> Option<Git> {
+pub(crate) fn git(configured: &str) -> Option<Git> {
     static FOUND: Mutex<Option<(String, Git)>> = Mutex::new(None);
     let mut found = FOUND.lock().unwrap_or_else(|e| e.into_inner());
     if let Some((of, git)) = &*found
@@ -397,8 +401,8 @@ impl Sign {
     }
 }
 
-const NO_REPOSITORY: &str = "This folder is not in a git repository";
-const NO_GIT: &str = "git is not installed, or not found";
+pub(crate) const NO_REPOSITORY: &str = "This folder is not in a git repository";
+pub(crate) const NO_GIT: &str = "git is not installed, or not found";
 
 /// What to compare.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -409,6 +413,13 @@ pub(crate) enum Comparison {
     Index,
     /// What is staged with the last commit.
     Staged,
+}
+
+pub(crate) fn error_text(err: GitError) -> String {
+    match err {
+        GitError::NotTrusted => tr("git: not trusted").to_owned(),
+        err => err.to_string(),
+    }
 }
 
 /// The two files to compare, the older one first; `None` if they are equal.
@@ -426,10 +437,7 @@ fn sides(
         crate::copies::make_private_dir(&dir).map_err(|err| err.to_string())?;
         let extract = |version| {
             git.extract(repo, trusted, version, file, &dir)
-                .map_err(|err| match err {
-                    GitError::NotTrusted => tr("git: not trusted").to_owned(),
-                    err => err.to_string(),
-                })
+                .map_err(error_text)
         };
         let pair = match comparison {
             Comparison::Head => [extract(Version::Head)?, working],

@@ -192,7 +192,7 @@ impl FilePanel {
         Some((path, self.git_state(name, cx)))
     }
 
-    /// Git's commands that make sense for the file under the cursor.
+    /// Git's commands that make sense for the selection.
     pub(crate) fn git_commands(&self, cx: &gpui::App) -> Vec<&'static str> {
         let Some(repository) = self.repository() else {
             return Vec::new();
@@ -200,13 +200,35 @@ impl FilePanel {
         if repository.read(cx).is_untrusted() {
             return vec!["cm_GitTrust"];
         }
-        let row = self.model.cursor_row();
-        match row.is_some_and(|row| !row.entry.is_dir_like()) {
-            true => self
-                .git_file(cx)
-                .map_or_else(Vec::new, |(_, state)| comparisons(state)),
-            false => Vec::new(),
+        let targets = self.model.targets();
+        let mut all = State::default();
+        for row in &targets {
+            let name = Path::new(&row.entry.name);
+            let state = self.git_state(name, cx);
+            // A repository inside this one.
+            if !(state.untracked && self.repositories.contains(&row.entry.name)) {
+                all.add(state);
+            }
         }
+        let mut commands = actions(all);
+        if let [row] = targets[..]
+            && !row.entry.is_dir_like()
+            // Which they work on.
+            && self.model.cursor_row().is_some_and(|c| c.entry.name == row.entry.name)
+        {
+            commands.extend(comparisons(all));
+        }
+        commands
+    }
+
+    /// The selected files, or the one under the cursor, from the
+    /// repository's root.
+    pub(crate) fn git_targets(&self) -> Vec<PathBuf> {
+        let Some(prefix) = self.git.as_ref().and_then(|git| git.prefix.as_ref()) else {
+            return Vec::new();
+        };
+        let targets = self.model.targets().into_iter();
+        targets.map(|row| prefix.join(&row.entry.name)).collect()
     }
 
     /// The sign on the icon of row `index`.
@@ -235,6 +257,21 @@ impl FilePanel {
         Config::get(cx).settings.git.dim_ignored
             && self.git_state(Path::new(&row.entry.name), cx).ignored
     }
+}
+
+/// What can be done with files in `state`.
+fn actions(state: State) -> Vec<&'static str> {
+    let mut commands = Vec::new();
+    if state.conflict || state.changed || state.untracked {
+        commands.push("cm_GitStage");
+    }
+    if state.staged {
+        commands.push("cm_GitUnstage");
+    }
+    if state.changed || state.untracked {
+        commands.push("cm_GitDiscard");
+    }
+    commands
 }
 
 /// The comparisons that show something for a file in `state`.
@@ -271,5 +308,8 @@ mod tests {
             ["cm_GitDiffHead", "cm_GitDiffStaged"]
         );
         assert_eq!(comparisons(state(true, true)).len(), 3);
+        assert!(actions(State::default()).is_empty());
+        assert_eq!(actions(state(false, true)), ["cm_GitUnstage"]);
+        assert_eq!(actions(state(true, true)).len(), 3);
     }
 }

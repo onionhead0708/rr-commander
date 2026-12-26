@@ -28,6 +28,8 @@ pub enum GitError {
     NotAFile,
     #[error("the file is in conflict: there is no staged version")]
     Conflict,
+    #[error("another git is at work in this repository")]
+    Busy,
     #[error("git cannot be started: {0}")]
     Start(#[from] io::Error),
     /// What git printed.

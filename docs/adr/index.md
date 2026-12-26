@@ -164,3 +164,4 @@ One line per decision; newest last. Add a new decision as
 - [ADR-000159](adr-000159.md): Credits name Raymond Chiu; the public repository is `rr-commander`, linked from About.
 - [ADR-000160](adr-000160.md): Git status on the icons, read with the user's git; nothing a foreign repository names is run unasked.
 - [ADR-000161](adr-000161.md): Comparing the working, staged and committed versions of a file in the external diff tool.
+- [ADR-000162](adr-000162.md): Staging, unstaging, and discarding with a copy in the trash.

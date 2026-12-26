@@ -174,7 +174,10 @@ pub const CAPTIONS: &[(&str, &str, &str)] = &[
         "Compare staged version with last commit",
         "",
     ),
+    ("cm_GitDiscard", "Discard changes...", ""),
+    ("cm_GitStage", "Stage", ""),
     ("cm_GitTrust", "Trust this git repository...", ""),
+    ("cm_GitUnstage", "Unstage", ""),
     (
         "cm_GoToFirstEntry",
         "Place cursor on first folder or file",
