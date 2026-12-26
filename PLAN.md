@@ -589,6 +589,8 @@ action names → hotkey files and toolbars can be imported.
         `macos-input-check.sh` run once: it finds the app by its id now
   - [x] credits and links (ADR-000159)
   - [ ] public repository `rr-commander`, a trial of `release.yml`
+- [ ] Git: status icons, stage/commit/pull/push, comparing with the repository.
+      *Proposed, design and phases in [docs/git-integration.md](docs/git-integration.md).*
 
 ---
 
