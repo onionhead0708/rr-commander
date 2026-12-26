@@ -215,6 +215,11 @@ impl Status {
             .all(|state| state.mark(false).is_none())
     }
 
+    /// Whether a file is in conflict.
+    pub fn has_conflicts(&self) -> bool {
+        self.states.values().any(|state| state.conflict)
+    }
+
     /// The state of the file or folder `path` (from the root).
     pub fn state(&self, path: &Path) -> State {
         if let Some(state) = self.states.get(path) {

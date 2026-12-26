@@ -1,5 +1,7 @@
 # Git integration — analysis, design and plan
 
+**How it looks, with pictures of the UI and all icons: [git.md](git.md).**
+
 Status: **G1 to G6.8 are built**, and a git toolbar with new status signs
 ([173](adr/adr-000173.md)) (2026-12-26, [ADR-000172](adr/adr-000172.md),
 [161](adr/adr-000161.md), [162](adr/adr-000162.md), [164](adr/adr-000164.md), [165](adr/adr-000165.md)). The choices marked *(user)* were made by the user on that day.
@@ -57,19 +59,19 @@ so that they can be told apart without seeing colours.
 
 | Status | Mark | In a folder's mark |
 |---|---|---|
-| Conflict | red triangle with `!` | 1st, wins over all |
-| Changed, not staged | orange dot | 2nd |
-| Staged and changed again | half green, half orange | 2nd, as "changed" |
-| Staged | green tick | 3rd |
-| Untracked | violet `+` (blue is lost on blue folders) | 4th |
+| Conflict | <img src="images/git/sign-conflict.svg" width="16" alt=""> red tile with `!` | 1st, wins over all |
+| Changed, not staged | <img src="images/git/sign-changed.svg" width="16" alt=""> amber tile with a dot | 2nd |
+| Staged and changed again | <img src="images/git/sign-mixed.svg" width="16" alt=""> tick, half green, half amber | 2nd, as "changed" |
+| Staged | <img src="images/git/sign-staged.svg" width="16" alt=""> green tile with a tick | 3rd |
+| Untracked | <img src="images/git/sign-untracked.svg" width="16" alt=""> violet tile with `+` (blue is lost on blue folders) | 4th |
 | Ignored | none, the row is dimmed | none |
 | Unchanged | none | none |
 
-- 10 logical pixels over the 16-pixel icon, with a thin light or dark edge; in
+- 11 logical pixels over the 16-pixel icon, with a thin light or dark edge; in
   thumbnails 16 pixels in the corner of the frame.
 - A folder shows the strongest status below it. A deleted file has no row, so
   it shows as "changed" on its folder; the commit window lists it.
-- A folder that is itself a repository gets a small git mark. That needs only
+- A folder that is itself a repository gets a small git mark (<img src="images/git/sign-repository.svg" width="16" alt="">). That needs only
   a look for `.git` in it. Its status is not read: a folder of 200 projects
   would start 200 processes.
 - **Ignored** files and folders (`.gitignore`, `.git/info/exclude`, the user's

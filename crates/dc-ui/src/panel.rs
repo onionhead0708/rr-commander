@@ -42,6 +42,7 @@ use crate::{
 
 mod folder_view;
 mod git;
+pub(crate) use git::{actions, comparisons};
 mod plugin;
 mod rename;
 mod views;

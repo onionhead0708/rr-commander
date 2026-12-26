@@ -231,6 +231,36 @@ impl FilePanel {
         Some(names.len())
     }
 
+    /// What git says about `rows` together.
+    fn state_of(&self, rows: &[&crate::model::Row], cx: &gpui::App) -> State {
+        let mut all = State::default();
+        for row in rows {
+            let state = self.git_state(Path::new(&row.entry.name), cx);
+            // A repository inside this one.
+            if !(state.untracked && self.repositories.contains(&row.entry.name)) {
+                all.add(state);
+            }
+        }
+        all
+    }
+
+    /// What git says about the selected files, or the one under the cursor.
+    /// Asked for each frame: of a very large selection anything may be.
+    pub(crate) fn selection_state(&self, cx: &gpui::App) -> State {
+        const MOST: usize = 2000;
+        let targets = self.model.targets();
+        if targets.len() > MOST {
+            return State {
+                conflict: true,
+                changed: true,
+                staged: true,
+                untracked: true,
+                ignored: false,
+            };
+        }
+        self.state_of(&targets, cx)
+    }
+
     /// Git's commands that make sense for the selection.
     pub(crate) fn git_commands(&self, cx: &gpui::App) -> Vec<&'static str> {
         let Some(repository) = self.repository() else {
@@ -240,15 +270,7 @@ impl FilePanel {
             return vec!["cm_GitTrust"];
         }
         let targets = self.model.targets();
-        let mut all = State::default();
-        for row in &targets {
-            let name = Path::new(&row.entry.name);
-            let state = self.git_state(name, cx);
-            // A repository inside this one.
-            if !(state.untracked && self.repositories.contains(&row.entry.name)) {
-                all.add(state);
-            }
-        }
+        let all = self.state_of(&targets, cx);
         let mut commands = actions(all);
         if let [row] = targets[..]
             && !row.entry.is_dir_like()
@@ -454,7 +476,7 @@ impl Word {
 }
 
 /// What can be done with files in `state`.
-fn actions(state: State) -> Vec<&'static str> {
+pub(crate) fn actions(state: State) -> Vec<&'static str> {
     let mut commands = Vec::new();
     if state.conflict || state.changed || state.untracked {
         commands.push("cm_GitStage");
@@ -469,7 +491,7 @@ fn actions(state: State) -> Vec<&'static str> {
 }
 
 /// The comparisons that show something for a file in `state`.
-fn comparisons(state: State) -> Vec<&'static str> {
+pub(crate) fn comparisons(state: State) -> Vec<&'static str> {
     let mut commands = Vec::new();
     if state.conflict || state.changed || state.staged {
         commands.push("cm_GitDiffHead");
