@@ -144,7 +144,7 @@ pub(crate) fn path_helper_menu(
         .into_iter()
         .filter(|d| d.in_menus())
         .collect();
-    let mut menu = menu.scrollable(true);
+    let mut menu = crate::main_menu_bar::scroll_if_needed(menu, window);
     for relative in [false, true] {
         for (kind, use_title, relative_title) in [
             (
@@ -164,8 +164,8 @@ pub(crate) fn path_helper_menu(
             }
             let editor = editor.clone();
             let title = if relative { relative_title } else { use_title };
-            menu = menu.submenu(title, window, cx, move |mut m, _, _| {
-                m = m.scrollable(true);
+            menu = menu.submenu(title, window, cx, move |mut m, window, _| {
+                m = crate::main_menu_bar::scroll_if_needed(m, window);
                 for d in &group {
                     let label = if show_path {
                         caption_with_path(&d.name, &d.path)
@@ -199,7 +199,8 @@ pub(crate) fn path_helper_menu(
         };
         menu = menu
             .submenu(title, window, cx, move |m, window, cx| {
-                hotdir_menu(m.scrollable(true), hotdirs.clone(), how.clone(), window, cx)
+                let m = crate::main_menu_bar::scroll_if_needed(m, window);
+                hotdir_menu(m, hotdirs.clone(), how.clone(), window, cx)
             })
             .separator();
     }

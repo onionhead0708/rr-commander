@@ -809,7 +809,7 @@ impl Render for ColumnsEditor {
                         });
                     }
                 }
-                menu.scrollable(true)
+                crate::main_menu_bar::scroll_if_needed(menu, window)
             });
 
         let fields = div()

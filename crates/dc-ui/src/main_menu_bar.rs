@@ -194,7 +194,15 @@ fn fill(
             _ => popup,
         };
     }
-    popup.scrollable(true)
+    scroll_if_needed(popup, window)
+}
+
+/// Lets a menu use the window's whole height and scroll only beyond that:
+/// gpui-component stops at half of it, or 450 px. The 40 px are the margin
+/// kept free around a menu and our own window shadow.
+pub(crate) fn scroll_if_needed(menu: PopupMenu, window: &Window) -> PopupMenu {
+    menu.scrollable(true)
+        .max_h((window.viewport_size().height - px(40.0)).max(px(100.0)))
 }
 
 fn clone_item(item: &MenuItem) -> MenuItem {
