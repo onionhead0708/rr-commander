@@ -389,6 +389,7 @@ impl Workspace {
             }),
         )
         .on_action(cx.listener(|this, _: &cm_GitMarkChanged, _, cx| this.git_mark_changed(cx)))
+        .on_action(cx.listener(|this, _: &cm_GitHistory, window, cx| this.git_history(window, cx)))
         .on_action(cx.listener(|this, _: &cm_GitIgnore, window, cx| this.git_ignore(window, cx)))
         .on_action(
             cx.listener(|this, _: &cm_GitCopyWebAddress, _, cx| this.git_copy_web_address(cx)),

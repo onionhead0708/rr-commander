@@ -167,6 +167,7 @@ dc_commands![
     cm_GitDiffHead,
     cm_GitDiffIndex,
     cm_GitDiffStaged,
+    cm_GitHistory,
     cm_GitSwitch,
     cm_GitOpenVersion,
     cm_GitCompareFolder,

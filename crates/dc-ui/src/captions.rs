@@ -182,6 +182,7 @@ pub const CAPTIONS: &[(&str, &str, &str)] = &[
     ),
     ("cm_GitDiscard", "Discard changes...", ""),
     ("cm_GitFetch", "Fetch", ""),
+    ("cm_GitHistory", "File history...", ""),
     ("cm_GitIgnore", "Add to .gitignore...", ""),
     ("cm_GitMarkChanged", "Mark changed files", ""),
     ("cm_GitOpenVersion", "Open a version...", ""),

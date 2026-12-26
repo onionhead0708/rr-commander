@@ -340,7 +340,7 @@ be released by itself.
 | **G6.5** *(done)* | External merge tool for conflicts | medium |
 | **G6.6** *(done)* | git's stash | medium |
 | **G6.7** *(done)* | Commit, branch or tag as a folder; compare folders with it | large |
-| **G6.8** | History of a file | medium |
+| **G6.8** *(done)* | History of a file | medium |
 
 G6.5 comes early because pulls (G5) bring conflicts now. G6.8 comes last
 because it opens old versions, which G6.7 makes possible.
@@ -435,7 +435,7 @@ In the menu of a file in conflict, and as Enter in the commit window.
   directories with both sides filled in, by content. Copying goes only from the
   commit to the folder.
 
-### G6.8 History of a file
+### G6.8 History of a file *(done)*
 
 A window with the commits that changed the file (`git log --follow`, read in
 parts): date, author, title. Enter compares that version with the user's file,

@@ -173,3 +173,4 @@ One line per decision; newest last. Add a new decision as
 - [ADR-000168](adr-000168.md): Solving conflicts in an external merge tool, and how we know that it is done.
 - [ADR-000169](adr-000169.md): git's stash: nothing half brought back, and switching branches with changes in the way.
 - [ADR-000170](adr-000170.md): A commit as a read-only folder, and comparing folders with it.
+- [ADR-000171](adr-000171.md): The history of a file: comparing with old versions and bringing them back.

@@ -259,6 +259,9 @@ impl FilePanel {
                 commands.insert(0, "cm_GitResolve");
             }
             commands.extend(comparisons(all));
+            if !all.untracked && !all.ignored {
+                commands.push("cm_GitHistory");
+            }
         }
         if all.untracked && !all.changed && !all.staged && !all.conflict {
             commands.push("cm_GitIgnore");

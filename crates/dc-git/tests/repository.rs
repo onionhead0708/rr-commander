@@ -910,6 +910,62 @@ fn the_address_of_a_file_on_the_web() {
 }
 
 #[test]
+fn the_history_of_a_file() {
+    let repo = Folder::new();
+    repo.git(&["init", "-q", "-b", "main"]);
+    let history = |from: Option<&str>, file: &str, most: usize| {
+        let mut found = Vec::new();
+        let place = repo.place().repo;
+        git()
+            .history(&place, from, Path::new(file), &mut |revision| {
+                found.push(revision);
+                found.len() < most
+            })
+            .map(|()| found)
+    };
+    assert_eq!(history(None, "a", 9).unwrap(), []);
+    let text = |last: usize| (0..last).map(|i| format!("{i}\n")).collect::<String>();
+    repo.write("*ü", &text(30));
+    repo.write("other", "x");
+    repo.git(&["add", "."]);
+    repo.git(&["commit", "-qm", "one"]);
+    repo.write("other", "y");
+    repo.git(&["commit", "-qam", "of another file"]);
+    fs::create_dir(repo.path.join("dir")).unwrap();
+    repo.git(&["mv", "*ü", "dir/b"]);
+    repo.write("dir/b", &text(31));
+    repo.git(&["commit", "-qam", "moved"]);
+    repo.git(&["rm", "-q", "dir/b"]);
+    repo.git(&["commit", "-qm", "gone"]);
+
+    let found = history(None, "dir/b", 9).unwrap();
+    let path = |text: &str| Some(PathBuf::from(text));
+    let names: Vec<_> = found
+        .iter()
+        .map(|r| (r.subject.as_str(), r.before.clone(), r.path.clone()))
+        .collect();
+    assert_eq!(
+        names,
+        [
+            ("gone", path("dir/b"), None),
+            ("moved", path("*ü"), path("dir/b")),
+            ("one", None, path("*ü")),
+        ]
+    );
+    assert_eq!(found[0].parent.as_ref(), Some(&found[1].id));
+    assert_eq!(found[2].parent, None);
+    assert!(found[0].time.is_some() && !found[0].author.is_empty());
+    assert_eq!(history(None, "dir/b", 1).unwrap().len(), 1);
+    assert_eq!(history(Some(&found[2].id), "*ü", 9).unwrap().len(), 1);
+    assert_eq!(history(None, "never", 9).unwrap(), []);
+    assert!(history(Some("0123456"), "dir/b", 9).is_err());
+
+    // Renamed since, and only staged.
+    repo.git(&["mv", "other", "new name"]);
+    assert_eq!(history(None, "new name", 9).unwrap().len(), 2);
+}
+
+#[test]
 fn a_commit_as_a_folder() {
     use dc_core::{EntryKind, FileSource as _};
     use dc_git::Name;

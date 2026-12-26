@@ -76,6 +76,8 @@ impl Workspace {
             items.extend([Item::Separator, Item::Command("cm_Copy")]);
             if location.git().is_none() {
                 items.extend([Item::Command("cm_Rename"), Item::Command("cm_Delete")]);
+            } else if !is_dir {
+                items.extend([Item::Separator, Item::Command("cm_GitHistory")]);
             }
             items.extend([
                 Item::Separator,

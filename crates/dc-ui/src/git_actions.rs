@@ -234,7 +234,7 @@ pub(crate) fn plan_trash(paths: Vec<PathBuf>) -> Planned {
     }
 }
 
-fn trash(paths: Vec<PathBuf>) -> TrashOperation {
+pub(crate) fn trash(paths: Vec<PathBuf>) -> TrashOperation {
     let options = TrashOptions {
         // The question was asked already.
         confirm_read_only_hidden: false,

@@ -229,7 +229,9 @@ impl Location {
     pub fn file_to_compare(&self) -> Result<PathBuf, String> {
         match self {
             Self::Local(path) => Ok(path.clone()),
-            Self::Git { version, path } => git_tree::to_look_at(version, path),
+            Self::Git { version, path } => {
+                git_tree::to_look_at(version, path, &dc_dnd::Staging::default_location())
+            }
             _ => Err(crate::i18n::tr("Comparing files in archives is not supported yet").into()),
         }
     }

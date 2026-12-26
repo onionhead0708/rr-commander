@@ -127,6 +127,7 @@ const MAIN_MENU: &[(&str, &[(&str, &str)])] = &[
                 "Compare staged version with last commit",
             ),
             ("-", ""),
+            ("cm_GitHistory", "File history..."),
             ("cm_GitCompareFolder", "Compare folder with last commit"),
             ("cm_GitOpenVersion", "Open a version..."),
             ("-", ""),

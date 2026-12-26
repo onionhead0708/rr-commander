@@ -53,7 +53,7 @@ fn is_id(text: &str) -> bool {
 }
 
 impl GitVersion {
-    fn new(root: &Path, name: &str, id: &str) -> Self {
+    pub(crate) fn new(root: &Path, name: &str, id: &str) -> Self {
         let short: String = id.chars().take(DIGITS).collect();
         // `1a2b3c4 (1a2b3c4d5e6f)` says nothing.
         let name = if id.starts_with(name) { "" } else { name };
@@ -149,7 +149,7 @@ fn opened() -> MutexGuard<'static, Opened> {
     OPENED.lock().unwrap_or_else(|e| e.into_inner())
 }
 
-fn open_repository(root: &Path) -> Result<Repo, String> {
+pub(crate) fn open_repository(root: &Path) -> Result<Repo, String> {
     let place = dc_git::find(root).filter(|place| place.prefix.as_os_str().is_empty());
     let place = place.ok_or_else(|| trf!("{}: not a git repository", root.display()))?;
     Ok(place.repo)
@@ -241,7 +241,7 @@ pub(crate) fn copy_out(
 }
 
 /// A folder that only the user can look into, on the same disk as `dir`.
-fn scratch_in(dir: &Path) -> io::Result<tempfile::TempDir> {
+pub(crate) fn scratch_in(dir: &Path) -> io::Result<tempfile::TempDir> {
     let mut builder = tempfile::Builder::new();
     builder.prefix(".dblcmdr-");
     #[cfg(unix)]
@@ -298,8 +298,12 @@ impl FilePromise for GitPromise {
 }
 
 /// A copy of the file `path` to look at. It is kept for a day.
-pub(crate) fn to_look_at(version: &GitVersion, path: &Path) -> Result<PathBuf, String> {
-    let dir = Staging::default_location().session_dir(uuid::Uuid::new_v4());
+pub(crate) fn to_look_at(
+    version: &GitVersion,
+    path: &Path,
+    staging: &Staging,
+) -> Result<PathBuf, String> {
+    let dir = staging.session_dir(uuid::Uuid::new_v4());
     let made = (|| {
         crate::copies::make_private_dir(&dir)?;
         let all = dir.join(&version.id);
