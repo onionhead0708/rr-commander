@@ -854,7 +854,11 @@ impl Workspace {
         }
     }
 
-    pub(crate) fn render_dialog(&self, cx: &mut Context<Self>) -> Option<gpui::AnyElement> {
+    pub(crate) fn render_dialog(
+        &self,
+        scale: f32,
+        cx: &mut Context<Self>,
+    ) -> Option<gpui::AnyElement> {
         let dialog = self.dialog.as_ref()?;
         let theme = cx.theme().clone();
         let button = |id: SharedString, label: SharedString, primary: bool| {
@@ -1009,7 +1013,7 @@ impl Workspace {
                             this.choose(index, window, cx)
                         }))
                 })),
-            Dialog::Drives(list) => return Some(self.render_drive_list(list, cx)),
+            Dialog::Drives(list) => return Some(self.render_drive_list(list, scale, cx)),
             Dialog::About(about) => self.render_about(about, body, cx),
             Dialog::Commands(list) => self.render_commands(list, body, cx),
             #[cfg(not(target_os = "macos"))]
