@@ -2542,7 +2542,7 @@ impl OptionsWindow {
             .gap_2()
             .child(check(
                 "git-enabled",
-                tr("Show the status of files in git repositories"),
+                tr("Git integration"),
                 git.enabled,
                 false,
                 |g| &mut g.enabled,
@@ -2553,6 +2553,13 @@ impl OptionsWindow {
                     .flex()
                     .flex_col()
                     .gap_2()
+                    .child(check(
+                        "git-toolbar",
+                        tr("A git toolbar under the toolbar"),
+                        git.toolbar,
+                        !git.enabled,
+                        |g| &mut g.toolbar,
+                    ))
                     .child(check(
                         "git-marks",
                         tr("Signs on the icons of changed files"),

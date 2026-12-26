@@ -14,7 +14,7 @@ use gpui::{ClipboardItem, Context, Window};
 
 use crate::{
     config::Config,
-    git::{NO_GIT, NO_REPOSITORY, error_text, git, is_trusted},
+    git::{NO_GIT, error_text, git, is_trusted, no_repository},
     git_remote::{GitOperation, explain},
     i18n::{tr, trf},
     location::Location,
@@ -89,7 +89,7 @@ impl Workspace {
     /// as Find Files shows its results.
     pub(crate) fn git_show_changed(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let Some(repository) = self.active_panel().read(cx).repository().cloned() else {
-            return self.show_message(tr(NO_REPOSITORY).into(), cx);
+            return self.show_message(no_repository(cx).into(), cx);
         };
         let repo = repository.read(cx).repo().clone();
         let settings = &Config::get(cx).settings.git;
@@ -148,7 +148,7 @@ impl Workspace {
         let panel = self.active_panel().clone();
         let marked = panel.update(cx, |panel, cx| panel.mark_changed(cx));
         let message = match marked {
-            None => tr(NO_REPOSITORY).to_owned(),
+            None => no_repository(cx).to_owned(),
             Some(0) => tr("No changed files here. Folders are not marked").to_owned(),
             Some(count) => trf!("Marked changed files: {count}", count),
         };
@@ -159,7 +159,7 @@ impl Workspace {
     pub(crate) fn git_ignore(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let panel = self.active_panel().read(cx);
         let Some(repository) = panel.repository().cloned() else {
-            return self.show_message(tr(NO_REPOSITORY).into(), cx);
+            return self.show_message(no_repository(cx).into(), cx);
         };
         let wanted = panel.git_targets();
         if wanted.is_empty() {
@@ -262,7 +262,7 @@ impl Workspace {
     pub(crate) fn git_copy_web_address(&mut self, cx: &mut Context<Self>) {
         let panel = self.active_panel().read(cx);
         let Some((repository, path)) = panel.repository().cloned().zip(panel.git_place()) else {
-            return self.show_message(tr(NO_REPOSITORY).into(), cx);
+            return self.show_message(no_repository(cx).into(), cx);
         };
         let repo = repository.read(cx).repo().clone();
         let program = Config::get(cx).settings.git.program.clone();

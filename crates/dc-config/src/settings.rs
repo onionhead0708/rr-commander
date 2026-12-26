@@ -278,8 +278,10 @@ impl Default for Log {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct Git {
-    /// Ask git about the folders shown.
+    /// All of it: without, nothing of git is shown, and git is not run.
     pub enabled: bool,
+    /// A bar with git's commands under the toolbar.
+    pub toolbar: bool,
     /// Signs on the icons of changed files.
     pub marks: bool,
     /// Files left out by `.gitignore` are drawn paler.
@@ -302,6 +304,7 @@ impl Default for Git {
     fn default() -> Self {
         Self {
             enabled: true,
+            toolbar: true,
             marks: true,
             dim_ignored: true,
             column: true,

@@ -34,6 +34,12 @@ use crate::{
 /// What a prompt does with the text: `(workspace, text, queued, checks)`.
 pub(crate) type OnSubmit =
     Box<dyn Fn(&mut Workspace, String, bool, &[bool], &mut Window, &mut Context<Workspace>)>;
+/// How long the pointer rests on a row before its sub-menu opens.
+const SUBMENU_DELAY: std::time::Duration = std::time::Duration::from_millis(200);
+
+/// A menu row (level, row), and what waits to open or close a sub-menu.
+pub(crate) type MenuHover = ((usize, usize), Option<gpui::Task<()>>);
+
 /// What a list does with the chosen row.
 pub(crate) type OnChoose = Box<dyn Fn(&mut Workspace, usize, &mut Window, &mut Context<Workspace>)>;
 /// A popup menu that opened the one shown now and stays visible beside it
@@ -568,6 +574,7 @@ impl Workspace {
             Some(beside) => Some(beside),
             None => {
                 self.menu_parents.clear();
+                self.menu_hover = None;
                 at
             }
         };
@@ -643,6 +650,64 @@ impl Workspace {
                 self.focus_active(window, cx);
                 on_choose(self, row, window, cx);
             }
+        }
+        cx.notify();
+    }
+
+    /// The pointer moves over row `row` of the menu `level`. A sub-menu
+    /// opens, or one of another row closes, after a moment: the way into a
+    /// sub-menu may cross other rows.
+    fn hover_menu(
+        &mut self,
+        level: usize,
+        row: usize,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let top = level == self.menu_parents.len();
+        let Some(Dialog::Choose { selected, rows, .. }) = &mut self.dialog else {
+            return;
+        };
+        if top && *selected != row {
+            *selected = row;
+            cx.notify();
+        }
+        if self
+            .menu_hover
+            .as_ref()
+            .is_some_and(|h| h.0 == (level, row))
+        {
+            return;
+        }
+        let change = match self.menu_parents.get(level) {
+            Some(parent) => parent.selected != row,
+            None => rows.get(row).is_some_and(is_submenu),
+        };
+        let wait = change.then(|| {
+            cx.spawn_in(window, async move |this, cx| {
+                cx.background_executor().timer(SUBMENU_DELAY).await;
+                this.update_in(cx, |this, window, cx| this.hovered(level, row, window, cx))
+                    .ok();
+            })
+        });
+        self.menu_hover = Some(((level, row), wait));
+    }
+
+    /// The pointer stayed on a row for a moment.
+    fn hovered(&mut self, level: usize, row: usize, window: &mut Window, cx: &mut Context<Self>) {
+        self.back_to_menu(level, window, cx);
+        let Some(Dialog::Choose {
+            selected,
+            rows,
+            at: Some(_),
+            ..
+        }) = &mut self.dialog
+        else {
+            return;
+        };
+        *selected = row;
+        if rows.get(row).is_some_and(is_submenu) {
+            self.choose(row, window, cx);
         }
         cx.notify();
     }
@@ -1335,15 +1400,18 @@ impl Workspace {
                                 .child(detail.clone()),
                         )
                     })
-                    .on_mouse_move(cx.listener(move |this, _, _, cx| {
-                        if !top {
-                            return;
-                        }
-                        if let Some(Dialog::Choose { selected, .. }) = &mut this.dialog
-                            && *selected != index
+                    .on_mouse_move(cx.listener(move |this, _, window, cx| {
+                        this.hover_menu(level, index, window, cx)
+                    }))
+                    .on_hover(cx.listener(move |this, over: &bool, _, _| {
+                        let left = !over;
+                        if left
+                            && this
+                                .menu_hover
+                                .as_ref()
+                                .is_some_and(|h| h.0 == (level, index))
                         {
-                            *selected = index;
-                            cx.notify();
+                            this.menu_hover = None;
                         }
                     }))
                     .on_mouse_up(

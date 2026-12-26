@@ -341,70 +341,58 @@ impl Sign {
         }
     }
 
-    /// The picture. All differ in shape too, not only in colour.
-    fn svg(self, dark: bool) -> String {
+    /// The picture: a small tile like the app's icon, in the toolbar's
+    /// colours, with a line icon's sign. All differ in more than colour.
+    /// `size` is what the SVG says of itself.
+    fn svg(self, dark: bool, size: f32) -> String {
         const GREEN: &str = "#16a34a";
-        const ORANGE: &str = "#ea7a0c";
-        const PLUS: &str = "M8 1.6v12.8M1.6 8h12.8";
-        let disc = |color: &str| format!(r#"<circle cx="8" cy="8" r="6.6" fill="{color}"/>"#);
-        let line = |path: &str| {
-            format!(
-                r##"<path d="{path}" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>"##
-            )
+        const AMBER: &str = "#d97706";
+        const DOT: &str = "M12 12v.01";
+        const CHECK: &str = "M7.2 12.4l3.2 3.2 6.4-6.8";
+        let (colour, width, sign) = match self {
+            Self::Status(Mark::Conflict) => ("#dc2626", 3.2, "M12 6.8v5.8M12 17v.01"),
+            Self::Status(Mark::Changed) => (AMBER, 7.0, DOT),
+            Self::Status(Mark::Mixed) => (GREEN, 3.2, CHECK),
+            Self::Status(Mark::Staged) => (GREEN, 3.2, CHECK),
+            Self::Status(Mark::Untracked) => ("#7c3aed", 3.2, "M12 7v10M7 12h10"),
+            Self::Repository => ("#0f766e", 2.8, "M8.5 6.8v10.4M15.5 7v.8c0 3.4-7 2.6-7 6.2"),
         };
-        let sign = match self {
-            Self::Status(Mark::Conflict) => format!(
-                r##"<path d="M8 .9 15.4 14.6H.6Z" fill="#dc2626" stroke="#dc2626" stroke-linejoin="round"/>{}"##,
-                line("M8 6v3.4M8 12.4v.1")
-            ),
-            Self::Status(Mark::Changed) => disc(ORANGE),
+        // Its right half is amber.
+        let half = match self {
             Self::Status(Mark::Mixed) => format!(
-                r#"{}<path d="M8 1.4a6.6 6.6 0 0 0 0 13.2Z" fill="{GREEN}"/>"#,
-                disc(ORANGE)
+                r#"<path d="M12 2h4.5a5.5 5.5 0 0 1 5.5 5.5v9a5.5 5.5 0 0 1-5.5 5.5H12z" fill="{AMBER}"/>"#
             ),
-            Self::Status(Mark::Staged) => {
-                format!("{}{}", disc(GREEN), line("M4.9 8.3 7.2 10.6 11.2 5.9"))
-            }
-            // Without a disc: in one, a plus this small looks like a ring.
-            Self::Status(Mark::Untracked) => {
-                format!(
-                    r#"<path d="{PLUS}" fill="none" stroke="{}" stroke-width="4"/>"#,
-                    // Not blue: folders are.
-                    if dark { "#d08bff" } else { "#9333ea" }
-                )
-            }
-            Self::Repository => format!(
-                r##"<rect x="1.4" y="1.4" width="13.2" height="13.2" rx="3" fill="#6b7280"/>{}"##,
-                line("M5.5 4.5v7M10.5 4.8v.4c0 2.6-5 1.6-5 4.6")
-            ),
+            _ => String::new(),
         };
         // An edge apart from the icon below.
         let edge = if dark { "#1c1c1f" } else { "#fff" };
         format!(
-            r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 18 18"><g stroke="{edge}" stroke-width="3" stroke-linejoin="round">{}</g>{sign}</svg>"#,
-            match self {
-                Self::Status(Mark::Conflict) => r#"<path d="M8 .9 15.4 14.6H.6Z"/>"#,
-                Self::Status(Mark::Untracked) =>
-                    r#"<path d="M8 1.6v12.8M1.6 8h12.8" stroke-width="7"/>"#,
-                Self::Repository => r#"<rect x="1.4" y="1.4" width="13.2" height="13.2" rx="3"/>"#,
-                _ => r#"<circle cx="8" cy="8" r="6.6"/>"#,
-            }
+            r##"<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 24 24"><rect width="24" height="24" rx="7.5" fill="{edge}"/><rect x="2" y="2" width="20" height="20" rx="5.5" fill="{colour}"/>{half}<path d="{sign}" fill="none" stroke="#fff" stroke-width="{width}" stroke-linecap="round" stroke-linejoin="round"/></svg>"##
         )
     }
 
-    pub(crate) fn picture(self, dark: bool) -> Arc<Image> {
-        type Pictures = HashMap<(Sign, bool), Arc<Image>>;
+    /// The picture for `pixels` device pixels; shown at another size it
+    /// gets rough (see `line_icons`).
+    pub(crate) fn picture(self, dark: bool, pixels: u32) -> Arc<Image> {
+        type Pictures = HashMap<(Sign, bool, u32), Arc<Image>>;
         static PICTURES: LazyLock<Mutex<Pictures>> = LazyLock::new(Default::default);
         let mut pictures = PICTURES.lock().unwrap_or_else(|e| e.into_inner());
-        let picture = pictures.entry((self, dark)).or_insert_with(|| {
-            let svg = self.svg(dark).into_bytes();
-            Arc::new(Image::from_bytes(ImageFormat::Svg, svg))
+        let picture = pictures.entry((self, dark, pixels)).or_insert_with(|| {
+            let svg = self.svg(dark, pixels as f32 / gpui::SMOOTH_SVG_SCALE_FACTOR);
+            Arc::new(Image::from_bytes(ImageFormat::Svg, svg.into_bytes()))
         });
         picture.clone()
     }
 }
 
-pub(crate) const NO_REPOSITORY: &str = "This folder is not in a git repository";
+/// Why there is no repository to work on.
+pub(crate) fn no_repository(cx: &App) -> &'static str {
+    match Config::get(cx).settings.git.enabled {
+        true => tr("This folder is not in a git repository"),
+        false => tr("Git integration is switched off (Options, Git)"),
+    }
+}
+
 pub(crate) const NO_GIT: &str = "git is not installed, or not found";
 
 /// What to compare.
@@ -520,7 +508,7 @@ impl Workspace {
     pub(crate) fn git_compare(&mut self, comparison: Comparison, cx: &mut Context<Self>) {
         let panel = self.active_panel().read(cx);
         let Some(repository) = panel.repository() else {
-            return self.show_message(tr(NO_REPOSITORY).into(), cx);
+            return self.show_message(no_repository(cx).into(), cx);
         };
         let row = panel.model().cursor_row();
         let is_file = row.is_some_and(|row| !row.entry.is_dir_like());
@@ -554,7 +542,7 @@ impl Workspace {
     ) {
         let panel = self.side_panel(side).clone();
         let Some(repository) = panel.read(cx).repository().cloned() else {
-            return self.show_message(tr(NO_REPOSITORY).into(), cx);
+            return self.show_message(no_repository(cx).into(), cx);
         };
         let read = repository.read(cx);
         let root = read.root().to_owned();

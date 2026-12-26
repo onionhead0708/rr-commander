@@ -278,6 +278,9 @@ impl FilePanel {
 
     /// The menu items for the repository as a whole; none outside of one.
     pub(crate) fn repository_commands(&self, cx: &gpui::App) -> Vec<&'static str> {
+        if !Config::get(cx).settings.git.enabled {
+            return Vec::new();
+        }
         if self.location.git().is_some() {
             return vec!["cm_GitCompareFolder", "cm_GitOpenVersion"];
         }

@@ -1163,7 +1163,7 @@ impl FilePanel {
             })
             .collect();
         let git = &Config::get(cx).settings.git;
-        if git.column && self.has_git_status(cx) {
+        if git.enabled && git.column && self.has_git_status(cx) {
             // Beside the name, or in a narrow panel it would be out of sight.
             let after = layout
                 .columns
@@ -1987,7 +1987,7 @@ impl FilePanel {
             .flex_row()
             .items_center()
             .px_1()
-            .child(self.icon_place(index, icon, cx))
+            .child(self.icon_place(index, icon, scale, cx))
             .children(texts.into_iter().zip(shown).enumerate().filter_map(
                 |(at, (text, column))| match covered.contains(&at) {
                     true => field.take(),

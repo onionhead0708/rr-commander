@@ -9,7 +9,7 @@ use gpui::{Context, Entity, Window};
 
 use crate::{
     config::Config,
-    git::{NO_GIT, NO_REPOSITORY, Repository, error_text, git},
+    git::{NO_GIT, Repository, error_text, git, no_repository},
     git_remote::Remote,
     i18n::{tr, trf},
     pick_list::Picked,
@@ -42,7 +42,7 @@ impl Workspace {
     ) {
         let active = || self.active_panel().read(cx).repository().cloned();
         let Some(repository) = repository.or_else(active) else {
-            return self.show_message(tr(NO_REPOSITORY).into(), cx);
+            return self.show_message(no_repository(cx).into(), cx);
         };
         let repo = repository.read(cx).repo().clone();
         let program = Config::get(cx).settings.git.program.clone();

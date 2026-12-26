@@ -10,7 +10,7 @@ use gpui::{Context, Entity, Window};
 use crate::{
     config::Config,
     file_box::FileBox,
-    git::{NO_GIT, NO_REPOSITORY, Repository, error_text, git},
+    git::{NO_GIT, Repository, error_text, git, no_repository},
     git_remote::Remote,
     i18n::{tr, trf},
     workspace::Workspace,
@@ -46,7 +46,7 @@ impl Workspace {
     /// `cm_GitStashSave`: asks for a message, and puts the changes aside.
     pub(crate) fn git_stash_save(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let Some(repository) = self.active_panel().read(cx).repository().cloned() else {
-            return self.show_message(tr(NO_REPOSITORY).into(), cx);
+            return self.show_message(no_repository(cx).into(), cx);
         };
         let clean = |repository: &Repository| repository.status().is_some_and(|s| s.is_clean());
         if clean(repository.read(cx)) {
@@ -72,7 +72,7 @@ impl Workspace {
     /// `cm_GitStashList`: what is in the stash, to bring it back.
     pub(crate) fn git_stash_list(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let Some(repository) = self.active_panel().read(cx).repository().cloned() else {
-            return self.show_message(tr(NO_REPOSITORY).into(), cx);
+            return self.show_message(no_repository(cx).into(), cx);
         };
         let repo = repository.read(cx).repo().clone();
         let program = Config::get(cx).settings.git.program.clone();

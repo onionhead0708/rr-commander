@@ -92,6 +92,7 @@ icons! {
     Trash => "trash", Stop, "Delete.";
     PutBack => "put-back", Go, "Out of the trash.";
     Connect => "connect", Go, "Connect.";
+    Upload => "upload", Neutral, "To the server.";
     Trust => "trust", Go, "Trust from now on.";
     Compare => "compare", Neutral, "Compare.";
     Sync => "sync", Neutral, "Synchronize.";

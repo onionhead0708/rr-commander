@@ -297,10 +297,14 @@ pub(crate) fn menus(cx: &App, checked: &dyn Fn(&str) -> bool) -> Vec<Menu> {
             })
             .flatten()
     };
+    let git = crate::config::Config::get(cx).settings.git.enabled;
     // A command with parameters after it.
     let mut menus = main_menu(
         &|name| {
             if name == "cm_QuickView window" && !dc_platform::preview::AVAILABLE {
+                return None;
+            }
+            if !git && name.starts_with("cm_Git") {
                 return None;
             }
             let mut words = name.split(' ');

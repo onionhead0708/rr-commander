@@ -137,7 +137,7 @@ pub(crate) enum ToolIcon {
 }
 
 impl ToolIcon {
-    fn element(&self, size: f32) -> AnyElement {
+    pub(crate) fn element(&self, size: f32) -> AnyElement {
         match self {
             Self::Embedded(image) => gpui::img(image.clone()).size(px(size)).into_any_element(),
             Self::File(path) => gpui::img(path.as_ref().clone())
@@ -191,7 +191,7 @@ fn is_file_icon(icon: &str) -> bool {
 /// (ADR-000088), then upstream's own theme, then the desktop's, then a file
 /// path. `None` while it is looked up or
 /// when there is none (the view is notified when a lookup ends).
-fn tool_icon<V: 'static>(
+pub(crate) fn tool_icon<V: 'static>(
     icon: &str,
     size: u32,
     scale: f32,
@@ -704,7 +704,11 @@ pub(crate) fn active_dir(context: &ParamContext) -> PathBuf {
 }
 
 /// Builds the action for `name` with `params`.
-fn build_command(name: &str, params: &[String], cx: &App) -> Option<Box<dyn gpui::Action>> {
+pub(crate) fn build_command(
+    name: &str,
+    params: &[String],
+    cx: &App,
+) -> Option<Box<dyn gpui::Action>> {
     let data = serde_json::json!({ "params": params });
     cx.build_action(&format!("dc::{name}"), Some(data)).ok()
 }

@@ -23,10 +23,11 @@ use gpui_component::{
 };
 
 use crate::{
+    buttons::{ButtonIcon, ButtonRow, icon_button},
     config::Config,
     dialog::button,
     file_box::{self, FileBox},
-    git::{Comparison, NO_GIT, NO_REPOSITORY, Repository, compare_task, error_text, git, trust},
+    git::{Comparison, NO_GIT, Repository, compare_task, error_text, git, no_repository, trust},
     git_actions,
     git_merge::{Merged, merge_task, name_of, solved_question, stage_kept},
     git_remote::{Remote, trust_question},
@@ -52,7 +53,7 @@ impl Workspace {
     /// `cm_GitCommit`: opens the window of the repository (or raises it).
     pub(crate) fn open_commit_window(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let Some(repository) = self.active_panel().read(cx).repository().cloned() else {
-            return self.show_message(tr(NO_REPOSITORY).into(), cx);
+            return self.show_message(no_repository(cx).into(), cx);
         };
         if repository.read(cx).is_untrusted() {
             return self.show_git_problem(self.active, window, cx);
@@ -1209,34 +1210,48 @@ impl Render for CommitWindow {
                                     .child(status),
                             )
                             .child(
-                                button(&theme, "commit".into(), commit_text.into(), true)
-                                    .flex_none()
-                                    .on_click(cx.listener(|this, _: &ClickEvent, window, cx| {
-                                        this.commit(false, window, cx)
-                                    })),
-                            )
-                            .child(
-                                button(
-                                    &theme,
-                                    "push".into(),
-                                    match self.amend {
-                                        true => tr("Amend & Push"),
-                                        false => tr("Commit & Push"),
-                                    }
-                                    .into(),
-                                    false,
-                                )
-                                .flex_none()
-                                .on_click(cx.listener(
-                                    |this, _: &ClickEvent, window, cx| {
-                                        this.commit(true, window, cx)
-                                    },
-                                )),
-                            )
-                            .child(
-                                button(&theme, "close".into(), tr("Close").into(), false)
-                                    .flex_none()
-                                    .on_click(|_, window, _| window.remove_window()),
+                                ButtonRow::new()
+                                    .accept(
+                                        icon_button(
+                                            &theme,
+                                            "commit",
+                                            ButtonIcon::Check,
+                                            commit_text,
+                                            true,
+                                        )
+                                        .on_click(
+                                            cx.listener(|this, _: &ClickEvent, window, cx| {
+                                                this.commit(false, window, cx)
+                                            }),
+                                        ),
+                                    )
+                                    .other(
+                                        icon_button(
+                                            &theme,
+                                            "push",
+                                            ButtonIcon::Upload,
+                                            match self.amend {
+                                                true => tr("Amend & Push"),
+                                                false => tr("Commit & Push"),
+                                            },
+                                            false,
+                                        )
+                                        .on_click(
+                                            cx.listener(|this, _: &ClickEvent, window, cx| {
+                                                this.commit(true, window, cx)
+                                            }),
+                                        ),
+                                    )
+                                    .cancel(
+                                        icon_button(
+                                            &theme,
+                                            "close",
+                                            ButtonIcon::Cross,
+                                            tr("Close"),
+                                            false,
+                                        )
+                                        .on_click(|_, window, _| window.remove_window()),
+                                    ),
                             ),
                     ),
             )

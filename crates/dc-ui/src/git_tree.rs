@@ -20,7 +20,7 @@ use gpui::{Context, Window};
 
 use crate::{
     config::Config,
-    git::{NO_GIT, NO_REPOSITORY, error_text, git, is_trusted},
+    git::{NO_GIT, error_text, git, is_trusted, no_repository},
     i18n::{tr, trf},
     location::Location,
     pick_list::Picked,
@@ -521,6 +521,9 @@ impl Workspace {
     /// The repository of the active panel, or of the commit in it, and the
     /// folder there.
     fn git_folder(&self, cx: &Context<Self>) -> Option<(PathBuf, PathBuf)> {
+        if !Config::get(cx).settings.git.enabled {
+            return None;
+        }
         let panel = self.active_panel().read(cx);
         if let Location::Git { version, path } = panel.location() {
             let folder = path.strip_prefix("/").unwrap_or(path);
@@ -534,7 +537,7 @@ impl Workspace {
     /// its files in the panel.
     pub(crate) fn git_open_version(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let Some((root, folder)) = self.git_folder(cx) else {
-            return self.show_message(tr(NO_REPOSITORY).into(), cx);
+            return self.show_message(no_repository(cx).into(), cx);
         };
         let at = root.clone();
         let work = crate::location::file_task(move || {
@@ -612,7 +615,7 @@ impl Workspace {
     /// in the panel, that commit with the working folder.
     pub(crate) fn git_compare_folder(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let Some((root, folder)) = self.git_folder(cx) else {
-            return self.show_message(tr(NO_REPOSITORY).into(), cx);
+            return self.show_message(no_repository(cx).into(), cx);
         };
         let location = self.active_panel().read(cx).location().clone();
         let work = crate::location::file_task(move || {

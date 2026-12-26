@@ -17,7 +17,7 @@ use gpui::{App, Context, Entity, Window};
 use crate::{
     config::Config,
     file_box::FileBox,
-    git::{NO_GIT, NO_REPOSITORY, Repository, error_text, git, is_trusted},
+    git::{NO_GIT, Repository, error_text, git, is_trusted, no_repository},
     git_actions::resolve_question,
     i18n::{tr, trf},
     workspace::Workspace,
@@ -292,7 +292,7 @@ impl Workspace {
     pub(crate) fn git_resolve(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let panel = self.active_panel().read(cx);
         let Some(repository) = panel.repository().cloned() else {
-            return self.show_message(tr(NO_REPOSITORY).into(), cx);
+            return self.show_message(no_repository(cx).into(), cx);
         };
         let file = panel.git_file(cx).filter(|(_, state)| state.conflict);
         let is_file = panel

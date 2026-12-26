@@ -598,7 +598,7 @@ action names → hotkey files and toolbars can be imported.
       .gitignore, web address, clone (ADR-000167). G6.5, an external
       merge tool (ADR-000168). G6.6, git's stash
       (ADR-000169). G6.7, a commit as a folder (ADR-000170). G6.8, the
-      history of a file (ADR-000171).*
+      history of a file (ADR-000171). A git toolbar, one switch, new signs (ADR-000173).*
 
 ---
 

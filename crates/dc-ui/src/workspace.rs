@@ -176,6 +176,9 @@ pub struct Workspace {
     pub(crate) menu_parents: Vec<crate::dialog::ParentMenu>,
     /// Set while a sub-menu row runs its callback: where the sub-menu goes.
     pub(crate) submenu_at: Option<crate::dialog::MenuAt>,
+    /// The menu row the pointer is on (level, row), and what waits to open
+    /// or close a sub-menu because of it.
+    pub(crate) menu_hover: Option<crate::dialog::MenuHover>,
     /// The next menu of files is ours: the system had none.
     pub(crate) no_shell_menu: bool,
     pub(crate) menu_geometry: crate::dialog::SharedGeometry,
@@ -378,6 +381,7 @@ impl Workspace {
             choose_scroll: gpui::ScrollHandle::new(),
             menu_parents: Vec::new(),
             submenu_at: None,
+            menu_hover: None,
             no_shell_menu: false,
             menu_geometry: Default::default(),
             operations,
@@ -648,6 +652,8 @@ impl Workspace {
 
     /// Every panel takes the ignore list from the settings again.
     pub(crate) fn refresh_ignore(&mut self, cx: &mut Context<Self>) {
+        // Without git, its menu goes.
+        self.refresh_main_menu(cx);
         for side in &self.sides {
             for tab in &side.tabs {
                 tab.panel.update(cx, |panel, cx| panel.refresh_ignore(cx));
@@ -2296,6 +2302,7 @@ impl Render for Workspace {
         }
         let own_title_bar = crate::chrome::own_title_bar(window);
         let toolbar = self.render_toolbar(window, cx);
+        let git_bar = self.render_git_bar(window, cx);
         let layout = Config::get(cx).settings.layout;
         // The strip stays where it is the only progress shown.
         let operations = operations.filter(|_| {
@@ -2890,6 +2897,7 @@ impl Render for Workspace {
                 )
             })
             .children(toolbar)
+            .children(git_bar)
             // Upstream without `DriveBar2`: one bar, for the active panel.
             .when(layout.drive_bar && !layout.two_drive_bars, |ws| {
                 ws.child(self.render_drive_bar(self.active, scale, cx))

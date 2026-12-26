@@ -36,6 +36,7 @@ mod fonts;
 pub mod format;
 mod git;
 mod git_actions;
+mod git_bar;
 mod git_branch;
 mod git_commit;
 mod git_history;

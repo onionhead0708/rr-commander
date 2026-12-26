@@ -23,11 +23,12 @@ use gpui::{
 use gpui_component::{ActiveTheme as _, Root, TitleBar, scroll::Scrollbar};
 
 use crate::{
+    buttons::{ButtonIcon, ButtonRow, icon_button},
     config::Config,
     copies::Original,
     dialog::button,
     format,
-    git::{NO_GIT, NO_REPOSITORY, error_text, git, same_contents},
+    git::{NO_GIT, error_text, git, no_repository, same_contents},
     git_actions::trash,
     git_tree::{GitPromise, GitVersion, open_repository, scratch_in, to_look_at},
     i18n::{tr, trf},
@@ -61,7 +62,7 @@ impl Workspace {
             None
         };
         let Some((root, from, folder)) = place else {
-            return self.show_message(tr(NO_REPOSITORY).into(), cx);
+            return self.show_message(no_repository(cx).into(), cx);
         };
         let Some(name) = file else {
             return self.show_message(tr("Put the cursor on a file to see its history").into(), cx);
@@ -451,16 +452,20 @@ impl Render for HistoryWindow {
                 .rounded_sm()
                 .child(div().flex_1().child(text))
                 .child(
-                    button(&theme, "yes".into(), tr("Bring back").into(), true)
-                        .on_click(cx.listener(|this, _: &ClickEvent, _, cx| this.bring_back(cx))),
-                )
-                .child(
-                    button(&theme, "no".into(), tr("Cancel").into(), false).on_click(cx.listener(
-                        |this, _: &ClickEvent, _, cx| {
-                            this.asking = None;
-                            cx.notify();
-                        },
-                    )),
+                    ButtonRow::new()
+                        .accept(
+                            icon_button(&theme, "yes", ButtonIcon::PutBack, tr("Bring back"), true)
+                                .on_click(
+                                    cx.listener(|this, _: &ClickEvent, _, cx| this.bring_back(cx)),
+                                ),
+                        )
+                        .cancel(
+                            icon_button(&theme, "no", ButtonIcon::Cross, tr("Cancel"), false)
+                                .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
+                                    this.asking = None;
+                                    cx.notify();
+                                })),
+                        ),
                 )
         });
         let buttons = line()

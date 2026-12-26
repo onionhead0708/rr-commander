@@ -39,7 +39,7 @@ const WORKERS: usize = 4;
 /// to the icon size).
 const SMALLEST_PICTURE: f32 = 32.0;
 /// Git's sign on an icon, and on a thumbnail.
-const SIGN: f32 = 10.0;
+const SIGN: f32 = 11.0;
 const THUMB_SIGN: f32 = 16.0;
 
 /// A cursor key.
@@ -411,7 +411,7 @@ impl FilePanel {
             .flex()
             .flex_row()
             .items_center()
-            .child(self.icon_place(index, icon, cx))
+            .child(self.icon_place(index, icon, scale, cx))
             .child(match field {
                 Some(field) => div().flex_1().min_w_0().child(field),
                 None => cell(name).flex_1().min_w_0(),
@@ -606,7 +606,7 @@ impl FilePanel {
                     .w_full()
                     .child(frame)
                     .children(self.sign(index, cx).map(|sign| {
-                        sign_picture(sign, THUMB_SIGN, cx)
+                        sign_picture(sign, THUMB_SIGN, scale, cx)
                             .right(px(3.0))
                             .bottom(px(3.0))
                     })),
@@ -631,6 +631,7 @@ impl FilePanel {
         &self,
         index: usize,
         icon: Option<RowIcon>,
+        scale: u32,
         cx: &Context<Self>,
     ) -> impl IntoElement + use<> {
         let icon = icon.map(|icon| icon.draw(ICON_SIZE as f32));
@@ -644,15 +645,18 @@ impl FilePanel {
                 false => div().children(icon),
             })
             .children(self.sign(index, cx).map(|sign| {
-                let left = ICON_SIZE as f32 - SIGN + 2.0;
-                sign_picture(sign, SIGN, cx).left(px(left)).bottom(px(-2.0))
+                let left = ICON_SIZE as f32 - SIGN + 3.0;
+                sign_picture(sign, SIGN, scale, cx)
+                    .left(px(left))
+                    .bottom(px(-2.0))
             }))
     }
 }
 
 /// Git's sign, `size` logical pixels wide and high, to be put into a corner.
-fn sign_picture(sign: Sign, size: f32, cx: &Context<FilePanel>) -> gpui::Img {
-    gpui::img(sign.picture(cx.theme().is_dark()))
+fn sign_picture(sign: Sign, size: f32, scale: u32, cx: &Context<FilePanel>) -> gpui::Img {
+    let pixels = crate::line_icons::device_pixels(size, scale as f32);
+    gpui::img(sign.picture(cx.theme().is_dark(), pixels))
         .absolute()
         .size(px(size))
 }

@@ -1,7 +1,8 @@
 # Git integration — analysis, design and plan
 
-Status: **G1 to G5 are built** (2026-12-26, [ADR-000172](adr/adr-000172.md),
-[161](adr/adr-000161.md), [162](adr/adr-000162.md), [164](adr/adr-000164.md), [165](adr/adr-000165.md)), the rest proposed. The choices marked *(user)* were made by the user on that day.
+Status: **G1 to G6.8 are built**, and a git toolbar with new status signs
+([173](adr/adr-000173.md)) (2026-12-26, [ADR-000172](adr/adr-000172.md),
+[161](adr/adr-000161.md), [162](adr/adr-000162.md), [164](adr/adr-000164.md), [165](adr/adr-000165.md)). The choices marked *(user)* were made by the user on that day.
 
 ## 1. What was asked
 

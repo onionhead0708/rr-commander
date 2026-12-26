@@ -19,7 +19,7 @@ use gpui::{Context, Entity, Window};
 use crate::{
     config::Config,
     file_box::FileBox,
-    git::{NO_GIT, NO_REPOSITORY, Repository, error_text, git, is_trusted, trust},
+    git::{NO_GIT, Repository, error_text, git, is_trusted, no_repository, trust},
     i18n::{tr, trf},
     ops::Planned,
     workspace::Workspace,
@@ -206,7 +206,7 @@ impl Workspace {
     /// `cm_GitFetch` and the others, for the repository of the active panel.
     pub(crate) fn git_remote(&mut self, what: Remote, window: &mut Window, cx: &mut Context<Self>) {
         let Some(repository) = self.active_panel().read(cx).repository().cloned() else {
-            return self.show_message(tr(NO_REPOSITORY).into(), cx);
+            return self.show_message(no_repository(cx).into(), cx);
         };
         let activity = repository.read(cx).repo().activity();
         match what {

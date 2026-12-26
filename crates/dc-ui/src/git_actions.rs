@@ -14,7 +14,7 @@ use gpui::{App, Context, Entity, Window};
 use crate::{
     config::Config,
     file_box::FileBox,
-    git::{NO_GIT, NO_REPOSITORY, Repository, error_text, git, is_trusted},
+    git::{NO_GIT, Repository, error_text, git, is_trusted, no_repository},
     i18n::{tr, trf},
     ops::Planned,
     workspace::Workspace,
@@ -51,7 +51,7 @@ impl Workspace {
     ) {
         let panel = self.active_panel().read(cx);
         let Some(repository) = panel.repository().cloned() else {
-            return self.show_message(tr(NO_REPOSITORY).into(), cx);
+            return self.show_message(no_repository(cx).into(), cx);
         };
         let wanted = panel.git_targets();
         if wanted.is_empty() {
