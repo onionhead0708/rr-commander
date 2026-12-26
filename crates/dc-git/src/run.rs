@@ -52,6 +52,8 @@ pub enum GitError {
     /// The server's branch that the current one follows is not there.
     #[error("{0} is not on the server")]
     Gone(String),
+    #[error("the file is not in conflict")]
+    NoConflict,
     /// The current commit is on no branch.
     #[error("the current commit is on no branch")]
     Loose,

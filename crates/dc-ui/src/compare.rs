@@ -29,23 +29,32 @@ use crate::{
 };
 
 /// The diff tool to start: the configured one, or one we find.
-fn differ(cx: &gpui::App) -> Option<(PathBuf, Option<&'static KnownDiffer>)> {
+pub(crate) fn differ(cx: &gpui::App) -> Option<(PathBuf, Option<&'static KnownDiffer>)> {
     let config = Config::get(cx);
     let d = &config.settings.differ;
     if d.enabled && !d.path.trim().is_empty() {
-        let path =
-            config.with_path_vars(|vars| dc_config::hotlist::expand_path(d.path.trim(), vars));
-        let path = if path.contains('/') {
-            PathBuf::from(path)
-        } else {
-            dc_platform::launch::which(&path).unwrap_or_else(|| PathBuf::from(path))
-        };
+        let path = program_path(config, &d.path);
         let known = compare::known_differ(&path);
         return Some((path, known));
     }
+    installed_differ().map(|(path, known)| (path, Some(known)))
+}
+
+/// The first tool we know that is installed.
+pub(crate) fn installed_differ() -> Option<(PathBuf, &'static KnownDiffer)> {
     DIFFERS.iter().find_map(|known| {
-        dc_platform::launch::find_program(known.programs, known.mac_app).map(|p| (p, Some(known)))
+        dc_platform::launch::find_program(known.programs, known.mac_app).map(|p| (p, known))
     })
+}
+
+/// A program as it is written in the settings.
+pub(crate) fn program_path(config: &Config, path: &str) -> PathBuf {
+    let path = config.with_path_vars(|vars| dc_config::hotlist::expand_path(path.trim(), vars));
+    if path.contains('/') {
+        PathBuf::from(path)
+    } else {
+        dc_platform::launch::which(&path).unwrap_or_else(|| PathBuf::from(path))
+    }
 }
 
 /// A panel's entries with their index in its model.

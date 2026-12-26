@@ -38,9 +38,9 @@ impl Version {
 }
 
 /// A file as git keeps it: its kind and the name of its contents.
-struct Object {
-    mode: String,
-    id: String,
+pub(crate) struct Object {
+    pub mode: String,
+    pub id: String,
 }
 
 impl Git {
@@ -68,11 +68,23 @@ impl Git {
             found = (old, object);
         }
         let (file, object) = found;
+        self.write_version(repo, object, &file, &dir.join(version.folder()))
+    }
+
+    /// Writes `object` as `file` into the new folder `dir`, read-only; an
+    /// empty file without one. Runs filters.
+    pub(crate) fn write_version(
+        &self,
+        repo: &Repo,
+        object: Option<Object>,
+        file: &Path,
+        dir: &Path,
+    ) -> Result<PathBuf, GitError> {
         let name = file
             .file_name()
             .ok_or_else(|| GitError::Failed("no file name".into()))?;
-        let to = dir.join(version.folder()).join(name);
-        fs::create_dir_all(to.parent().unwrap_or(dir))?;
+        let to = dir.join(name);
+        fs::create_dir_all(dir)?;
         let out = File::create(&to)?;
         if let Some(object) = object {
             if !object.mode.starts_with("100") {
@@ -80,7 +92,7 @@ impl Git {
             }
             let mut command = self.look(repo);
             let mut option = OsString::from("--path=");
-            option.push(git_name(&file));
+            option.push(git_name(file));
             // Not `git show`, which gives line ends as they are stored.
             command.args(["cat-file", "--filters"]);
             command.arg(option).arg(&object.id);

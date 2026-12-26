@@ -37,6 +37,7 @@ mod git;
 mod git_actions;
 mod git_branch;
 mod git_commit;
+mod git_merge;
 mod git_more;
 mod git_remote;
 mod history;

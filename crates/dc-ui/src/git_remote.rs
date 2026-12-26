@@ -537,10 +537,11 @@ fn said(what: &Remote, end: &End, repository: &Entity<Repository>, cx: &gpui::Ap
         },
         End::Joined(Joined::Conflicts) => match repository.read(cx).repo().activity() {
             Some(Activity::Merge) => {
-                tr("There are conflicts. Solve them, stage the files, then commit").to_owned()
+                tr("There are conflicts. Solve them with Git ▸ Solve conflict, then commit")
+                    .to_owned()
             }
             _ => tr(
-                "There are conflicts. Solve them, stage the files, then choose \
+                "There are conflicts. Solve them with Git ▸ Solve conflict, then choose \
                  Commands ▸ Git ▸ Continue",
             )
             .to_owned(),

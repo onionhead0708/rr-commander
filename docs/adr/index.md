@@ -170,3 +170,4 @@ One line per decision; newest last. Add a new decision as
 - [ADR-000165](adr-000165.md): Fetch, pull and push as operations; no force, and a question when both sides have commits.
 - [ADR-000166](adr-000166.md): Switching branches from a list; never forced, and no commit is left behind.
 - [ADR-000167](adr-000167.md): Showing and marking changed files, adding to .gitignore, web addresses, cloning.
+- [ADR-000168](adr-000168.md): Solving conflicts in an external merge tool, and how we know that it is done.

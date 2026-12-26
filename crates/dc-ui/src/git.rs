@@ -465,7 +465,7 @@ fn sides(
     made
 }
 
-fn same_contents(a: &Path, b: &Path) -> std::io::Result<bool> {
+pub(crate) fn same_contents(a: &Path, b: &Path) -> std::io::Result<bool> {
     use std::io::{BufReader, Read as _};
     let (a, b) = (std::fs::File::open(a)?, std::fs::File::open(b)?);
     if a.metadata()?.len() != b.metadata()?.len() {

@@ -337,7 +337,7 @@ be released by itself.
 | **G6.2** *(done)* | Show changed files, mark changed files | small |
 | **G6.3** *(done)* | Add to `.gitignore` | small |
 | **G6.4** *(done)* | Clone, copy web address | small |
-| **G6.5** | External merge tool for conflicts | medium |
+| **G6.5** *(done)* | External merge tool for conflicts | medium |
 | **G6.6** | git's stash | medium |
 | **G6.7** | Commit, branch or tag as a folder; compare folders with it | large |
 | **G6.8** | History of a file | medium |
@@ -389,7 +389,8 @@ needed:
 - **Its arguments.** Every program wants them differently, so each known one
   gets its own, as in git's `mergetools`: Meld `--output=RESULT OURS BASE
   THEIRS`, KDiff3 `-o RESULT BASE OURS THEIRS`, WinMerge `-u -e OURS THEIRS
-  RESULT`. To be checked for OxideMerge. For others, a setting **Options ▸ Tools
+  RESULT`. OxideMerge `OURS BASE
+  THEIRS -o RESULT`. For others, a setting **Options ▸ Tools
   ▸ Merge** with `{base} {ours} {theirs} {result}`; empty means the differ, if
   that is one we know. `[merge]` of the user's git configuration is not run.
 - **Waiting.** `run_differ` starts a program and forgets it. Here we wait for

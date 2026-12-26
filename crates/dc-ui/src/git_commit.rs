@@ -28,6 +28,7 @@ use crate::{
     file_box::{self, FileBox},
     git::{Comparison, NO_GIT, NO_REPOSITORY, Repository, compare_task, error_text, git, trust},
     git_actions,
+    git_merge::{Merged, merge_task, name_of, solved_question, stage_kept},
     git_remote::{Remote, trust_question},
     i18n::{tr, trf},
     workspace::Workspace,
@@ -196,10 +197,14 @@ struct Question {
     files: Option<FileBox>,
     note: String,
     then: Then,
+    /// The file can be kept, which `then` does, or deleted.
+    delete: Option<Vec<Change>>,
 }
 
 enum Then {
     Stage(Vec<Change>),
+    /// Stage a file that the other side deleted.
+    Keep(Vec<Change>),
     Discard(Discard),
     /// Trust the repository, and commit.
     Trust,
@@ -458,6 +463,7 @@ impl CommitWindow {
                 files: Some(FileBox::new(conflicts.into_iter().map(|path| ("", path)))),
                 note,
                 then: Then::Stage(changes),
+                delete: None,
             },
             window,
             cx,
@@ -506,6 +512,10 @@ impl CommitWindow {
         let Some(row) = self.rows.get(self.cursor) else {
             return;
         };
+        if row.change.kind == Kind::Conflict {
+            let change = row.change.clone();
+            return self.solve(change, window, cx);
+        }
         let (path, comparison) = (row.change.path.clone(), row.comparison());
         let work = compare_task(&self.repo, comparison, path, cx);
         self.status.clear();
@@ -536,6 +546,102 @@ impl CommitWindow {
         .detach();
     }
 
+    /// Opens a file in conflict in the merge tool.
+    fn solve(&mut self, change: Change, window: &mut Window, cx: &mut Context<Self>) {
+        let work = merge_task(&self.repo, change.path.clone(), cx);
+        self.status = tr("Opened in the merge tool").to_owned();
+        cx.notify();
+        let (main, workspace) = (self.main, self.workspace.clone());
+        let repository = self.repository.clone();
+        cx.spawn_in(window, async move |this, cx| {
+            let merged = work.await;
+            let here = {
+                let (merged, change) = (merged.clone(), change.clone());
+                this.update_in(cx, |this, window, cx| {
+                    this.solved(change, merged, window, cx)
+                })
+            };
+            if here.is_err() {
+                // This window was closed meanwhile.
+                main.update(cx, |_, window, cx| {
+                    workspace.update(cx, |ws, cx| {
+                        ws.git_merged(repository, change.path, merged, window, cx)
+                    })
+                })
+                .ok();
+            }
+        })
+        .detach();
+    }
+
+    fn solved(
+        &mut self,
+        change: Change,
+        merged: Merged,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let name = name_of(&change.path);
+        self.status.clear();
+        cx.notify();
+        let question = match merged {
+            Merged::Open(text) => {
+                self.status = text;
+                return self.changed(window, cx);
+            }
+            // Another one is being answered.
+            _ if self.question.is_some() || self.busy.is_some() => {
+                self.status = trf!("{name}: stage it if the conflict is solved", name);
+                return;
+            }
+            Merged::Solved { before } => {
+                let (text, note) = solved_question(&before);
+                Question {
+                    text,
+                    files: Some(FileBox::new(std::iter::once(("", change.path.as_path())))),
+                    note,
+                    then: Then::Stage(vec![change]),
+                    delete: None,
+                }
+            }
+            Merged::Gone { question } => Question {
+                text: question,
+                files: None,
+                note: tr("Keep the file, or delete it? A deleted file goes to the trash.")
+                    .to_owned(),
+                then: Then::Keep(vec![change.clone()]),
+                delete: Some(vec![change]),
+            },
+        };
+        self.ask(question, window, cx);
+    }
+
+    fn delete_conflict(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let Some(changes) = self.question.take().and_then(|question| question.delete) else {
+            return;
+        };
+        cx.notify();
+        let done = self.when_done(window, cx);
+        let repository = self.repository.clone();
+        self.workspace
+            .update(cx, |ws, cx| {
+                ws.git_delete_conflict(&repository, changes, done, cx)
+            })
+            .ok();
+    }
+
+    /// Reads the files again, when the main window has done something.
+    fn when_done(&self, window: &Window, cx: &Context<Self>) -> impl FnOnce(&mut App) + use<> {
+        let own = window.window_handle();
+        let this = cx.weak_entity();
+        move |cx: &mut App| {
+            own.update(cx, |_, window, cx| {
+                this.update(cx, |this, cx| this.changed(window, cx)).ok();
+            })
+            .ok();
+        }
+    }
+
     fn discard(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let Some(row) = self.rows.get(self.cursor) else {
             return;
@@ -555,6 +661,7 @@ impl CommitWindow {
                 files: Some(FileBox::new(git_actions::listed(&what))),
                 note,
                 then: Then::Discard(what),
+                delete: None,
             },
             window,
             cx,
@@ -580,15 +687,9 @@ impl CommitWindow {
         match question.then {
             _ if !yes => {}
             Then::Stage(changes) => self.write(Git::stage, changes, window, cx),
+            Then::Keep(changes) => self.write(stage_kept, changes, window, cx),
             Then::Discard(what) => {
-                let own = window.window_handle();
-                let this = cx.weak_entity();
-                let done = move |cx: &mut App| {
-                    own.update(cx, |_, window, cx| {
-                        this.update(cx, |this, cx| this.changed(window, cx)).ok();
-                    })
-                    .ok();
-                };
+                let done = self.when_done(window, cx);
                 let repo = self.repo.clone();
                 self.workspace
                     .update(cx, |ws, cx| ws.discard_then(repo, what, done, cx))
@@ -648,6 +749,7 @@ impl CommitWindow {
                 files: None,
                 note: tr("What the other branch changed is then left out for good.").to_owned(),
                 then: Then::Merge,
+                delete: None,
             };
             return self.ask(question, window, cx);
         }
@@ -681,6 +783,7 @@ impl CommitWindow {
                             files: Some(FileBox::new(programs)),
                             note,
                             then: Then::Trust,
+                            delete: None,
                         };
                         this.ask(question, window, cx);
                     }
@@ -895,8 +998,22 @@ impl CommitWindow {
                             .flex_row()
                             .gap_2()
                             .justify_end()
-                            .child(answer("yes", tr("Yes"), true))
-                            .child(answer("no", tr("No"), false)),
+                            .map(|buttons| match question.delete {
+                                None => buttons
+                                    .child(answer("yes", tr("Yes"), true))
+                                    .child(answer("no", tr("No"), false)),
+                                Some(_) => buttons
+                                    .child(answer("yes", tr("Keep"), true))
+                                    .child(
+                                        button(&theme, "delete".into(), tr("Delete").into(), false)
+                                            .on_click(cx.listener(
+                                                |this, _: &ClickEvent, window, cx| {
+                                                    this.delete_conflict(window, cx)
+                                                },
+                                            )),
+                                    )
+                                    .child(answer("no", tr("Cancel"), false)),
+                            }),
                     ),
             )
     }
@@ -1041,11 +1158,14 @@ impl Render for CommitWindow {
                                     })),
                             )
                             .child(div().flex_1().child(count))
-                            .child(
-                                div()
-                                    .text_color(theme.muted_foreground)
-                                    .child(tr("Space: stage   Enter: compare   Del: discard")),
-                            ),
+                            .child(div().text_color(theme.muted_foreground).child(
+                                match self.rows.get(self.cursor) {
+                                    Some(row) if row.change.kind == Kind::Conflict => {
+                                        tr("Space: stage   Enter: solve conflict")
+                                    }
+                                    _ => tr("Space: stage   Enter: compare   Del: discard"),
+                                },
+                            )),
                     )
                     .child(
                         div()

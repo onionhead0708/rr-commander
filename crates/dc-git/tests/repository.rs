@@ -910,6 +910,48 @@ fn the_address_of_a_file_on_the_web() {
 }
 
 #[test]
+fn the_sides_of_a_conflict() {
+    use dc_git::Sides;
+    let repo = Folder::repository(&["a", "gone"]);
+    repo.git(&["switch", "-qc", "topic"]);
+    repo.write("a", "topic");
+    repo.write("new", "topic");
+    fs::remove_file(repo.path.join("gone")).unwrap();
+    repo.git(&["add", "-A"]);
+    repo.git(&["commit", "-qm", "topic"]);
+    repo.git(&["switch", "-q", "main"]);
+    repo.write("a", "main");
+    repo.write("new", "main");
+    repo.write("gone", "main");
+    repo.git(&["add", "-A"]);
+    repo.git(&["commit", "-qm", "main"]);
+
+    let sides = |file: &str| {
+        let dir = Folder::new();
+        let place = repo.place().repo;
+        let sides = git().sides(&place, false, Path::new(file), &dir.path)?;
+        Ok::<_, GitError>(match sides {
+            Sides::Files { base, mine, theirs } => {
+                let read = |path: &PathBuf| fs::read_to_string(path).unwrap();
+                format!("{:?} {} {}", base.is_some(), read(&mine), read(&theirs))
+            }
+            Sides::Gone { mine, theirs } => format!("gone {mine} {theirs}"),
+        })
+    };
+    assert!(matches!(sides("a"), Err(GitError::NoConflict)));
+    repo.try_git(&["merge", "topic"]);
+    assert_eq!(sides("a").unwrap(), "true main topic");
+    assert_eq!(sides("new").unwrap(), "false main topic");
+    assert_eq!(sides("gone").unwrap(), "gone false true");
+    repo.git(&["merge", "--abort"]);
+    // Mine are the commits of the branch, though git builds on the other.
+    repo.git(&["switch", "-q", "topic"]);
+    repo.try_git(&["rebase", "main"]);
+    assert_eq!(sides("a").unwrap(), "true topic main");
+    assert_eq!(sides("gone").unwrap(), "gone true false");
+}
+
+#[test]
 fn cloning() {
     let team = Team::new();
     let into = Folder::new();

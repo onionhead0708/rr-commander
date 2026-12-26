@@ -185,6 +185,7 @@ pub const CAPTIONS: &[(&str, &str, &str)] = &[
     ("cm_GitMarkChanged", "Mark changed files", ""),
     ("cm_GitPull", "Pull", ""),
     ("cm_GitPush", "Push", ""),
+    ("cm_GitResolve", "Solve conflict...", ""),
     ("cm_GitShowChanged", "Show changed files", ""),
     ("cm_GitStage", "Stage", ""),
     ("cm_GitSwitch", "Switch branch...", ""),

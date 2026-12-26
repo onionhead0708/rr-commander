@@ -255,6 +255,9 @@ impl FilePanel {
             // Which they work on.
             && self.model.cursor_row().is_some_and(|c| c.entry.name == row.entry.name)
         {
+            if all.conflict {
+                commands.insert(0, "cm_GitResolve");
+            }
             commands.extend(comparisons(all));
         }
         if all.untracked && !all.changed && !all.staged && !all.conflict {

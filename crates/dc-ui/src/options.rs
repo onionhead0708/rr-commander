@@ -135,6 +135,7 @@ pub(crate) enum Page {
     Viewer,
     Editor,
     Differ,
+    Merge,
     Terminal,
     FileOperations,
     DragDrop,
@@ -240,13 +241,14 @@ fn parse_number(
 
 /// The page tree: label, the page it shows, indent.
 /// In upstream's order (`doublecmd/src/frames/foptionsframe.pas:368`).
-const TREE: [(&str, Page, u8); 37] = [
+const TREE: [(&str, Page, u8); 38] = [
     ("Language", Page::Language, 0),
     ("Behaviors", Page::Behaviors, 0),
     ("Tools", Page::Viewer, 0),
     ("Viewer", Page::Viewer, 1),
     ("Editor", Page::Editor, 1),
     ("Differ", Page::Differ, 1),
+    ("Merge", Page::Merge, 1),
     ("Terminal", Page::Terminal, 1),
     ("Fonts", Page::Fonts, 0),
     ("Colors", Page::PanelColors, 0),
@@ -334,6 +336,7 @@ pub struct OptionsWindow {
     viewer: ToolForm,
     editor: ToolForm,
     differ: ToolForm,
+    merge: ToolForm,
     /// Just run, run and close, run and stay open.
     terminal: [TerminalForm; 3],
     /// The File operations page: its switches live here, its numbers in
@@ -491,6 +494,12 @@ impl OptionsWindow {
         let viewer = tool(&settings.viewer, cx);
         let editor = tool(&settings.editor, cx);
         let differ = tool(&settings.differ, cx);
+        let mut merge = tool(&settings.merge, cx);
+        merge.parameters = text(
+            &settings.merge.parameters,
+            "such as {mine} {base} {theirs} {result}",
+            cx,
+        );
         let mut line = |command: &TerminalCommand, cx: &mut Context<Self>| TerminalForm {
             command: text(&command.command, "found on the system", cx),
             parameters: text(&command.parameters, "{command} for the command", cx),
@@ -580,6 +589,7 @@ impl OptionsWindow {
             viewer,
             editor,
             differ,
+            merge,
             terminal,
             file_ops: settings.file_operations.clone(),
             buffer_kib,
@@ -762,7 +772,7 @@ impl OptionsWindow {
     }
 
     /// The form's settings, or the first thing wrong with them.
-    fn values(&self, cx: &gpui::App) -> Result<(Fonts, [ExternalTool; 3], Terminal), String> {
+    fn values(&self, cx: &gpui::App) -> Result<(Fonts, [ExternalTool; 4], Terminal), String> {
         let mut fonts = Fonts::default();
         for row in &self.fonts {
             *row.place.setting_mut(&mut fonts) = Self::row_font(row, cx)?;
@@ -771,11 +781,17 @@ impl OptionsWindow {
             Self::tool_value(&self.viewer, cx),
             Self::tool_value(&self.editor, cx),
             Self::tool_value(&self.differ, cx),
+            Self::tool_value(&self.merge, cx),
         ];
-        for (tool, name) in tools.iter().zip([tr("Viewer"), tr("Editor"), tr("Differ")]) {
+        let names = [tr("Viewer"), tr("Editor"), tr("Differ"), tr("Merge")];
+        for (tool, name) in tools.iter().zip(names) {
             if tool.enabled && tool.path.is_empty() {
                 return Err(format!("{name}: enter the program, or do not use one"));
             }
+        }
+        let merge = &tools[3];
+        if merge.enabled && !merge.parameters.is_empty() && !merge.parameters.contains("{result}") {
+            return Err(tr("Merge: the parameters need {result}, the file to write").to_owned());
         }
         let line = |form: &TerminalForm| TerminalCommand {
             command: form.command.read(cx).value().trim().to_owned(),
@@ -791,7 +807,7 @@ impl OptionsWindow {
 
     /// Stores the form in the settings: whether it could.
     fn apply(&mut self, cx: &mut Context<Self>) -> bool {
-        let (fonts, [viewer, editor, differ], terminal) = match self.values(cx) {
+        let (fonts, [viewer, editor, differ, merge], terminal) = match self.values(cx) {
             Ok(values) => values,
             Err(message) => {
                 self.status = Some(message);
@@ -952,6 +968,7 @@ impl OptionsWindow {
             s.viewer = viewer;
             s.editor = editor;
             s.differ = differ;
+            s.merge = merge;
             s.terminal = terminal;
             if ignore_changed {
                 config.update_ignore();
@@ -1022,6 +1039,7 @@ impl OptionsWindow {
             Page::Viewer => Some(&mut self.viewer),
             Page::Editor => Some(&mut self.editor),
             Page::Differ => Some(&mut self.differ),
+            Page::Merge => Some(&mut self.merge),
             _ => None,
         }
     }
@@ -1118,6 +1136,10 @@ impl OptionsWindow {
         let (form, what) = match page {
             Page::Viewer => (&self.viewer, tr("Use an external viewer (F3)")),
             Page::Editor => (&self.editor, tr("Use an external editor (F4)")),
+            Page::Merge => (
+                &self.merge,
+                tr("Use an external merge tool for git's conflicts"),
+            ),
             _ => (&self.differ, tr("Use an external differ")),
         };
         let fallback = match page {
@@ -1127,6 +1149,11 @@ impl OptionsWindow {
             Page::Editor => {
                 tr("When not used, F4 opens the file with the default application for text.")
             }
+            Page::Merge => tr(
+                "When not used, the differ merges if it is OxideMerge, Meld, KDiff3 or WinMerge, \
+                 else one of these found on the system. They need no parameters. For others, \
+                 {mine}, {base}, {theirs} and {result} stand for the files.",
+            ),
             _ => tr("When not used, a differ found on the system is started."),
         };
         let label = |text: &'static str| {
@@ -1181,18 +1208,21 @@ impl OptionsWindow {
                     .child(label(tr("Parameters")))
                     .child(div().flex_1().child(Input::new(&form.parameters))),
             )
-            .child(check(
-                "terminal",
-                tr("Run in terminal"),
-                form.run_in_terminal,
-                |f| &mut f.run_in_terminal,
-            ))
-            .child(check(
-                "keep",
-                tr("Keep the terminal open afterwards"),
-                form.keep_terminal_open,
-                |f| &mut f.keep_terminal_open,
-            ))
+            // We wait for the merge tool, which a terminal does not let us.
+            .when(page != Page::Merge, |tool| {
+                tool.child(check(
+                    "terminal",
+                    tr("Run in terminal"),
+                    form.run_in_terminal,
+                    |f| &mut f.run_in_terminal,
+                ))
+                .child(check(
+                    "keep",
+                    tr("Keep the terminal open afterwards"),
+                    form.keep_terminal_open,
+                    |f| &mut f.keep_terminal_open,
+                ))
+            })
             .child(div().text_color(theme.muted_foreground).child(fallback))
             .into_any_element()
     }

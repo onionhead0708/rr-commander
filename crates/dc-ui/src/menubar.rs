@@ -114,6 +114,7 @@ const MAIN_MENU: &[(&str, &[(&str, &str)])] = &[
             ("cm_GitFetch", "Fetch"),
             ("cm_GitPull", "Pull"),
             ("cm_GitPush", "Push"),
+            ("cm_GitResolve", "Solve conflict..."),
             ("cm_GitContinue", "Continue merge or rebase"),
             ("cm_GitAbort", "Abort merge or rebase..."),
             ("-", ""),

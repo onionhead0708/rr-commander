@@ -161,6 +161,7 @@ dc_commands![
     cm_GitFetch,
     cm_GitPull,
     cm_GitPush,
+    cm_GitResolve,
     cm_GitContinue,
     cm_GitAbort,
     cm_GitDiffHead,

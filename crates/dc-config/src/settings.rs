@@ -76,6 +76,8 @@ pub struct Settings {
     pub multi_rename: crate::rename::MultiRename,
     /// The external diff tool (upstream `Tools/Differ`).
     pub differ: ExternalTool,
+    /// The merge tool for git's conflicts; when not enabled, the differ.
+    pub merge: ExternalTool,
     /// The external viewer for F3 (upstream `Tools/Viewer`); when not
     /// enabled, the desktop's default application.
     pub viewer: ExternalTool,

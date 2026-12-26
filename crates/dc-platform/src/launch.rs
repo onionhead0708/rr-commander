@@ -36,6 +36,24 @@ pub fn spawn(command: Command) -> io::Result<()> {
     Ok(())
 }
 
+/// Starts `program` and waits for its end: whether it was successful. It goes
+/// on if we end.
+pub fn run_and_wait(program: &Path, args: &[String], dir: &Path) -> io::Result<bool> {
+    let mut command = Command::new(program);
+    command.args(args).current_dir(dir);
+    let mut command = host::command(command, Lifetime::Detached);
+    command
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null());
+    #[cfg(unix)]
+    {
+        use std::os::unix::process::CommandExt as _;
+        command.process_group(0);
+    }
+    Ok(command.status()?.success())
+}
+
 /// Whether `path` is a regular file the user may execute.
 pub fn is_executable(path: &Path) -> bool {
     #[cfg(unix)]

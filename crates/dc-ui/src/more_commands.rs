@@ -373,6 +373,7 @@ impl Workspace {
                 this.git_remote(Remote::Push, window, cx)
             }),
         )
+        .on_action(cx.listener(|this, _: &cm_GitResolve, window, cx| this.git_resolve(window, cx)))
         .on_action(cx.listener(|this, _: &cm_GitContinue, window, cx| {
             this.git_remote(Remote::Continue, window, cx)
         }))

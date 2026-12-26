@@ -28,6 +28,9 @@ pub(crate) enum GitAction {
     Discard,
 }
 
+/// [`Git::stage`] and the like.
+type Write = fn(&Git, &Repo, bool, &[Change]) -> Result<(), GitError>;
+
 /// The selection, and the git to work on it with.
 struct Job {
     repository: Entity<Repository>,
@@ -129,16 +132,34 @@ impl Workspace {
         self.git_write(&job, changes, Git::unstage, cx);
     }
 
+    fn git_write(&mut self, job: &Job, changes: Vec<Change>, write: Write, cx: &mut Context<Self>) {
+        self.git_write_to(&job.repository, changes, write, cx);
+    }
+
     /// Runs `write` off the UI thread, then reads the status.
-    fn git_write(
+    pub(crate) fn git_write_to(
         &mut self,
-        job: &Job,
+        repository: &Entity<Repository>,
         changes: Vec<Change>,
-        write: fn(&Git, &Repo, bool, &[Change]) -> Result<(), GitError>,
+        write: Write,
         cx: &mut Context<Self>,
     ) {
-        let (repo, program, trusted) = (job.repo.clone(), job.program.clone(), job.trusted);
-        let repository = job.repository.clone();
+        self.git_write_then(repository, changes, write, |_| {}, cx);
+    }
+
+    /// The same with something to do afterwards.
+    pub(crate) fn git_write_then(
+        &mut self,
+        repository: &Entity<Repository>,
+        changes: Vec<Change>,
+        write: Write,
+        then: impl FnOnce(&mut App) + 'static,
+        cx: &mut Context<Self>,
+    ) {
+        let repository = repository.clone();
+        let repo = repository.read(cx).repo().clone();
+        let settings = &Config::get(cx).settings.git;
+        let (program, trusted) = (settings.program.clone(), is_trusted(settings, &repo.root));
         let work = crate::location::file_task(move || {
             let git = git(&program).ok_or_else(|| tr(NO_GIT).to_owned())?;
             write(&git, &repo, trusted, &changes).map_err(error_text)
@@ -149,6 +170,7 @@ impl Workspace {
             if let Err(err) = done {
                 this.update(cx, |this, cx| this.show_message(err, cx)).ok();
             }
+            cx.update(then);
         })
         .detach();
     }
@@ -204,6 +226,23 @@ impl Workspace {
     }
 }
 
+/// Moves `paths` to the trash.
+pub(crate) fn plan_trash(paths: Vec<PathBuf>) -> Planned {
+    Planned {
+        name: tr("Delete").to_owned(),
+        operation: Box::new(trash(paths)),
+    }
+}
+
+fn trash(paths: Vec<PathBuf>) -> TrashOperation {
+    let options = TrashOptions {
+        // The question was asked already.
+        confirm_read_only_hidden: false,
+        ..TrashOptions::default()
+    };
+    TrashOperation::new(paths, options)
+}
+
 fn plan_discard(repo: Repo, what: Discard, cx: &App) -> Planned {
     let settings = &Config::get(cx).settings.git;
     Planned {
@@ -214,14 +253,7 @@ fn plan_discard(repo: Repo, what: Discard, cx: &App) -> Planned {
             repo,
             what,
             staging: Staging::default_location(),
-            trash: Box::new(|paths| {
-                let options = TrashOptions {
-                    // The question was asked already.
-                    confirm_read_only_hidden: false,
-                    ..TrashOptions::default()
-                };
-                TrashOperation::new(paths, options)
-            }),
+            trash: Box::new(trash),
         }),
     }
 }

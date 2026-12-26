@@ -595,7 +595,8 @@ action names → hotkey files and toolbars can be imported.
       G3, stage, unstage, discard (ADR-000162). A State column (ADR-000163).
       G4, the commit window (ADR-000164). G5, fetch, pull and push
       (ADR-000165). G6.1 to G6.4: switching branches (ADR-000166), changed files,
-      .gitignore, web address, clone (ADR-000167). To do: G6.5 to G6.8 (section 13).*
+      .gitignore, web address, clone (ADR-000167). G6.5, an external
+      merge tool (ADR-000168). To do: G6.6 to G6.8 (section 13).*
 
 ---
 
