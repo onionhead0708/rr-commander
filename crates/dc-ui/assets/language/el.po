@@ -1,0 +1,2703 @@
+# Made from Double Commander's translation by scripts/update-languages.py.
+# Copyright (C) its translators; GPL-2.0-or-later. Do not edit by hand.
+msgid ""
+msgstr ""
+"Language: el\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Native-Language: Ελληνικά\n"
+
+msgctxt "cm_About.caption"
+msgid "&About"
+msgstr "Σχετικά"
+
+msgctxt "cm_ActivateTabByIndex.caption"
+msgid "Activate Tab By Index"
+msgstr "Ενεργοποίηση Καρτέλας με βάση το Ευρετήριο"
+
+msgctxt "cm_AddFilenameToCmdLine.caption"
+msgid "Add file name to command line"
+msgstr "Προσθήκη ονόματος αρχείου στη γραμμή εντολών"
+
+msgctxt "cm_AddNewSearch.caption"
+msgid "New search instance..."
+msgstr "Νέο περιστατικό αναζήτησης..."
+
+msgctxt "cm_AddPathAndFilenameToCmdLine.caption"
+msgid "Add path and file name to command line"
+msgstr "Προσθήκη διαδρομής και ονόματος αρχείου στη γραμμή εντολών"
+
+msgctxt "cm_AddPathToCmdLine.caption"
+msgid "Copy path to command line"
+msgstr "Αντιγραφή διαδρομής στη γραμμή εντολών"
+
+msgctxt "cm_AddPlugin.caption"
+msgid "Add Plugin"
+msgstr "Προσθήκη Προσθέτου"
+
+msgctxt "cm_AddToStash.caption"
+msgid "Add to Stash"
+msgstr "Προσθήκη στο Απόθεμα"
+
+msgctxt "cm_Benchmark.caption"
+msgid "&Benchmark"
+msgstr "Benchmark"
+
+msgctxt "cm_BriefView.caption"
+msgid "Brief view"
+msgstr "Σύντομη προβολή"
+
+msgctxt "cm_BriefView.hint"
+msgid "Brief View"
+msgstr "Σύντομη Προβολή"
+
+msgctxt "cm_CalculateSpace.caption"
+msgid "Calculate &Occupied Space"
+msgstr "Υπολογισμός του Κατειλημμένου Χώρου"
+
+msgctxt "cm_ChangeDir.caption"
+msgid "Change directory"
+msgstr "Αλλαγή Καταλόγου"
+
+msgctxt "cm_ChangeDirToHome.caption"
+msgid "Change directory to home"
+msgstr "Αλλαγή Καταλόγου σε αρχικό κατάλογο"
+
+msgctxt "cm_ChangeDirToParent.caption"
+msgid "Change Directory To Parent"
+msgstr "Αλλαγή Καταλόγου σε γονικό κατάλογο"
+
+msgctxt "cm_ChangeDirToRoot.caption"
+msgid "Change directory to root"
+msgstr "Αλλαγή Καταλόγου στον κατάλογο του root"
+
+msgctxt "cm_CheckSumCalc.caption"
+msgid "Calculate Check&sum..."
+msgstr "Υπολογισμός αθροίσματος ελέγχου..."
+
+msgctxt "cm_CheckSumVerify.caption"
+msgid "&Verify Checksum..."
+msgstr "Επιβεβαίωση αθροίσματος ελέγχου..."
+
+msgctxt "cm_ClearLogFile.caption"
+msgid "Clear log file"
+msgstr "Καθαρισμός αρχείου καταγραφών"
+
+msgctxt "cm_ClearLogWindow.caption"
+msgid "Clear log window"
+msgstr "Καθαρισμός παραθύρου καταγραφής"
+
+msgctxt "cm_CloseAllTabs.caption"
+msgid "Close &All Tabs"
+msgstr "Κλείσιμο όλων των Καρτελών"
+
+msgctxt "cm_CloseDuplicateTabs.caption"
+msgid "Close Duplicate Tabs"
+msgstr "Κλείσιμο των διπλασιασμένων καταλόγων"
+
+msgctxt "cm_CloseTab.caption"
+msgid "&Close Tab"
+msgstr "Κλείσιμο Καρτέλας"
+
+msgctxt "cm_CmdLineNext.caption"
+msgid "Next Command Line"
+msgstr "Επόμενη Γραμμή Εντολών"
+
+msgctxt "cm_CmdLineNext.hint"
+msgid "Set command line to next command in history"
+msgstr "Ορισμός της γραμμής εντολών στην επόμενη εντολή στο ιστορικό"
+
+msgctxt "cm_CmdLinePrev.caption"
+msgid "Previous Command Line"
+msgstr "Προηγούμενη Γραμμή Εντολών"
+
+msgctxt "cm_CmdLinePrev.hint"
+msgid "Set command line to previous command in history"
+msgstr "Ορισμός της γραμμής εντολών στην προηγούμενη εντολή στο ιστορικό"
+
+msgctxt "cm_ColumnsView.caption"
+msgid "Full"
+msgstr "Πλήρες"
+
+msgctxt "cm_ColumnsView.hint"
+msgid "Columns View"
+msgstr "Προβολή Στηλών"
+
+msgctxt "cm_CompareContents.caption"
+msgid "Compare by &Contents"
+msgstr "Σύγκριση κατά Περιεχόμενα"
+
+msgctxt "cm_CompareDirectories.caption"
+msgid "Compare Directories"
+msgstr "Σύγκριση Καταλόγων"
+
+msgctxt "cm_CompareDirectories.hint"
+msgid "Compare Directories"
+msgstr "Σύγκριση Καταλόγων"
+
+msgctxt "cm_ConfigArchivers.caption"
+msgid "Configuration of Archivers"
+msgstr "Ρύθμιση Προγραμμάτων Συμπίεσης"
+
+msgctxt "cm_ConfigDirHotList.caption"
+msgid "Configuration of Directory Hotlist"
+msgstr "Διαμόρφωση του καταλόγου Hotlist"
+
+msgctxt "cm_ConfigFavoriteTabs.caption"
+msgid "Configuration of Favorite Tabs"
+msgstr "Διαμόρφωση των Αγαπημένων Καρτελών"
+
+msgctxt "cm_ConfigFolderTabs.caption"
+msgid "Configuration of folder tabs"
+msgstr "Διαμόρφωση των Καρτελών Φακέλων"
+
+msgctxt "cm_ConfigHotKeys.caption"
+msgid "Configuration of hot keys"
+msgstr "Διαμόρφωση των ειδικών πλήκτρων"
+
+msgctxt "cm_ConfigPlugins.caption"
+msgid "Configuration of Plugins"
+msgstr "Ρύθμιση Προσθέτων"
+
+msgctxt "cm_ConfigSavePos.caption"
+msgid "Save Position"
+msgstr "Αποθήκευση Θέσης"
+
+msgctxt "cm_ConfigSaveSettings.caption"
+msgid "Save Settings"
+msgstr "Αποθήκευση Ρυθμίσεων"
+
+msgctxt "cm_ConfigSearches.caption"
+msgid "Configuration of searches"
+msgstr "Διαμόρφωση των αναζητήσεων"
+
+msgctxt "cm_ConfigToolbars.caption"
+msgid "Toolbar..."
+msgstr "Γραμμή εργαλείων..."
+
+msgctxt "cm_ConfigTooltips.caption"
+msgid "Configuration of tooltips"
+msgstr "Διαμόρφωση Υποδείξεων"
+
+msgctxt "cm_ConfigTreeViewMenus.caption"
+msgid "Configuration of Tree View Menu"
+msgstr "Ρύθμιση του Μενού Προβολής Δέντρου"
+
+msgctxt "cm_ConfigTreeViewMenusColors.caption"
+msgid "Configuration of Tree View Menu Colors"
+msgstr "Ρύθμιση Χρωμάτων του Μενού Προβολής Δέντρου"
+
+msgctxt "cm_ContextMenu.caption"
+msgid "Show context menu"
+msgstr "Εμφάνιση μενού περιεχομένων"
+
+msgctxt "cm_Copy.caption"
+msgid "Copy"
+msgstr "Αντιγραφή"
+
+msgctxt "cm_CopyAllTabsToOpposite.caption"
+msgid "Copy all tabs to opposite side"
+msgstr "Αντιγραφή όλων των καρτελών στην απέναντι πλευρά"
+
+msgctxt "cm_CopyFileDetailsToClip.caption"
+msgid "Copy all shown &columns"
+msgstr "Αντιγραφή όλων των εμφανισμένων στηλών"
+
+msgctxt "cm_CopyFullNamesToClip.caption"
+msgid "Copy Filename(s) with Full &Path"
+msgstr "Αντιγραφή Ονόματος Αρχείου(ων) με την Πλήρη Διαδρομή"
+
+msgctxt "cm_CopyNamesToClip.caption"
+msgid "Copy &Filename(s) to Clipboard"
+msgstr "Αντιγραφή Ονόματος Αρχείου(ων) στο Πρόχειρο"
+
+msgctxt "cm_CopyNetNamesToClip.caption"
+msgid "Copy names with UNC path"
+msgstr "Αντιγραφή ονομάτων με UNC διαδρομή"
+
+msgctxt "cm_CopyNoAsk.caption"
+msgid "Copy files without asking for confirmation"
+msgstr "Αντιγραφή αρχείων χωρίς ερώτηση επιβεβαίωσης"
+
+msgctxt "cm_CopyPathNoSepOfFilesToClip.caption"
+msgid "Copy Full Path of selected file(s) with no ending dir separator"
+msgstr "Αντιγραφή πλήρους διαδρομής του επιλεγμένου αρχείου(ων) χωρίς τελικό διαχωριστικό καταλόγου"
+
+msgctxt "cm_CopyPathOfFilesToClip.caption"
+msgid "Copy Full Path of selected file(s)"
+msgstr "Αντιγραφή Πλήρους Διαδρομής του αρχείου(ων)"
+
+msgctxt "cm_CopySamePanel.caption"
+msgid "Copy to same panel"
+msgstr "Αντιγραφή στο ίδιο πάνελ"
+
+msgctxt "cm_CopyToClipboard.caption"
+msgid "&Copy"
+msgstr "Αντιγραφή"
+
+msgctxt "cm_CountDirContent.caption"
+msgid "Sho&w Occupied Space"
+msgstr "Εμφάνιση Κατειλημμένου Χώρου"
+
+msgctxt "cm_CutToClipboard.caption"
+msgid "Cu&t"
+msgstr "Αποκοπή"
+
+msgctxt "cm_DebugShowCommandParameters.caption"
+msgid "Show Command Parameters"
+msgstr "Εμφάνιση Παραμέτρων Εντολών"
+
+msgctxt "cm_Delete.caption"
+msgid "Delete"
+msgstr "Διαγραφή"
+
+msgctxt "cm_DeleteSearches.caption"
+msgid "For all searches, cancel, close and free memory"
+msgstr "Για όλες τις αναζητήσεις, ακύρωση, κλείσιμο και απελευθέρωση μνήμης"
+
+msgctxt "cm_DirHistory.caption"
+msgid "Directory history"
+msgstr "Κατάλογος Ιστορικού"
+
+msgctxt "cm_DirHotList.caption"
+msgid "Directory &Hotlist"
+msgstr "Καταλογος &Hotlist"
+
+msgctxt "cm_DoAnyCmCommand.caption"
+msgid "Execute &internal command..."
+msgstr "Εκτέλεση εσωτερικής εντολής..."
+
+msgctxt "cm_DoAnyCmCommand.hint"
+msgid "Select any command and execute it"
+msgstr "Επιλογή κάποιας εντολής και εκτέλεσή της"
+
+msgctxt "cm_Edit.caption"
+msgid "Edit"
+msgstr "Επεξεργασία"
+
+msgctxt "cm_EditComment.caption"
+msgid "Edit Co&mment..."
+msgstr "Επεξεργασία Σχολίου..."
+
+msgctxt "cm_EditNew.caption"
+msgid "Edit new file"
+msgstr "Επεξεργασία νέου αρχείου"
+
+msgctxt "cm_EditPath.caption"
+msgid "Edit path field above file list"
+msgstr "Επεξεργασία πεδίου διαδρομής πάνω από τη λίστα αρχείων"
+
+msgctxt "cm_EmptyStash.caption"
+msgid "Empty Stash"
+msgstr "Άδειασμα Αποθέματος"
+
+msgctxt "cm_Exchange.caption"
+msgid "Swap &Panels"
+msgstr "Εναλλαγή Πάνελ"
+
+msgctxt "cm_ExecuteScript.caption"
+msgid "Execute Script"
+msgstr "Εκτέλεση Σεναρίου εντολών"
+
+msgctxt "cm_Exit.caption"
+msgid "E&xit"
+msgstr "Έξοδος"
+
+msgctxt "cm_ExtractFiles.caption"
+msgid "&Extract Files..."
+msgstr "Εξαγωγή Αρχείων..."
+
+msgctxt "cm_FileAssoc.caption"
+msgid "Configuration of File &Associations"
+msgstr "Διαμόρφωση Συσχετισμών Αρχείων"
+
+msgctxt "cm_FileLinker.caption"
+msgid "Com&bine Files..."
+msgstr "Συνδιασμός Αρχείων..."
+
+msgctxt "cm_FileProperties.caption"
+msgid "Show &File Properties"
+msgstr "Εμφάνιση Ιδιοτήτων Αρχείων"
+
+msgctxt "cm_FileSpliter.caption"
+msgid "Spl&it File..."
+msgstr "Διαμερισμός Αρχείου..."
+
+msgctxt "cm_FlatView.caption"
+msgid "&Flat view"
+msgstr "Επίπεδη Προβολή"
+
+msgctxt "cm_FlatViewSel.caption"
+msgid "&Flat view, only selected"
+msgstr "Επίπεδη προβολή, μόνο επιλεγμένων"
+
+msgctxt "cm_FocusCmdLine.caption"
+msgid "Focus command line"
+msgstr "Συγκέντρωση της γραμμής εντολών"
+
+msgctxt "cm_FocusSwap.caption"
+msgid "Swap focus"
+msgstr "Εναλλαγή σημείου εστίασης"
+
+msgctxt "cm_FocusSwap.hint"
+msgid "Switch between left and right file list"
+msgstr "Αλλαγή μεταξύ αριστερής και δεξιάς λίστας αρχείων"
+
+msgctxt "cm_FocusTreeView.caption"
+msgid "Focus on tree view"
+msgstr "Επικέντρωση σε προβολή δέντρου"
+
+msgctxt "cm_FocusTreeView.hint"
+msgid "Switch between current file list and tree view (if enabled)"
+msgstr "Εναλλαγή μεταξύ τρέχουσας λίστας αρχείων και προβολής δέντρου (αν είναι ενεργοποιημένη)"
+
+msgctxt "cm_GoToFirstEntry.caption"
+msgid "Place cursor on first folder or file"
+msgstr "Δρομέας στον πρώτο φάκελο ή αρχείο"
+
+msgctxt "cm_GoToFirstFile.caption"
+msgid "Place cursor on first file in list"
+msgstr "Τοποθέτηση του δρομέα στο πρώτο αρχείο της λίστας"
+
+msgctxt "cm_GoToLastEntry.caption"
+msgid "Place cursor on last folder or file"
+msgstr "Δρομέας στον τελευταίο φάκελο ή αρχείο"
+
+msgctxt "cm_GoToLastFile.caption"
+msgid "Place cursor on last file in list"
+msgstr "Τοποθέτηση του δρομέα στο τελευταίο αρχείο της λίστας"
+
+msgctxt "cm_GoToNextEntry.caption"
+msgid "Place cursor on next folder or file"
+msgstr "Τοποθέτηση του δρομέα στον επόμενο φάκελο ή αρχείο"
+
+msgctxt "cm_GoToPrevEntry.caption"
+msgid "Place cursor on previous folder or file"
+msgstr "Τοποθέτηση του δρομέα στον προηγούμενο φάκελο ή αρχείο"
+
+msgctxt "cm_HardLink.caption"
+msgid "Create &Hard Link..."
+msgstr "Δημιουργία σκληρού δεσμού..."
+
+msgctxt "cm_HelpIndex.caption"
+msgid "&Contents"
+msgstr "Περιεχόμενα"
+
+msgctxt "cm_HorizontalFilePanels.caption"
+msgid "&Horizontal Panels Mode"
+msgstr "Λειτουργία οριζοντίων πάνελ"
+
+msgctxt "cm_Keyboard.caption"
+msgid "&Keyboard"
+msgstr "Πληκτρολόγιο"
+
+msgctxt "cm_LeftBriefView.caption"
+msgid "Brief view on left panel"
+msgstr "Σύντομη προβολή στο αριστερό πάνελ"
+
+msgctxt "cm_LeftColumnsView.caption"
+msgid "Columns view on left panel"
+msgstr "Προβολή στηλών στο αριστερό πάνελ"
+
+msgctxt "cm_LeftEqualRight.caption"
+msgid "Left &= Right"
+msgstr "Αριστερά = Δεξιά"
+
+msgctxt "cm_LeftFlatView.caption"
+msgid "&Flat view on left panel"
+msgstr "Επίπεδη Προβολή στο Αριστερό Πάνελ"
+
+msgctxt "cm_LeftOpenDrives.caption"
+msgid "Open left drive list"
+msgstr "Άνοιγμα τη λίστα οδηγών στα αριστερά"
+
+msgctxt "cm_LeftReverseOrder.caption"
+msgid "Re&verse order on left panel"
+msgstr "Ανάποδη σειρά στο αριστερό πάνελ"
+
+msgctxt "cm_LeftSortByAttr.caption"
+msgid "Sort left panel by &Attributes"
+msgstr "Ταξινόμηση αριστερού πάνελ κατά Ιδιότητες"
+
+msgctxt "cm_LeftSortByDate.caption"
+msgid "Sort left panel by &Date"
+msgstr "Ταξινόμηση αριστερού πάνελ κατά Ημερομηνία"
+
+msgctxt "cm_LeftSortByExt.caption"
+msgid "Sort left panel by &Extension"
+msgstr "Ταξινόμηση αριστερού πάνελ κατά Επέκταση"
+
+msgctxt "cm_LeftSortByName.caption"
+msgid "Sort left panel by &Name"
+msgstr "Ταξινόμηση αριστερού πάνελ κατά Όνομα"
+
+msgctxt "cm_LeftSortBySize.caption"
+msgid "Sort left panel by &Size"
+msgstr "Ταξινόμηση αριστερού πάνελ κατά Μέγεθος"
+
+msgctxt "cm_LeftThumbView.caption"
+msgid "Thumbnails view on left panel"
+msgstr "Προβολή μικρογραφιών στο αριστερό πάνελ"
+
+msgctxt "cm_LoadFavoriteTabs.caption"
+msgid "Load tabs from Favorite Tabs"
+msgstr "Φόρτωση καρτελών από Αγαπημένες Καρτέλες"
+
+msgctxt "cm_LoadList.caption"
+msgid "Load List"
+msgstr "Φόρτωση Λίστας"
+
+msgctxt "cm_LoadList.hint"
+msgid "Load list of files/folders from the specified text file"
+msgstr "Φόρτωση λίστας αρχείων/φακέλων από το καθορισμένο αρχείο κειμένου"
+
+msgctxt "cm_LoadSelectionFromClip.caption"
+msgid "Load Selection from Clip&board"
+msgstr "Φόρτωση Επιλογής από το Πρόχειρο"
+
+msgctxt "cm_LoadSelectionFromFile.caption"
+msgid "&Load Selection from File..."
+msgstr "Φόρτωση Επιλογής από το Αρχείο..."
+
+msgctxt "cm_LoadTabs.caption"
+msgid "&Load Tabs from File"
+msgstr "Φόρτωση Καρτελών από το Αρχείο"
+
+msgctxt "cm_MainFontZoomIn.caption"
+msgid "Zoom In"
+msgstr "Μεγέθυνση"
+
+msgctxt "cm_MainFontZoomOut.caption"
+msgid "Zoom Out"
+msgstr "Μίκρυνση"
+
+msgctxt "cm_MakeDir.caption"
+msgid "Create &Directory"
+msgstr "Δημιουργία Καταλόγου"
+
+msgctxt "cm_MapNetworkDrive.caption"
+msgid "Map Network Drive..."
+msgstr "Σχεδιασμός Δικτυακού Οδηγού..."
+
+msgctxt "cm_MarkCurrentExtension.caption"
+msgid "Select All with the Same E&xtension"
+msgstr "Επιλογή όλων με την Ίδια Επέκταση"
+
+msgctxt "cm_MarkCurrentName.caption"
+msgid "Select all files with same name"
+msgstr "Επιλογή όλων των αρχείων με την ίδια ονομασία"
+
+msgctxt "cm_MarkCurrentNameExt.caption"
+msgid "Select all files with same name and extension"
+msgstr "Επιλογή όλων των αρχείων με την ίδια ονομασία και επέκταση"
+
+msgctxt "cm_MarkCurrentPath.caption"
+msgid "Select all in same path"
+msgstr "Επιλογή όλων με την ίδια διαδρομή"
+
+msgctxt "cm_MarkInvert.caption"
+msgid "&Invert Selection"
+msgstr "Αντιστροφή Επιλογής"
+
+msgctxt "cm_MarkMarkAll.caption"
+msgid "&Select All"
+msgstr "Επιλογή Όλων"
+
+msgctxt "cm_MarkMinus.caption"
+msgid "Unselect a Gro&up..."
+msgstr "Αποεπιλογή ενός Γκρουπ..."
+
+msgctxt "cm_MarkPlus.caption"
+msgid "Select a &Group..."
+msgstr "Επιλογή Γκρουπ..."
+
+msgctxt "cm_MarkUnmarkAll.caption"
+msgid "&Unselect All"
+msgstr "Αποεπιλογή Όλων"
+
+msgctxt "cm_Minimize.caption"
+msgid "Minimize window"
+msgstr "Ελαχιστοποίηση παραθύρου"
+
+msgctxt "cm_MoveTabLeft.caption"
+msgid "Move current tab to the left"
+msgstr "Μετακίνηση τρέχουσας καρτέλας στα αριστερά"
+
+msgctxt "cm_MoveTabRight.caption"
+msgid "Move current tab to the right"
+msgstr "Μετακίνηση τρέχουσας καρτέλας στα δεξιά"
+
+msgctxt "cm_MultiRename.caption"
+msgid "Multi-&Rename Tool"
+msgstr "Εργαλείο Μετονομασίας Πολλών"
+
+msgctxt "cm_NetworkConnect.caption"
+msgid "Network &Connect..."
+msgstr "Σύνδεση στο Δίκτυο..."
+
+msgctxt "cm_NetworkDisconnect.caption"
+msgid "Network &Disconnect"
+msgstr "Αποσύνδεση από το Δίκτυο"
+
+msgctxt "cm_NetworkQuickConnect.caption"
+msgid "Network &Quick Connect..."
+msgstr "Δίκτυο Ταχεία Σύνδεση..."
+
+msgctxt "cm_NewTab.caption"
+msgid "&New Tab"
+msgstr "Νέα Καρτέλα"
+
+msgctxt "cm_NextFavoriteTabs.caption"
+msgid "Load the Next Favorite Tabs in the list"
+msgstr "Φόρτωση της Επόμενης Αγαπημένης Καρτέλας στη λίστα"
+
+msgctxt "cm_NextTab.caption"
+msgid "Switch to Nex&t Tab"
+msgstr "Μετάβαση στην Επόμενη Καρτέλα"
+
+msgctxt "cm_Open.caption"
+msgid "Open"
+msgstr "Άνοιγμα"
+
+msgctxt "cm_OpenArchive.caption"
+msgid "Try open archive"
+msgstr "Δοκιμή ανοίγματος αρχειοθήκης"
+
+msgctxt "cm_OpenBar.caption"
+msgid "Open bar file"
+msgstr "Άνοιγμα του αρχείου της γραμμής εργαλείων"
+
+msgctxt "cm_OpenDirInNewTab.caption"
+msgid "Open &Folder in a New Tab"
+msgstr "Άνοιγμα Φακέλου σε Νέα Καρτέλα"
+
+msgctxt "cm_OpenDriveByIndex.caption"
+msgid "Open Drive by Index"
+msgstr "Άνοιγμα Οδηγού με βάση το Ευρετήριο"
+
+msgctxt "cm_OpenVirtualFileSystemList.caption"
+msgid "Open &VFS List"
+msgstr "Άνοιγμα Λίστας VFS"
+
+msgctxt "cm_OperationsViewer.caption"
+msgid "Operations &Viewer"
+msgstr "Προβολέας Λειτουργιών"
+
+msgctxt "cm_Options.caption"
+msgid "&Options..."
+msgstr "Επιλογές..."
+
+msgctxt "cm_PackFiles.caption"
+msgid "&Pack Files..."
+msgstr "Συμπίεση Αρχείων..."
+
+msgctxt "cm_PanelsSplitterPerPos.caption"
+msgid "Set splitter position"
+msgstr "Καθορισμός θέσης Διαμεριστή"
+
+msgctxt "cm_PasteFromClipboard.caption"
+msgid "&Paste"
+msgstr "Επικόλληση"
+
+msgctxt "cm_PreviousFavoriteTabs.caption"
+msgid "Load the Previous Favorite Tabs in the list"
+msgstr "Φόρτωση της Προηγούμενης Αγαπημένης Καρτέλας στη λίστα"
+
+msgctxt "cm_PrevTab.caption"
+msgid "Switch to &Previous Tab"
+msgstr "Αλλαγή στην προηγούμενη Καρτέλα"
+
+msgctxt "cm_QuickFilter.caption"
+msgid "Quick filter"
+msgstr "Γρήγορο Φίλτρο"
+
+msgctxt "cm_QuickSearch.caption"
+msgid "Quick search"
+msgstr "Ταχεία Αναζήτηση"
+
+msgctxt "cm_QuickView.caption"
+msgid "&Quick View Panel"
+msgstr "Πάνελ Ταχείας Προβολής"
+
+msgctxt "cm_Refresh.caption"
+msgid "&Refresh"
+msgstr "Ανανέωση"
+
+msgctxt "cm_ReloadFavoriteTabs.caption"
+msgid "Reload the last Favorite Tabs loaded"
+msgstr "Επαναφόρτωση της τελευταίας φορτωμένης Αγαπημένης Καρτέλας"
+
+msgctxt "cm_RemoveFromStash.caption"
+msgid "Remove Stash Items"
+msgstr "Αφαίρεση Αντικειμένων Αποθέματος"
+
+msgctxt "cm_Rename.caption"
+msgid "Move"
+msgstr "Μετακίνηση"
+
+msgctxt "cm_RenameNoAsk.caption"
+msgid "Move/Rename files without asking for confirmation"
+msgstr "Μετακίνηση/μετονομασία αρχείων χωρίς ερώτηση επιβεβαίωσης"
+
+msgctxt "cm_RenameOnly.caption"
+msgid "Rename"
+msgstr "Μετονομασία"
+
+msgctxt "cm_RenameTab.caption"
+msgid "&Rename Tab"
+msgstr "Μετονομασία Καρτέλας"
+
+msgctxt "cm_ResaveFavoriteTabs.caption"
+msgid "Resave on the last Favorite Tabs loaded"
+msgstr "Επαναποθήκευση στη τελευταία φορτωμένη Αγαπημένη Καρτέλα"
+
+msgctxt "cm_RestoreSelection.caption"
+msgid "&Restore Selection"
+msgstr "Επαναφορά Επιλογής"
+
+msgctxt "cm_ReverseOrder.caption"
+msgid "Re&verse Order"
+msgstr "Ανάποδη Σειρά"
+
+msgctxt "cm_RightBriefView.caption"
+msgid "Brief view on right panel"
+msgstr "Σύντομη προβολή στο δεξιό πάνελ"
+
+msgctxt "cm_RightColumnsView.caption"
+msgid "Columns view on right panel"
+msgstr "Προβολή στηλών στο δεξιό πάνελ"
+
+msgctxt "cm_RightEqualLeft.caption"
+msgid "Right &= Left"
+msgstr "Αριστερά = Δεξιά"
+
+msgctxt "cm_RightFlatView.caption"
+msgid "&Flat view on right panel"
+msgstr "Επίπεδη Προβολή στο Δεξιό Πάνελ"
+
+msgctxt "cm_RightOpenDrives.caption"
+msgid "Open right drive list"
+msgstr "Άνοιγμα της Λίστας Οδηγών στα δεξιά"
+
+msgctxt "cm_RightReverseOrder.caption"
+msgid "Re&verse order on right panel"
+msgstr "Επαναφορά σειράς στο δεξιό πάνελ"
+
+msgctxt "cm_RightSortByAttr.caption"
+msgid "Sort right panel by &Attributes"
+msgstr "Ταξινόμηση δεξιού πάνελ κατά Ιδιότητες"
+
+msgctxt "cm_RightSortByDate.caption"
+msgid "Sort right panel by &Date"
+msgstr "Ταξινόμηση δεξιού πάνελ κατά Ημερομηνία"
+
+msgctxt "cm_RightSortByExt.caption"
+msgid "Sort right panel by &Extension"
+msgstr "Ταξινόμηση δεξιού πάνελ κατά Επέκταση"
+
+msgctxt "cm_RightSortByName.caption"
+msgid "Sort right panel by &Name"
+msgstr "Ταξινόμηση δεξιού πάνελ κατά Όνομα"
+
+msgctxt "cm_RightSortBySize.caption"
+msgid "Sort right panel by &Size"
+msgstr "Ταξινόμηση δεξιού πάνελ κατά Μέγεθος"
+
+msgctxt "cm_RightThumbView.caption"
+msgid "Thumbnails view on right panel"
+msgstr "Προβολή μικρογραφιών στο δεξιό πάνελ"
+
+msgctxt "cm_RunTerm.caption"
+msgid "Run &Terminal"
+msgstr "Εκτέλεση Τερματικού"
+
+msgctxt "cm_SaveFavoriteTabs.caption"
+msgid "Save current tabs to a New Favorite Tabs"
+msgstr "Αποθήκευση τρέχουσας καρτέλας σε μία Νέα Αγαπημένη Καρτέλα"
+
+msgctxt "cm_SaveFileDetailsToFile.caption"
+msgid "Save all shown columns to file"
+msgstr "Αποθήκευση όλων των εμφανιζόμενων στηλών σε αρχείο"
+
+msgctxt "cm_SaveSelection.caption"
+msgid "Sa&ve Selection"
+msgstr "Αποθήκευση Επιλογής"
+
+msgctxt "cm_SaveSelectionToFile.caption"
+msgid "Save S&election to File..."
+msgstr "Αποθήκευση επιλογής στο αρχείο..."
+
+msgctxt "cm_SaveTabs.caption"
+msgid "&Save Tabs to File"
+msgstr "Αποθήκευση Καρτελών στο Αρχείο"
+
+msgctxt "cm_Search.caption"
+msgid "&Search..."
+msgstr "Αναζήτηση..."
+
+msgctxt "cm_SetAllTabsOptionDirsInNewTab.caption"
+msgid "All tabs Locked with Dir Opened in New Tabs"
+msgstr "Όλες οι καρτέλες κλειδωμένες με Κατάλογο ανοικτό σε Νέες Καρτέλες"
+
+msgctxt "cm_SetAllTabsOptionNormal.caption"
+msgid "Set all tabs to Normal"
+msgstr "Ορισμός όλων των καρτελών σε Κανονικές"
+
+msgctxt "cm_SetAllTabsOptionPathLocked.caption"
+msgid "Set all tabs to Locked"
+msgstr "Ορισμός όλων των καρτελών σε Κλειδωμένες"
+
+msgctxt "cm_SetAllTabsOptionPathResets.caption"
+msgid "All tabs Locked with Dir Changes Allowed"
+msgstr "Όλες οι καρτέλες Κλειδωμένες με ελεύθερες τις Αλλαγές Καταλόγου"
+
+msgctxt "cm_SetFileProperties.caption"
+msgid "Change &Attributes..."
+msgstr "Αλλαγή Ιδιοτήτων..."
+
+msgctxt "cm_SetSortMode.caption"
+msgid "Set Sort Mode"
+msgstr "Ορισμός Λειτουργίας Ταξινόμησης"
+
+msgctxt "cm_SetTabOptionDirsInNewTab.caption"
+msgid "Locked with Directories Opened in New &Tabs"
+msgstr "Κλειδωμένο με Καταλόγους Ανοικτούς σε νέες Καρτέλες"
+
+msgctxt "cm_SetTabOptionNormal.caption"
+msgid "&Normal"
+msgstr "Κανονικό"
+
+msgctxt "cm_SetTabOptionPathLocked.caption"
+msgid "&Locked"
+msgstr "Κλειδωμένο"
+
+msgctxt "cm_SetTabOptionPathResets.caption"
+msgid "Locked with &Directory Changes Allowed"
+msgstr "Κλειδωμένο με Επιτρεπόμενες τις Αλλαγές Καταλόγων"
+
+msgctxt "cm_ShellExecute.caption"
+msgid "Open"
+msgstr "Άνοιγμα"
+
+msgctxt "cm_ShellExecute.hint"
+msgid "Open using system associations"
+msgstr "Άνοιγμα με χρήση των συσχετισμών του συστήματος"
+
+msgctxt "cm_ShowButtonMenu.caption"
+msgid "Show button menu"
+msgstr "Εμφάνιση μενού κουμπιών"
+
+msgctxt "cm_ShowCmdLineHistory.caption"
+msgid "Show command line history"
+msgstr "Εμφάνιση ιστορικού γραμμής εντολών"
+
+msgctxt "cm_ShowMainMenu.caption"
+msgid "Menu"
+msgstr "Μενού"
+
+msgctxt "cm_ShowSysFiles.caption"
+msgid "Show &Hidden/System Files"
+msgstr "Εμφάνιση Κρυφών Αρχείων/Αρχείων Συστήματος"
+
+msgctxt "cm_ShowTabsList.caption"
+msgid "Show Tabs List"
+msgstr "Εμφάνιση Λίστας Καρτελών"
+
+msgctxt "cm_ShowTabsList.hint"
+msgid "Show list of all open tabs"
+msgstr "Εμφάνιση λίστας όλων των ανοικτών καρτελών"
+
+msgctxt "cm_SortByAttr.caption"
+msgid "Sort by &Attributes"
+msgstr "Κατάταξη κατά Ιδιότητες"
+
+msgctxt "cm_SortByDate.caption"
+msgid "Sort by &Date"
+msgstr "Ταξινόμηση κατά Ημερομηνία"
+
+msgctxt "cm_SortByExt.caption"
+msgid "Sort by &Extension"
+msgstr "Ταξινόμηση κατά Επέκταση"
+
+msgctxt "cm_SortByName.caption"
+msgid "Sort by &Name"
+msgstr "Ταξινόμηση κατά Όνομα"
+
+msgctxt "cm_SortBySize.caption"
+msgid "Sort by &Size"
+msgstr "Ταξινόμηση κατά Μέγεθος"
+
+msgctxt "cm_SrcOpenDrives.caption"
+msgid "Open drive list"
+msgstr "Άνοιγμα της Λίστας Οδηγών"
+
+msgctxt "cm_SwitchIgnoreList.caption"
+msgid "Enable/disable ignore list file to not show file names"
+msgstr "Ενεργοποίηση/Απενεργοποίηση αρχείου λίστας αγνόησης για να μην φαίνονται ονόματα αρχείου"
+
+msgctxt "cm_SymLink.caption"
+msgid "Create Symbolic &Link..."
+msgstr "Δημιουργία Συμβολοδεσμού..."
+
+msgctxt "cm_SyncChangeDir.caption"
+msgid "Synchronous navigation"
+msgstr "Σύγχρονη πλοήγηση"
+
+msgctxt "cm_SyncChangeDir.hint"
+msgid "Synchronous directory changing in both panels"
+msgstr "Σύγχρονη αλλαγή καταλόγου και στα δύο πλαίσια"
+
+msgctxt "cm_SyncDirs.caption"
+msgid "Syn&chronize dirs..."
+msgstr "Συγχρονισμός καταλόγων..."
+
+msgctxt "cm_TargetEqualSource.caption"
+msgid "Target &= Source"
+msgstr "Στόχος = Πηγή"
+
+msgctxt "cm_TestArchive.caption"
+msgid "&Test Archive(s)"
+msgstr "Δοκιμή Αρχείου(ων)"
+
+msgctxt "cm_ThumbnailsView.caption"
+msgid "Thumbnails"
+msgstr "Μικρογραφίες"
+
+msgctxt "cm_ThumbnailsView.hint"
+msgid "Thumbnails View"
+msgstr "Προβολή Μικρογραφιών"
+
+msgctxt "cm_ToggleFullscreenConsole.caption"
+msgid "Toggle fullscreen mode console"
+msgstr "Εναλλαγή σε λειτουργία τερματικού πλήρους οθόνης"
+
+msgctxt "cm_TransferLeft.caption"
+msgid "Transfer dir under cursor to left window"
+msgstr "Μεταφορά του καταλόγου κάτω από τον δρομέα στο αριστερό παράθυρο"
+
+msgctxt "cm_TransferRight.caption"
+msgid "Transfer dir under cursor to right window"
+msgstr "Μεταφορά του καταλόγου κάτω από τον δρομέα στο δεξιό παράθυρο"
+
+msgctxt "cm_TreeView.caption"
+msgid "&Tree View Panel"
+msgstr "Πάνελ Προβολής Δέντρου"
+
+msgctxt "cm_UniversalSingleDirectSort.caption"
+msgid "Sort according to parameters"
+msgstr "Ταξινόμηση βάσει παραμέτρων"
+
+msgctxt "cm_UnmarkCurrentExtension.caption"
+msgid "Unselect All with the Same Ex&tension"
+msgstr "Αποεπιλογή Όλων με τη ίδια Επέκταση"
+
+msgctxt "cm_UnmarkCurrentName.caption"
+msgid "Unselect all files with same name"
+msgstr "Αποεπιλογή όλων των αρχείων με την ίδια ονομασία"
+
+msgctxt "cm_UnmarkCurrentNameExt.caption"
+msgid "Unselect all files with same name and extension"
+msgstr "Αποεπιλογή όλων των αρχείων με την ίδια ονομασία και επέκταση"
+
+msgctxt "cm_UnmarkCurrentPath.caption"
+msgid "Unselect all in same path"
+msgstr "Αποεπιλογή όλων με την ίδια διαδρομή"
+
+msgctxt "cm_View.caption"
+msgid "View"
+msgstr "Προβολή"
+
+msgctxt "cm_ViewHistory.caption"
+msgid "Show history of visited paths for active view"
+msgstr "Εμφάνιση ιστορικού εμφανισμένων διαδρομών για ενεργή προβολή"
+
+msgctxt "cm_ViewHistoryNext.caption"
+msgid "Go to next entry in history"
+msgstr "Μετάβαση στην επόμενη καταχώρηση στο ιστορικό"
+
+msgctxt "cm_ViewHistoryPrev.caption"
+msgid "Go to previous entry in history"
+msgstr "Μετάβαση στην προηγούμενη καταχώρηση στο ιστορικό"
+
+msgctxt "cm_ViewLogFile.caption"
+msgid "View log file"
+msgstr "Προβολή αρχείου καταγραφών"
+
+msgctxt "cm_ViewSearches.caption"
+msgid "View current search instances"
+msgstr "Προβολή τρεχόντων περιστατικών αναζήτησης"
+
+msgctxt "cm_VisitHomePage.caption"
+msgid "&Visit Double Commander Website"
+msgstr "Επισκεφθείτε την Ιστοσελίδα του Double Commander"
+
+msgctxt "cm_Wipe.caption"
+msgid "Wipe"
+msgstr "Ασφαλής Διαγραφή"
+
+msgctxt "cm_WorkWithDirectoryHotlist.caption"
+msgid "Work with Directory Hotlist and parameters"
+msgstr "Εργασία με Κατάλογο Hotlist και παραμέτρους"
+
+msgid "&About"
+msgstr "Σχετικά"
+
+msgid "&Close Tab"
+msgstr "Κλείσιμο Καρτέλας"
+
+msgid "&Commands"
+msgstr "Εντολές"
+
+msgid "&Contents"
+msgstr "Περιεχόμενα"
+
+msgid "&Copy..."
+msgstr "Αντιγραφή..."
+
+msgid "&Delete"
+msgstr "Διαγραφή"
+
+msgid "&Edit"
+msgstr "Επεξεργασία"
+
+msgid "&Extract Files..."
+msgstr "Εξαγωγή Αρχείων..."
+
+msgid "&Files"
+msgstr "Αρχεία"
+
+msgid "&Flat view"
+msgstr "Επίπεδη Προβολή"
+
+msgid "&Help"
+msgstr "Βοήθεια"
+
+msgid "&Horizontal Panels Mode"
+msgstr "Λειτουργία οριζοντίων πάνελ"
+
+msgid "&Invert Selection"
+msgstr "Αντιστροφή Επιλογής"
+
+msgid "&Keyboard"
+msgstr "Πληκτρολόγιο"
+
+msgid "&Load Selection from File..."
+msgstr "Φόρτωση Επιλογής από το Αρχείο..."
+
+msgid "&Load Tabs from File"
+msgstr "Φόρτωση Καρτελών από το Αρχείο"
+
+msgid "&Locked"
+msgstr "Κλειδωμένο"
+
+msgid "&Mark"
+msgstr "Επιλογή"
+
+msgid "&Move..."
+msgstr "Μετακίνηση..."
+
+msgid "&Network"
+msgstr "Δίκτυο"
+
+msgid "&New Tab"
+msgstr "Νέα Καρτέλα"
+
+msgid "&Normal"
+msgstr "Κανονικό"
+
+msgid "&Options..."
+msgstr "Επιλογές..."
+
+msgid "&Pack Files..."
+msgstr "Συμπίεση Αρχείων..."
+
+msgid "&Quick View Panel"
+msgstr "Πάνελ Ταχείας Προβολής"
+
+msgid "&Refresh"
+msgstr "Ανανέωση"
+
+msgid "&Rename Tab"
+msgstr "Μετονομασία Καρτέλας"
+
+msgid "&Restore Selection"
+msgstr "Επαναφορά Επιλογής"
+
+msgid "&Save Tabs to File"
+msgstr "Αποθήκευση Καρτελών στο Αρχείο"
+
+msgid "&Search..."
+msgstr "Αναζήτηση..."
+
+msgid "&Select All"
+msgstr "Επιλογή Όλων"
+
+msgid "&Show"
+msgstr "Εμφάνιση"
+
+msgid "&Tabs"
+msgstr "Καρτέλες"
+
+msgid "&Test Archive(s)"
+msgstr "Δοκιμή Αρχείου(ων)"
+
+msgid "&Toolbar..."
+msgstr "Γραμμή εργαλείων..."
+
+msgid "&Tree View Panel"
+msgstr "Πάνελ Προβολής Δέντρου"
+
+msgid "&Unselect All"
+msgstr "Αποεπιλογή Όλων"
+
+msgid "&Verify Checksum..."
+msgstr "Επιβεβαίωση αθροίσματος ελέγχου..."
+
+msgid "&Visit Double Commander Website"
+msgstr "Επισκεφθείτε την Ιστοσελίδα του Double Commander"
+
+msgid "&{text}"
+msgstr "{}"
+
+msgid "A double click on a tab:"
+msgstr "Ενέργεια που θα εκτελεστεί όταν γίνει διπλό κλικ σε μια καρτέλα:"
+
+msgid "Abort"
+msgstr "Απόρριψη"
+
+msgid "About"
+msgstr "Σχετικά"
+
+msgid "Access date/time"
+msgstr "Πρόσβαση ημερομηνίας/ώρας"
+
+msgid "Accessed"
+msgstr "Τελευταία προσπέλαση"
+
+msgid "Action name"
+msgstr "Όνομα Ενέργειας"
+
+msgid "Active"
+msgstr "Ενεργό"
+
+msgid "Add"
+msgstr "Προσθήκη"
+
+msgid "Add column"
+msgstr "Προσθήκη στήλης"
+
+msgid "Add current dir"
+msgstr "Προσθήκη του τρέχοντος καταλόγου"
+
+msgid "Add path from active frame"
+msgstr "Προσθήκη διαδρομής από το ενεργό πλαίσιο"
+
+msgid "Add path from inactive frame"
+msgstr "Προσθήκη διαδρομής από το ανενεργό πλαίσιο"
+
+msgid "Add selected names"
+msgstr "Προσθήκη επιλεγμένων ονομάτων"
+
+msgid "Add selected names with full path"
+msgstr "Προσθήκη επιλεγμένων ονομάτων με τη πλήρη διαδρομή"
+
+msgid "Add separator"
+msgstr "Προσθήκη διαχωριστικού"
+
+msgid "Add sub-menu"
+msgstr "Προσθήκη υπο-μενού"
+
+msgid "Add to Stash"
+msgstr "Προσθήκη στο Απόθεμα"
+
+msgid "Add {} selected dirs"
+msgstr "Προσθήκη {} επιλεγμένων καταλόγων"
+
+msgid "Algorithm"
+msgstr "Αλγόριθμος"
+
+msgid "Align"
+msgstr "Ευθυγράμμιση"
+
+msgid "All"
+msgstr "Όλα"
+
+msgid "All (unlimited)"
+msgstr "όλα (απεριόριστο εύρος)"
+
+msgid "All tabs Locked with Dir Changes Allowed"
+msgstr "Όλες οι καρτέλες Κλειδωμένες με ελεύθερες τις Αλλαγές Καταλόγου"
+
+msgid "All tabs Locked with Dir Opened in New Tabs"
+msgstr "Όλες οι καρτέλες κλειδωμένες με Κατάλογο ανοικτό σε Νέες Καρτέλες"
+
+msgid "Alphabetical order"
+msgstr "Με Αλφαβητική σειρά"
+
+msgid "Also in the extension"
+msgstr "Αντικατάσταση επίσης στις επεκτάσεις αρχείου"
+
+msgid "Alt+X Exit"
+msgstr "Alt+X Έξοδος"
+
+msgid "Append"
+msgstr "Συμπλήρωση"
+
+msgid "Apply"
+msgstr "Εφαρμογή"
+
+msgid "Archiver"
+msgstr "Πρόγραμμα Συμπίεσης"
+
+msgid "Archivers"
+msgstr "Εφαρμογές Συμπίεσης"
+
+msgid "At the beginning"
+msgstr "Προσθήκη στην αρχή"
+
+msgid "At the end"
+msgstr "Προσθήκη στο τέλος"
+
+msgid "Attr"
+msgstr "Ιδιότητα"
+
+msgid "Attributes"
+msgstr "Ιδιότητες"
+
+msgid "Auto configure"
+msgstr "Αυτόματη Διαμόρφωση"
+
+msgid "Auto refresh"
+msgstr "Αυτόματη Ανανέωση"
+
+msgid "Auto-rename"
+msgstr "Αυτόματη ονομασία πηγαίων αρχείων"
+
+msgid "BYTE"
+msgstr "Byte"
+
+msgid "Backup"
+msgstr "Αντίγραφο Ασφαλείας"
+
+msgid "Behaviors"
+msgstr "Γενικές Ρυθμίσεις"
+
+msgid "Bold"
+msgstr "Έντονη Γραφή"
+
+msgid "Brief"
+msgstr "Σύντομα"
+
+msgid "Brief view"
+msgstr "Σύντομη προβολή"
+
+msgid "Browse and use selected path"
+msgstr "Εξερεύνηση και χρήση της επιλεγμένης διαδρομής"
+
+msgid "Buffer size for file operations (KiB):"
+msgstr "Μέγεθος ενδιάμεσης μνήμης για εργασίες αρχείων (σε KB):"
+
+msgid "C&onfiguration"
+msgstr "Διαμόρφωση"
+
+msgid "Calculate &Occupied Space"
+msgstr "Υπολογισμός του Κατειλημμένου Χώρου"
+
+msgid "Calculate Check&sum..."
+msgstr "Υπολογισμός αθροίσματος ελέγχου..."
+
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+msgid "Cancel (Esc)"
+msgstr "Ακύρωση (Esc)"
+
+msgid "Cannot copy or move a file onto itself: {}"
+msgstr "Δεν μπορείτε να αντιγράψετε/μετακινήσετε ένα αρχείο \"{}\" σε αυτό το ίδιο!"
+
+msgid "Cannot copy the special file {}"
+msgstr "Αδυναμία αντιγραφής ειδικού αρχείου {}"
+
+msgid "Cannot overwrite folder {} with a file"
+msgstr "Εκεί υπάρχει ήδη ένας κατάλογος με το όνομα \"{}\"."
+
+msgid "Case sensitive"
+msgstr "Με διάκριση πεζών -κεφαλαίων"
+
+msgid "Center"
+msgstr "Κέντρο"
+
+msgid "Change &Attributes..."
+msgstr "Αλλαγή Ιδιοτήτων..."
+
+msgid "Change date/time"
+msgstr "Αλλαγή ημερομηνίας/ώρας"
+
+msgid "Check free space"
+msgstr "Έλεγχος ελεύθερου χώρου"
+
+msgid "Choose"
+msgstr "Επιλέξτε"
+
+msgid "Clone"
+msgstr "Κλωνοποίηση"
+
+msgid "Close"
+msgstr "Κλείσιμο"
+
+msgid "Close &All Tabs"
+msgstr "Κλείσιμο όλων των Καρτελών"
+
+msgid "Close (Esc)"
+msgstr "Κλείσιμο (Esc)"
+
+msgid "Close Duplicate Tabs"
+msgstr "Κλείσιμο των διπλασιασμένων καταλόγων"
+
+msgid "Colors"
+msgstr "Χρώματα"
+
+msgid "Columns"
+msgstr "Στήλες"
+
+msgid "Columns view"
+msgstr "Προβολή Στηλών"
+
+msgid "Com&bine Files..."
+msgstr "Συνδιασμός Αρχείων..."
+
+msgid "Command"
+msgstr "Εντολή"
+
+msgid "Command for just running a terminal (F9):"
+msgstr "Εντολή για εκτέλεση μόνο του τερματικού:"
+
+msgid "Command for running a command in a terminal and closing it afterwards:"
+msgstr "Εντολή για εκτέλεση μιας εντολής στο τερματικό και κλείσιμό του μετά απ'αυτό:"
+
+msgid "Command for running a command in a terminal that stays open:"
+msgstr "Εντολή για εκτέλεση μιας εντολής στο τερματικό και παραμονή του ανοικτό :"
+
+msgid "Command line"
+msgstr "Γραμμή Εντολών"
+
+msgid "Command line history"
+msgstr "Ιστορικό Γραμμής Εντολών"
+
+msgid "Commands"
+msgstr "Εντολές"
+
+msgid "Comment"
+msgstr "Σχόλιο"
+
+msgid "Commit"
+msgstr "Υποβολή"
+
+msgid "Compare"
+msgstr "Σύγκριση"
+
+msgid "Compare Directories"
+msgstr "Σύγκριση Καταλόγων"
+
+msgid "Compare by &Contents"
+msgstr "Σύγκριση κατά Περιεχόμενα"
+
+msgid "Comparing…"
+msgstr "Σύγκριση..."
+
+msgid "Compressed size"
+msgstr "Συμπιεσμένο μέγεθος"
+
+msgid "Configuration"
+msgstr "Διαμόρφωση"
+
+msgid "Configuration of &Plugins"
+msgstr "Ρύθμιση Προσθέτων"
+
+msgid "Configuration of Archivers"
+msgstr "Ρύθμιση Προγραμμάτων Συμπίεσης"
+
+msgid "Configuration of Directory Hotlist"
+msgstr "Διαμόρφωση του καταλόγου Hotlist"
+
+msgid "Configuration of Favorite Tabs"
+msgstr "Διαμόρφωση των Αγαπημένων Καρτελών"
+
+msgid "Configuration of File &Associations"
+msgstr "Διαμόρφωση Συσχετισμών Αρχείων"
+
+msgid "Configuration of folder tabs"
+msgstr "Διαμόρφωση των Καρτελών Φακέλων"
+
+msgid "Configure custom columns"
+msgstr "Διαμόρφωση εξατομικευμένων στηλών"
+
+msgid "Confirm overwrites"
+msgstr "Επιβεβαίωση αντικαταστημένων"
+
+msgid "Connect"
+msgstr "Σύνδεση"
+
+msgid "Copy"
+msgstr "Αντιγραφή"
+
+msgid "Copy &Filename(s) to Clipboard"
+msgstr "Αντιγραφή Ονόματος Αρχείου(ων) στο Πρόχειρο"
+
+msgid "Copy Filename(s) with Full &Path"
+msgstr "Αντιγραφή Ονόματος Αρχείου(ων) με την Πλήρη Διαδρομή"
+
+msgid "Copy all shown &columns"
+msgstr "Αντιγραφή όλων των εμφανισμένων στηλών"
+
+msgid "Copy attributes"
+msgstr "Αντιγραφή ιδιοτήτων"
+
+msgid "Copy date/time"
+msgstr "Αντιγραφή ημερομηνίας/ώρας"
+
+msgid "Copy file {}"
+msgstr "Αντιγραφή αρχείου {}"
+
+msgid "Copy ownership"
+msgstr "Αντιγραφή ιδιοκτησίας"
+
+msgid "Copy to clipboard"
+msgstr "Αντιγραφή στο πρόχειρο"
+
+msgid "Copy {} to:"
+msgstr "Αντιγραφή αρχείου(ων):"
+
+msgid "Copy/Move/Create link/symlink"
+msgstr "Αντιγραφή/Μετακίνηση/Δημιουργία δεσμού/συμβολοδεσμού"
+
+msgid "Copying"
+msgstr "Αντιγραφή"
+
+msgid "Copy…"
+msgstr "Αντιγραφή…"
+
+msgid "Correct links"
+msgstr "Διόρθωση δεσμών"
+
+msgid "Counter"
+msgstr "Μετρητής"
+
+msgid "Create &Directory"
+msgstr "Δημιουργία Καταλόγου"
+
+msgid "Create &Hard Link..."
+msgstr "Δημιουργία σκληρού δεσμού..."
+
+msgid "Create &link..."
+msgstr "Δημιουργία δεσμού..."
+
+msgid "Create &symlink..."
+msgstr "Δημιουργία Συμβολοδεσμού..."
+
+msgid "Create Symbolic &Link..."
+msgstr "Δημιουργία Συμβολοδεσμού..."
+
+msgid "Create a log file:"
+msgstr "Δημιουργία ενός αρχείου καταγραφής:"
+
+msgid "Create directory {name}"
+msgstr "Δημιουργία καταλόγου {}"
+
+msgid "Create directory {}"
+msgstr "Δημιουργία καταλόγου {}"
+
+msgid "Create hard link"
+msgstr "Δημιουργία δεσμού τύπου hard link"
+
+msgid "Create link {}"
+msgstr "Δημιουργία δεσμού {}"
+
+msgid "Create new directory:"
+msgstr "Δημιουργία νέου καταλόγου:"
+
+msgid "Create separate archives, one per selected file/dir"
+msgstr "Δημιουργία ξεχωριστών αρχειοθηκών, μια για κάθε ξεχωριστό αρχείο/κατάλογο"
+
+msgid "Create separate checksum file for each directory"
+msgstr "Δημιουργία ξεχωριστού αθροίσματος ελέγχου για κάθε κατάλογο"
+
+msgid "Create separate checksum file for each file"
+msgstr "Δημιουργία ξεχωριστού αρχείου αθροίσματος ελέγχου για κάθε αρχείο"
+
+msgid "Create symbolic link"
+msgstr "Δημιουργία συμβολοδεσμού"
+
+msgid "Create/Delete directories"
+msgstr "Δημιουργία/Διαγραφή καταλόγων"
+
+msgid "Created"
+msgstr "Δημιουργήθηκε"
+
+msgid "Creation date/time"
+msgstr "Δημιουργία ημερομηνίας/ώρας"
+
+msgid "Current folder only"
+msgstr "τρέχων κατάλογος μόνο"
+
+msgid "Current operation:"
+msgstr "Τρέχουσα Ενέργεια:"
+
+msgid "Custom columns"
+msgstr "Προσαρμοσμένες στήλες"
+
+msgid "Cut"
+msgstr "Αποκοπή"
+
+msgid "Date"
+msgstr "Ημερομηνία"
+
+msgid "Date and time format:"
+msgstr "Μορφοποίηση Ημερομηνίας και Χρονιάς:"
+
+msgid "Default"
+msgstr "Προκαθορισμένα"
+
+msgid "Delete"
+msgstr "Διαγραφή"
+
+msgid "Delete  (Ctrl+D)"
+msgstr "Διαγραφή  (Ctrl+D)"
+
+msgid "Delete \"{}\"?"
+msgstr "Διαγραφή επιλεγμένων \"{}\";"
+
+msgid "Delete file {}"
+msgstr "Διαγραφή αρχείου {}"
+
+msgid "Delete preset \"{name}\"?"
+msgstr "Είστε σίγουροι ότι επιθυμείτε τη διαγραφή του ορίσματος \"{}\"?"
+
+msgid "Delete {} items?"
+msgstr "Διαγραφή {} επιλεγμένων αρχείων/καταλόγων;"
+
+msgid "Deleted"
+msgstr "Διαγραμμένα"
+
+msgid "Delete… (Del)"
+msgstr "Διαγραφή… (Del)"
+
+msgid "Deleting"
+msgstr "Διαγραφή"
+
+msgid "Description"
+msgstr "Περιγραφή"
+
+msgid "Destination that the link will point to"
+msgstr "Προορισμός τον οποίο θα υποδείξει ο δεσμός"
+
+msgid "Directory &Hotlist"
+msgstr "Καταλογος &Hotlist"
+
+msgid "Directory Hotlist"
+msgstr "Κατάλογος Hotlist"
+
+msgid "Directory history"
+msgstr "Κατάλογος Ιστορικού"
+
+msgid "Directory hotlist"
+msgstr "Κατάλογος Hotlist"
+
+msgid "Disable all"
+msgstr "Απενεργοποίηση Όλων"
+
+msgid "Do command"
+msgstr "Εκτέλεση Εντολής"
+
+msgid "Do you want to test selected archives?"
+msgstr "Επιθυμείτε να δοκιμάσετε τα επιλεγμένα αρχεία;"
+
+msgid "Do you want to verify selected checksums?"
+msgstr "Επιθυμείτε να επαληθεύσετε τα επιλεγμένα ίχνη αθροίσματος;"
+
+msgid "Don't show the files and folders below"
+msgstr "Αγνόηση (να μην γίνει εμφάνιση) των ακόλουθων αρχείων και φακέλων"
+
+msgid "Done: "
+msgstr "Έγινε: "
+
+msgid "Down"
+msgstr "Κάτω"
+
+msgid "Down (Alt+↓)"
+msgstr "Κάτω (Alt+↓)"
+
+msgid "Drag & drop"
+msgstr "Μεταφορά  απόθεση"
+
+msgid "Drives"
+msgstr "Οδηγοί"
+
+msgid "Duplicated name auto-rename style:"
+msgstr "Στυλ αυτόματης μετονομασίας διπλότυπων:"
+
+msgid "E&xit"
+msgstr "Έξοδος"
+
+msgid "Edit"
+msgstr "Επεξεργασία"
+
+msgid "Edit Co&mment..."
+msgstr "Επεξεργασία Σχολίου..."
+
+msgid "Edit names…  (F4)"
+msgstr "Επεξεργασία ονομάτων...  (F4)"
+
+msgid "Edit new file"
+msgstr "Επεξεργασία νέου αρχείου"
+
+msgid "Editor"
+msgstr "Επεξεργαστής"
+
+msgid "Empty Stash"
+msgstr "Άδειασμα Αποθέματος"
+
+msgid "Enable all"
+msgstr "Ενεργοποίηση Όλων"
+
+msgid "Enabled"
+msgstr "Ενεργοποιημένο"
+
+msgid "Encodings"
+msgstr "Κωδικοποίηση"
+
+msgid "Encrypt"
+msgstr "Κρυπτογράφηση"
+
+msgid "Encrypt (asks for a password)"
+msgstr "Κρυπτογράφηση"
+
+msgid "Error: "
+msgstr "Λάθος: "
+
+msgid "Exclude files"
+msgstr "Εξαίρεση αρχείων"
+
+msgid "Execute"
+msgstr "Εκτέλεση"
+
+msgid "Execute &internal command..."
+msgstr "Εκτέλεση εσωτερικής εντολής..."
+
+msgid "Executing operations"
+msgstr "Εκτέλεση λειτουργιών"
+
+msgid "Export selected…"
+msgstr "Εξαγωγή Επιλεγμένων…"
+
+msgid "Ext"
+msgstr "Εξωτερικό"
+
+msgid "Extension"
+msgstr "Επέκταση"
+
+msgid "Extensions"
+msgstr "Επεκτάσεις"
+
+msgid "External command line execution"
+msgstr "Εκτέλεση εξωτερικής γραμμής εντολών"
+
+msgid "Extract"
+msgstr "Εξαγωγή"
+
+msgid "Extract \"{}\" to:"
+msgstr "Αποσυμπίεση αρχείων:"
+
+msgid "Extract file {}"
+msgstr "Εξαγωγή Αρχείου {}"
+
+msgid "Extract without path"
+msgstr "Εξαγωγή χωρίς διαδρομή"
+
+msgid "Extract {} archives to:"
+msgstr "Αποσυμπίεση αρχείων:"
+
+msgid "F&avorites"
+msgstr "Αγαπημένα"
+
+msgid "F3 View"
+msgstr "F3 Προβολή"
+
+msgid "F4 Edit"
+msgstr "F4 Επεξεργασία"
+
+msgid "F5 Copy"
+msgstr "F5 Αντιγραφή"
+
+msgid "F6 Move"
+msgstr "F6 Μετακίνηση"
+
+msgid "F7 New folder"
+msgstr "F7 Δημιουργία Καταλόγου"
+
+msgid "F8 Delete"
+msgstr "F8 Διαγραφή"
+
+msgid "F9 Terminal"
+msgstr "F9 Τερματικό"
+
+msgid "FLOAT"
+msgstr "float"
+
+msgid "Favorite Tabs"
+msgstr "Αγαπημένες Καρτέλες"
+
+msgid "Favorite tabs"
+msgstr "Αγαπημένες Καρτέλες"
+
+msgid "Feed to panel"
+msgstr "Εμφάνιση σε λίστα"
+
+msgid "File"
+msgstr "Αρχείο"
+
+msgid "File associations"
+msgstr "Συσχετισμοί Αρχείου"
+
+msgid "File masks"
+msgstr "Μάσκα Αρχείου"
+
+msgid "File not found: {}"
+msgstr "Το Αρχείο \"{}\" δε βρέθηκε."
+
+msgid "File operation log file"
+msgstr "Αρχείο καταγραφής εργασίας αρχείου"
+
+msgid "File operations"
+msgstr "Λειτουργίες Αρχείου"
+
+msgid "File panels"
+msgstr "Πάνελ Αρχείων"
+
+msgid "File size format:"
+msgstr "Μορφή μεγέθους Αρχείου:"
+
+msgid "File system"
+msgstr "Σύστημα Αρχείων"
+
+msgid "File system plugins"
+msgstr "Πρόσθετα αρχείων συστήματος"
+
+msgid "File types"
+msgstr "Τύποι Αρχείων"
+
+msgid "File {} exists, overwrite?"
+msgstr "Το Αρχείο {} υπάρχει, αντικατάσταση;"
+
+msgid "Files views"
+msgstr "Προβολές Αρχείων"
+
+msgid "Files: {}, Dirs: {}, Size: {} ({} bytes)"
+msgstr "Αρχεία: {}, Κατάλογοι: {}, Μέγεθος: {} ({} bytes)"
+
+msgid "Filter:"
+msgstr "Φίλτρο:"
+
+msgid "Find"
+msgstr "Εύρεση"
+
+msgid "Find files"
+msgstr "Εύρεση αρχείων"
+
+msgid "Find text"
+msgstr "Εύρεση κειμένου στο αρχείο"
+
+msgid "First match only"
+msgstr "Αντικατάσταση μια φορά μόνο σε κάθε αρχείο"
+
+msgid "Flat buttons"
+msgstr "Επίπεδα Κουμπιά"
+
+msgid "Folder"
+msgstr "Κατάλογος"
+
+msgid "Folder tabs"
+msgstr "Καρτέλες Φακέλων"
+
+msgid "Folder {} exists. Merge into it?"
+msgstr "Ο Φάκελος {} υπάρχει, συγχώνευση;"
+
+msgid "Follow links"
+msgstr "Ακολουθείστε τους δεσμούς"
+
+msgid "Fonts"
+msgstr "Γραμματοσειρές"
+
+msgid "Format parsing mode:"
+msgstr "Λειτουργία ανάλυσης μορφής:"
+
+msgid "Formatting"
+msgstr "Μορφοποίηση"
+
+msgid "From:"
+msgstr "Από:"
+
+msgid "Full"
+msgstr "Πλήρες"
+
+msgid "Function key buttons"
+msgstr "Εμφάνιση κουμπιών πλήκτρων λειτουργίας"
+
+msgid "Go to Double Commander special path..."
+msgstr "Μετάβαση στην ειδική διαδρομή του Double Commander..."
+
+msgid "Go to environment variable..."
+msgstr "Μετάβαση στην μεταβλητή περιβάλλοντος..."
+
+msgid "Go to file"
+msgstr "Μετάβαση στο αρχείο"
+
+msgid "Group"
+msgstr "Ομάδα"
+
+msgid "Hide these drives (masks, separated by ;)"
+msgstr "Μαύρη Λίστα Οδηγών"
+
+msgid "Home folder"
+msgstr "Μετάβαση στον αρχικό κατάλογο"
+
+msgid "Hot keys"
+msgstr "Ειδικά Πλήκτρα"
+
+msgid "Hotdir name"
+msgstr "Όνομα Hotdir"
+
+msgid "Hotdir path"
+msgstr "Διαδρομή Hotdir"
+
+msgid "ID position"
+msgstr "Θέση ID"
+
+msgid "ID seek range"
+msgstr "Διάστημα Αναζήτησης ID"
+
+msgid "Icon"
+msgstr "Εικονίδιο"
+
+msgid "Icon size"
+msgstr "Μέγεθος Εικονιδίου"
+
+msgid "Ignore"
+msgstr "Αγνόηση"
+
+msgid "Ignore All"
+msgstr "Αγνόηση όλων"
+
+msgid "Ignore list"
+msgstr "Λίστα Αγνοημένων"
+
+msgid "Import…"
+msgstr "Εισάγετε..."
+
+msgid "Include date in log filename"
+msgstr "Να συμπεριληφθεί ημερομηνία στο αρχείο καταγραφής του ονόματος αρχείου"
+
+msgid "Info: "
+msgstr "Πληροφορίες: "
+
+msgid "Insert"
+msgstr "Εισάγετε"
+
+msgid "Italic"
+msgstr "Πλάγια"
+
+msgid "Keep existing tabs"
+msgstr "Υπάρχουσες καρτέλες προς φύλαξη"
+
+msgid "Keep made thumbnails in the desktop's thumbnail cache"
+msgstr "Αποθήκευση μικρογραφιών στο κασέ"
+
+msgid "Keep the terminal open afterwards"
+msgstr "Διατήρηση παραθύρου τερματικού ανοικτό μετά την εκτέλεση του προγράμματος"
+
+msgid "Keyboard"
+msgstr "Πλήκτρα"
+
+msgid "Language"
+msgstr "Γλώσσα"
+
+msgid "Launch external"
+msgstr "Φόρτωση Εξωτερικά"
+
+msgid "Layout"
+msgstr "Διάταξη"
+
+msgid "Left"
+msgstr "Αριστερά"
+
+msgid "Left panel shows the right one's folder"
+msgstr "Εμφάνιση τρέχοντος καταλόγου του δεξιού πάνελ στο αριστερό πάνελ"
+
+msgid "Limit tab title length to"
+msgstr "Ορισμός μήκους τίτλου καρτέλας σε"
+
+msgid "Link name"
+msgstr "Όνομα Δεσμού"
+
+msgid "Link to"
+msgstr "Δεσμός σε"
+
+msgid "List"
+msgstr "Λίστα"
+
+msgid "List of \"Find files\" windows"
+msgstr "Λίστα παραθύρων \"Αναζήτηση Αρχείων\""
+
+msgid "Listing format"
+msgstr "Μορφή Λίστας"
+
+msgid "Load"
+msgstr "Φόρτωση"
+
+msgid "Load Selection from Clip&board"
+msgstr "Φόρτωση Επιλογής από το Πρόχειρο"
+
+msgid "Load names from clipboard"
+msgstr "Φόρτωμα ονομάτων από το Πρόχειρο"
+
+msgid "Load names from file…  (F3)"
+msgstr "Φόρτωμα ονομάτων από το αρχείο...  (F3)"
+
+msgid "Load tabs from Favorite Tabs"
+msgstr "Φόρτωση καρτελών από Αγαπημένες Καρτέλες"
+
+msgid "Locked with &Directory Changes Allowed"
+msgstr "Κλειδωμένο με Επιτρεπόμενες τις Αλλαγές Καταλόγων"
+
+msgid "Locked with Directories Opened in New &Tabs"
+msgstr "Κλειδωμένο με Καταλόγους Ανοικτούς σε νέες Καρτέλες"
+
+msgid "Log"
+msgstr "Καταγραφή"
+
+msgid "Log errors"
+msgstr "Καταγραφή λαθών"
+
+msgid "Log information messages"
+msgstr "Καταγραφή των μηνυμάτων πληροφοριών"
+
+msgid "Log operations"
+msgstr "Εργασίες Καταγραφής"
+
+msgid "Log result"
+msgstr "Αποτέλεσμα Αρχείου Καταγραφών"
+
+msgid "Log successful operations"
+msgstr "Καταγραφή των επιτυχημένων εργασιών"
+
+msgid "Main"
+msgstr "Κυρίως"
+
+msgid "Main font"
+msgstr "Κύρια Γραμματοσειρά"
+
+msgid "Make path absolute"
+msgstr "Ορίστε ως απόλυτη τη διαδρομή"
+
+msgid "Make relative to Double Commander special path..."
+msgstr "Ορίστε ως σχετική την ειδική διαδρομή του Double Commander..."
+
+msgid "Make relative to environment variable..."
+msgstr "Ορίστε ως σχετική για την μεταβλητή περιβάλλοντος..."
+
+msgid "Make relative to hotdir path"
+msgstr "Δημιουργία σχετικής διαδρομής για την hotdir"
+
+msgid "Media type"
+msgstr "Τύπος μέσου"
+
+msgid "Menu"
+msgstr "Μενού"
+
+msgid "Merge"
+msgstr "Συγχώνευση"
+
+msgid "Merge All"
+msgstr "Συγχώνευση Όλων"
+
+msgid "Miscellaneous"
+msgstr "Διάφορα"
+
+msgid "Missing"
+msgstr "Λείπει"
+
+msgid "Mode"
+msgstr "Τρόπος Λειτουργίας"
+
+msgid "Modification date/time"
+msgstr "Αλλαγή Ημερομηνίας/Ώρας"
+
+msgid "Modified"
+msgstr "Τροποποιημένο"
+
+msgid "Mouse"
+msgstr "Ποντίκι"
+
+msgid "Move"
+msgstr "Μετακίνηση"
+
+msgid "Move \"{}\" to the trash?"
+msgstr "Διαγραφή επιλεγμένων \"{}\" στο κάδο αχρήστων;"
+
+msgid "Move file {}"
+msgstr "Μετακίνηση αρχείου {}"
+
+msgid "Move to archive"
+msgstr "Μετακίνηση στην αρχειοθήκη"
+
+msgid "Move {} items to the trash?"
+msgstr "Διαγραφή {} επιλεγμένων αρχείων/καταλόγων στο κάδο αχρήστων;"
+
+msgid "Move/rename {} to:"
+msgstr "Μετακίνηση αρχείου(ων):"
+
+msgid "Move…"
+msgstr "Μετακίνηση…"
+
+msgid "Moving"
+msgstr "Μετακίνηση"
+
+msgid "Multi-&Rename Tool"
+msgstr "Εργαλείο Μετονομασίας Πολλών"
+
+msgid "Name"
+msgstr "Όνομα"
+
+msgid "Name without extension"
+msgstr "Όνομα χωρίς επέκταση"
+
+msgid "Name, a-z"
+msgstr "Όνομα, α-ω"
+
+msgid "Network &Connect..."
+msgstr "Σύνδεση στο Δίκτυο..."
+
+msgid "Network &Disconnect"
+msgstr "Αποσύνδεση από το Δίκτυο"
+
+msgid "Network &Quick Connect..."
+msgstr "Δίκτυο Ταχεία Σύνδεση..."
+
+msgid "New"
+msgstr "Νέο"
+
+msgid "New (Ins)"
+msgstr "Νέο (Ins)"
+
+msgid "New file"
+msgstr "Νέο Αρχείο"
+
+msgid "New name"
+msgstr "Νέα Ονομασία"
+
+msgid "New name:"
+msgstr "Νέα Ονομασία:"
+
+msgid "New preset name"
+msgstr "Εισαγωγή νέου ονόματος ορίσματος"
+
+msgid "New search instance..."
+msgstr "Νέο περιστατικό αναζήτησης..."
+
+msgid "New tab name:"
+msgstr "Όνομα νέας καρτέλας:"
+
+msgid "No"
+msgstr "Όχι"
+
+msgid "None"
+msgstr "Κανένα"
+
+msgid "Not containing"
+msgstr "Εύρεση αρχείων που ΔΕΝ περιέχουν το κείμενο"
+
+msgid "Number of wipe passes:"
+msgstr "Αριθμός περασμάτων ασφαλούς διαγραφής:"
+
+msgid "OCTAL"
+msgstr "Octal"
+
+msgid "Old name"
+msgstr "Παλιό Όνομα Αρχείου"
+
+msgid "Open"
+msgstr "Άνοιγμα"
+
+msgid "Open &Folder in a New Tab"
+msgstr "Άνοιγμα Φακέλου σε Νέα Καρτέλα"
+
+msgid "Open &VFS List"
+msgstr "Άνοιγμα Λίστας VFS"
+
+msgid "Open Stash"
+msgstr "Άνοιγμα Αποθέματος"
+
+msgid "Open new tabs next to the current tab (else at the end)"
+msgstr "Άνοιγμα νέων καρτελών δίπλα στην τρέχουσα καρτέλα"
+
+msgid "Operation status"
+msgstr "Κατάσταση Λειτουργίας"
+
+msgid "Operations &Viewer"
+msgstr "Προβολέας Λειτουργιών"
+
+msgid "Options"
+msgstr "Επιλογές"
+
+msgid "Options (F2)"
+msgstr "Επιλογές (F2)"
+
+msgid "Others"
+msgstr "Λοιποί"
+
+msgid "Overwrite"
+msgstr "Αντικατάσταση"
+
+msgid "Overwrite All"
+msgstr "Αντικατάσταση Όλων"
+
+msgid "Overwrite All Larger"
+msgstr "Αντικατάσταση Όλων των Μεγαλύτερων"
+
+msgid "Overwrite All Older"
+msgstr "Αντικατάσταση Όλων των Παλαιοτέρων"
+
+msgid "Overwrite All Smaller"
+msgstr "Αντικατάσταση Όλων των Μικρότερων"
+
+msgid "Overwrite existing files"
+msgstr "Αντικατάσταση υπάρχοντων αρχείων"
+
+msgid "Overwrite larger"
+msgstr "Αντικατάσταση Όλων των Μεγαλύτερων"
+
+msgid "Overwrite smaller"
+msgstr "Αντικατάσταση Όλων των Μικρότερων"
+
+msgid "Overwrite:"
+msgstr "Αντικατάσταση:"
+
+msgid "Owner"
+msgstr "Ιδιοκτήτης"
+
+msgid "Pack \"{}\" to the archive:"
+msgstr "Συμπίεση αρχείου(ων) στο αρχείο:"
+
+msgid "Pack to file {}"
+msgstr "Συμπίεση στο αρχείο {}"
+
+msgid "Pack {} items to the archive:"
+msgstr "Συμπίεση αρχείου(ων) στο αρχείο:"
+
+msgid "Pack/Unpack"
+msgstr "Συμπίεση/Αποσυμπίεση"
+
+msgid "Parameters"
+msgstr "Παράμετροι"
+
+msgid "Parent folder"
+msgstr "Μετάβαση στον γονικό κατάλογο"
+
+msgid "Partial name"
+msgstr "Αναζήτηση τμήματος του ονόματος αρχείου"
+
+msgid "Password"
+msgstr "Συνθηματικό"
+
+msgid "Paste"
+msgstr "Επικόλληση"
+
+msgid "Path"
+msgstr "Διαδρομή"
+
+msgid "Pause"
+msgstr "Παύση"
+
+msgid "Please select only checksum files!"
+msgstr "Παρακαλώ επιλέξτε μόνο αρχεία αθροίσματος ελέγχου!"
+
+msgid "Plugin"
+msgstr "Πρόσθετο"
+
+msgid "Plugins"
+msgstr "Πρόσθετα"
+
+msgid "Preset \"{name}\" already exists. Overwrite?"
+msgstr "Τα προκαθορισμένα \"{}\" ήδη υπάρχουν. Αντικατάσταση;"
+
+msgid "Preset name"
+msgstr "Όνομα Ορίσματος"
+
+msgid "Presets"
+msgstr "Προρύθμιση"
+
+msgid "Process comments with files and folders (descript.ion)"
+msgstr "Επεξεργασία σχολίων για αρχεία/φακέλους"
+
+msgid "Program shutdown"
+msgstr "Τερματισμός Προγράμματος"
+
+msgid "Program start"
+msgstr "Έναρξη Προγράμματος"
+
+msgid "Queue (Shift+Enter)"
+msgstr "Ουρά (Shift+Enter)"
+
+msgid "Quick search/filter"
+msgstr "Φίλτρο ταχείας αναζήτησης"
+
+msgid "Re&verse Order"
+msgstr "Ανάποδη Σειρά"
+
+msgid "Read"
+msgstr "Ανάγνωση"
+
+msgid "Regular expression"
+msgstr "Συνήθης Φράση"
+
+msgid "Regular expressions"
+msgstr "Κανονικές εκφράσεις"
+
+msgid "Reload the last Favorite Tabs loaded"
+msgstr "Επαναφόρτωση της τελευταίας φορτωμένης Αγαπημένης Καρτέλας"
+
+msgid "Remove"
+msgstr "Αφαίρεση"
+
+msgid "Remove (Del)"
+msgstr "Αφαίρεση (Del)"
+
+msgid "Remove Stash Items"
+msgstr "Αφαίρεση Αντικειμένων Αποθέματος"
+
+msgid "Remove all inactive tabs?"
+msgstr "Αφαίρεση όλων των ανενεργών καρτελών;"
+
+msgid "Remove directory {}"
+msgstr "Αφαίρεση καταλόγου {}"
+
+msgid "Remove selection"
+msgstr "Αφαίρεση επιλογής"
+
+msgid "Rename"
+msgstr "Μετονομασία"
+
+msgid "Rename (F9)"
+msgstr "Μετονομασία (F9)"
+
+msgid "Rename existing"
+msgstr "Αυτόματη μετονομασία στοχευμένων αρχείων"
+
+msgid "Rename…  (Shift+F6)"
+msgstr "Μετονομασία…  (Shift+F6)"
+
+msgid "Replace"
+msgstr "Αντικατάσταση"
+
+msgid "Replace with"
+msgstr "Αντικατάσταση με"
+
+msgid "Require a CRC32 verification file"
+msgstr "Απαιτεί ένα αρχείο επιβεβαίωσης CRC32"
+
+msgid "Resave on the last Favorite Tabs loaded"
+msgstr "Επαναποθήκευση στη τελευταία φορτωμένη Αγαπημένη Καρτέλα"
+
+msgid "Reserve space"
+msgstr "Δέσμευση Χώρου"
+
+msgid "Reset (Ctrl+R)"
+msgstr "Επαναφορά (Ctrl+R)"
+
+msgid "Restore"
+msgstr "Επαναφορά"
+
+msgid "Resume"
+msgstr "Ολοκλήρωση"
+
+msgid "Retry"
+msgstr "Επαναπροσπάθεια"
+
+msgid "Reverse copy direction"
+msgstr "Ανάποδη κατεύθυνση αντιγραφής"
+
+msgid "Right"
+msgstr "Δεξιά"
+
+msgid "Right panel shows the left one's folder"
+msgstr "Εμφάνιση τρέχοντος καταλόγου του αριστερού πάνελ στο δεξιό πάνελ"
+
+msgid "Root folder"
+msgstr "Μετάβαση στον κατάλογο root"
+
+msgid "Run &Terminal"
+msgstr "Εκτέλεση Τερματικού"
+
+msgid "Run in terminal"
+msgstr "Εκτέλεση σε Τερματικό"
+
+msgid "Sa&ve Selection"
+msgstr "Αποθήκευση Επιλογής"
+
+msgid "Save"
+msgstr "Αποθήκευση"
+
+msgid "Save  (Ctrl+S)"
+msgstr "Αποθήκευση  (Ctrl+S)"
+
+msgid "Save Position"
+msgstr "Αποθήκευση Θέσης"
+
+msgid "Save S&election to File..."
+msgstr "Αποθήκευση επιλογής στο αρχείο..."
+
+msgid "Save Settings"
+msgstr "Αποθήκευση Ρυθμίσεων"
+
+msgid "Save as…  (F12)"
+msgstr "Αποθήκευση ως...  (F12)"
+
+msgid "Save checksum file(s) to:"
+msgstr "Αποθήκευση αρχείου(ων) αθροίσματος ελέγχου στο:"
+
+msgid "Save current tabs to a New Favorite Tabs"
+msgstr "Αποθήκευση τρέχουσας καρτέλας σε μία Νέα Αγαπημένη Καρτέλα"
+
+msgid "Save preset as"
+msgstr "Αποθήκευση ορίσματος ως"
+
+msgid "Save the directory history"
+msgstr "Αποθήκευση ιστορικού καταλόγου"
+
+msgid "Saved left tabs go"
+msgstr "Καρτέλες αποθηκευμένες αριστερά να αποκατασταθούν σε"
+
+msgid "Saved right tabs go"
+msgstr "Καρτέλες αποθηκευμένες δεξιά να αποκατασταθούν σε"
+
+msgid "Search"
+msgstr "Αναζήτηση"
+
+msgid "Search in"
+msgstr "Εκκίνηση στον κατάλογο"
+
+msgid "Search in archives"
+msgstr "Αναζήτηση στις αρχειοθήκες"
+
+msgid "Search:"
+msgstr "Αναζήτηση:"
+
+msgid "Select All with the Same E&xtension"
+msgstr "Επιλογή όλων με την Ίδια Επέκταση"
+
+msgid "Select a &Group..."
+msgstr "Επιλογή Γκρουπ..."
+
+msgid "Select for copying (default direction)"
+msgstr "Επιλογή για αντιγραφή (προκαθορισμένη κατεύθυνση)"
+
+msgid "Select for copying -> (left to right)"
+msgstr "Επιλογή για αντιγραφή -> (από αριστερά προς δεξιά)"
+
+msgid "Select for copying <- (right to left)"
+msgstr "Επιλογή για αντιγραφή <- (από δεξιά προς αριστερά)"
+
+msgid "Select for deleting -> (right)"
+msgstr "Επιλογή για διαγραφή -> (δεξιά)"
+
+msgid "Select for deleting <- (left)"
+msgstr "Επιλογή προς διαγραφή <- (αριστερά)"
+
+msgid "Select for deleting <-> (both)"
+msgstr "Επιλογή προς διαγραφή <-> (και τα δύο)"
+
+msgid "Selected: {} of {}, files: {} of {}, folders: {} of {}"
+msgstr "Επιλεγμένα: {} από {}, αρχεία: {} από {}, φάκελοι: {} από {}"
+
+msgid "Separator"
+msgstr "Διαχωριστικό"
+
+msgid "Set all tabs to Locked"
+msgstr "Ορισμός όλων των καρτελών σε Κλειδωμένες"
+
+msgid "Set all tabs to Normal"
+msgstr "Ορισμός όλων των καρτελών σε Κανονικές"
+
+msgid "Settings file"
+msgstr "Αρχείο Διαμόρφωσης"
+
+msgid "Sho&w Occupied Space"
+msgstr "Εμφάνιση Κατειλημμένου Χώρου"
+
+msgid "Show &File Properties"
+msgstr "Εμφάνιση Ιδιοτήτων Αρχείων"
+
+msgid "Show &Hidden/System Files"
+msgstr "Εμφάνιση Κρυφών Αρχείων/Αρχείων Συστήματος"
+
+msgid "Show a confirmation window for:"
+msgstr "Εμφάνιση παραθύρου επιβεβαίωσης για:"
+
+msgid "Show a tooltip for files in the panels"
+msgstr "Εμφάνιση υπόδειξης για αρχεία στο πάνελ αρχείων"
+
+msgid "Show captions"
+msgstr "Εμφάνιση λήψεων"
+
+msgid "Show file extensions"
+msgstr "Εμφάνιση επεκτάσεων αρχείου"
+
+msgid "Show locked tabs with an asterisk *"
+msgstr "Εμφάνιση κλειδωμένων καρτελών με έναν αστερίσκο *"
+
+msgid "Show square brackets around directories"
+msgstr "Εμφάνιση τετράγωνων αγκυλών([ ]) γύρω από τους καταλόγους"
+
+msgid "Show the active folder in the window title"
+msgstr "Εμφάνιση τρέχοντος καταλόγου στην γραμμή τίτλου του κύριου παραθύρου"
+
+msgid "Show the copy/move dialog after a drop"
+msgstr "Εμφάνιση διαλόγου επιβεβαίωσης μετά την απόθεση"
+
+msgid "Show the progress of operations at first in:"
+msgstr "Εμφάνιση προόδου εργασιών αρχικά σε:"
+
+msgid "Show the tab row also when there is only one tab"
+msgstr "Εμφάνιση επικεφαλίδας καρτέλας ακόμη και όταν υπάρχει μόνο μία καρτέλα"
+
+msgid "Show toolbar"
+msgstr "Εμφάνιση σειράς εργαλείων"
+
+msgid "Show:"
+msgstr "Εμφάνιση:"
+
+msgid "Size"
+msgstr "Μέγεθος"
+
+msgid "Skip"
+msgstr "Παράβλεψη"
+
+msgid "Skip All"
+msgstr "Παράβλεψη Όλων"
+
+msgid "Skip errors of file operations without asking"
+msgstr "Παράβλεψη των λαθών εργασιών αρχείων και καταγραφή τους στο παράθυρο καταγραφής"
+
+msgid "Sorry, no \"Find files\" window yet..."
+msgstr "Λυπούμαστε, δεν υπάρχει παράθυρο \"Αναζήτηση Αρχείων\" ακόμη..."
+
+msgid "Sort by &Attributes"
+msgstr "Κατάταξη κατά Ιδιότητες"
+
+msgid "Sort by &Date"
+msgstr "Ταξινόμηση κατά Ημερομηνία"
+
+msgid "Sort by &Extension"
+msgstr "Ταξινόμηση κατά Επέκταση"
+
+msgid "Sort by &Name"
+msgstr "Ταξινόμηση κατά Όνομα"
+
+msgid "Sort by &Size"
+msgstr "Ταξινόμηση κατά Μέγεθος"
+
+msgid "Sorting"
+msgstr "Ταξινόμηση"
+
+msgid "Sorting directories:"
+msgstr "Ταξινόμηση καταλόγων:"
+
+msgid "Special Dirs"
+msgstr "Ειδικοί Κατάλογοι"
+
+msgid "Speed {}/s, time remaining {}"
+msgstr "Ταχύτητα {}/s, εναπομένων χρόνος {}"
+
+msgid "Spl&it File..."
+msgstr "Διαμερισμός Αρχείου..."
+
+msgid "Split the file to directory:"
+msgstr "Διαχωρισμός του αρχείου στον κατάλογο:"
+
+msgid "Start"
+msgstr "Εκκίνηση"
+
+msgid "Start (Enter)"
+msgstr "Εκκίνηση (Enter)"
+
+msgid "Start path"
+msgstr "Διαδρομή Εκκίνησης"
+
+msgid "Start/shutdown"
+msgstr "Εκκίνηση/τερματισμός"
+
+msgid "Stash"
+msgstr "Απόθεμα"
+
+msgid "Status line"
+msgstr "Εμφάνιση μπάρας κατάστασης"
+
+msgid "Sticky"
+msgstr "Κολλημένο"
+
+msgid "Stop"
+msgstr "Τερματισμός"
+
+msgid "Stopped"
+msgstr "Σταματημένο"
+
+msgid "Style"
+msgstr "Στυλ"
+
+msgid "Subfolders"
+msgstr "Αναζήτηση υποκαταλόγων"
+
+msgid "Submenu name"
+msgstr "Ονομασία υπομενού"
+
+msgid "Swap &Panels"
+msgstr "Εναλλαγή Πάνελ"
+
+msgid "Switch to &Previous Tab"
+msgstr "Αλλαγή στην προηγούμενη Καρτέλα"
+
+msgid "Switch to Nex&t Tab"
+msgstr "Μετάβαση στην Επόμενη Καρτέλα"
+
+msgid "Symbolic link"
+msgstr "Συμβολoδεσμός"
+
+msgid "Syn&chronize dirs..."
+msgstr "Συγχρονισμός καταλόγων..."
+
+msgid "Synchronize"
+msgstr "Συγχρονισμός"
+
+msgid "Synchronize directories"
+msgstr "Συγχρονισμός καταλόγων"
+
+msgid "Synchronize:"
+msgstr "Συγχρονισμός:"
+
+msgid "Tab &Options"
+msgstr "Επιλογές Καρτελών"
+
+msgid "Tabs"
+msgstr "Καρτέλες"
+
+msgid "Target"
+msgstr "Στόχος"
+
+msgid "Target &= Source"
+msgstr "Στόχος = Πηγή"
+
+msgid "Terminal"
+msgstr "Τερματικό"
+
+msgid "Test"
+msgstr "Δοκιμή"
+
+msgid "Test file integrity {}"
+msgstr "Δοκιμή ακεραιότητας αρχείου {}"
+
+msgid "Text"
+msgstr "Κείμενο"
+
+msgid "The passwords differ. "
+msgstr "Τα συνθηματικά διαφέρουν!"
+
+msgid "There is not enough free space. Copy it anyway?"
+msgstr "Όχι αρκετός ελεύθερος χώρος στον στοχευμένο οδηγό, Συνέχιση;"
+
+msgid "This tab ({title}) is locked! Open directory in another tab?"
+msgstr "Αυτή η καρτέλα ({}) είναι κλειδωμένη! Άνοιγμα καταλόγου σε άλλη καρτέλα;"
+
+msgid "Thumbnails"
+msgstr "Μικρογραφίες"
+
+msgid "Time"
+msgstr "Χρόνος"
+
+msgid "To panel"
+msgstr "Στο πλαίσιο"
+
+msgid "To:"
+msgstr "Σε:"
+
+msgid "Toolbar"
+msgstr "Γραμμή εργαλείων"
+
+msgid "Tools"
+msgstr "Εργαλεία"
+
+msgid "Tooltip"
+msgstr "Υπόδειξη"
+
+msgid "Tooltips"
+msgstr "Υποδείξεις"
+
+msgid "Tree view menu"
+msgstr "Μενού Προβολής Δέντρου"
+
+msgid "Type"
+msgstr "Τύπος"
+
+msgid "Unix file attributes"
+msgstr "Ιδιότητες αρχείου Unix"
+
+msgid "Unselect All with the Same Ex&tension"
+msgstr "Αποεπιλογή Όλων με τη ίδια Επέκταση"
+
+msgid "Unselect a Gro&up..."
+msgstr "Αποεπιλογή ενός Γκρουπ..."
+
+msgid "Up"
+msgstr "Πάνω"
+
+msgid "Up (Alt+↑)"
+msgstr "Πάνω (Alt+↑)"
+
+msgid "Use Double Commander special path..."
+msgstr "Χρήση της ειδικής διαδρομής του Double Commander..."
+
+msgid "Use an external differ"
+msgstr "Χρήση εξωτερικού προγράμματος"
+
+msgid "Use an external editor (F4)"
+msgstr "Χρήση εξωτερικού προγράμματος"
+
+msgid "Use an external viewer (F3)"
+msgstr "Χρήση εξωτερικού προγράμματος"
+
+msgid "Use archive name without extension as list"
+msgstr "Χρήση ονόματος αρχείου χωρίς επέκταση σαν λίστα"
+
+msgid "Use environment variable..."
+msgstr "Χρήση μεταβλητής περιβάλλοντος..."
+
+msgid "Use hotdir path"
+msgstr "Χρήση διαδρομής hotdir"
+
+msgid "Use relative path when possible"
+msgstr "Χρήση σχετικής διαδρομής όταν είναι δυνατό"
+
+msgid "User interface"
+msgstr "Περιβάλλον Χρήστη"
+
+msgid "Variable"
+msgstr "Μεταβλητή"
+
+msgid "Version"
+msgstr "Έκδοση"
+
+msgid "View"
+msgstr "Προβολή"
+
+msgid "View all"
+msgstr "Προβολή όλων"
+
+msgid "View current search instances"
+msgstr "Προβολή τρεχόντων περιστατικών αναζήτησης"
+
+msgid "View left"
+msgstr "Προβολή Αριστερά"
+
+msgid "View right"
+msgstr "Προβολή Δεξιά"
+
+msgid "Viewer"
+msgstr "Προβολέας"
+
+msgid "When cannot set property"
+msgstr "Όταν υπάρχει αδυναμία καθορισμού ιδιότητας"
+
+msgid "When directory exists"
+msgstr "Όταν ο κατάλογος υπάρχει"
+
+msgid "When file exists"
+msgstr "Όταν το αρχείο υπάρχει"
+
+msgid "Whole words"
+msgstr "Ολόκληρες λέξεις μόνο"
+
+msgid "Width"
+msgstr "Πλάτος"
+
+msgid "Windows file attributes"
+msgstr "Ιδιότητες αρχείου Windows"
+
+msgid "Wipe"
+msgstr "Ασφαλής Διαγραφή"
+
+msgid "Wipe file {}"
+msgstr "Ασφαλής Διαγραφή αρχείου {}"
+
+msgid "Wipe selected \"{}\"?"
+msgstr "Ασφαλής Διαγραφή επιλεγμένων \"{}\";"
+
+msgid "Wipe {} selected files/directories?"
+msgstr "Ασφαλής Διαγραφή {} επιλεγμένων αρχείων/καταλόγων;"
+
+msgid "With file:"
+msgstr "Με το αρχείο:"
+
+msgid "Write"
+msgstr "Εγγραφή"
+
+msgid "Yes"
+msgstr "Ναι"
+
+msgid "all"
+msgstr "Όλα"
+
+msgid "asking"
+msgstr "Αναμονή για απόκριση από τον χρήστη"
+
+msgid "by content"
+msgstr "ανα περιεχόμενο"
+
+msgid "characters"
+msgstr "χαρακτήρες"
+
+msgid "content"
+msgstr "ίδιο περιεχόμενο"
+
+msgid "days"
+msgstr "Μέρα(ες)"
+
+msgid "hash"
+msgstr "ίδιο άθροισμα ελέγχου"
+
+msgid "hours"
+msgstr "Ώρα(ες)"
+
+msgid "minutes"
+msgstr "Λεπτό(ά)"
+
+msgid "months"
+msgstr "Μήνας(ες)"
+
+msgid "name"
+msgstr "ίδιο όνομα"
+
+msgid "paused"
+msgstr "Έχει παυθεί"
+
+msgid "seconds"
+msgstr "Δευτερόλεπτο(α)"
+
+msgid "size"
+msgstr "ίδιο μέγεθος"
+
+msgid "weeks"
+msgstr "Εβδομάδα(ες)"
+
+msgid "years"
+msgstr "Χρόνος(ια)"
+
+msgid "{} is read-only or hidden. Delete it?"
+msgstr "Το Αρχείο {} έχει σημανθεί για ανάγνωση μόνο. Διαγραφή;"

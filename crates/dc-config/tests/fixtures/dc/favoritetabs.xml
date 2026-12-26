@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doublecmd>
+  <FavoriteTabsList>
+    <FavoriteTabs UniqueID="{11111111-2222-3333-4444-555555555555}" Name="Work" DestLeft="0" DestRight="1" ExistingKeep="5" SaveDirHistory="True"/>
+    <FavoriteTabs UniqueID="{00000000-0000-0000-0000-000000000001}" Name="-"/>
+    <FavoriteTabs UniqueID="{00000000-0000-0000-0000-000000000002}" Name="-Projects"/>
+    <FavoriteTabs UniqueID="{AAAAAAAA-2222-3333-4444-555555555555}" Name="Old style" DestLeft="2" DestRight="3" ExistingKeep="4" SaveDirHistory="False"/>
+    <FavoriteTabs UniqueID="{00000000-0000-0000-0000-000000000003}" Name="--"/>
+  </FavoriteTabsList>
+  <ActualTabs>
+    <GUID11111111-2222-3333-4444-555555555555>
+      <Left>
+        <ActiveTab>1</ActiveTab>
+        <Tab>
+          <Options>1</Options>
+          <LockPath>/srv/www</LockPath>
+          <Title>Web</Title>
+          <FileView Type="columns">
+            <History>
+              <Entry Active="True">
+                <FileSource Type="FileSystem"/>
+                <Paths>
+                  <Path Filename="a">/srv</Path>
+                  <Path Active="True" Filename="b">/srv/www</Path>
+                  <Path Filename="c">/srv/www/html</Path>
+                </Paths>
+              </Entry>
+            </History>
+          </FileView>
+        </Tab>
+        <Tab>
+          <FileView Type="columns">
+            <History>
+              <Entry Active="True">
+                <FileSource Type="FileSystem"/>
+                <Paths>
+                  <Path>/home/u/src</Path>
+                </Paths>
+              </Entry>
+            </History>
+            <ColumnsView>
+              <ColumnsSet>Wide</ColumnsSet>
+            </ColumnsView>
+          </FileView>
+        </Tab>
+        <Tab>
+          <FileView Type="columns">
+            <History>
+              <Entry Active="True">
+                <FileSource Type="TWfxPluginFileSource"/>
+                <Paths>
+                  <Path>/remote</Path>
+                </Paths>
+              </Entry>
+            </History>
+          </FileView>
+        </Tab>
+      </Left>
+      <Right>
+        <ActiveTab>0</ActiveTab>
+        <Tab>
+          <FileView Type="brief">
+            <History>
+              <Entry Active="True">
+                <FileSource Type="FileSystem"/>
+                <Paths>
+                  <Path>/tmp</Path>
+                </Paths>
+              </Entry>
+            </History>
+          </FileView>
+        </Tab>
+      </Right>
+    </GUID11111111-2222-3333-4444-555555555555>
+    <GUIDAAAAAAAA-2222-3333-4444-555555555555>
+      <Left>
+        <Tab>
+          <Path>/opt</Path>
+        </Tab>
+      </Left>
+    </GUIDAAAAAAAA-2222-3333-4444-555555555555>
+  </ActualTabs>
+</doublecmd>

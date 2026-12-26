@@ -1,0 +1,2574 @@
+# Made from Double Commander's translation by scripts/update-languages.py.
+# Copyright (C) its translators; GPL-2.0-or-later. Do not edit by hand.
+msgid ""
+msgstr ""
+"Language: cs\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Native-Language: Čeština\n"
+
+msgctxt "cm_About.caption"
+msgid "&About"
+msgstr "&O programu"
+
+msgctxt "cm_ActivateTabByIndex.caption"
+msgid "Activate Tab By Index"
+msgstr "Aktivovat záložku podle indexu"
+
+msgctxt "cm_AddFilenameToCmdLine.caption"
+msgid "Add file name to command line"
+msgstr "Přidat název souboru do příkazového řádku"
+
+msgctxt "cm_AddNewSearch.caption"
+msgid "New search instance..."
+msgstr "Nové hledání..."
+
+msgctxt "cm_AddPathAndFilenameToCmdLine.caption"
+msgid "Add path and file name to command line"
+msgstr "Uložit cestu a název souboru do příkazového řádku"
+
+msgctxt "cm_AddPathToCmdLine.caption"
+msgid "Copy path to command line"
+msgstr "Kopírovat cestu do příkazového řádku"
+
+msgctxt "cm_AddPlugin.caption"
+msgid "Add Plugin"
+msgstr "Přidat doplněk"
+
+msgctxt "cm_BriefView.caption"
+msgid "Brief view"
+msgstr "Seznam"
+
+msgctxt "cm_BriefView.hint"
+msgid "Brief View"
+msgstr "Seznam"
+
+msgctxt "cm_CalculateSpace.caption"
+msgid "Calculate &Occupied Space"
+msgstr "Spočítat &obsazené místo..."
+
+msgctxt "cm_ChangeDir.caption"
+msgid "Change directory"
+msgstr "Změnit složku"
+
+msgctxt "cm_ChangeDirToHome.caption"
+msgid "Change directory to home"
+msgstr "Domácí složka"
+
+msgctxt "cm_ChangeDirToParent.caption"
+msgid "Change Directory To Parent"
+msgstr "Nadřazená složka"
+
+msgctxt "cm_ChangeDirToRoot.caption"
+msgid "Change directory to root"
+msgstr "Kořenová složka disku"
+
+msgctxt "cm_CheckSumCalc.caption"
+msgid "Calculate Check&sum..."
+msgstr "Spočítat kontrolní &součet..."
+
+msgctxt "cm_CheckSumVerify.caption"
+msgid "&Verify Checksum..."
+msgstr "&Ověřit kontrolní součet..."
+
+msgctxt "cm_ClearLogFile.caption"
+msgid "Clear log file"
+msgstr "Vyčistit soubor protokolu"
+
+msgctxt "cm_ClearLogWindow.caption"
+msgid "Clear log window"
+msgstr "Vymazat okno protokolu"
+
+msgctxt "cm_CloseAllTabs.caption"
+msgid "Close &All Tabs"
+msgstr "Zavřít &všechny záložky"
+
+msgctxt "cm_CloseDuplicateTabs.caption"
+msgid "Close Duplicate Tabs"
+msgstr "Zavřít duplicitní záložky"
+
+msgctxt "cm_CloseTab.caption"
+msgid "&Close Tab"
+msgstr "&Zavřít záložku"
+
+msgctxt "cm_CmdLineNext.caption"
+msgid "Next Command Line"
+msgstr "Další příkazová řádka"
+
+msgctxt "cm_CmdLineNext.hint"
+msgid "Set command line to next command in history"
+msgstr "Nastavení příkazového řádku na následující příkaz v historii"
+
+msgctxt "cm_CmdLinePrev.caption"
+msgid "Previous Command Line"
+msgstr "Předchozí příkazová řádka"
+
+msgctxt "cm_CmdLinePrev.hint"
+msgid "Set command line to previous command in history"
+msgstr "Nastavení příkazového řádku na předchozí příkaz v historii"
+
+msgctxt "cm_ColumnsView.caption"
+msgid "Full"
+msgstr "Podrobnosti"
+
+msgctxt "cm_ColumnsView.hint"
+msgid "Columns View"
+msgstr "Podrobnosti"
+
+msgctxt "cm_CompareContents.caption"
+msgid "Compare by &Contents"
+msgstr "Porovnat pod&le obsahu"
+
+msgctxt "cm_CompareDirectories.caption"
+msgid "Compare Directories"
+msgstr "Porovnat složky"
+
+msgctxt "cm_CompareDirectories.hint"
+msgid "Compare Directories"
+msgstr "Porovnat složky"
+
+msgctxt "cm_ConfigArchivers.caption"
+msgid "Configuration of Archivers"
+msgstr "Archivátory"
+
+msgctxt "cm_ConfigDirHotList.caption"
+msgid "Configuration of Directory Hotlist"
+msgstr "Oblíbené složky"
+
+msgctxt "cm_ConfigFavoriteTabs.caption"
+msgid "Configuration of Favorite Tabs"
+msgstr "Oblíbené záložky"
+
+msgctxt "cm_ConfigFolderTabs.caption"
+msgid "Configuration of folder tabs"
+msgstr "Možnosti záložek"
+
+msgctxt "cm_ConfigHotKeys.caption"
+msgid "Configuration of hot keys"
+msgstr "Klávesové zkratky"
+
+msgctxt "cm_ConfigPlugins.caption"
+msgid "Configuration of Plugins"
+msgstr "Doplňky"
+
+msgctxt "cm_ConfigSavePos.caption"
+msgid "Save Position"
+msgstr "Uložit pozici"
+
+msgctxt "cm_ConfigSaveSettings.caption"
+msgid "Save Settings"
+msgstr "Uložit nastavení"
+
+msgctxt "cm_ConfigSearches.caption"
+msgid "Configuration of searches"
+msgstr "Nastavit hledání"
+
+msgctxt "cm_ConfigToolbars.caption"
+msgid "Toolbar..."
+msgstr "Tlačítková lišta..."
+
+msgctxt "cm_ConfigTooltips.caption"
+msgid "Configuration of tooltips"
+msgstr "Nastavení tooltip nápovědy"
+
+msgctxt "cm_ConfigTreeViewMenus.caption"
+msgid "Configuration of Tree View Menu"
+msgstr "Stromová nabídka"
+
+msgctxt "cm_ConfigTreeViewMenusColors.caption"
+msgid "Configuration of Tree View Menu Colors"
+msgstr "Barvy stromové nabídky"
+
+msgctxt "cm_ContextMenu.caption"
+msgid "Show context menu"
+msgstr "Zobrazit podmenu"
+
+msgctxt "cm_Copy.caption"
+msgid "Copy"
+msgstr "Kopírovat"
+
+msgctxt "cm_CopyAllTabsToOpposite.caption"
+msgid "Copy all tabs to opposite side"
+msgstr "Zkopírovat všechny záložky na druhou stranu"
+
+msgctxt "cm_CopyFileDetailsToClip.caption"
+msgid "Copy all shown &columns"
+msgstr "Zkopírovat do schránky se všemi podrobnostmi"
+
+msgctxt "cm_CopyFullNamesToClip.caption"
+msgid "Copy Filename(s) with Full &Path"
+msgstr "Zkopírovat názvy včetně cest do schránky"
+
+msgctxt "cm_CopyNamesToClip.caption"
+msgid "Copy &Filename(s) to Clipboard"
+msgstr "Zkopírovat vybrané názvy do schránky"
+
+msgctxt "cm_CopyNetNamesToClip.caption"
+msgid "Copy names with UNC path"
+msgstr "Kopírovat název s UNC cestou"
+
+msgctxt "cm_CopyNoAsk.caption"
+msgid "Copy files without asking for confirmation"
+msgstr "Kopírovat soubory bez dotazu na potvrzení"
+
+msgctxt "cm_CopyPathNoSepOfFilesToClip.caption"
+msgid "Copy Full Path of selected file(s) with no ending dir separator"
+msgstr "Zkopírovat cestu k vybraným souborům bez oddělovače na konci"
+
+msgctxt "cm_CopyPathOfFilesToClip.caption"
+msgid "Copy Full Path of selected file(s)"
+msgstr "Zkopírovat cestu k vybraným souborům"
+
+msgctxt "cm_CopySamePanel.caption"
+msgid "Copy to same panel"
+msgstr "Zkopírovat do stejného panelu"
+
+msgctxt "cm_CopyToClipboard.caption"
+msgid "&Copy"
+msgstr "Kopírovat"
+
+msgctxt "cm_CountDirContent.caption"
+msgid "Sho&w Occupied Space"
+msgstr "Zo&brazit obsazené místo"
+
+msgctxt "cm_CutToClipboard.caption"
+msgid "Cu&t"
+msgstr "Vyjmout"
+
+msgctxt "cm_DebugShowCommandParameters.caption"
+msgid "Show Command Parameters"
+msgstr "Zobrazit parametry příkazu"
+
+msgctxt "cm_Delete.caption"
+msgid "Delete"
+msgstr "Smazat"
+
+msgctxt "cm_DeleteSearches.caption"
+msgid "For all searches, cancel, close and free memory"
+msgstr "Všechna hledání, zrušit, zavřít a uvolnit paměť"
+
+msgctxt "cm_DirHistory.caption"
+msgid "Directory history"
+msgstr "Historie procházení"
+
+msgctxt "cm_DirHotList.caption"
+msgid "Directory &Hotlist"
+msgstr "Oblíbené složky"
+
+msgctxt "cm_DoAnyCmCommand.hint"
+msgid "Select any command and execute it"
+msgstr "Vybrat příkaz a spustit ho"
+
+msgctxt "cm_Edit.caption"
+msgid "Edit"
+msgstr "Upravit"
+
+msgctxt "cm_EditComment.caption"
+msgid "Edit Co&mment..."
+msgstr "Upravit ko&mentář..."
+
+msgctxt "cm_EditNew.caption"
+msgid "Edit new file"
+msgstr "Editovat nový soubor"
+
+msgctxt "cm_EditPath.caption"
+msgid "Edit path field above file list"
+msgstr "Upravit cestu pole nad souborem seznamu"
+
+msgctxt "cm_Exchange.caption"
+msgid "Swap &Panels"
+msgstr "Zaměnit &panely"
+
+msgctxt "cm_ExecuteScript.caption"
+msgid "Execute Script"
+msgstr "Spustit skript"
+
+msgctxt "cm_Exit.caption"
+msgid "E&xit"
+msgstr "&Konec"
+
+msgctxt "cm_ExtractFiles.caption"
+msgid "&Extract Files..."
+msgstr "&Rozbalit soubory..."
+
+msgctxt "cm_FileAssoc.caption"
+msgid "Configuration of File &Associations"
+msgstr "Přidružení souboru"
+
+msgctxt "cm_FileLinker.caption"
+msgid "Com&bine Files..."
+msgstr "Spojit sou&bory..."
+
+msgctxt "cm_FileProperties.caption"
+msgid "Show &File Properties"
+msgstr "Zobrazit &vlastnosti souboru"
+
+msgctxt "cm_FileSpliter.caption"
+msgid "Spl&it File..."
+msgstr "Rozděl&it soubor..."
+
+msgctxt "cm_FlatView.caption"
+msgid "&Flat view"
+msgstr "Pří&mé zobrazení"
+
+msgctxt "cm_FlatViewSel.caption"
+msgid "&Flat view, only selected"
+msgstr "Přímé zobrazení"
+
+msgctxt "cm_FocusCmdLine.caption"
+msgid "Focus command line"
+msgstr "Zaměřit příkazový řádek"
+
+msgctxt "cm_FocusSwap.caption"
+msgid "Swap focus"
+msgstr "Prohodit fokus"
+
+msgctxt "cm_FocusSwap.hint"
+msgid "Switch between left and right file list"
+msgstr "Zaměnit levý a pravý seznam"
+
+msgctxt "cm_FocusTreeView.caption"
+msgid "Focus on tree view"
+msgstr "Fokus na strom"
+
+msgctxt "cm_FocusTreeView.hint"
+msgid "Switch between current file list and tree view (if enabled)"
+msgstr "Zaměnit aktuální seznam a stromové zobrazení"
+
+msgctxt "cm_GoToFirstEntry.caption"
+msgid "Place cursor on first folder or file"
+msgstr "Kurzor umístit na první položku"
+
+msgctxt "cm_GoToFirstFile.caption"
+msgid "Place cursor on first file in list"
+msgstr "Umístit kurzor na první soubor v seznamu"
+
+msgctxt "cm_GoToLastEntry.caption"
+msgid "Place cursor on last folder or file"
+msgstr "Kurzor umístit na poslední položku"
+
+msgctxt "cm_GoToLastFile.caption"
+msgid "Place cursor on last file in list"
+msgstr "Umístit kurzor na poslední soubor v seznamu"
+
+msgctxt "cm_GoToNextEntry.caption"
+msgid "Place cursor on next folder or file"
+msgstr "Umístit kurzor na další složku nebo soubor"
+
+msgctxt "cm_GoToPrevEntry.caption"
+msgid "Place cursor on previous folder or file"
+msgstr "Umístit kurzor na předchozí složku nebo soubor"
+
+msgctxt "cm_HardLink.caption"
+msgid "Create &Hard Link..."
+msgstr "Vytvořit &hardlink..."
+
+msgctxt "cm_HelpIndex.caption"
+msgid "&Contents"
+msgstr "&Obsah"
+
+msgctxt "cm_HorizontalFilePanels.caption"
+msgid "&Horizontal Panels Mode"
+msgstr "&Vodorovný režim panelů"
+
+msgctxt "cm_Keyboard.caption"
+msgid "&Keyboard"
+msgstr "&Klávesnice"
+
+msgctxt "cm_LeftBriefView.caption"
+msgid "Brief view on left panel"
+msgstr "Seznam v levém panelu"
+
+msgctxt "cm_LeftColumnsView.caption"
+msgid "Columns view on left panel"
+msgstr "Sloupcové zobrazení v levé záložce"
+
+msgctxt "cm_LeftEqualRight.caption"
+msgid "Left &= Right"
+msgstr "Levý &= Pravý"
+
+msgctxt "cm_LeftFlatView.caption"
+msgid "&Flat view on left panel"
+msgstr "&Přímé zobrazení v levé záložce"
+
+msgctxt "cm_LeftOpenDrives.caption"
+msgid "Open left drive list"
+msgstr "Otevřít levý seznam disků"
+
+msgctxt "cm_LeftReverseOrder.caption"
+msgid "Re&verse order on left panel"
+msgstr "Opačné pořadí v le&vé záložce"
+
+msgctxt "cm_LeftSortByAttr.caption"
+msgid "Sort left panel by &Attributes"
+msgstr "Seřadit levou záložku podle &atributů"
+
+msgctxt "cm_LeftSortByDate.caption"
+msgid "Sort left panel by &Date"
+msgstr "Seřadit levou záložku podle &datumu"
+
+msgctxt "cm_LeftSortByExt.caption"
+msgid "Sort left panel by &Extension"
+msgstr "S&eřadit levou záložku podle přípony"
+
+msgctxt "cm_LeftSortByName.caption"
+msgid "Sort left panel by &Name"
+msgstr "Seřadit levou záložku podle &názvu"
+
+msgctxt "cm_LeftSortBySize.caption"
+msgid "Sort left panel by &Size"
+msgstr "Seřadit levou záložku podle veliko&sti"
+
+msgctxt "cm_LeftThumbView.caption"
+msgid "Thumbnails view on left panel"
+msgstr "Zobrazit miniatury v levé záložce"
+
+msgctxt "cm_LoadFavoriteTabs.caption"
+msgid "Load tabs from Favorite Tabs"
+msgstr "Načíst záložku z oblíbených"
+
+msgctxt "cm_LoadSelectionFromClip.caption"
+msgid "Load Selection from Clip&board"
+msgstr "Načíst výběr ze schrán&ky"
+
+msgctxt "cm_LoadSelectionFromFile.caption"
+msgid "&Load Selection from File..."
+msgstr "&Načíst výběr ze souboru..."
+
+msgctxt "cm_LoadTabs.caption"
+msgid "&Load Tabs from File"
+msgstr "Načíst zá&ložky ze souboru"
+
+msgctxt "cm_MainFontZoomIn.caption"
+msgid "Zoom In"
+msgstr "Přiblížit"
+
+msgctxt "cm_MainFontZoomOut.caption"
+msgid "Zoom Out"
+msgstr "Oddálit"
+
+msgctxt "cm_MakeDir.caption"
+msgid "Create &Directory"
+msgstr "Vytvořit složku"
+
+msgctxt "cm_MapNetworkDrive.caption"
+msgid "Map Network Drive..."
+msgstr "Připojit síťovou jednotku..."
+
+msgctxt "cm_MarkCurrentExtension.caption"
+msgid "Select All with the Same E&xtension"
+msgstr "Vybrat všechny soubory se stejnou příponou"
+
+msgctxt "cm_MarkCurrentName.caption"
+msgid "Select all files with same name"
+msgstr "Vybrat soubory se stejným názvem jako je vybraný"
+
+msgctxt "cm_MarkCurrentNameExt.caption"
+msgid "Select all files with same name and extension"
+msgstr "Vybrat soubory se stejným názvem a příponou jako je vybraný"
+
+msgctxt "cm_MarkCurrentPath.caption"
+msgid "Select all in same path"
+msgstr "Vybrat vše ve stejném umístění"
+
+msgctxt "cm_MarkInvert.caption"
+msgid "&Invert Selection"
+msgstr "Otočit výběr"
+
+msgctxt "cm_MarkMarkAll.caption"
+msgid "&Select All"
+msgstr "&Vybrat všechny"
+
+msgctxt "cm_MarkMinus.caption"
+msgid "Unselect a Gro&up..."
+msgstr "Zrušit výběr sk&upiny..."
+
+msgctxt "cm_MarkPlus.caption"
+msgid "Select a &Group..."
+msgstr "Výběr &skupiny..."
+
+msgctxt "cm_MarkUnmarkAll.caption"
+msgid "&Unselect All"
+msgstr "&Zrušit výběr všech"
+
+msgctxt "cm_Minimize.caption"
+msgid "Minimize window"
+msgstr "Minimalizovat okno"
+
+msgctxt "cm_MultiRename.caption"
+msgid "Multi-&Rename Tool"
+msgstr "Nástroj pro h&romadné přejmenování"
+
+msgctxt "cm_NetworkConnect.caption"
+msgid "Network &Connect..."
+msgstr "Síť - nové připojení..."
+
+msgctxt "cm_NetworkDisconnect.caption"
+msgid "Network &Disconnect"
+msgstr "Síť - ukončit připojení"
+
+msgctxt "cm_NetworkQuickConnect.caption"
+msgid "Network &Quick Connect..."
+msgstr "Síť - rychlé připojení..."
+
+msgctxt "cm_NewTab.caption"
+msgid "&New Tab"
+msgstr "&Nová záložka"
+
+msgctxt "cm_NextFavoriteTabs.caption"
+msgid "Load the Next Favorite Tabs in the list"
+msgstr "Načíst následující oblíbenou záložku v seznamu"
+
+msgctxt "cm_NextTab.caption"
+msgid "Switch to Nex&t Tab"
+msgstr "Přejít na další záložku"
+
+msgctxt "cm_Open.caption"
+msgid "Open"
+msgstr "Otevřít"
+
+msgctxt "cm_OpenArchive.caption"
+msgid "Try open archive"
+msgstr "Zkusit otevřít archív"
+
+msgctxt "cm_OpenBar.caption"
+msgid "Open bar file"
+msgstr "Otevřít bar soubor"
+
+msgctxt "cm_OpenDirInNewTab.caption"
+msgid "Open &Folder in a New Tab"
+msgstr "Otevřít složku na nové záložce"
+
+msgctxt "cm_OpenDriveByIndex.caption"
+msgid "Open Drive by Index"
+msgstr "Otevřít jednotku podle Indexu"
+
+msgctxt "cm_OpenVirtualFileSystemList.caption"
+msgid "Open &VFS List"
+msgstr "Otevřít &VFS seznam"
+
+msgctxt "cm_OperationsViewer.caption"
+msgid "Operations &Viewer"
+msgstr "P&rohlížeč operací"
+
+msgctxt "cm_Options.caption"
+msgid "&Options..."
+msgstr "M&ožnosti..."
+
+msgctxt "cm_PackFiles.caption"
+msgid "&Pack Files..."
+msgstr "&Komprimovat soubory..."
+
+msgctxt "cm_PanelsSplitterPerPos.caption"
+msgid "Set splitter position"
+msgstr "Nastavit pozici dělící čáry"
+
+msgctxt "cm_PasteFromClipboard.caption"
+msgid "&Paste"
+msgstr "Vložit"
+
+msgctxt "cm_PreviousFavoriteTabs.caption"
+msgid "Load the Previous Favorite Tabs in the list"
+msgstr "Načíst předchozí oblíbenou záložku v seznamu"
+
+msgctxt "cm_PrevTab.caption"
+msgid "Switch to &Previous Tab"
+msgstr "Přejít na předchozí záložku"
+
+msgctxt "cm_QuickFilter.caption"
+msgid "Quick filter"
+msgstr "Rychlý filtr"
+
+msgctxt "cm_QuickSearch.caption"
+msgid "Quick search"
+msgstr "Rychlé hledání"
+
+msgctxt "cm_QuickView.caption"
+msgid "&Quick View Panel"
+msgstr "&Panel rychlého prohlížení"
+
+msgctxt "cm_Refresh.caption"
+msgid "&Refresh"
+msgstr "&Obnovit"
+
+msgctxt "cm_ReloadFavoriteTabs.caption"
+msgid "Reload the last Favorite Tabs loaded"
+msgstr "Načíst uložený stav záložek"
+
+msgctxt "cm_Rename.caption"
+msgid "Move"
+msgstr "Přesunout"
+
+msgctxt "cm_RenameNoAsk.caption"
+msgid "Move/Rename files without asking for confirmation"
+msgstr "Přesunout/přejmenovat soubory bez dotazu na potvrzení"
+
+msgctxt "cm_RenameOnly.caption"
+msgid "Rename"
+msgstr "Přejmenovat"
+
+msgctxt "cm_RenameTab.caption"
+msgid "&Rename Tab"
+msgstr "&Přejmenovat záložku"
+
+msgctxt "cm_ResaveFavoriteTabs.caption"
+msgid "Resave on the last Favorite Tabs loaded"
+msgstr "Uložit aktuální stav záložek"
+
+msgctxt "cm_RestoreSelection.caption"
+msgid "&Restore Selection"
+msgstr "&Obnovit výběr"
+
+msgctxt "cm_ReverseOrder.caption"
+msgid "Re&verse Order"
+msgstr "O&brácené pořadí"
+
+msgctxt "cm_RightBriefView.caption"
+msgid "Brief view on right panel"
+msgstr "Stručné zobrazení v pravé záložce"
+
+msgctxt "cm_RightColumnsView.caption"
+msgid "Columns view on right panel"
+msgstr "Sloupcové zobrazení v pravé záložce"
+
+msgctxt "cm_RightEqualLeft.caption"
+msgid "Right &= Left"
+msgstr "Pravý &= Levý"
+
+msgctxt "cm_RightFlatView.caption"
+msgid "&Flat view on right panel"
+msgstr "&Přímé zobrazení v pravé záložce"
+
+msgctxt "cm_RightOpenDrives.caption"
+msgid "Open right drive list"
+msgstr "Otevřít pravý seznam disků"
+
+msgctxt "cm_RightReverseOrder.caption"
+msgid "Re&verse order on right panel"
+msgstr "Opačné pořadí v pra&vé záložce"
+
+msgctxt "cm_RightSortByAttr.caption"
+msgid "Sort right panel by &Attributes"
+msgstr "Seřadit pravou záložku podle &atributů"
+
+msgctxt "cm_RightSortByDate.caption"
+msgid "Sort right panel by &Date"
+msgstr "Seřadit pravou záložku podle &datumu"
+
+msgctxt "cm_RightSortByExt.caption"
+msgid "Sort right panel by &Extension"
+msgstr "S&eřadit pravou záložku podle přípony"
+
+msgctxt "cm_RightSortByName.caption"
+msgid "Sort right panel by &Name"
+msgstr "Seřadit pravou záložku podle &názvu"
+
+msgctxt "cm_RightSortBySize.caption"
+msgid "Sort right panel by &Size"
+msgstr "Seřadit pravou záložku podle veliko&sti"
+
+msgctxt "cm_RightThumbView.caption"
+msgid "Thumbnails view on right panel"
+msgstr "Zobrazit miniatury v pravé záložce"
+
+msgctxt "cm_RunTerm.caption"
+msgid "Run &Terminal"
+msgstr "Spustit &terminál"
+
+msgctxt "cm_SaveFavoriteTabs.caption"
+msgid "Save current tabs to a New Favorite Tabs"
+msgstr "Uložit aktuální záložku do oblíbených"
+
+msgctxt "cm_SaveSelection.caption"
+msgid "Sa&ve Selection"
+msgstr "Uložit &výběr"
+
+msgctxt "cm_SaveSelectionToFile.caption"
+msgid "Save S&election to File..."
+msgstr "Uložit vý&běr do souboru..."
+
+msgctxt "cm_SaveTabs.caption"
+msgid "&Save Tabs to File"
+msgstr "Uložit záložky do &souboru"
+
+msgctxt "cm_Search.caption"
+msgid "&Search..."
+msgstr "&Hledat..."
+
+msgctxt "cm_SetAllTabsOptionDirsInNewTab.caption"
+msgid "All tabs Locked with Dir Opened in New Tabs"
+msgstr "Zamknout všechny záložky a při změně složky vytvořit novou záložku"
+
+msgctxt "cm_SetAllTabsOptionNormal.caption"
+msgid "Set all tabs to Normal"
+msgstr "Odemknout všechny záložky"
+
+msgctxt "cm_SetAllTabsOptionPathLocked.caption"
+msgid "Set all tabs to Locked"
+msgstr "Zamknout všechny záložky"
+
+msgctxt "cm_SetAllTabsOptionPathResets.caption"
+msgid "All tabs Locked with Dir Changes Allowed"
+msgstr "Zamknout všechny záložky, ale dovolit změnu složky"
+
+msgctxt "cm_SetFileProperties.caption"
+msgid "Change &Attributes..."
+msgstr "Změnit &atributy..."
+
+msgctxt "cm_SetTabOptionDirsInNewTab.caption"
+msgid "Locked with Directories Opened in New &Tabs"
+msgstr "Zamknout a při změně složky vytvořit novou záložku"
+
+msgctxt "cm_SetTabOptionNormal.caption"
+msgid "&Normal"
+msgstr "Odemknout tuto záložku"
+
+msgctxt "cm_SetTabOptionPathLocked.caption"
+msgid "&Locked"
+msgstr "&Zamknout tuto záložku"
+
+msgctxt "cm_SetTabOptionPathResets.caption"
+msgid "Locked with &Directory Changes Allowed"
+msgstr "Zamknout, ale dovolit změnit složku"
+
+msgctxt "cm_ShellExecute.caption"
+msgid "Open"
+msgstr "Otevřít"
+
+msgctxt "cm_ShellExecute.hint"
+msgid "Open using system associations"
+msgstr "Otevřít s pomocí přidružení nastavených v systému"
+
+msgctxt "cm_ShowButtonMenu.caption"
+msgid "Show button menu"
+msgstr "Zobrazit tlačítkovou nabídku"
+
+msgctxt "cm_ShowCmdLineHistory.caption"
+msgid "Show command line history"
+msgstr "Zobrazit historii příkazového řádku"
+
+msgctxt "cm_ShowMainMenu.caption"
+msgid "Menu"
+msgstr "Nabídka"
+
+msgctxt "cm_ShowSysFiles.caption"
+msgid "Show &Hidden/System Files"
+msgstr "&Zobrazit skryté/systémové soubory"
+
+msgctxt "cm_SortByAttr.caption"
+msgid "Sort by &Attributes"
+msgstr "Řadit podle &atributů"
+
+msgctxt "cm_SortByDate.caption"
+msgid "Sort by &Date"
+msgstr "Řadit podle &data"
+
+msgctxt "cm_SortByExt.caption"
+msgid "Sort by &Extension"
+msgstr "Řadit podl&e přípony"
+
+msgctxt "cm_SortByName.caption"
+msgid "Sort by &Name"
+msgstr "Řadit podle &názvu"
+
+msgctxt "cm_SortBySize.caption"
+msgid "Sort by &Size"
+msgstr "Řadit podle veliko&sti"
+
+msgctxt "cm_SrcOpenDrives.caption"
+msgid "Open drive list"
+msgstr "Otevřít seznam disků"
+
+msgctxt "cm_SwitchIgnoreList.caption"
+msgid "Enable/disable ignore list file to not show file names"
+msgstr "Povolit/zakázat použití seznamu ignorovaných souborů a složek"
+
+msgctxt "cm_SymLink.caption"
+msgid "Create Symbolic &Link..."
+msgstr "Vytvořit symlink..."
+
+msgctxt "cm_SyncDirs.caption"
+msgid "Syn&chronize dirs..."
+msgstr "Synchronizovat složky..."
+
+msgctxt "cm_TargetEqualSource.caption"
+msgid "Target &= Source"
+msgstr "Cíl &= Zdroj"
+
+msgctxt "cm_TestArchive.caption"
+msgid "&Test Archive(s)"
+msgstr "&Testovat archív(y)"
+
+msgctxt "cm_ThumbnailsView.caption"
+msgid "Thumbnails"
+msgstr "Miniatury"
+
+msgctxt "cm_ThumbnailsView.hint"
+msgid "Thumbnails View"
+msgstr "Miniatury"
+
+msgctxt "cm_ToggleFullscreenConsole.caption"
+msgid "Toggle fullscreen mode console"
+msgstr "Přepnout režim konzoly na celou obrazovku"
+
+msgctxt "cm_TransferLeft.caption"
+msgid "Transfer dir under cursor to left window"
+msgstr "Přenést složku pod kurzorem do levého okna"
+
+msgctxt "cm_TransferRight.caption"
+msgid "Transfer dir under cursor to right window"
+msgstr "Přenést složku pod kurzorem do pravého okna"
+
+msgctxt "cm_TreeView.caption"
+msgid "&Tree View Panel"
+msgstr "S&tromové zobrazení"
+
+msgctxt "cm_UniversalSingleDirectSort.caption"
+msgid "Sort according to parameters"
+msgstr "Seřadit podle parametrů"
+
+msgctxt "cm_UnmarkCurrentExtension.caption"
+msgid "Unselect All with the Same Ex&tension"
+msgstr "Zrušit výběr všech souborů se stejnou příponou"
+
+msgctxt "cm_UnmarkCurrentName.caption"
+msgid "Unselect all files with same name"
+msgstr "Zrušit výběr všech souborů se stejným názvem"
+
+msgctxt "cm_UnmarkCurrentNameExt.caption"
+msgid "Unselect all files with same name and extension"
+msgstr "Zrušit výběr všech souborů se stejným názvem a příponou"
+
+msgctxt "cm_UnmarkCurrentPath.caption"
+msgid "Unselect all in same path"
+msgstr "Zrušit výběr všech ve stejném umístění"
+
+msgctxt "cm_View.caption"
+msgid "View"
+msgstr "Zobrazit"
+
+msgctxt "cm_ViewHistory.caption"
+msgid "Show history of visited paths for active view"
+msgstr "Zobrazit historii navštívených cest pro aktivní pohled"
+
+msgctxt "cm_ViewHistoryNext.caption"
+msgid "Go to next entry in history"
+msgstr "Jít na další položku v historii"
+
+msgctxt "cm_ViewHistoryPrev.caption"
+msgid "Go to previous entry in history"
+msgstr "Jít na předchozí položku v historii"
+
+msgctxt "cm_ViewLogFile.caption"
+msgid "View log file"
+msgstr "Zobrazit soubor protokolu"
+
+msgctxt "cm_ViewSearches.caption"
+msgid "View current search instances"
+msgstr "Předchozí hledání"
+
+msgctxt "cm_VisitHomePage.caption"
+msgid "&Visit Double Commander Website"
+msgstr "Na&vštívit domovskou stránku"
+
+msgctxt "cm_Wipe.caption"
+msgid "Wipe"
+msgstr "Nevratně smazat"
+
+msgctxt "cm_WorkWithDirectoryHotlist.caption"
+msgid "Work with Directory Hotlist and parameters"
+msgstr "Práce s Oblíbenými složkami a parametry"
+
+msgid "&About"
+msgstr "&O programu"
+
+msgid "&Close Tab"
+msgstr "&Zavřít záložku"
+
+msgid "&Commands"
+msgstr "&Příkazy"
+
+msgid "&Contents"
+msgstr "&Obsah"
+
+msgid "&Copy..."
+msgstr "Kopírovat..."
+
+msgid "&Delete"
+msgstr "&Smazat"
+
+msgid "&Edit"
+msgstr "&Upravit"
+
+msgid "&Extract Files..."
+msgstr "&Rozbalit soubory..."
+
+msgid "&Files"
+msgstr "&Soubor"
+
+msgid "&Flat view"
+msgstr "Pří&mé zobrazení"
+
+msgid "&Help"
+msgstr "&Nápověda"
+
+msgid "&Horizontal Panels Mode"
+msgstr "&Vodorovný režim panelů"
+
+msgid "&Invert Selection"
+msgstr "Otočit výběr"
+
+msgid "&Keyboard"
+msgstr "&Klávesnice"
+
+msgid "&Load Selection from File..."
+msgstr "&Načíst výběr ze souboru..."
+
+msgid "&Load Tabs from File"
+msgstr "Načíst zá&ložky ze souboru"
+
+msgid "&Locked"
+msgstr "&Zamknout tuto záložku"
+
+msgid "&Mark"
+msgstr "&Výběr"
+
+msgid "&Move..."
+msgstr "Přesunout..."
+
+msgid "&Network"
+msgstr "Síť"
+
+msgid "&New Tab"
+msgstr "&Nová záložka"
+
+msgid "&Normal"
+msgstr "Odemknout tuto záložku"
+
+msgid "&Options..."
+msgstr "M&ožnosti..."
+
+msgid "&Pack Files..."
+msgstr "&Komprimovat soubory..."
+
+msgid "&Quick View Panel"
+msgstr "&Panel rychlého prohlížení"
+
+msgid "&Refresh"
+msgstr "&Obnovit"
+
+msgid "&Rename Tab"
+msgstr "&Přejmenovat záložku"
+
+msgid "&Restore Selection"
+msgstr "&Obnovit výběr"
+
+msgid "&Save Tabs to File"
+msgstr "Uložit záložky do &souboru"
+
+msgid "&Search..."
+msgstr "&Hledat..."
+
+msgid "&Select All"
+msgstr "&Vybrat všechny"
+
+msgid "&Show"
+msgstr "&Zobrazit"
+
+msgid "&Tabs"
+msgstr "&Záložky"
+
+msgid "&Test Archive(s)"
+msgstr "&Testovat archív(y)"
+
+msgid "&Toolbar..."
+msgstr "Tlačítková lišta..."
+
+msgid "&Tree View Panel"
+msgstr "S&tromové zobrazení"
+
+msgid "&Unselect All"
+msgstr "&Zrušit výběr všech"
+
+msgid "&Verify Checksum..."
+msgstr "&Ověřit kontrolní součet..."
+
+msgid "&Visit Double Commander Website"
+msgstr "Na&vštívit domovskou stránku"
+
+msgid "&{text}"
+msgstr "{}"
+
+msgid "A double click on a tab:"
+msgstr "Akce při dvojkliku na záložku:"
+
+msgid "Abort"
+msgstr "Přerušit"
+
+msgid "About"
+msgstr "O programu"
+
+msgid "Access date/time"
+msgstr "Datum/čas přístupu"
+
+msgid "Accessed"
+msgstr "Poslední přístup"
+
+msgid "Action name"
+msgstr "Název akce"
+
+msgid "Active"
+msgstr "Aktivní"
+
+msgid "Add"
+msgstr "Přidat"
+
+msgid "Add column"
+msgstr "Přidat sloupec"
+
+msgid "Add current dir"
+msgstr "Přidat"
+
+msgid "Add path from active frame"
+msgstr "Přidat cestu z aktivního panelu"
+
+msgid "Add path from inactive frame"
+msgstr "Přidat cestu z neaktivního panelu"
+
+msgid "Add selected names"
+msgstr "Přidat vybrané názvy"
+
+msgid "Add selected names with full path"
+msgstr "Přidat vybrané názvy včetně cesty"
+
+msgid "Add separator"
+msgstr "Přidat oddělovač"
+
+msgid "Add sub-menu"
+msgstr "Přidat podnabídku"
+
+msgid "Add {} selected dirs"
+msgstr "Přidat {} vybraných adresářů"
+
+msgid "Align"
+msgstr "Zarovnat"
+
+msgid "All"
+msgstr "Vše"
+
+msgid "All (unlimited)"
+msgstr "vše (neomezená hloubka)"
+
+msgid "All tabs Locked with Dir Changes Allowed"
+msgstr "Zamknout všechny záložky, ale dovolit změnu složky"
+
+msgid "All tabs Locked with Dir Opened in New Tabs"
+msgstr "Zamknout všechny záložky a při změně složky vytvořit novou záložku"
+
+msgid "Alphabetical order"
+msgstr "Abecedně seřadit"
+
+msgid "Alt+X Exit"
+msgstr "Alt+X Konec"
+
+msgid "Append"
+msgstr "Přidat na konec"
+
+msgid "Apply"
+msgstr "Použít"
+
+msgid "Archiver"
+msgstr "Archivátor"
+
+msgid "Archivers"
+msgstr "Archivátory"
+
+msgid "At the beginning"
+msgstr "Přidat na začátek"
+
+msgid "At the end"
+msgstr "Přidat na konec"
+
+msgid "Attr"
+msgstr "Atr."
+
+msgid "Attributes"
+msgstr "Atributy"
+
+msgid "Auto configure"
+msgstr "Použít interní nastavení"
+
+msgid "Auto refresh"
+msgstr "Automatická obnova"
+
+msgid "Auto-rename"
+msgstr "Automatické přejmenování zdrojových souborů"
+
+msgid "BYTE"
+msgstr "Byte"
+
+msgid "Backup"
+msgstr "Zálohovat"
+
+msgid "Behaviors"
+msgstr "Chování"
+
+msgid "Bold"
+msgstr "Tučný"
+
+msgid "Brief"
+msgstr "Seznam"
+
+msgid "Brief view"
+msgstr "Seznam"
+
+msgid "Browse and use selected path"
+msgstr "Vybrat cestu..."
+
+msgid "Buffer size for file operations (KiB):"
+msgstr "Velikost vyrovnávací paměti pro operace se soubory (v KB):"
+
+msgid "Bytes"
+msgstr "Bajtů"
+
+msgid "C&onfiguration"
+msgstr "N&astavení"
+
+msgid "Calculate &Occupied Space"
+msgstr "Spočítat &obsazené místo..."
+
+msgid "Calculate Check&sum..."
+msgstr "Spočítat kontrolní &součet..."
+
+msgid "Cancel"
+msgstr "Zrušit"
+
+msgid "Cancel (Esc)"
+msgstr "Zrušit (Esc)"
+
+msgid "Cannot copy or move a file onto itself: {}"
+msgstr "Nemůžete kopírovat/přesunout soubor \"{}\" do sebe!"
+
+msgid "Cannot overwrite folder {} with a file"
+msgstr "Složka s názvem \"{}\" už existuje."
+
+msgid "Case sensitive"
+msgstr "Rozlišovat velikost"
+
+msgid "Center"
+msgstr "Střed"
+
+msgid "Change &Attributes..."
+msgstr "Změnit &atributy..."
+
+msgid "Change date/time"
+msgstr "Datum/čas změny"
+
+msgid "Check free space"
+msgstr "Zkontrolovat volné místo"
+
+msgid "Choose"
+msgstr "Vybrat"
+
+msgid "Clone"
+msgstr "Klonovat"
+
+msgid "Close"
+msgstr "Zavřít"
+
+msgid "Close &All Tabs"
+msgstr "Zavřít &všechny záložky"
+
+msgid "Close (Esc)"
+msgstr "Zavřít (Esc)"
+
+msgid "Close Duplicate Tabs"
+msgstr "Zavřít duplicitní záložky"
+
+msgid "Colors"
+msgstr "Barvy"
+
+msgid "Columns"
+msgstr "Sloupce"
+
+msgid "Columns view"
+msgstr "Podrobnosti"
+
+msgid "Com&bine Files..."
+msgstr "Spojit sou&bory..."
+
+msgid "Command"
+msgstr "Příkaz"
+
+msgid "Command for just running a terminal (F9):"
+msgstr "Příkaz pouze pro spuštění terminálu:"
+
+msgid "Command for running a command in a terminal and closing it afterwards:"
+msgstr "Příkaz pro spuštění v terminálu a terminál se zavře:"
+
+msgid "Command for running a command in a terminal that stays open:"
+msgstr "Příkaz pro spuštění v terminálu a terminál zůstane otevřený:"
+
+msgid "Command line"
+msgstr "Příkazový řádek"
+
+msgid "Command line history"
+msgstr "Historie příkazového řádku"
+
+msgid "Commands"
+msgstr "Příkazy"
+
+msgid "Comment"
+msgstr "Komentář"
+
+msgid "Compare"
+msgstr "Porovnat"
+
+msgid "Compare Directories"
+msgstr "Porovnat složky"
+
+msgid "Compare by &Contents"
+msgstr "Porovnat pod&le obsahu"
+
+msgid "Compressed size"
+msgstr "Komprimovaná velikost"
+
+msgid "Configuration"
+msgstr "Nastavení"
+
+msgid "Configuration of &Plugins"
+msgstr "Doplňky"
+
+msgid "Configuration of Archivers"
+msgstr "Archivátory"
+
+msgid "Configuration of Directory Hotlist"
+msgstr "Oblíbené složky"
+
+msgid "Configuration of Favorite Tabs"
+msgstr "Oblíbené záložky"
+
+msgid "Configuration of File &Associations"
+msgstr "Přidružení souboru"
+
+msgid "Configuration of folder tabs"
+msgstr "Možnosti záložek"
+
+msgid "Configure custom columns"
+msgstr "Nastavit uživatelské sloupce"
+
+msgid "Confirm overwrites"
+msgstr "Potvrzovat přepsání"
+
+msgid "Connect"
+msgstr "Připojit"
+
+msgid "Copy"
+msgstr "Kopírovat"
+
+msgid "Copy &Filename(s) to Clipboard"
+msgstr "Zkopírovat vybrané názvy do schránky"
+
+msgid "Copy Filename(s) with Full &Path"
+msgstr "Zkopírovat názvy včetně cest do schránky"
+
+msgid "Copy all shown &columns"
+msgstr "Zkopírovat do schránky se všemi podrobnostmi"
+
+msgid "Copy attributes"
+msgstr "Kopírovat atributy"
+
+msgid "Copy date/time"
+msgstr "Kopírovat datum/čas"
+
+msgid "Copy file {}"
+msgstr "Kopírovat soubor {}"
+
+msgid "Copy ownership"
+msgstr "Kopírovat vlastnictví"
+
+msgid "Copy to clipboard"
+msgstr "Kopírovat do schránky"
+
+msgid "Copy {} to:"
+msgstr "Kopírovat soubor(y):"
+
+msgid "Copy/Move/Create link/symlink"
+msgstr "Kopírování/přesun/vytvoření odkazu/symbolický odkaz"
+
+msgid "Copying"
+msgstr "Kopírování"
+
+msgid "Copy…"
+msgstr "Kopírovat…"
+
+msgid "Correct links"
+msgstr "Opravit odkazy"
+
+msgid "Counter"
+msgstr "Počítadlo"
+
+msgid "Create &Directory"
+msgstr "Vytvořit složku"
+
+msgid "Create &Hard Link..."
+msgstr "Vytvořit &hardlink..."
+
+msgid "Create &link..."
+msgstr "Vytvořit odkaz..."
+
+msgid "Create &symlink..."
+msgstr "Vytvořit symbolický odkaz..."
+
+msgid "Create Symbolic &Link..."
+msgstr "Vytvořit symlink..."
+
+msgid "Create a log file:"
+msgstr "Vytvořit soubor protokolu:"
+
+msgid "Create directory {name}"
+msgstr "Vytvořit adresář {}"
+
+msgid "Create directory {}"
+msgstr "Vytvořit adresář {}"
+
+msgid "Create hard link"
+msgstr "Vytvořit hardlink"
+
+msgid "Create link {}"
+msgstr "Vytvořit odkaz {}"
+
+msgid "Create new directory:"
+msgstr "Vytvoření nové složky:"
+
+msgid "Create separate archives, one per selected file/dir"
+msgstr "Vytvořit samostatný archív pro každý vybraný soubor/složku"
+
+msgid "Create separate checksum file for each file"
+msgstr "Vytvořit samostatný kontrolní součet pro každý soubor"
+
+msgid "Create symbolic link"
+msgstr "Vytvořit symbolický odkaz"
+
+msgid "Create/Delete directories"
+msgstr "Tvorba/Mazání adresářů"
+
+msgid "Created"
+msgstr "Vytvoření"
+
+msgid "Creation date/time"
+msgstr "Datum/čas vytvoření"
+
+msgid "Current folder only"
+msgstr "pouze aktuální adresář"
+
+msgid "Current operation:"
+msgstr "Aktuální operace:"
+
+msgid "Custom columns"
+msgstr "Vlastní sloupce"
+
+msgid "Cut"
+msgstr "Vyjmout"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Date and time format:"
+msgstr "Formát data a času:"
+
+msgid "Default"
+msgstr "Výchozí"
+
+msgid "Delete"
+msgstr "Smazat"
+
+msgid "Delete  (Ctrl+D)"
+msgstr "Smazat  (Ctrl+D)"
+
+msgid "Delete \"{}\"?"
+msgstr "Opravdu vymazat \"{}\"?"
+
+msgid "Delete file {}"
+msgstr "Smazán soubor {}"
+
+msgid "Delete preset \"{name}\"?"
+msgstr "Opravdu vymazat: \"{}\"?"
+
+msgid "Delete {} items?"
+msgstr "Opravdu vymazat vybrané položky (celkem {})?"
+
+msgid "Delete… (Del)"
+msgstr "Smazat… (Del)"
+
+msgid "Deleting"
+msgstr "Mazání"
+
+msgid "Description"
+msgstr "Popis"
+
+msgid "Destination that the link will point to"
+msgstr "Cíl, na který bude odkaz ukazovat"
+
+msgid "Differ"
+msgstr "Porovnání obsahu"
+
+msgid "Directory &Hotlist"
+msgstr "Oblíbené složky"
+
+msgid "Directory Hotlist"
+msgstr "Oblíbené složky"
+
+msgid "Directory history"
+msgstr "Historie procházení"
+
+msgid "Directory hotlist"
+msgstr "Oblíbené složky"
+
+msgid "Disable all"
+msgstr "Zakázat vše"
+
+msgid "Do command"
+msgstr "Provést příkaz"
+
+msgid "Do you want to verify selected checksums?"
+msgstr "Přejete si ověřit kontrolní součet?"
+
+msgid "Don't show the files and folders below"
+msgstr "Nezobrazovat následující soubory a složky"
+
+msgid "Done: "
+msgstr "Hotovo: "
+
+msgid "Down"
+msgstr "Dolů"
+
+msgid "Down (Alt+↓)"
+msgstr "Dolů (Alt+↓)"
+
+msgid "Drag & drop"
+msgstr "Přetáhnutí"
+
+msgid "Duplicated name auto-rename style:"
+msgstr "Styl stejného názvu souboru u automatického přejmenování:"
+
+msgid "E&xit"
+msgstr "&Konec"
+
+msgid "Edit"
+msgstr "Upravit"
+
+msgid "Edit Co&mment..."
+msgstr "Upravit ko&mentář..."
+
+msgid "Edit names…  (F4)"
+msgstr "Upravit jména...  (F4)"
+
+msgid "Edit new file"
+msgstr "Editovat nový soubor"
+
+msgid "Enable all"
+msgstr "Povolit vše"
+
+msgid "Enabled"
+msgstr "Používat"
+
+msgid "Encodings"
+msgstr "Kódování"
+
+msgid "Encrypt"
+msgstr "Nastavit heslo"
+
+msgid "Encrypt (asks for a password)"
+msgstr "Nastavit heslo"
+
+msgid "Error: "
+msgstr "Chyba: "
+
+msgid "Exclude files"
+msgstr "Vyloučit soubory"
+
+msgid "Execute"
+msgstr "Spustit"
+
+msgid "Executing operations"
+msgstr "Provádění operací"
+
+msgid "Export selected…"
+msgstr "Export vybraného…"
+
+msgid "Ext"
+msgstr "Přípona"
+
+msgid "Extension"
+msgstr "Přípona"
+
+msgid "Extensions"
+msgstr "Přípony"
+
+msgid "External command line execution"
+msgstr "Spuštění externího příkazového řádku"
+
+msgid "Extract"
+msgstr "Parametry pro rozbalení"
+
+msgid "Extract \"{}\" to:"
+msgstr "Rozbalení souborů:"
+
+msgid "Extract file {}"
+msgstr "Rozbalit soubor {}"
+
+msgid "Extract without path"
+msgstr "Rozbalit bez cesty"
+
+msgid "Extract {} archives to:"
+msgstr "Rozbalení souborů:"
+
+msgid "F&avorites"
+msgstr "Oblíbené"
+
+msgid "F3 View"
+msgstr "F3 Zobrazit"
+
+msgid "F4 Edit"
+msgstr "F4 Upravit"
+
+msgid "F5 Copy"
+msgstr "F5 Kopírovat"
+
+msgid "F6 Move"
+msgstr "F6 Přesunout"
+
+msgid "F7 New folder"
+msgstr "F7 Vytvořit složku"
+
+msgid "F8 Delete"
+msgstr "F8 Smazat"
+
+msgid "F9 Terminal"
+msgstr "F9 Terminál"
+
+msgid "FLOAT"
+msgstr "plovoucí"
+
+msgid "Favorite Tabs"
+msgstr "Oblíbené záložky"
+
+msgid "Favorite tabs"
+msgstr "Oblíbené záložky"
+
+msgid "Feed to panel"
+msgstr "Výsledek do panelu"
+
+msgid "File"
+msgstr "Soubor"
+
+msgid "File associations"
+msgstr "Přidružení souborů"
+
+msgid "File masks"
+msgstr "Maska souboru"
+
+msgid "File not found: {}"
+msgstr "Soubor \"{}\" nebyl nalezen."
+
+msgid "File operation log file"
+msgstr "Protokol souborových operací"
+
+msgid "File operations"
+msgstr "Souborové operace"
+
+msgid "File panels"
+msgstr "Panely souborů"
+
+msgid "File size format:"
+msgstr "Formát velikosti souboru:"
+
+msgid "File system"
+msgstr "Systém"
+
+msgid "File types"
+msgstr "Typy souborů"
+
+msgid "File {} exists, overwrite?"
+msgstr "Soubor {} existuje, přepsat?"
+
+msgid "Files views"
+msgstr "Zobrazení souborů"
+
+msgid "Files: {}, Dirs: {}, Size: {} ({} bytes)"
+msgstr "Souborů: {}, Adresářů: {}, Velikost: {} ({} B)"
+
+msgid "Filter:"
+msgstr "Filtr:"
+
+msgid "Find"
+msgstr "Najít"
+
+msgid "Find files"
+msgstr "Hledat soubory"
+
+msgid "Find text"
+msgstr "Vyhledat text"
+
+msgid "Flat buttons"
+msgstr "Plochá tlačítka"
+
+msgid "Folder"
+msgstr "Nová složka"
+
+msgid "Folder tabs"
+msgstr "Záložky"
+
+msgid "Folder {} exists. Merge into it?"
+msgstr "Složka {} existuje, přepsat?"
+
+msgid "Follow links"
+msgstr "Následovat odkazy"
+
+msgid "Fonts"
+msgstr "Písmo"
+
+msgid "Format parsing mode:"
+msgstr "Formát příkazového řádku:"
+
+msgid "Formatting"
+msgstr "Formátování"
+
+msgid "From:"
+msgstr "Z:"
+
+msgid "Full"
+msgstr "Podrobnosti"
+
+msgid "Function key buttons"
+msgstr "Zobrazit funkční tlačítka"
+
+msgid "Gigabytes"
+msgstr "Gigabajtů"
+
+msgid "Go to Double Commander special path..."
+msgstr "Double Commander..."
+
+msgid "Go to environment variable..."
+msgstr "Proměnné prostředí..."
+
+msgid "Go to file"
+msgstr "Přejít k souboru"
+
+msgid "Group"
+msgstr "Skupina"
+
+msgid "Hide these drives (masks, separated by ;)"
+msgstr "Seznam zakázaných disků"
+
+msgid "Home folder"
+msgstr "Přejít do domácí složky"
+
+msgid "Hot keys"
+msgstr "Klávesové zkratky"
+
+msgid "Hotdir name"
+msgstr "Název složky"
+
+msgid "Hotdir path"
+msgstr "Cesta ke složce ve zdrojovém panelu"
+
+msgid "ID position"
+msgstr "Pozice ID"
+
+msgid "ID seek range"
+msgstr "Rozsah hledání ID"
+
+msgid "Icon"
+msgstr "Ikona"
+
+msgid "Icon size"
+msgstr "Velikost ikon"
+
+msgid "Ignore"
+msgstr "Ignorovat"
+
+msgid "Ignore All"
+msgstr "Ignorovat vše"
+
+msgid "Ignore list"
+msgstr "Ignorované soubory"
+
+msgid "Import…"
+msgstr "Importovat..."
+
+msgid "Include date in log filename"
+msgstr "Název souboru bude obsahovat datum"
+
+msgid "Insert"
+msgstr "Vložit"
+
+msgid "Italic"
+msgstr "Kurzíva"
+
+msgid "Keep existing tabs"
+msgstr "Zachovat existující záložku"
+
+msgid "Keep made thumbnails in the desktop's thumbnail cache"
+msgstr "Uložit miniatury ve vyrovnávací paměti"
+
+msgid "Keep the terminal open afterwards"
+msgstr "Po vykonání programu ponechat okno terminálu otevřené"
+
+msgid "Keyboard"
+msgstr "Klávesy"
+
+msgid "Kilobytes"
+msgstr "Kilobajtů"
+
+msgid "Language"
+msgstr "Jazyk"
+
+msgid "Launch external"
+msgstr "Externě spuštěno"
+
+msgid "Layout"
+msgstr "Rozvržení"
+
+msgid "Left"
+msgstr "Levý"
+
+msgid "Left panel shows the right one's folder"
+msgstr "Složka z pravého panelu"
+
+msgid "Limit tab title length to"
+msgstr "Omezit šířku záložky na"
+
+msgid "Link name"
+msgstr "Název odkazu"
+
+msgid "Link to"
+msgstr "Napojit na"
+
+msgid "List"
+msgstr "Parametry pro výpis"
+
+msgid "List of \"Find files\" windows"
+msgstr "Seznam hledacích oken"
+
+msgid "Listing format"
+msgstr "Formát výpisu"
+
+msgid "Load"
+msgstr "Načíst"
+
+msgid "Load Selection from Clip&board"
+msgstr "Načíst výběr ze schrán&ky"
+
+msgid "Load names from file…  (F3)"
+msgstr "Načíst jména ze souboru...  (F3)"
+
+msgid "Load tabs from Favorite Tabs"
+msgstr "Načíst záložku z oblíbených"
+
+msgid "Locked with &Directory Changes Allowed"
+msgstr "Zamknout, ale dovolit změnit složku"
+
+msgid "Locked with Directories Opened in New &Tabs"
+msgstr "Zamknout a při změně složky vytvořit novou záložku"
+
+msgid "Log"
+msgstr "Protokol"
+
+msgid "Log errors"
+msgstr "Zaznamenávat chyby"
+
+msgid "Log information messages"
+msgstr "Protokol informačních zpráv"
+
+msgid "Log operations"
+msgstr "Protokol operací"
+
+msgid "Log result"
+msgstr "Logovat změny"
+
+msgid "Log successful operations"
+msgstr "Protokol dokončených operací"
+
+msgid "Main"
+msgstr "Hlavní"
+
+msgid "Main font"
+msgstr "Hlavní písmo"
+
+msgid "Make path absolute"
+msgstr "Vytvořit absolutní cestu"
+
+msgid "Make relative to Double Commander special path..."
+msgstr "Vytvořit relativní cestu k Double Commander..."
+
+msgid "Make relative to environment variable..."
+msgstr "Vytvořit relativní cestu k proměnné prostředí..."
+
+msgid "Make relative to hotdir path"
+msgstr "Vytvořit relativní cestu k oblíbené složce"
+
+msgid "Megabytes"
+msgstr "Megabajtů"
+
+msgid "Menu"
+msgstr "Nabídka"
+
+msgid "Merge"
+msgstr "Přepsat"
+
+msgid "Merge All"
+msgstr "Přepsat vše"
+
+msgid "Miscellaneous"
+msgstr "Různé"
+
+msgid "Missing"
+msgstr "Chybějící"
+
+msgid "Mode"
+msgstr "Režim"
+
+msgid "Modification date/time"
+msgstr "Datum/čas úpravy"
+
+msgid "Mouse"
+msgstr "Myš"
+
+msgid "Move"
+msgstr "Přesunout"
+
+msgid "Move \"{}\" to the trash?"
+msgstr "Opravdu přesunout \"{}\" do koše?"
+
+msgid "Move file {}"
+msgstr "Přesunout soubor {}"
+
+msgid "Move to archive"
+msgstr "Přesunout do archívu"
+
+msgid "Move {} items to the trash?"
+msgstr "Opravdu vymazat vybrané položky (celkem {}) do koše?"
+
+msgid "Move/rename {} to:"
+msgstr "Přesunout soubor(y):"
+
+msgid "Move…"
+msgstr "Přesunout…"
+
+msgid "Moving"
+msgstr "Přesunování"
+
+msgid "Multi-&Rename Tool"
+msgstr "Nástroj pro h&romadné přejmenování"
+
+msgid "Name"
+msgstr "Název"
+
+msgid "Name without extension"
+msgstr "Název bez přípony"
+
+msgid "Name, a-z"
+msgstr "Název, a-z"
+
+msgid "Network &Connect..."
+msgstr "Síť - nové připojení..."
+
+msgid "Network &Disconnect"
+msgstr "Síť - ukončit připojení"
+
+msgid "Network &Quick Connect..."
+msgstr "Síť - rychlé připojení..."
+
+msgid "New"
+msgstr "Nový"
+
+msgid "New (Ins)"
+msgstr "Nový (Ins)"
+
+msgid "New file"
+msgstr "Nový soubor"
+
+msgid "New name"
+msgstr "Nový název"
+
+msgid "New name:"
+msgstr "Nový název:"
+
+msgid "New preset name"
+msgstr "Zadejte nový název"
+
+msgid "New search instance..."
+msgstr "Nové hledání..."
+
+msgid "New tab name:"
+msgstr "Nový název záložky:"
+
+msgid "No"
+msgstr "Ne"
+
+msgid "None"
+msgstr "Žádná"
+
+msgid "Not containing"
+msgstr "Hledat soubory NEobsahující text"
+
+msgid "Number of wipe passes:"
+msgstr "Počet nevratně mazacích průchodů:"
+
+msgid "OCTAL"
+msgstr "Osmičkově"
+
+msgid "Old name"
+msgstr "Starý název"
+
+msgid "Open"
+msgstr "Otevřít"
+
+msgid "Open &Folder in a New Tab"
+msgstr "Otevřít složku na nové záložce"
+
+msgid "Open &VFS List"
+msgstr "Otevřít &VFS seznam"
+
+msgid "Open new tabs next to the current tab (else at the end)"
+msgstr "Novou záložku otevřít vedle aktuální"
+
+msgid "Operation status"
+msgstr "Stav operace"
+
+msgid "Operations &Viewer"
+msgstr "P&rohlížeč operací"
+
+msgid "Options"
+msgstr "Nastavení"
+
+msgid "Options (F2)"
+msgstr "Nastavení (F2)"
+
+msgid "Others"
+msgstr "Ostatní"
+
+msgid "Overwrite"
+msgstr "Přepsat"
+
+msgid "Overwrite All"
+msgstr "Přepsat vše"
+
+msgid "Overwrite All Larger"
+msgstr "Přepsat všechny větší"
+
+msgid "Overwrite All Older"
+msgstr "Přepsat pouze starší"
+
+msgid "Overwrite All Smaller"
+msgstr "Přepsat všechny menší"
+
+msgid "Overwrite existing files"
+msgstr "Přepsat existující soubory"
+
+msgid "Overwrite larger"
+msgstr "Přepsat všechny větší"
+
+msgid "Overwrite smaller"
+msgstr "Přepsat všechny menší"
+
+msgid "Overwrite:"
+msgstr "Přepsat:"
+
+msgid "Owner"
+msgstr "Vlastník"
+
+msgid "Pack \"{}\" to the archive:"
+msgstr "Zkomprimovat do archívu:"
+
+msgid "Pack to file {}"
+msgstr "Zkomprimovat do souboru {}"
+
+msgid "Pack {} items to the archive:"
+msgstr "Zkomprimovat do archívu:"
+
+msgid "Pack/Unpack"
+msgstr "Komprimovat/Rozbalit"
+
+msgid "Parameters"
+msgstr "Parametry"
+
+msgid "Parent folder"
+msgstr "Přejít do nadřízené složky"
+
+msgid "Partial name"
+msgstr "Hledat části jména souboru"
+
+msgid "Password"
+msgstr "Heslo"
+
+msgid "Paste"
+msgstr "Vložit"
+
+msgid "Path"
+msgstr "Cesta"
+
+msgid "Pause"
+msgstr "Pozastavit"
+
+msgid "Please select only checksum files!"
+msgstr "Prosím vyberte pouze soubory s kontrolním součtem!"
+
+msgid "Plugin"
+msgstr "Doplněk"
+
+msgid "Plugins"
+msgstr "Doplňky"
+
+msgid "Preset \"{name}\" already exists. Overwrite?"
+msgstr "Předvolba \"{}\" již existuje. Nahradit?"
+
+msgid "Preset name"
+msgstr "Název nastavení"
+
+msgid "Presets"
+msgstr "Předvolby"
+
+msgid "Process comments with files and folders (descript.ion)"
+msgstr "Zpracovat komentáře složek/souborů"
+
+msgid "Program shutdown"
+msgstr "Vypnutí programu"
+
+msgid "Program start"
+msgstr "Spuštění programu"
+
+msgid "Queue (Shift+Enter)"
+msgstr "Fronta (Shift+Enter)"
+
+msgid "Quick search/filter"
+msgstr "Rychlé hledání/filtr"
+
+msgid "Re&verse Order"
+msgstr "O&brácené pořadí"
+
+msgid "Read"
+msgstr "Čtení"
+
+msgid "Regular expression"
+msgstr "Regulární výrazy"
+
+msgid "Regular expressions"
+msgstr "Regulární výrazy"
+
+msgid "Reload the last Favorite Tabs loaded"
+msgstr "Načíst uložený stav záložek"
+
+msgid "Remove"
+msgstr "Smazat"
+
+msgid "Remove (Del)"
+msgstr "Smazat (Del)"
+
+msgid "Remove all inactive tabs?"
+msgstr "Odstranit všechny neaktivní záložky?"
+
+msgid "Remove directory {}"
+msgstr "Odstranit adresář {}"
+
+msgid "Remove selection"
+msgstr "Zrušit výběr"
+
+msgid "Rename"
+msgstr "Přejmenovat"
+
+msgid "Rename (F9)"
+msgstr "Přejmenovat (F9)"
+
+msgid "Rename existing"
+msgstr "Automaticky přejmenovat cílové soubory"
+
+msgid "Rename…  (Shift+F6)"
+msgstr "Přejmenovat…  (Shift+F6)"
+
+msgid "Replace"
+msgstr "Nahradit"
+
+msgid "Replace with"
+msgstr "Nahradit"
+
+msgid "Require a CRC32 verification file"
+msgstr "Vyžadovat kontrolní soubor CRC32"
+
+msgid "Resave on the last Favorite Tabs loaded"
+msgstr "Uložit aktuální stav záložek"
+
+msgid "Reserve space"
+msgstr "Rezervní prostor"
+
+msgid "Reset (Ctrl+R)"
+msgstr "Obnovit (Ctrl+R)"
+
+msgid "Restore"
+msgstr "Obnovit"
+
+msgid "Resume"
+msgstr "Znovu začít"
+
+msgid "Retry"
+msgstr "Opakovat"
+
+msgid "Reverse copy direction"
+msgstr "Otočit směr kopírování"
+
+msgid "Right"
+msgstr "Pravý"
+
+msgid "Right panel shows the left one's folder"
+msgstr "Složka z levého panelu"
+
+msgid "Root folder"
+msgstr "Přejít do kořenové složky disku"
+
+msgid "Run &Terminal"
+msgstr "Spustit &terminál"
+
+msgid "Run in terminal"
+msgstr "Spustit v terminálu"
+
+msgid "Sa&ve Selection"
+msgstr "Uložit &výběr"
+
+msgid "Save"
+msgstr "Uložit"
+
+msgid "Save  (Ctrl+S)"
+msgstr "Uložit  (Ctrl+S)"
+
+msgid "Save Position"
+msgstr "Uložit pozici"
+
+msgid "Save S&election to File..."
+msgstr "Uložit vý&běr do souboru..."
+
+msgid "Save Settings"
+msgstr "Uložit nastavení"
+
+msgid "Save as…  (F12)"
+msgstr "Uložit jako...  (F12)"
+
+msgid "Save checksum file(s) to:"
+msgstr "Uložit soubor(y) s kontrolním součtem do:"
+
+msgid "Save current tabs to a New Favorite Tabs"
+msgstr "Uložit aktuální záložku do oblíbených"
+
+msgid "Save preset as"
+msgstr "Uložit nastavení jako"
+
+msgid "Save the directory history"
+msgstr "Uložit historii adresáře"
+
+msgid "Saved left tabs go"
+msgstr "Záložky uložené vlevo budou obnoveny"
+
+msgid "Saved right tabs go"
+msgstr "Záložky uložené vpravo budou obnoveny"
+
+msgid "Search"
+msgstr "Hledat"
+
+msgid "Search in"
+msgstr "Spustit ve složce"
+
+msgid "Search in archives"
+msgstr "Hledat v archivech"
+
+msgid "Search:"
+msgstr "Hledat..."
+
+msgid "Select All with the Same E&xtension"
+msgstr "Vybrat všechny soubory se stejnou příponou"
+
+msgid "Select a &Group..."
+msgstr "Výběr &skupiny..."
+
+msgid "Select for copying (default direction)"
+msgstr "Výchozí směr kopírování"
+
+msgid "Select for copying -> (left to right)"
+msgstr "Směr kopírování ->(zleva doprava)"
+
+msgid "Select for copying <- (right to left)"
+msgstr "Směr kopírování <- (zprava doleva)"
+
+msgid "Select for deleting -> (right)"
+msgstr "Označit pro výmaz -> (vpravo)"
+
+msgid "Select for deleting <- (left)"
+msgstr "Vybrat pro smazání <- (vlevo)"
+
+msgid "Select for deleting <-> (both)"
+msgstr "Vybrat pro smazání <-> (oba)"
+
+msgid "Selected: {} of {}, files: {} of {}, folders: {} of {}"
+msgstr "Vybráno: {} z {}, souborů: {} z {}, složek: {} z {}"
+
+msgid "Separator"
+msgstr "Oddělovač"
+
+msgid "Set all tabs to Locked"
+msgstr "Zamknout všechny záložky"
+
+msgid "Set all tabs to Normal"
+msgstr "Odemknout všechny záložky"
+
+msgid "Settings file"
+msgstr "Konfigurační soubor"
+
+msgid "Sho&w Occupied Space"
+msgstr "Zo&brazit obsazené místo"
+
+msgid "Show &File Properties"
+msgstr "Zobrazit &vlastnosti souboru"
+
+msgid "Show &Hidden/System Files"
+msgstr "&Zobrazit skryté/systémové soubory"
+
+msgid "Show a confirmation window for:"
+msgstr "Zobrazit potvrzovací okno pro:"
+
+msgid "Show a tooltip for files in the panels"
+msgstr "Zobrazovat u souborů tooltip informace"
+
+msgid "Show captions"
+msgstr "Zobrazit popisky"
+
+msgid "Show file extensions"
+msgstr "Zobrazit přípony souborů"
+
+msgid "Show locked tabs with an asterisk *"
+msgstr "U zamknuté záložky zobrazit znak *"
+
+msgid "Show square brackets around directories"
+msgstr "Názvy složek v hranatých závorkách"
+
+msgid "Show the copy/move dialog after a drop"
+msgstr "Zobrazit potvrzovací dialog po upuštění"
+
+msgid "Show the progress of operations at first in:"
+msgstr "Zobrazit pokrok v operacích zpočátku v:"
+
+msgid "Show the tab row also when there is only one tab"
+msgstr "Zobrazit záložku, i když bude pouze jedna"
+
+msgid "Show toolbar"
+msgstr "Zobrazit tlačítkovou lištu"
+
+msgid "Show:"
+msgstr "Zobrazit:"
+
+msgid "Size"
+msgstr "Velikost"
+
+msgid "Skip"
+msgstr "Přeskočit"
+
+msgid "Skip All"
+msgstr "Přeskočit vše"
+
+msgid "Skip errors of file operations without asking"
+msgstr "Přeskočit chyby a zapsat je do okna protokolu"
+
+msgid "Sorry, no \"Find files\" window yet..."
+msgstr "Omlouváme se, ale historie hledání nic neobsahuje...."
+
+msgid "Sort by &Attributes"
+msgstr "Řadit podle &atributů"
+
+msgid "Sort by &Date"
+msgstr "Řadit podle &data"
+
+msgid "Sort by &Extension"
+msgstr "Řadit podl&e přípony"
+
+msgid "Sort by &Name"
+msgstr "Řadit podle &názvu"
+
+msgid "Sort by &Size"
+msgstr "Řadit podle veliko&sti"
+
+msgid "Sorting"
+msgstr "Řazení"
+
+msgid "Sorting directories:"
+msgstr "Řazení adresářů:"
+
+msgid "Special Dirs"
+msgstr "Speciální složky"
+
+msgid "Speed {}/s, time remaining {}"
+msgstr "Rychlost {}/s, zbývající čas {}"
+
+msgid "Spl&it File..."
+msgstr "Rozděl&it soubor..."
+
+msgid "Split the file to directory:"
+msgstr "Cílový adresář:"
+
+msgid "Start path"
+msgstr "Výchozí cesta"
+
+msgid "Start/shutdown"
+msgstr "Spuštění/vypnutí"
+
+msgid "Status line"
+msgstr "Zobrazit stavový řádek"
+
+msgid "Stopped"
+msgstr "Zastaveno"
+
+msgid "Style"
+msgstr "Styl"
+
+msgid "Subfolders"
+msgstr "Prohledat posložky"
+
+msgid "Submenu name"
+msgstr "Název podnabídky"
+
+msgid "Swap &Panels"
+msgstr "Zaměnit &panely"
+
+msgid "Switch to &Previous Tab"
+msgstr "Přejít na předchozí záložku"
+
+msgid "Switch to Nex&t Tab"
+msgstr "Přejít na další záložku"
+
+msgid "Symbolic link"
+msgstr "Symbolický odkaz"
+
+msgid "Syn&chronize dirs..."
+msgstr "Synchronizovat složky..."
+
+msgid "Synchronize"
+msgstr "Synchronizovat"
+
+msgid "Synchronize directories"
+msgstr "Synchronizovat složky"
+
+msgid "Synchronize:"
+msgstr "Synchronizovat:"
+
+msgid "Tab &Options"
+msgstr "M&ožnosti záložky"
+
+msgid "Tabs"
+msgstr "Záložky"
+
+msgid "Target"
+msgstr "Cíl"
+
+msgid "Target &= Source"
+msgstr "Cíl = Zdroj"
+
+msgid "Terabytes"
+msgstr "Terabajtů"
+
+msgid "Terminal"
+msgstr "Terminál"
+
+msgid "Test file integrity {}"
+msgstr "Testovat integritu souboru {}"
+
+msgid "The passwords differ. "
+msgstr "Hesla jsou rozdílná!"
+
+msgid "There is not enough free space. Copy it anyway?"
+msgstr "Není dostatek volného místa na cílovém disku! Pokračovat?"
+
+msgid "This tab ({title}) is locked! Open directory in another tab?"
+msgstr "Záložka ({}) je uzamčena! Otevřít adresář v jiné záložce?"
+
+msgid "Thumbnails"
+msgstr "Miniatury"
+
+msgid "Time"
+msgstr "Čas"
+
+msgid "To panel"
+msgstr "Na panel"
+
+msgid "To:"
+msgstr "Do:"
+
+msgid "Toolbar"
+msgstr "Nástrojová lišta"
+
+msgid "Tools"
+msgstr "Nástroje"
+
+msgid "Tooltip"
+msgstr "ToolTip"
+
+msgid "Tooltips"
+msgstr "Tooltipy"
+
+msgid "Tree view menu"
+msgstr "Stromová nabídky"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Unix file attributes"
+msgstr "Unix atributy"
+
+msgid "Unselect All with the Same Ex&tension"
+msgstr "Zrušit výběr všech souborů se stejnou příponou"
+
+msgid "Unselect a Gro&up..."
+msgstr "Zrušit výběr sk&upiny..."
+
+msgid "Up"
+msgstr "Nahoru"
+
+msgid "Up (Alt+↑)"
+msgstr "Nahoru (Alt+↑)"
+
+msgid "Use Double Commander special path..."
+msgstr "Double Commander..."
+
+msgid "Use an external differ"
+msgstr "Použít externí program"
+
+msgid "Use an external editor (F4)"
+msgstr "Použít externí program"
+
+msgid "Use an external viewer (F3)"
+msgstr "Použít externí program"
+
+msgid "Use archive name without extension as list"
+msgstr "Použít pouze jméno archívu bez přípony"
+
+msgid "Use environment variable..."
+msgstr "Proměnné prostředí..."
+
+msgid "Use hotdir path"
+msgstr "Oblíbené složky"
+
+msgid "Use relative path when possible"
+msgstr "Použít relativní cestu"
+
+msgid "User interface"
+msgstr "Uživatelské rozhraní"
+
+msgid "Variable"
+msgstr "Proměnné"
+
+msgid "Version"
+msgstr "Verze"
+
+msgid "View"
+msgstr "Zobrazit"
+
+msgid "View all"
+msgstr "Zobrazit vše"
+
+msgid "View current search instances"
+msgstr "Předchozí hledání"
+
+msgid "View left"
+msgstr "Zobrazit levý"
+
+msgid "View right"
+msgstr "Zobrazit pravý"
+
+msgid "Viewer"
+msgstr "Prohlížeč"
+
+msgid "When cannot set property"
+msgstr "Pokud nelze nastavit vlastnost"
+
+msgid "When directory exists"
+msgstr "Pokud už složka existuje"
+
+msgid "When file exists"
+msgstr "Pokud soubor existuje"
+
+msgid "Whole words"
+msgstr "Pouze celá slova"
+
+msgid "Width"
+msgstr "Šířka"
+
+msgid "Windows file attributes"
+msgstr "Windows atributy"
+
+msgid "Wipe"
+msgstr "Nevratně smazat"
+
+msgid "Wipe file {}"
+msgstr "Nevratně smaže soubor {}"
+
+msgid "Wipe selected \"{}\"?"
+msgstr "Nevratně smazat \"{}\"?"
+
+msgid "Wipe {} selected files/directories?"
+msgstr "Nevratně smazat {} vybraných souborů/adresářů?"
+
+msgid "With file:"
+msgstr "Souborem:"
+
+msgid "Write"
+msgstr "Zápis"
+
+msgid "Yes"
+msgstr "Ano"
+
+msgid "all"
+msgstr "Vše"
+
+msgid "asking"
+msgstr "Čekám na reakci uživatele"
+
+msgid "by content"
+msgstr "podle obsahu"
+
+msgid "characters"
+msgstr "znaky"
+
+msgid "content"
+msgstr "stejný obsah"
+
+msgid "days"
+msgstr "Dnů(í)"
+
+msgid "hash"
+msgstr "stejný hash"
+
+msgid "hours"
+msgstr "Hodin(y)"
+
+msgid "minutes"
+msgstr "Minut(y)"
+
+msgid "months"
+msgstr "Měsíc(e)"
+
+msgid "name"
+msgstr "stejný název"
+
+msgid "paused"
+msgstr "Pozastaveno"
+
+msgid "seconds"
+msgstr "Sekund(y)"
+
+msgid "size"
+msgstr "stejná velikost"
+
+msgid "weeks"
+msgstr "Týden(y)"
+
+msgid "years"
+msgstr "Rok(y)"
+
+msgid "{} is read-only or hidden. Delete it?"
+msgstr "Soubor {} je označen jako pouze ke čtení/skrytý/systémový! Odstranit jej?"

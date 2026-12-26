@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doublecmd>
+  <History>
+    <Navigation>
+      <Item Value="/home/me/src/"/>
+      <Item Value="/"/>
+    </Navigation>
+    <CommandLine>
+      <Item Value="make -j &quot;4&quot;"/>
+      <Item>ls -l</Item>
+    </CommandLine>
+    <FileMask>
+      <Item Value="*.pas;*.inc"/>
+    </FileMask>
+    <SearchText>
+      <Item Value="TODO" Tag="3"/>
+      <Item Value=""/>
+    </SearchText>
+  </History>
+</doublecmd>

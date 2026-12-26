@@ -1,0 +1,739 @@
+--- a/gpui-pre/src/platform_drag.rs
++++ b/gpui-pre/src/platform_drag.rs
+@@ -9,10 +9,15 @@
+ //!
+ //! The data model is MIME based: the caller lists the formats it offers and is
+ //! asked to write the bytes for one of them only when a drop target requests
+-//! it. This is how Wayland (`wl_data_source`) and X11 (XDND) work; other
+-//! platforms will extend this type when they are implemented.
+-
+-use std::fs::File;
++//! it. This is how Wayland (`wl_data_source`) and X11 (XDND) work. macOS drags
++//! files one by one instead and can ask for a file that does not exist yet:
++//! it uses [`DragSourceRequest::files`].
++
++use std::{
++    fs::File,
++    path::{Path, PathBuf},
++    sync::Arc,
++};
+ 
+ bitflags::bitflags! {
+     /// The set of actions a drag source allows.
+@@ -120,12 +125,47 @@
+     }
+ }
+ 
++/// One dragged file, for platforms that drag files rather than formats.
++#[derive(Clone)]
++pub enum DragFile {
++    /// An existing file or directory, by its absolute path.
++    Path(PathBuf),
++    /// A file or directory that is written once a target takes it.
++    Promise(DragFilePromise),
++}
++
++/// A file that does not exist yet.
++#[derive(Clone)]
++pub struct DragFilePromise {
++    /// The file name: one path component.
++    pub name: String,
++    /// Whether `write` makes a directory.
++    pub is_dir: bool,
++    /// Writes the file or directory at the path it is given. Called on a
++    /// background thread, possibly after the drag has ended. The error is
++    /// what the target is told.
++    pub write: Arc<dyn Fn(&Path) -> Result<(), String> + Send + Sync>,
++}
++
++impl std::fmt::Debug for DragFile {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        match self {
++            Self::Path(path) => f.debug_tuple("Path").field(path).finish(),
++            Self::Promise(promise) => f.debug_tuple("Promise").field(&promise.name).finish(),
++        }
++    }
++}
++
+ /// A request to start an outbound OS drag.
+ pub struct DragSourceRequest {
+     /// The offered MIME types, most preferred first.
+     pub mime_types: Vec<String>,
+     /// The actions the target may choose from. Must not be empty.
+     pub actions: DragActions,
++    /// The same files one by one, for platforms that drag files (macOS). There
++    /// `mime_types` only serve the app's own windows. Platforms with MIME
++    /// based drags ignore it.
++    pub files: Vec<DragFile>,
+     /// Writes the data for a requested MIME type.
+     pub write_data: DragDataWriter,
+     /// Receives session events.
+@@ -146,6 +186,7 @@
+     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+         f.debug_struct("DragSourceRequest")
+             .field("mime_types", &self.mime_types)
++            .field("files", &self.files)
+             .field("actions", &self.actions)
+             .field("icon", &self.icon)
+             .field("self_drop_reads_file_list", &self.self_drop_reads_file_list)
+--- a/gpui-pre-macos/src/gpui_macos.rs
++++ b/gpui-pre-macos/src/gpui_macos.rs
+@@ -24,6 +24,7 @@
+ }
+ 
+ mod platform;
++mod platform_drag;
+ mod window;
+ mod window_appearance;
+ 
+--- /dev/null
++++ b/gpui-pre-macos/src/platform_drag.rs
+@@ -0,0 +1,337 @@
++//! Outbound drags started with [`gpui::Window::start_platform_drag`].
++//!
++//! Added by the dblcmdr fork (see `vendor/README.md`). Every file of the
++//! request becomes one dragging item: a file URL, or an
++//! `NSFilePromiseProvider` whose file is written once the target asks for it.
++//! The other formats of the request only serve the app's own windows; they are
++//! handed over in memory and are not put on the drag pasteboard.
++
++use std::{
++    fs::File,
++    io::Read as _,
++    os::{fd::OwnedFd, unix::ffi::OsStrExt as _},
++    path::{Path, PathBuf},
++    ptr::{self, NonNull},
++    sync::{Arc, mpsc},
++    time::Duration,
++};
++
++use gpui::{
++    DragAction, DragActions, DragEventHandler, DragFile, DragFilePromise, DragIcon,
++    DragSourceEvent, DragSourceRequest, PlatformDropData, StartDragError,
++};
++use objc2::{
++    AnyThread, DefinedClass, define_class, msg_send,
++    rc::Retained,
++    runtime::{AnyObject, NSObject, NSObjectProtocol, ProtocolObject},
++};
++use objc2_app_kit::{
++    NSBitmapImageRep, NSDeviceRGBColorSpace, NSDraggingItem, NSFilePromiseProvider,
++    NSFilePromiseProviderDelegate, NSFilePromiseReceiver, NSImage, NSPasteboardWriting,
++};
++use objc2_foundation::{
++    NSArray, NSError, NSMutableArray, NSOperationQueue, NSPoint, NSRect, NSSize, NSString, NSURL,
++};
++
++/// `NSDragOperation`; plain numbers as in `window.rs`.
++type Operation = u64;
++const NONE: Operation = 0;
++const COPY: Operation = 1;
++const LINK: Operation = 2;
++const GENERIC: Operation = 4;
++const MOVE: Operation = 16;
++
++/// How long a window waits for a format the app writes on another thread.
++const FORMAT_TIMEOUT: Duration = Duration::from_millis(500);
++
++/// A running drag; kept by the window it started in.
++pub(crate) struct PlatformDragSession {
++    actions: DragActions,
++    on_event: DragEventHandler,
++    self_drop_reads_file_list: bool,
++    pending_formats: Vec<(String, mpsc::Receiver<Vec<u8>>)>,
++    drop_data: PlatformDropData,
++}
++
++impl PlatformDragSession {
++    /// `drop_formats` are the formats the app's windows want to read. They
++    /// are requested at once, so that a drop does not have to wait.
++    pub(crate) fn new(mut request: DragSourceRequest, drop_formats: &[String]) -> Self {
++        let mut pending_formats = Vec::new();
++        for mime_type in &request.mime_types {
++            if !drop_formats.contains(mime_type) {
++                continue;
++            }
++            let (mut reader, writer) = match std::io::pipe() {
++                Ok(pipe) => pipe,
++                Err(err) => {
++                    log::warn!("drag: no pipe for {mime_type}: {err}");
++                    continue;
++                }
++            };
++            let (sender, receiver) = mpsc::channel();
++            // Reads before the app writes, so a full pipe cannot block it.
++            std::thread::spawn(move || {
++                let mut data = Vec::new();
++                if reader.read_to_end(&mut data).is_ok() {
++                    sender.send(data).ok();
++                }
++            });
++            (request.write_data)(mime_type, File::from(OwnedFd::from(writer)));
++            pending_formats.push((mime_type.clone(), receiver));
++        }
++        Self {
++            actions: request.actions,
++            on_event: request.on_event,
++            self_drop_reads_file_list: request.self_drop_reads_file_list,
++            pending_formats,
++            drop_data: PlatformDropData::default(),
++        }
++    }
++
++    /// The formats the app's own windows asked for.
++    pub(crate) fn drop_data(&mut self) -> PlatformDropData {
++        for (mime_type, receiver) in self.pending_formats.drain(..) {
++            match receiver.recv_timeout(FORMAT_TIMEOUT) {
++                Ok(data) => self.drop_data.insert(mime_type, data),
++                Err(err) => log::warn!("drag: no data for {mime_type}: {err}"),
++            }
++        }
++        self.drop_data.clone()
++    }
++
++    pub(crate) fn self_drop_reads_file_list(&self) -> bool {
++        self.self_drop_reads_file_list
++    }
++
++    /// The operations AppKit may offer to targets.
++    pub(crate) fn allowed_operations(&self, within_app: bool) -> Operation {
++        if within_app {
++            // The app's own windows decide themselves what a drop does, also
++            // while a modifier key narrows this to one operation.
++            return COPY | LINK | GENERIC | MOVE;
++        }
++        let mut operations = NONE;
++        if self.actions.contains(DragActions::COPY) {
++            operations |= COPY;
++        }
++        if self.actions.contains(DragActions::MOVE) {
++            operations |= MOVE;
++        }
++        operations
++    }
++
++    /// Reports the end of the drag: `operation` is what the target did.
++    pub(crate) fn end(mut self, operation: Operation) {
++        if operation == NONE {
++            (self.on_event)(DragSourceEvent::Cancelled);
++            return;
++        }
++        let action = match operation {
++            COPY => Some(DragAction::Copy),
++            MOVE => Some(DragAction::Move),
++            _ => None,
++        };
++        (self.on_event)(DragSourceEvent::Dropped);
++        (self.on_event)(DragSourceEvent::Finished(action));
++    }
++}
++
++/// What a window of this app answers to a drag that allows `allowed`.
++pub(crate) fn preferred_operation(allowed: Operation) -> Operation {
++    [COPY, MOVE, GENERIC, LINK]
++        .into_iter()
++        .find(|operation| allowed & operation != 0)
++        .unwrap_or(NONE)
++}
++
++/// The pasteboard types of file promises.
++pub(crate) fn promise_types() -> Retained<NSArray<NSString>> {
++    NSFilePromiseReceiver::readableDraggedTypes()
++}
++
++/// The dragging items for the files of `request`, placed around the mouse press
++/// `event`.
++pub(crate) fn dragging_items(
++    event: &AnyObject,
++    request: &DragSourceRequest,
++) -> Result<Retained<NSMutableArray<NSDraggingItem>>, StartDragError> {
++    // SAFETY: `event` is an NSEvent; the method has no arguments.
++    let location: NSPoint = unsafe { msg_send![event, locationInWindow] };
++    let icon = request.icon.as_ref().filter(|icon| icon.is_valid());
++    let (size, hotspot) = match icon {
++        Some(icon) => (
++            NSSize::new(icon.width.into(), icon.height.into()),
++            (f64::from(icon.hotspot.0), f64::from(icon.hotspot.1)),
++        ),
++        None => (NSSize::new(1., 1.), (0., 0.)),
++    };
++    // The image's rows count from the top, AppKit's y axis goes up.
++    let origin = NSPoint::new(
++        location.x - hotspot.0,
++        location.y - (size.height - hotspot.1),
++    );
++    let frame = NSRect::new(origin, size);
++    // One image stands for all files.
++    let mut image = icon.and_then(drag_image);
++
++    let items = NSMutableArray::new();
++    for file in &request.files {
++        let item = match file {
++            DragFile::Path(path) => {
++                let Some(url) = file_url(path) else {
++                    log::warn!("drag: skipped a path with a NUL byte");
++                    continue;
++                };
++                new_item(ProtocolObject::from_ref(&*url))
++            }
++            DragFile::Promise(promise) => {
++                new_item(ProtocolObject::from_ref(&*promise_provider(promise)))
++            }
++        };
++        let contents = image.take();
++        // SAFETY: an NSImage is a valid content; nil draws nothing.
++        unsafe {
++            item.setDraggingFrame_contents(frame, contents.as_deref().map(|image| image.as_ref()))
++        };
++        items.addObject(&*item);
++    }
++    if items.count() == 0 {
++        return Err(StartDragError::EmptyRequest);
++    }
++    Ok(items)
++}
++
++fn new_item(writer: &ProtocolObject<dyn NSPasteboardWriting>) -> Retained<NSDraggingItem> {
++    NSDraggingItem::initWithPasteboardWriter(NSDraggingItem::alloc(), writer)
++}
++
++fn file_url(path: &Path) -> Option<Retained<NSURL>> {
++    let path = std::ffi::CString::new(path.as_os_str().as_bytes()).ok()?;
++    let pointer = NonNull::new(path.as_ptr().cast_mut())?;
++    // Not marked as a directory: finding out could block on a slow volume.
++    // SAFETY: `pointer` is a NUL-terminated string that outlives the call.
++    Some(unsafe {
++        NSURL::fileURLWithFileSystemRepresentation_isDirectory_relativeToURL(pointer, false, None)
++    })
++}
++
++fn drag_image(icon: &DragIcon) -> Option<Retained<NSImage>> {
++    let (width, height) = (icon.width as usize, icon.height as usize);
++    // SAFETY: no planes are given, so AppKit allocates width * height * 4 bytes
++    // for the format described here.
++    let bitmap = unsafe {
++        NSBitmapImageRep::initWithBitmapDataPlanes_pixelsWide_pixelsHigh_bitsPerSample_samplesPerPixel_hasAlpha_isPlanar_colorSpaceName_bytesPerRow_bitsPerPixel(
++            NSBitmapImageRep::alloc(),
++            ptr::null_mut(),
++            width as isize,
++            height as isize,
++            8,
++            4,
++            true,
++            false,
++            NSDeviceRGBColorSpace,
++            (width * 4) as isize,
++            32,
++        )
++    }?;
++    let data = bitmap.bitmapData();
++    if data.is_null() {
++        return None;
++    }
++    // SAFETY: the buffer allocated above, used by nobody else yet.
++    let pixels = unsafe { std::slice::from_raw_parts_mut(data, width * height * 4) };
++    for (to, from) in pixels.chunks_exact_mut(4).zip(icon.rgba.chunks_exact(4)) {
++        let alpha = u16::from(from[3]);
++        for channel in 0..3 {
++            to[channel] = ((u16::from(from[channel]) * alpha + 127) / 255) as u8;
++        }
++        to[3] = from[3];
++    }
++    let image = NSImage::initWithSize(
++        NSImage::alloc(),
++        NSSize::new(icon.width.into(), icon.height.into()),
++    );
++    image.addRepresentation(&bitmap);
++    Some(image)
++}
++
++struct PromiseIvars {
++    name: String,
++    write: Arc<dyn Fn(&Path) -> Result<(), String> + Send + Sync>,
++    queue: Retained<NSOperationQueue>,
++}
++
++define_class!(
++    // SAFETY: NSObject has no subclassing requirements; no Drop is implemented.
++    #[unsafe(super(NSObject))]
++    #[name = "GPUIFilePromiseDelegate"]
++    #[ivars = PromiseIvars]
++    struct PromiseDelegate;
++
++    // SAFETY: NSObjectProtocol has no safety requirements.
++    unsafe impl NSObjectProtocol for PromiseDelegate {}
++
++    // SAFETY: the signatures are those of the protocol.
++    unsafe impl NSFilePromiseProviderDelegate for PromiseDelegate {
++        #[unsafe(method_id(filePromiseProvider:fileNameForType:))]
++        fn file_name(
++            &self,
++            _provider: &NSFilePromiseProvider,
++            _file_type: &NSString,
++        ) -> Retained<NSString> {
++            NSString::from_str(&self.ivars().name)
++        }
++
++        #[unsafe(method(filePromiseProvider:writePromiseToURL:completionHandler:))]
++        fn write_promise(
++            &self,
++            _provider: &NSFilePromiseProvider,
++            url: &NSURL,
++            completion: &block2::DynBlock<dyn Fn(*mut NSError)>,
++        ) {
++            let result = match url.path() {
++                Some(path) => (self.ivars().write)(&PathBuf::from(path.to_string())),
++                None => Err("the target gave no path".to_owned()),
++            };
++            match result {
++                Ok(()) => completion.call((ptr::null_mut(),)),
++                Err(message) => {
++                    log::warn!("drag: promised file not written: {message}");
++                    let error = NSError::new(1, &NSString::from_str("GPUIFilePromise"));
++                    completion.call((Retained::as_ptr(&error).cast_mut(),));
++                }
++            }
++        }
++
++        #[unsafe(method_id(operationQueueForFilePromiseProvider:))]
++        fn operation_queue(&self, _provider: &NSFilePromiseProvider) -> Retained<NSOperationQueue> {
++            // Without a queue AppKit writes the files on the main thread.
++            self.ivars().queue.clone()
++        }
++    }
++);
++
++fn promise_provider(promise: &DragFilePromise) -> Retained<NSFilePromiseProvider> {
++    let delegate = PromiseDelegate::alloc().set_ivars(PromiseIvars {
++        name: promise.name.clone(),
++        write: promise.write.clone(),
++        queue: NSOperationQueue::new(),
++    });
++    // SAFETY: plain NSObject initialiser.
++    let delegate: Retained<PromiseDelegate> = unsafe { msg_send![super(delegate), init] };
++    let file_type = if promise.is_dir {
++        "public.folder"
++    } else {
++        "public.data"
++    };
++    let provider = NSFilePromiseProvider::initWithFileType_delegate(
++        NSFilePromiseProvider::alloc(),
++        &NSString::from_str(file_type),
++        ProtocolObject::from_ref(&*delegate),
++    );
++    // The provider does not keep its delegate alive, but keeps its user info.
++    // SAFETY: any object may be the user info.
++    unsafe { provider.setUserInfo(Some(delegate.as_ref())) };
++    provider
++}
+--- a/gpui-pre-macos/src/window.rs
++++ b/gpui-pre-macos/src/window.rs
+@@ -2,7 +2,9 @@
+     BoolExt, MacDisplay, NSRange, NSStringExt, TISCopyCurrentKeyboardInputSource,
+     TISGetInputSourceProperty, WindowFrameSource, events::platform_input_from_native,
+     kTISPropertyInputSourceIsASCIICapable, kTISPropertyInputSourceType, kTISTypeKeyboardInputMode,
+-    ns_string, renderer,
++    ns_string,
++    platform_drag::{self, PlatformDragSession},
++    renderer,
+ };
+ #[cfg(any(test, feature = "test-support"))]
+ use anyhow::Result;
+@@ -683,6 +685,12 @@
+     input_handler: Option<PlatformInputHandler>,
+     last_key_equivalent: Option<KeyDownEvent>,
+     last_left_mouse_down_event: Option<Retained<Objc2Object>>,
++    last_right_mouse_down_event: Option<Retained<Objc2Object>>,
++    // The drag started with `start_platform_drag` from this window, until it ends.
++    platform_drag: Option<PlatformDragSession>,
++    platform_drop_formats: Vec<String>,
++    // Extra formats of the drag over this window.
++    platform_drop_data: Option<gpui::PlatformDropData>,
+     synthetic_drag_counter: usize,
+     traffic_light_position: Option<Point<Pixels>>,
+     traffic_light_frames: Option<TrafficLightFrames>,
+@@ -1121,6 +1129,10 @@
+                 input_handler: None,
+                 last_key_equivalent: None,
+                 last_left_mouse_down_event: None,
++                last_right_mouse_down_event: None,
++                platform_drag: None,
++                platform_drop_formats: Vec::new(),
++                platform_drop_data: None,
+                 synthetic_drag_counter: 0,
+                 traffic_light_position: titlebar
+                     .as_ref()
+@@ -2354,6 +2366,74 @@
+         }
+     }
+ 
++    fn start_platform_drag(
++        &self,
++        request: gpui::DragSourceRequest,
++    ) -> std::result::Result<(), gpui::StartDragError> {
++        let (native_view, native_window, left, right, drop_formats) = {
++            let state = self.0.lock();
++            (
++                state.native_view.as_ptr(),
++                state.native_window,
++                state.last_left_mouse_down_event.clone(),
++                state.last_right_mouse_down_event.clone(),
++                state.platform_drop_formats.clone(),
++            )
++        };
++        // SAFETY: a class method without arguments.
++        let pressed: NSUInteger = unsafe { msg_send![class!(NSEvent), pressedMouseButtons] };
++        let event = match pressed {
++            pressed if pressed & 1 != 0 => left,
++            pressed if pressed & 2 != 0 => right,
++            _ => None,
++        }
++        .ok_or(gpui::StartDragError::NoInputEvent)?;
++
++        let items = platform_drag::dragging_items(&event, &request)?;
++        // Stored first: AppKit asks for the operations right away.
++        let session = PlatformDragSession::new(request, &drop_formats);
++        self.0.lock().platform_drag = Some(session);
++        // SAFETY: called on the main thread with live objects: the view and window
++        // are retained by MacWindowState, `event` and `items` by this function.
++        let session: id = unsafe {
++            msg_send![
++                native_view,
++                beginDraggingSessionWithItems: Retained::as_ptr(&items) as id
++                event: Retained::as_ptr(&event) as id
++                source: native_window
++            ]
++        };
++        let mut state = self.0.lock();
++        if session.is_null() {
++            state.platform_drag = None;
++            return Err(gpui::StartDragError::Platform(
++                "no dragging session".to_owned(),
++            ));
++        }
++        state.synthetic_drag_counter += 1;
++        Ok(())
++    }
++
++    fn set_platform_drop_formats(&self, mime_types: Vec<String>) {
++        let native_window = {
++            let mut state = self.0.lock();
++            state.platform_drop_formats = mime_types;
++            state.native_window
++        };
++        // Our own drags may consist of file promises only.
++        // SAFETY: called on the main thread; AppKit copies the array.
++        unsafe {
++            let promise_types = platform_drag::promise_types();
++            let promises: id = Retained::as_ptr(&promise_types) as id;
++            let types: id = msg_send![promises, arrayByAddingObject: NSFilenamesPboardType];
++            let _: () = msg_send![native_window, registerForDraggedTypes: types];
++        }
++    }
++
++    fn platform_drop_data(&self) -> Option<gpui::PlatformDropData> {
++        self.0.lock().platform_drop_data.clone()
++    }
++
+     fn play_system_bell(&self) {
+         NSBeep()
+     }
+@@ -2802,6 +2882,13 @@
+         NSEventType::NSLeftMouseUp => {
+             lock.last_left_mouse_down_event = None;
+         }
++        NSEventType::NSRightMouseDown => {
++            lock.last_right_mouse_down_event =
++                unsafe { Retained::retain(native_event.cast::<Objc2Object>()) };
++        }
++        NSEventType::NSRightMouseUp => {
++            lock.last_right_mouse_down_event = None;
++        }
+         _ => {}
+     }
+     let event = unsafe { platform_input_from_native(native_event, Some(window_height)) };
+@@ -3601,14 +3688,21 @@
+     let is_source_window = is_drag_from_this_window(this, dragging_info);
+     let window_state = unsafe { get_window_state(this) };
+     let position = drag_event_position(&window_state, dragging_info);
+-    let paths = external_paths_from_event(dragging_info);
++    let own = own_platform_drag(dragging_info, |drag| {
++        (drag.drop_data(), drag.self_drop_reads_file_list())
++    });
++    let mut paths = external_paths_from_event(dragging_info);
++    if let Some((drop_data, reads_file_list)) = own {
++        window_state.lock().platform_drop_data = Some(drop_data);
++        if !reads_file_list {
++            paths = Some(ExternalPaths(SmallVec::new()));
++        }
++    }
++    send_modifiers(&window_state, true);
+     if let Some(event) = paths.map(|paths| FileDropEvent::Entered { position, paths })
+         && send_file_drop_event(window_state, event)
+     {
+-        if is_source_window {
+-            return NSDragOperationMove;
+-        }
+-        return NSDragOperationCopy;
++        return drop_operation(dragging_info, is_source_window);
+     }
+     NSDragOperationNone
+ }
+@@ -3617,12 +3711,13 @@
+     let is_source_window = is_drag_from_this_window(this, dragging_info);
+     let window_state = unsafe { get_window_state(this) };
+     let position = drag_event_position(&window_state, dragging_info);
++    // A drag without files (a promise of another app) was not entered.
++    if !window_state.lock().external_files_dragged {
++        return NSDragOperationNone;
++    }
++    send_modifiers(&window_state, false);
+     if send_file_drop_event(window_state, FileDropEvent::Pending { position }) {
+-        if is_source_window {
+-            NSDragOperationMove
+-        } else {
+-            NSDragOperationCopy
+-        }
++        drop_operation(dragging_info, is_source_window)
+     } else {
+         NSDragOperationNone
+     }
+@@ -3630,12 +3725,16 @@
+ 
+ extern "C" fn dragging_exited(this: &Object, _: Sel, _: id) {
+     let window_state = unsafe { get_window_state(this) };
+-    send_file_drop_event(window_state, FileDropEvent::Exited);
++    end_drop(window_state);
+ }
+ 
+ extern "C" fn perform_drag_operation(this: &Object, _: Sel, dragging_info: id) -> BOOL {
+     let window_state = unsafe { get_window_state(this) };
++    if !window_state.lock().external_files_dragged {
++        return NO;
++    }
+     let position = drag_event_position(&window_state, dragging_info);
++    send_modifiers(&window_state, true);
+     send_file_drop_event(window_state, FileDropEvent::Submit { position }).to_objc()
+ }
+ 
+@@ -3658,15 +3757,96 @@
+ 
+ extern "C" fn conclude_drag_operation(this: &Object, _: Sel, _: id) {
+     let window_state = unsafe { get_window_state(this) };
+-    send_file_drop_event(window_state, FileDropEvent::Exited);
++    end_drop(window_state);
++}
++
++fn end_drop(window_state: Arc<Mutex<MacWindowState>>) {
++    send_file_drop_event(window_state.clone(), FileDropEvent::Exited);
++    window_state.lock().platform_drop_data = None;
++}
++
++/// Calls `f` with the drag over a window if one of this app's windows started
++/// it with `start_platform_drag`.
++fn own_platform_drag<R>(
++    dragging_info: id,
++    f: impl FnOnce(&mut PlatformDragSession) -> R,
++) -> Option<R> {
++    // SAFETY: AppKit passes a live NSDraggingInfo. Its source is nil for other
++    // apps' drags; only our window classes have the state ivar that is read.
++    let source_state = unsafe {
++        let source: id = msg_send![dragging_info, draggingSource];
++        if source.is_null() {
++            return None;
++        }
++        let is_window: BOOL = msg_send![source, isKindOfClass: WINDOW_CLASS];
++        let is_panel: BOOL = msg_send![source, isKindOfClass: PANEL_CLASS];
++        if is_window == NO && is_panel == NO {
++            return None;
++        }
++        get_window_state(&*source)
++    };
++    let mut lock = source_state.lock();
++    lock.platform_drag.as_mut().map(f)
++}
++
++/// The operation to show for a drag this app takes. AppKit refuses the drop
++/// if the source does not allow it, and narrows what the source allows by the
++/// modifier keys.
++fn drop_operation(dragging_info: id, is_source_window: bool) -> NSDragOperation {
++    if is_source_window && own_platform_drag(dragging_info, |_| ()).is_none() {
++        return NSDragOperationMove;
++    }
++    // SAFETY: AppKit passes a live NSDraggingInfo.
++    let allowed: NSDragOperation =
++        unsafe { msg_send![dragging_info, draggingSourceOperationMask] };
++    platform_drag::preferred_operation(allowed)
++}
++
++/// Reports the modifier keys: AppKit sends no key events during a drag.
++fn send_modifiers(window_state: &Arc<Mutex<MacWindowState>>, always: bool) {
++    // SAFETY: class method without arguments.
++    let flags: NSEventModifierFlags = unsafe { msg_send![class!(NSEvent), modifierFlags] };
++    let modifiers = Modifiers {
++        control: flags.contains(NSEventModifierFlags::NSControlKeyMask),
++        alt: flags.contains(NSEventModifierFlags::NSAlternateKeyMask),
++        shift: flags.contains(NSEventModifierFlags::NSShiftKeyMask),
++        platform: flags.contains(NSEventModifierFlags::NSCommandKeyMask),
++        function: flags.contains(NSEventModifierFlags::NSFunctionKeyMask),
++    };
++    let capslock = Capslock {
++        on: flags.contains(NSEventModifierFlags::NSAlphaShiftKeyMask),
++    };
++    let mut lock = window_state.lock();
++    if !always
++        && let Some(PlatformInput::ModifiersChanged(previous)) =
++            &lock.previous_modifiers_changed_event
++        && previous.modifiers == modifiers
++    {
++        return;
++    }
++    let event = PlatformInput::ModifiersChanged(ModifiersChangedEvent {
++        modifiers,
++        capslock,
++    });
++    lock.previous_modifiers_changed_event = Some(event.clone());
++    if let Some(mut callback) = lock.event_callback.take() {
++        drop(lock);
++        callback(event);
++        window_state.lock().event_callback = Some(callback);
++    }
+ }
+ 
+ extern "C" fn dragging_session_source_operation_mask(
+-    _: &Object,
++    this: &Object,
+     _: Sel,
+     _: id,
+     context: NSInteger,
+ ) -> NSDragOperation {
++    // SAFETY: AppKit invokes this on the GPUIWindow that is the source.
++    let window_state = unsafe { get_window_state(this) };
++    if let Some(drag) = &window_state.lock().platform_drag {
++        return drag.allowed_operations(context == NSDRAGGING_CONTEXT_WITHIN_APPLICATION);
++    }
+     let operation = match context {
+         NSDRAGGING_CONTEXT_OUTSIDE_APPLICATION => NSDragOperationCopy,
+         NSDRAGGING_CONTEXT_WITHIN_APPLICATION => NSDragOperationCopy | NSDragOperationMove,
+@@ -3691,10 +3871,20 @@
+     // SAFETY: AppKit invokes this selector on the GPUIWindow instance registered in build_classes,
+     // which always has WINDOW_STATE_IVAR initialized to the owning MacWindowState.
+     let window_state = unsafe { get_window_state(this) };
+-    {
++    let platform_drag = {
+         let mut lock = window_state.lock();
+         lock.synthetic_drag_counter += 1;
+         lock.last_left_mouse_down_event = None;
++        lock.last_right_mouse_down_event = None;
++        lock.platform_drag.take()
++    };
++    if let Some(drag) = platform_drag {
++        // In case the window under the pointer was not told (cancelled drag).
++        if window_state.lock().external_files_dragged {
++            end_drop(window_state);
++        }
++        drag.end(operation);
++        return;
+     }
+     send_file_drop_event(window_state, FileDropEvent::Ended);
+ }

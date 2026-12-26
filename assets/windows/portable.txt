@@ -1,0 +1,2 @@
+RR Commander keeps its settings in this folder while this file is here.
+Delete the file, and it uses %APPDATA%\dblcmdr like an installed copy.

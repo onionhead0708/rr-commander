@@ -1,0 +1,2608 @@
+# Made from Double Commander's translation by scripts/update-languages.py.
+# Copyright (C) its translators; GPL-2.0-or-later. Do not edit by hand.
+msgid ""
+msgstr ""
+"Language: ja\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Native-Language: 日本語\n"
+
+msgctxt "cm_About.caption"
+msgid "&About"
+msgstr "本製品について(&A)"
+
+msgctxt "cm_ActivateTabByIndex.caption"
+msgid "Activate Tab By Index"
+msgstr "インデックスでタブをアクティブ化"
+
+msgctxt "cm_AddFilenameToCmdLine.caption"
+msgid "Add file name to command line"
+msgstr "コマンドラインにファイル名を追加"
+
+msgctxt "cm_AddNewSearch.caption"
+msgid "New search instance..."
+msgstr "新規検索インスタンス…"
+
+msgctxt "cm_AddPathAndFilenameToCmdLine.caption"
+msgid "Add path and file name to command line"
+msgstr "コマンドラインにパスとファイル名を追加"
+
+msgctxt "cm_AddPathToCmdLine.caption"
+msgid "Copy path to command line"
+msgstr "コマンドラインにパスをコピー"
+
+msgctxt "cm_AddPlugin.caption"
+msgid "Add Plugin"
+msgstr "プラグインの追加"
+
+msgctxt "cm_Benchmark.caption"
+msgid "&Benchmark"
+msgstr "ベンチマーク(&B)"
+
+msgctxt "cm_BriefView.caption"
+msgid "Brief view"
+msgstr "概要表示"
+
+msgctxt "cm_BriefView.hint"
+msgid "Brief View"
+msgstr "概要表示"
+
+msgctxt "cm_CalculateSpace.caption"
+msgid "Calculate &Occupied Space"
+msgstr "占有スペースを計算(&O)"
+
+msgctxt "cm_ChangeDir.caption"
+msgid "Change directory"
+msgstr "ディレクトリを変更"
+
+msgctxt "cm_ChangeDirToHome.caption"
+msgid "Change directory to home"
+msgstr "ホームディレクトリに移動"
+
+msgctxt "cm_ChangeDirToParent.caption"
+msgid "Change Directory To Parent"
+msgstr "親ディレクトリに移動"
+
+msgctxt "cm_ChangeDirToRoot.caption"
+msgid "Change directory to root"
+msgstr "ルートディレクトリに移動"
+
+msgctxt "cm_CheckSumCalc.caption"
+msgid "Calculate Check&sum..."
+msgstr "チェックサムを計算(&s)…"
+
+msgctxt "cm_CheckSumVerify.caption"
+msgid "&Verify Checksum..."
+msgstr "チェックサムを確認(&V)…"
+
+msgctxt "cm_ClearLogFile.caption"
+msgid "Clear log file"
+msgstr "ログファイルをクリア"
+
+msgctxt "cm_ClearLogWindow.caption"
+msgid "Clear log window"
+msgstr "ログウィンドウをクリア"
+
+msgctxt "cm_CloseAllTabs.caption"
+msgid "Close &All Tabs"
+msgstr "すべてのタブを閉じる(&A)"
+
+msgctxt "cm_CloseDuplicateTabs.caption"
+msgid "Close Duplicate Tabs"
+msgstr "重複したタブを閉じる"
+
+msgctxt "cm_CloseTab.caption"
+msgid "&Close Tab"
+msgstr "タブを閉じる(&C)"
+
+msgctxt "cm_CmdLineNext.caption"
+msgid "Next Command Line"
+msgstr "次のコマンドライン"
+
+msgctxt "cm_CmdLineNext.hint"
+msgid "Set command line to next command in history"
+msgstr "履歴中の次のコマンドにコマンドラインを移動"
+
+msgctxt "cm_CmdLinePrev.caption"
+msgid "Previous Command Line"
+msgstr "前のコマンドライン"
+
+msgctxt "cm_CmdLinePrev.hint"
+msgid "Set command line to previous command in history"
+msgstr "履歴中の前のコマンドにコマンドラインを移動"
+
+msgctxt "cm_ColumnsView.caption"
+msgid "Full"
+msgstr "詳細"
+
+msgctxt "cm_ColumnsView.hint"
+msgid "Columns View"
+msgstr "詳細表示"
+
+msgctxt "cm_CompareContents.caption"
+msgid "Compare by &Contents"
+msgstr "内容で比較(&C)"
+
+msgctxt "cm_CompareDirectories.caption"
+msgid "Compare Directories"
+msgstr "ディレクトリを比較"
+
+msgctxt "cm_CompareDirectories.hint"
+msgid "Compare Directories"
+msgstr "ディレクトリを比較"
+
+msgctxt "cm_ConfigArchivers.caption"
+msgid "Configuration of Archivers"
+msgstr "アーカイバの構成"
+
+msgctxt "cm_ConfigDirHotList.caption"
+msgid "Configuration of Directory Hotlist"
+msgstr "「ディレクトリ・ホットリスト」の構成"
+
+msgctxt "cm_ConfigFavoriteTabs.caption"
+msgid "Configuration of Favorite Tabs"
+msgstr "お気に入りタブの構成"
+
+msgctxt "cm_ConfigFolderTabs.caption"
+msgid "Configuration of folder tabs"
+msgstr "フォルダー タブの構成"
+
+msgctxt "cm_ConfigHotKeys.caption"
+msgid "Configuration of hot keys"
+msgstr "ホットキーの設定"
+
+msgctxt "cm_ConfigPlugins.caption"
+msgid "Configuration of Plugins"
+msgstr "プラグインの構成"
+
+msgctxt "cm_ConfigSavePos.caption"
+msgid "Save Position"
+msgstr "位置を保存"
+
+msgctxt "cm_ConfigSaveSettings.caption"
+msgid "Save Settings"
+msgstr "設定を保存する"
+
+msgctxt "cm_ConfigSearches.caption"
+msgid "Configuration of searches"
+msgstr "検索の設定"
+
+msgctxt "cm_ConfigToolbars.caption"
+msgid "Toolbar..."
+msgstr "ツールバー…"
+
+msgctxt "cm_ConfigTooltips.caption"
+msgid "Configuration of tooltips"
+msgstr "ツールチップの構成"
+
+msgctxt "cm_ConfigTreeViewMenus.caption"
+msgid "Configuration of Tree View Menu"
+msgstr "ツリー表示のメニューの構成"
+
+msgctxt "cm_ConfigTreeViewMenusColors.caption"
+msgid "Configuration of Tree View Menu Colors"
+msgstr "ツリー表示メニューの色の構成"
+
+msgctxt "cm_ContextMenu.caption"
+msgid "Show context menu"
+msgstr "コンテキストメニューを表示"
+
+msgctxt "cm_Copy.caption"
+msgid "Copy"
+msgstr "コピー"
+
+msgctxt "cm_CopyAllTabsToOpposite.caption"
+msgid "Copy all tabs to opposite side"
+msgstr "全てのタブを反対側にコピー"
+
+msgctxt "cm_CopyFileDetailsToClip.caption"
+msgid "Copy all shown &columns"
+msgstr "全ての表示されているカラムをコピー(&c)"
+
+msgctxt "cm_CopyFullNamesToClip.caption"
+msgid "Copy Filename(s) with Full &Path"
+msgstr "ファイル名（複数可）をフルパスでクリップボードにコピー(&P)"
+
+msgctxt "cm_CopyNamesToClip.caption"
+msgid "Copy &Filename(s) to Clipboard"
+msgstr "ファイル名（複数可）をクリップボードにコピー(&F)"
+
+msgctxt "cm_CopyNetNamesToClip.caption"
+msgid "Copy names with UNC path"
+msgstr "UNCパスで名前をコピー"
+
+msgctxt "cm_CopyNoAsk.caption"
+msgid "Copy files without asking for confirmation"
+msgstr "確認を求めずにファイルをコピー"
+
+msgctxt "cm_CopyPathNoSepOfFilesToClip.caption"
+msgid "Copy Full Path of selected file(s) with no ending dir separator"
+msgstr "選択したファイル（複数可）のフルパスを末尾のディレクトリ・セパレータなしでコピー"
+
+msgctxt "cm_CopyPathOfFilesToClip.caption"
+msgid "Copy Full Path of selected file(s)"
+msgstr "選択したファイル（複数可）のフルパスをコピー"
+
+msgctxt "cm_CopySamePanel.caption"
+msgid "Copy to same panel"
+msgstr "同じパネルにコピー"
+
+msgctxt "cm_CopyToClipboard.caption"
+msgid "&Copy"
+msgstr "コピー"
+
+msgctxt "cm_CountDirContent.caption"
+msgid "Sho&w Occupied Space"
+msgstr "占有スペースを表示(&w)"
+
+msgctxt "cm_CutToClipboard.caption"
+msgid "Cu&t"
+msgstr "切り取り(&t)"
+
+msgctxt "cm_DebugShowCommandParameters.caption"
+msgid "Show Command Parameters"
+msgstr "コマンドのパラメータを表示"
+
+msgctxt "cm_Delete.caption"
+msgid "Delete"
+msgstr "削除"
+
+msgctxt "cm_DeleteSearches.caption"
+msgid "For all searches, cancel, close and free memory"
+msgstr "全ての検索について,キャンセル,閉じてメモリから解放"
+
+msgctxt "cm_DirHistory.caption"
+msgid "Directory history"
+msgstr "ディレクトリ履歴"
+
+msgctxt "cm_DirHotList.caption"
+msgid "Directory &Hotlist"
+msgstr "ディレクトリ・ホットリスト(&H)"
+
+msgctxt "cm_DoAnyCmCommand.hint"
+msgid "Select any command and execute it"
+msgstr "任意のコマンドを選択し,それを実行します"
+
+msgctxt "cm_Edit.caption"
+msgid "Edit"
+msgstr "編集"
+
+msgctxt "cm_EditComment.caption"
+msgid "Edit Co&mment..."
+msgstr "コメントを編集(&m)…"
+
+msgctxt "cm_EditNew.caption"
+msgid "Edit new file"
+msgstr "新しいファイルを編集"
+
+msgctxt "cm_EditPath.caption"
+msgid "Edit path field above file list"
+msgstr "ファイルリストのパスフィールドを編集"
+
+msgctxt "cm_Exchange.caption"
+msgid "Swap &Panels"
+msgstr "パネルの交換(&P)"
+
+msgctxt "cm_ExecuteScript.caption"
+msgid "Execute Script"
+msgstr "スクリプトを実行"
+
+msgctxt "cm_Exit.caption"
+msgid "E&xit"
+msgstr "終了(&x)"
+
+msgctxt "cm_ExtractFiles.caption"
+msgid "&Extract Files..."
+msgstr "ファイルを解凍・抽出(&E)…"
+
+msgctxt "cm_FileAssoc.caption"
+msgid "Configuration of File &Associations"
+msgstr "ファイルの関連づけの設定(&A)"
+
+msgctxt "cm_FileLinker.caption"
+msgid "Com&bine Files..."
+msgstr "ファイルの結合(&b)…"
+
+msgctxt "cm_FileProperties.caption"
+msgid "Show &File Properties"
+msgstr "ファイル属性の表示(&F)"
+
+msgctxt "cm_FileSpliter.caption"
+msgid "Spl&it File..."
+msgstr "ファイルの分割(&i)…"
+
+msgctxt "cm_FlatView.caption"
+msgid "&Flat view"
+msgstr "フラットビュー(&F)"
+
+msgctxt "cm_FlatViewSel.caption"
+msgid "&Flat view, only selected"
+msgstr "&フラット ビュー,選択のみ(&F)"
+
+msgctxt "cm_FocusCmdLine.caption"
+msgid "Focus command line"
+msgstr "コマンドラインにフォーカス"
+
+msgctxt "cm_FocusSwap.caption"
+msgid "Swap focus"
+msgstr "フォーカスの入れ替え"
+
+msgctxt "cm_FocusSwap.hint"
+msgid "Switch between left and right file list"
+msgstr "左右のファイル・リストの切り替え"
+
+msgctxt "cm_FocusTreeView.caption"
+msgid "Focus on tree view"
+msgstr "ツリー ビューにフォーカス"
+
+msgctxt "cm_FocusTreeView.hint"
+msgid "Switch between current file list and tree view (if enabled)"
+msgstr "現在のファイルリストとツリービューを切り替え (有効な場合)"
+
+msgctxt "cm_GoToFirstEntry.caption"
+msgid "Place cursor on first folder or file"
+msgstr "最初のフォルダまたはファイルにカーソルを置く"
+
+msgctxt "cm_GoToFirstFile.caption"
+msgid "Place cursor on first file in list"
+msgstr "リストの最初のファイルにカーソルを置く"
+
+msgctxt "cm_GoToLastEntry.caption"
+msgid "Place cursor on last folder or file"
+msgstr "最後のフォルダまたはファイルにカーソルを置く"
+
+msgctxt "cm_GoToLastFile.caption"
+msgid "Place cursor on last file in list"
+msgstr "リストの最後のファイルにカーソルを置く"
+
+msgctxt "cm_GoToNextEntry.caption"
+msgid "Place cursor on next folder or file"
+msgstr "次のフォルダまたはファイルにカーソルを置く"
+
+msgctxt "cm_GoToPrevEntry.caption"
+msgid "Place cursor on previous folder or file"
+msgstr "前のフォルダまたはファイルにカーソルを置く"
+
+msgctxt "cm_HardLink.caption"
+msgid "Create &Hard Link..."
+msgstr "ハードリンクを作成(&H)"
+
+msgctxt "cm_HelpIndex.caption"
+msgid "&Contents"
+msgstr "内容(&C)"
+
+msgctxt "cm_HorizontalFilePanels.caption"
+msgid "&Horizontal Panels Mode"
+msgstr "水平パネル モード(&H)"
+
+msgctxt "cm_Keyboard.caption"
+msgid "&Keyboard"
+msgstr "キーボード(&K)"
+
+msgctxt "cm_LeftBriefView.caption"
+msgid "Brief view on left panel"
+msgstr "左側パネルの簡易表示"
+
+msgctxt "cm_LeftColumnsView.caption"
+msgid "Columns view on left panel"
+msgstr "左側パネルのカラム表示"
+
+msgctxt "cm_LeftEqualRight.caption"
+msgid "Left &= Right"
+msgstr "左 <= 右"
+
+msgctxt "cm_LeftFlatView.caption"
+msgid "&Flat view on left panel"
+msgstr "左側パネルのフラット表示(&F)"
+
+msgctxt "cm_LeftOpenDrives.caption"
+msgid "Open left drive list"
+msgstr "左側のドライブリストを開く"
+
+msgctxt "cm_LeftReverseOrder.caption"
+msgid "Re&verse order on left panel"
+msgstr "左側パネルの表示を逆転(&v)"
+
+msgctxt "cm_LeftSortByAttr.caption"
+msgid "Sort left panel by &Attributes"
+msgstr "左側パネルを属性でソート(&A)"
+
+msgctxt "cm_LeftSortByDate.caption"
+msgid "Sort left panel by &Date"
+msgstr "左側パネルを日付でソート(&D)"
+
+msgctxt "cm_LeftSortByExt.caption"
+msgid "Sort left panel by &Extension"
+msgstr "左側パネルを拡張子でソート(&E)"
+
+msgctxt "cm_LeftSortByName.caption"
+msgid "Sort left panel by &Name"
+msgstr "左側パネルをファイル名でソート(&N)"
+
+msgctxt "cm_LeftSortBySize.caption"
+msgid "Sort left panel by &Size"
+msgstr "左側パネルをサイズでソート(&S)"
+
+msgctxt "cm_LeftThumbView.caption"
+msgid "Thumbnails view on left panel"
+msgstr "左側パネルのサムネール表示"
+
+msgctxt "cm_LoadFavoriteTabs.caption"
+msgid "Load tabs from Favorite Tabs"
+msgstr "お気に入りのタブからタブをロード"
+
+msgctxt "cm_LoadSelectionFromClip.caption"
+msgid "Load Selection from Clip&board"
+msgstr "クリップボードから選択した項目を開く(&b)"
+
+msgctxt "cm_LoadSelectionFromFile.caption"
+msgid "&Load Selection from File..."
+msgstr "ファイルから選択した項目を開く(&L)…"
+
+msgctxt "cm_LoadTabs.caption"
+msgid "&Load Tabs from File"
+msgstr "ファイルからタブを読み込む(&L)"
+
+msgctxt "cm_MainFontZoomIn.caption"
+msgid "Zoom In"
+msgstr "ズームイン"
+
+msgctxt "cm_MainFontZoomOut.caption"
+msgid "Zoom Out"
+msgstr "ズームアウト"
+
+msgctxt "cm_MakeDir.caption"
+msgid "Create &Directory"
+msgstr "ディレクトリを作成(&D)"
+
+msgctxt "cm_MapNetworkDrive.caption"
+msgid "Map Network Drive..."
+msgstr "ネットワークドライブの割り当て…"
+
+msgctxt "cm_MarkCurrentExtension.caption"
+msgid "Select All with the Same E&xtension"
+msgstr "同じ拡張子の項目を全て選択(&x)"
+
+msgctxt "cm_MarkCurrentName.caption"
+msgid "Select all files with same name"
+msgstr "同じ名前を持つすべてのファイルを選択"
+
+msgctxt "cm_MarkCurrentNameExt.caption"
+msgid "Select all files with same name and extension"
+msgstr "同じ名前と拡張子を持つすべてのファイルを選択"
+
+msgctxt "cm_MarkCurrentPath.caption"
+msgid "Select all in same path"
+msgstr "同じパス内のすべてを選択"
+
+msgctxt "cm_MarkInvert.caption"
+msgid "&Invert Selection"
+msgstr "選択を反転(&I)"
+
+msgctxt "cm_MarkMarkAll.caption"
+msgid "&Select All"
+msgstr "全て選択(&S)"
+
+msgctxt "cm_MarkMinus.caption"
+msgid "Unselect a Gro&up..."
+msgstr "グループの選択を解除(&u)"
+
+msgctxt "cm_MarkPlus.caption"
+msgid "Select a &Group..."
+msgstr "グループを選択(&G)"
+
+msgctxt "cm_MarkUnmarkAll.caption"
+msgid "&Unselect All"
+msgstr "全ての選択を解除(&U)"
+
+msgctxt "cm_Minimize.caption"
+msgid "Minimize window"
+msgstr "ウィンドウを最小化"
+
+msgctxt "cm_MultiRename.caption"
+msgid "Multi-&Rename Tool"
+msgstr "複数リネーム・ツール(&R)"
+
+msgctxt "cm_NetworkConnect.caption"
+msgid "Network &Connect..."
+msgstr "ネットワーク接続(&C)…"
+
+msgctxt "cm_NetworkDisconnect.caption"
+msgid "Network &Disconnect"
+msgstr "ネットワーク切断(&D)"
+
+msgctxt "cm_NetworkQuickConnect.caption"
+msgid "Network &Quick Connect..."
+msgstr "ネットワークへの（お急ぎ）接続(&Q)…"
+
+msgctxt "cm_NewTab.caption"
+msgid "&New Tab"
+msgstr "新しいタブ(&N)"
+
+msgctxt "cm_NextFavoriteTabs.caption"
+msgid "Load the Next Favorite Tabs in the list"
+msgstr "リストから次のお気に入りタブを読み込む"
+
+msgctxt "cm_NextTab.caption"
+msgid "Switch to Nex&t Tab"
+msgstr "次のタブに切り替え(&t)"
+
+msgctxt "cm_Open.caption"
+msgid "Open"
+msgstr "開く"
+
+msgctxt "cm_OpenArchive.caption"
+msgid "Try open archive"
+msgstr "アーカイブファイルを試しで開く"
+
+msgctxt "cm_OpenBar.caption"
+msgid "Open bar file"
+msgstr "メニューバーファイルを開く"
+
+msgctxt "cm_OpenDirInNewTab.caption"
+msgid "Open &Folder in a New Tab"
+msgstr "新しいタブでフォルダを開く(&F)"
+
+msgctxt "cm_OpenDriveByIndex.caption"
+msgid "Open Drive by Index"
+msgstr "インデックスでドライブを開く"
+
+msgctxt "cm_OpenVirtualFileSystemList.caption"
+msgid "Open &VFS List"
+msgstr "仮想ファイルシステム（VFS）リストを開く(&V)"
+
+msgctxt "cm_OperationsViewer.caption"
+msgid "Operations &Viewer"
+msgstr "オペレーション・ビューア(&V)"
+
+msgctxt "cm_Options.caption"
+msgid "&Options..."
+msgstr "オプション(&O)…"
+
+msgctxt "cm_PackFiles.caption"
+msgid "&Pack Files..."
+msgstr "ファイルを圧縮(&P)…"
+
+msgctxt "cm_PanelsSplitterPerPos.caption"
+msgid "Set splitter position"
+msgstr "分割位置を設定"
+
+msgctxt "cm_PasteFromClipboard.caption"
+msgid "&Paste"
+msgstr "貼り付け(&P)"
+
+msgctxt "cm_PreviousFavoriteTabs.caption"
+msgid "Load the Previous Favorite Tabs in the list"
+msgstr "リストから前のお気に入りタブを読み込む"
+
+msgctxt "cm_PrevTab.caption"
+msgid "Switch to &Previous Tab"
+msgstr "前のタブに切り替え(&P)"
+
+msgctxt "cm_QuickFilter.caption"
+msgid "Quick filter"
+msgstr "クイックフィルタ"
+
+msgctxt "cm_QuickSearch.caption"
+msgid "Quick search"
+msgstr "クイック検索"
+
+msgctxt "cm_QuickView.caption"
+msgid "&Quick View Panel"
+msgstr "クイック ビュー パネル(&Q)"
+
+msgctxt "cm_Refresh.caption"
+msgid "&Refresh"
+msgstr "リフレッシュ(&R)"
+
+msgctxt "cm_ReloadFavoriteTabs.caption"
+msgid "Reload the last Favorite Tabs loaded"
+msgstr "最後に読み込まれたお気に入りタブを再読み込み"
+
+msgctxt "cm_Rename.caption"
+msgid "Move"
+msgstr "移動/変名"
+
+msgctxt "cm_RenameNoAsk.caption"
+msgid "Move/Rename files without asking for confirmation"
+msgstr "確認を求めることがなくファイルを移動/名前変更"
+
+msgctxt "cm_RenameOnly.caption"
+msgid "Rename"
+msgstr "名前の変更"
+
+msgctxt "cm_RenameTab.caption"
+msgid "&Rename Tab"
+msgstr "タブの名前を変更(&R)"
+
+msgctxt "cm_ResaveFavoriteTabs.caption"
+msgid "Resave on the last Favorite Tabs loaded"
+msgstr "最後に読み込まれたお気に入りタブに再保存"
+
+msgctxt "cm_RestoreSelection.caption"
+msgid "&Restore Selection"
+msgstr "選択を元に戻す(&R)"
+
+msgctxt "cm_ReverseOrder.caption"
+msgid "Re&verse Order"
+msgstr "順序を逆転(&v)"
+
+msgctxt "cm_RightBriefView.caption"
+msgid "Brief view on right panel"
+msgstr "右側パネルの簡易表示"
+
+msgctxt "cm_RightColumnsView.caption"
+msgid "Columns view on right panel"
+msgstr "右側パネルのカラム表示"
+
+msgctxt "cm_RightEqualLeft.caption"
+msgid "Right &= Left"
+msgstr "左 => 右"
+
+msgctxt "cm_RightFlatView.caption"
+msgid "&Flat view on right panel"
+msgstr "右側パネルのフラット表示(&F)"
+
+msgctxt "cm_RightOpenDrives.caption"
+msgid "Open right drive list"
+msgstr "右側のドライブリストを開く"
+
+msgctxt "cm_RightReverseOrder.caption"
+msgid "Re&verse order on right panel"
+msgstr "右側パネルの表示を逆転(&v)"
+
+msgctxt "cm_RightSortByAttr.caption"
+msgid "Sort right panel by &Attributes"
+msgstr "右側パネルを属性でソート(&A)"
+
+msgctxt "cm_RightSortByDate.caption"
+msgid "Sort right panel by &Date"
+msgstr "右側パネルを日付でソート(&D)"
+
+msgctxt "cm_RightSortByExt.caption"
+msgid "Sort right panel by &Extension"
+msgstr "右側パネルを拡張子でソート(&E)"
+
+msgctxt "cm_RightSortByName.caption"
+msgid "Sort right panel by &Name"
+msgstr "右側パネルをファイル名でソート(&N)"
+
+msgctxt "cm_RightSortBySize.caption"
+msgid "Sort right panel by &Size"
+msgstr "右側パネルをサイズでソート(&S)"
+
+msgctxt "cm_RightThumbView.caption"
+msgid "Thumbnails view on right panel"
+msgstr "右側パネルのサムネール表示"
+
+msgctxt "cm_RunTerm.caption"
+msgid "Run &Terminal"
+msgstr "端末をこのディレクトリで実行(&T)"
+
+msgctxt "cm_SaveFavoriteTabs.caption"
+msgid "Save current tabs to a New Favorite Tabs"
+msgstr "現在のタブを新しいお気に入りタブに保存"
+
+msgctxt "cm_SaveSelection.caption"
+msgid "Sa&ve Selection"
+msgstr "選択し項目を保存(&v)"
+
+msgctxt "cm_SaveSelectionToFile.caption"
+msgid "Save S&election to File..."
+msgstr "選択した項目をファイルに保存(&e)…"
+
+msgctxt "cm_SaveTabs.caption"
+msgid "&Save Tabs to File"
+msgstr "タブをファイルに保存(&S)"
+
+msgctxt "cm_Search.caption"
+msgid "&Search..."
+msgstr "検索(&S)…"
+
+msgctxt "cm_SetAllTabsOptionDirsInNewTab.caption"
+msgid "All tabs Locked with Dir Opened in New Tabs"
+msgstr "全てのタブをロックしディレクトリの変更は新しいタブで開く"
+
+msgctxt "cm_SetAllTabsOptionNormal.caption"
+msgid "Set all tabs to Normal"
+msgstr "全てのタブを通常状態にする"
+
+msgctxt "cm_SetAllTabsOptionPathLocked.caption"
+msgid "Set all tabs to Locked"
+msgstr "全てのタブをロック状態にする"
+
+msgctxt "cm_SetAllTabsOptionPathResets.caption"
+msgid "All tabs Locked with Dir Changes Allowed"
+msgstr "全てのタブをロックするがディレクトリの移動を許可する"
+
+msgctxt "cm_SetFileProperties.caption"
+msgid "Change &Attributes..."
+msgstr "属性の変更(&A)…"
+
+msgctxt "cm_SetTabOptionDirsInNewTab.caption"
+msgid "Locked with Directories Opened in New &Tabs"
+msgstr "ロック済み：ディレクトリの変更は新しいタブで(&T)"
+
+msgctxt "cm_SetTabOptionNormal.caption"
+msgid "&Normal"
+msgstr "通常(&N)"
+
+msgctxt "cm_SetTabOptionPathLocked.caption"
+msgid "&Locked"
+msgstr "ロック済み(&L)"
+
+msgctxt "cm_SetTabOptionPathResets.caption"
+msgid "Locked with &Directory Changes Allowed"
+msgstr "ロック済み：ディレクトリの変更は同じタブで(&D)"
+
+msgctxt "cm_ShellExecute.caption"
+msgid "Open"
+msgstr "開く"
+
+msgctxt "cm_ShellExecute.hint"
+msgid "Open using system associations"
+msgstr "システムの関連付けを使用して開く"
+
+msgctxt "cm_ShowButtonMenu.caption"
+msgid "Show button menu"
+msgstr "ボタンのメニューを表示"
+
+msgctxt "cm_ShowCmdLineHistory.caption"
+msgid "Show command line history"
+msgstr "コマンドラインヒストリを表示"
+
+msgctxt "cm_ShowMainMenu.caption"
+msgid "Menu"
+msgstr "メニュー"
+
+msgctxt "cm_ShowSysFiles.caption"
+msgid "Show &Hidden/System Files"
+msgstr "システムファイルの表示/非表示(&H)"
+
+msgctxt "cm_SortByAttr.caption"
+msgid "Sort by &Attributes"
+msgstr "属性でソート(&A)"
+
+msgctxt "cm_SortByDate.caption"
+msgid "Sort by &Date"
+msgstr "日付でソート(&D)"
+
+msgctxt "cm_SortByExt.caption"
+msgid "Sort by &Extension"
+msgstr "拡張子でソート(&E)"
+
+msgctxt "cm_SortByName.caption"
+msgid "Sort by &Name"
+msgstr "名前でソート(&N)"
+
+msgctxt "cm_SortBySize.caption"
+msgid "Sort by &Size"
+msgstr "サイズでソート(&S)"
+
+msgctxt "cm_SrcOpenDrives.caption"
+msgid "Open drive list"
+msgstr "ドライブリストを開く"
+
+msgctxt "cm_SwitchIgnoreList.caption"
+msgid "Enable/disable ignore list file to not show file names"
+msgstr "ファイル名を表示しないための「ファイル無視リスト」の有効化/無効化"
+
+msgctxt "cm_SymLink.caption"
+msgid "Create Symbolic &Link..."
+msgstr "シンボリックリンクを作成(&L)…"
+
+msgctxt "cm_SyncDirs.caption"
+msgid "Syn&chronize dirs..."
+msgstr "ディレクトリの同期…"
+
+msgctxt "cm_TargetEqualSource.caption"
+msgid "Target &= Source"
+msgstr "ターゲット <= ソース"
+
+msgctxt "cm_TestArchive.caption"
+msgid "&Test Archive(s)"
+msgstr "アーカイブをテスト(&T)"
+
+msgctxt "cm_ThumbnailsView.caption"
+msgid "Thumbnails"
+msgstr "サムネイル"
+
+msgctxt "cm_ThumbnailsView.hint"
+msgid "Thumbnails View"
+msgstr "サムネイル表示"
+
+msgctxt "cm_ToggleFullscreenConsole.caption"
+msgid "Toggle fullscreen mode console"
+msgstr "フルスクリーンモード・コンソールをトグル"
+
+msgctxt "cm_TransferLeft.caption"
+msgid "Transfer dir under cursor to left window"
+msgstr "左のウィンドウにカーソルの下のディレクトリを転送"
+
+msgctxt "cm_TransferRight.caption"
+msgid "Transfer dir under cursor to right window"
+msgstr "右のウィンドウにカーソルの下のディレクトリを転送"
+
+msgctxt "cm_TreeView.caption"
+msgid "&Tree View Panel"
+msgstr "ツリー表示パネル(&T)"
+
+msgctxt "cm_UniversalSingleDirectSort.caption"
+msgid "Sort according to parameters"
+msgstr "パラメータに従ってソート"
+
+msgctxt "cm_UnmarkCurrentExtension.caption"
+msgid "Unselect All with the Same Ex&tension"
+msgstr "同じ拡張子の項目を全て選択解除(&t)"
+
+msgctxt "cm_UnmarkCurrentName.caption"
+msgid "Unselect all files with same name"
+msgstr "同じ名前を持つすべてのファイルの選択を解除"
+
+msgctxt "cm_UnmarkCurrentNameExt.caption"
+msgid "Unselect all files with same name and extension"
+msgstr "同じ名前と拡張子を持つすべてのファイルの選択を解除"
+
+msgctxt "cm_UnmarkCurrentPath.caption"
+msgid "Unselect all in same path"
+msgstr "同じパス内のすべての選択を解除"
+
+msgctxt "cm_View.caption"
+msgid "View"
+msgstr "表示"
+
+msgctxt "cm_ViewHistory.caption"
+msgid "Show history of visited paths for active view"
+msgstr "訪問済みのパスの履歴をアクティブ・ビューとして表示"
+
+msgctxt "cm_ViewHistoryNext.caption"
+msgid "Go to next entry in history"
+msgstr "履歴内の次のエントリへ移動"
+
+msgctxt "cm_ViewHistoryPrev.caption"
+msgid "Go to previous entry in history"
+msgstr "履歴内の前のエントリへ移動"
+
+msgctxt "cm_ViewLogFile.caption"
+msgid "View log file"
+msgstr "ログファイルの表示"
+
+msgctxt "cm_ViewSearches.caption"
+msgid "View current search instances"
+msgstr "現在の検索インスタンスを表示"
+
+msgctxt "cm_VisitHomePage.caption"
+msgid "&Visit Double Commander Website"
+msgstr "ダブル・コマンダーのウェブサイトを訪問"
+
+msgctxt "cm_Wipe.caption"
+msgid "Wipe"
+msgstr "完全削除（抹殺）"
+
+msgctxt "cm_WorkWithDirectoryHotlist.caption"
+msgid "Work with Directory Hotlist and parameters"
+msgstr "ディレクトリ・ホットリストとパラメータを使用"
+
+msgid "&About"
+msgstr "本製品について(&A)"
+
+msgid "&Close Tab"
+msgstr "タブを閉じる(&C)"
+
+msgid "&Commands"
+msgstr "コマンド(&C)"
+
+msgid "&Contents"
+msgstr "内容(&C)"
+
+msgid "&Copy..."
+msgstr "コピー..."
+
+msgid "&Delete"
+msgstr "削除(&D)"
+
+msgid "&Edit"
+msgstr "編集(&E)"
+
+msgid "&Extract Files..."
+msgstr "ファイルを解凍・抽出(&E)…"
+
+msgid "&Files"
+msgstr "ファイル(&F)"
+
+msgid "&Flat view"
+msgstr "フラットビュー(&F)"
+
+msgid "&Help"
+msgstr "ヘルプ(&H)"
+
+msgid "&Horizontal Panels Mode"
+msgstr "水平パネル モード(&H)"
+
+msgid "&Invert Selection"
+msgstr "選択を反転(&I)"
+
+msgid "&Keyboard"
+msgstr "キーボード(&K)"
+
+msgid "&Load Selection from File..."
+msgstr "ファイルから選択した項目を開く(&L)…"
+
+msgid "&Load Tabs from File"
+msgstr "ファイルからタブを読み込む(&L)"
+
+msgid "&Locked"
+msgstr "ロック済み(&L)"
+
+msgid "&Mark"
+msgstr "マーク(&M)"
+
+msgid "&Move..."
+msgstr "移動/変名..."
+
+msgid "&Network"
+msgstr "ネットワーク(&N)"
+
+msgid "&New Tab"
+msgstr "新しいタブ(&N)"
+
+msgid "&Normal"
+msgstr "通常(&N)"
+
+msgid "&Options..."
+msgstr "オプション(&O)…"
+
+msgid "&Pack Files..."
+msgstr "ファイルを圧縮(&P)…"
+
+msgid "&Quick View Panel"
+msgstr "クイック ビュー パネル(&Q)"
+
+msgid "&Refresh"
+msgstr "リフレッシュ(&R)"
+
+msgid "&Rename Tab"
+msgstr "タブの名前を変更(&R)"
+
+msgid "&Restore Selection"
+msgstr "選択を元に戻す(&R)"
+
+msgid "&Save Tabs to File"
+msgstr "タブをファイルに保存(&S)"
+
+msgid "&Search..."
+msgstr "検索(&S)…"
+
+msgid "&Select All"
+msgstr "全て選択(&S)"
+
+msgid "&Show"
+msgstr "表示(&S)"
+
+msgid "&Tabs"
+msgstr "タブ(&T)"
+
+msgid "&Test Archive(s)"
+msgstr "アーカイブをテスト(&T)"
+
+msgid "&Toolbar..."
+msgstr "ツールバー…"
+
+msgid "&Tree View Panel"
+msgstr "ツリー表示パネル(&T)"
+
+msgid "&Unselect All"
+msgstr "全ての選択を解除(&U)"
+
+msgid "&Verify Checksum..."
+msgstr "チェックサムを確認(&V)…"
+
+msgid "&Visit Double Commander Website"
+msgstr "ダブル・コマンダーのウェブサイトを訪問"
+
+msgid "&{text}"
+msgstr "{}"
+
+msgid "A double click on a tab:"
+msgstr "タブをダブルクリックした際実行するアクション："
+
+msgid "Abort"
+msgstr "中止"
+
+msgid "About"
+msgstr "本製品について"
+
+msgid "Access date/time"
+msgstr "アクセス 日付/時間"
+
+msgid "Accessed"
+msgstr "最終アクセス"
+
+msgid "Action name"
+msgstr "アクションの名称"
+
+msgid "Active"
+msgstr "有効"
+
+msgid "Add"
+msgstr "追加"
+
+msgid "Add column"
+msgstr "カラムを追加"
+
+msgid "Add current dir"
+msgstr "現在のディレクトリを追加"
+
+msgid "Add path from active frame"
+msgstr "アクティブフレームからパスを追加"
+
+msgid "Add path from inactive frame"
+msgstr "非アクティブフレームからパスを追加"
+
+msgid "Add selected names"
+msgstr "選択した名前を追加"
+
+msgid "Add selected names with full path"
+msgstr "選択した名前をフルパスで追加"
+
+msgid "Add separator"
+msgstr "セパレータを追加"
+
+msgid "Add sub-menu"
+msgstr "サブメニューを追加"
+
+msgid "Add {} selected dirs"
+msgstr "選択した {} 個のディレクトリを追加"
+
+msgid "Align"
+msgstr "整列"
+
+msgid "All"
+msgstr "全て"
+
+msgid "All (unlimited)"
+msgstr "全て（深さは無制限）"
+
+msgid "All tabs Locked with Dir Changes Allowed"
+msgstr "全てのタブをロックするがディレクトリの移動を許可する"
+
+msgid "All tabs Locked with Dir Opened in New Tabs"
+msgstr "全てのタブをロックしディレクトリの変更は新しいタブで開く"
+
+msgid "Alphabetical order"
+msgstr "アルファベット順にソート"
+
+msgid "Alt+X Exit"
+msgstr "Alt+X 終了"
+
+msgid "Append"
+msgstr "追加"
+
+msgid "Apply"
+msgstr "適用"
+
+msgid "Archiver"
+msgstr "アーカイブ作成ツール"
+
+msgid "Archivers"
+msgstr "アーカイーバ"
+
+msgid "At the beginning"
+msgstr "最初に追加"
+
+msgid "At the end"
+msgstr "最後に追加"
+
+msgid "Attr"
+msgstr "属性"
+
+msgid "Attributes"
+msgstr "属性"
+
+msgid "Auto configure"
+msgstr "自動構成"
+
+msgid "Auto refresh"
+msgstr "自動更新"
+
+msgid "Auto-rename"
+msgstr "ソースファイルの名前を自動修正"
+
+msgid "BYTE"
+msgstr "バイト"
+
+msgid "Backup"
+msgstr "バックアップ"
+
+msgid "Behaviors"
+msgstr "システム全体の挙動"
+
+msgid "Bold"
+msgstr "太字"
+
+msgid "Brief"
+msgstr "概要表示"
+
+msgid "Brief view"
+msgstr "概要表示"
+
+msgid "Browse and use selected path"
+msgstr "選択したパスを参照して使用"
+
+msgid "Buffer size for file operations (KiB):"
+msgstr "ファイル操作用のバッファー サイズ（KB単位）："
+
+msgid "Bytes"
+msgstr "バイト"
+
+msgid "C&onfiguration"
+msgstr "構成設定(&o)"
+
+msgid "Calculate &Occupied Space"
+msgstr "占有スペースを計算(&O)"
+
+msgid "Calculate Check&sum..."
+msgstr "チェックサムを計算(&s)…"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Cancel (Esc)"
+msgstr "キャンセル (Esc)"
+
+msgid "Cannot copy or move a file onto itself: {}"
+msgstr "ファイル＜{}＞をそれ自身にコピー/移動することはできません！"
+
+msgid "Cannot copy the special file {}"
+msgstr "指定されたファイル{}をコピーできません"
+
+msgid "Cannot overwrite folder {} with a file"
+msgstr "＜{}＞という名前のディレクトが既に存在します."
+
+msgid "Case sensitive"
+msgstr "大文字/小文字を区別"
+
+msgid "Center"
+msgstr "センター"
+
+msgid "Change &Attributes..."
+msgstr "属性の変更(&A)…"
+
+msgid "Change date/time"
+msgstr "日付/時間を変更"
+
+msgid "Check free space"
+msgstr "空き領域を確認"
+
+msgid "Choose"
+msgstr "選択"
+
+msgid "Clone"
+msgstr "複製"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "Close &All Tabs"
+msgstr "すべてのタブを閉じる(&A)"
+
+msgid "Close (Esc)"
+msgstr "閉じる (Esc)"
+
+msgid "Close Duplicate Tabs"
+msgstr "重複したタブを閉じる"
+
+msgid "Colors"
+msgstr "色彩設定"
+
+msgid "Columns"
+msgstr "詳細表示"
+
+msgid "Columns view"
+msgstr "詳細表示"
+
+msgid "Com&bine Files..."
+msgstr "ファイルの結合(&b)…"
+
+msgid "Command"
+msgstr "コマンド"
+
+msgid "Command for just running a terminal (F9):"
+msgstr "端末を実行するだけのコマンド："
+
+msgid "Command for running a command in a terminal and closing it afterwards:"
+msgstr "端末でコマンドを実行し,実行後は端末を閉じるためのコマンド："
+
+msgid "Command for running a command in a terminal that stays open:"
+msgstr "端末でコマンドを実行し,実行後も端末を開いたままにするコマンド："
+
+msgid "Command line"
+msgstr "コマンドライン"
+
+msgid "Command line history"
+msgstr "コマンドラインの履歴"
+
+msgid "Commands"
+msgstr "コマンド"
+
+msgid "Comment"
+msgstr "コメント"
+
+msgid "Compare"
+msgstr "比較"
+
+msgid "Compare Directories"
+msgstr "ディレクトリを比較"
+
+msgid "Compare by &Contents"
+msgstr "内容で比較(&C)"
+
+msgid "Compressed size"
+msgstr "圧縮されたサイズ"
+
+msgid "Configuration"
+msgstr "設定"
+
+msgid "Configuration of &Plugins"
+msgstr "プラグインの構成"
+
+msgid "Configuration of Archivers"
+msgstr "アーカイバの構成"
+
+msgid "Configuration of Directory Hotlist"
+msgstr "「ディレクトリ・ホットリスト」の構成"
+
+msgid "Configuration of Favorite Tabs"
+msgstr "お気に入りタブの構成"
+
+msgid "Configuration of File &Associations"
+msgstr "ファイルの関連づけの設定(&A)"
+
+msgid "Configuration of folder tabs"
+msgstr "フォルダー タブの構成"
+
+msgid "Configure custom columns"
+msgstr "カスタム列の構成"
+
+msgid "Confirm overwrites"
+msgstr "上書きを確認"
+
+msgid "Connect"
+msgstr "接続"
+
+msgid "Copy"
+msgstr "コピー"
+
+msgid "Copy &Filename(s) to Clipboard"
+msgstr "ファイル名（複数可）をクリップボードにコピー(&F)"
+
+msgid "Copy Filename(s) with Full &Path"
+msgstr "ファイル名（複数可）をフルパスでクリップボードにコピー(&P)"
+
+msgid "Copy all shown &columns"
+msgstr "全ての表示されているカラムをコピー(&c)"
+
+msgid "Copy attributes"
+msgstr "属性をコピー"
+
+msgid "Copy date/time"
+msgstr "日付/時間をコピー"
+
+msgid "Copy file {}"
+msgstr "ファイル＜{}＞をコピー"
+
+msgid "Copy ownership"
+msgstr "所有権をコピー"
+
+msgid "Copy to clipboard"
+msgstr "クリップボードにコピー"
+
+msgid "Copy {} to:"
+msgstr "ファイルのコピー:"
+
+msgid "Copy/Move/Create link/symlink"
+msgstr "リンク/シンボリックリンクのコピー/移動/作成"
+
+msgid "Copying"
+msgstr "コピー中"
+
+msgid "Copy…"
+msgstr "コピー…"
+
+msgid "Correct links"
+msgstr "リンクを修正"
+
+msgid "Counter"
+msgstr "カウンタ"
+
+msgid "Create &Directory"
+msgstr "ディレクトリを作成(&D)"
+
+msgid "Create &Hard Link..."
+msgstr "ハードリンクを作成(&H)..."
+
+msgid "Create &link..."
+msgstr "リンクを作成…"
+
+msgid "Create &symlink..."
+msgstr "シンボリック リンクを作成…"
+
+msgid "Create Symbolic &Link..."
+msgstr "シンボリックリンクを作成(&L)…"
+
+msgid "Create a log file:"
+msgstr "ログファイルを作成："
+
+msgid "Create directory {name}"
+msgstr "ディレクトリ＜{}＞を作成"
+
+msgid "Create directory {}"
+msgstr "ディレクトリ＜{}＞を作成"
+
+msgid "Create hard link"
+msgstr "ハードリンクを作成"
+
+msgid "Create link {}"
+msgstr "リンク＜{}＞を作成"
+
+msgid "Create new directory:"
+msgstr "ディレクトリを新規作成:"
+
+msgid "Create separate archives, one per selected file/dir"
+msgstr "アーカイブを個別に作成（選択されたファイル/ディレクトリに１個ずつ）"
+
+msgid "Create separate checksum file for each file"
+msgstr "ファイルごとに個別のチェックサム ファイルを作成"
+
+msgid "Create symbolic link"
+msgstr "シンボリックリンクを作成"
+
+msgid "Create/Delete directories"
+msgstr "ディレクトリの作成/削除"
+
+msgid "Created"
+msgstr "作成済み"
+
+msgid "Creation date/time"
+msgstr "作成 日付/時間"
+
+msgid "Current folder only"
+msgstr "現在のディレクトリのみ"
+
+msgid "Current operation:"
+msgstr "現在の操作："
+
+msgid "Custom columns"
+msgstr "詳細表示のカスタム設定"
+
+msgid "Cut"
+msgstr "切り取り"
+
+msgid "Date"
+msgstr "日付"
+
+msgid "Date and time format:"
+msgstr "日付と時刻のフォーマット："
+
+msgid "Default"
+msgstr "デフォルト"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid "Delete  (Ctrl+D)"
+msgstr "削除  (Ctrl+D)"
+
+msgid "Delete \"{}\"?"
+msgstr "選択された＜{}＞を削除しますか？"
+
+msgid "Delete file {}"
+msgstr "ファイル＜{}＞を削除"
+
+msgid "Delete preset \"{name}\"?"
+msgstr "プリセット \"{}\" を削除してもよいですか?"
+
+msgid "Delete {} items?"
+msgstr "選択した {} 個のファイル/ディレクトリを削除しますか？"
+
+msgid "Delete… (Del)"
+msgstr "削除… (Del)"
+
+msgid "Deleting"
+msgstr "削除中"
+
+msgid "Description"
+msgstr "説明"
+
+msgid "Destination that the link will point to"
+msgstr "リンクが指し示す目標"
+
+msgid "Differ"
+msgstr "差分検出"
+
+msgid "Directory &Hotlist"
+msgstr "ディレクトリ・ホットリスト(&H)"
+
+msgid "Directory Hotlist"
+msgstr "ディレクトリ・ホットリスト"
+
+msgid "Directory history"
+msgstr "ディレクトリ履歴"
+
+msgid "Directory hotlist"
+msgstr "ディレクトリ・ホットリスト"
+
+msgid "Disable all"
+msgstr "すべてを無効にする"
+
+msgid "Do command"
+msgstr "コマンドを実行"
+
+msgid "Do you want to verify selected checksums?"
+msgstr "選択したチェックサムを確認しますか?"
+
+msgid "Don't show the files and folders below"
+msgstr "以下のファイルとフォルダを無視（表示しない）"
+
+msgid "Done: "
+msgstr "完了: "
+
+msgid "Double Commander:"
+msgstr "ダブル・コマンダー:"
+
+msgid "Down"
+msgstr "下へ"
+
+msgid "Down (Alt+↓)"
+msgstr "下へ (Alt+↓)"
+
+msgid "Drag & drop"
+msgstr "ドラッグ＆ドロップ"
+
+msgid "Duplicated name auto-rename style:"
+msgstr "重複した名前を自動的に変更するスタイル："
+
+msgid "E&xit"
+msgstr "終了(&x)"
+
+msgid "Edit"
+msgstr "編集"
+
+msgid "Edit Co&mment..."
+msgstr "コメントを編集(&m)…"
+
+msgid "Edit names…  (F4)"
+msgstr "名前を編集…  (F4)"
+
+msgid "Edit new file"
+msgstr "新しいファイルを編集"
+
+msgid "Editor"
+msgstr "エディタ"
+
+msgid "Enable all"
+msgstr "すべてを有効にする"
+
+msgid "Enabled"
+msgstr "有効"
+
+msgid "Encodings"
+msgstr "エンコーディング"
+
+msgid "Encrypt"
+msgstr "暗号化"
+
+msgid "Encrypt (asks for a password)"
+msgstr "暗号化"
+
+msgid "Error: "
+msgstr "エラー: "
+
+msgid "Exclude files"
+msgstr "除外するファイル"
+
+msgid "Execute"
+msgstr "実行"
+
+msgid "Executing operations"
+msgstr "操作を実行中"
+
+msgid "Export selected…"
+msgstr "選択した項目をエクスポート…"
+
+msgid "Ext"
+msgstr "拡張子"
+
+msgid "Extension"
+msgstr "拡張子"
+
+msgid "Extensions"
+msgstr "拡張子"
+
+msgid "External command line execution"
+msgstr "外部コマンドラインの実行"
+
+msgid "Extract"
+msgstr "抽出"
+
+msgid "Extract \"{}\" to:"
+msgstr "ファイルを解凍:"
+
+msgid "Extract file {}"
+msgstr "ファイル＜{}＞を抽出"
+
+msgid "Extract without path"
+msgstr "パスを付けずに抽出"
+
+msgid "Extract {} archives to:"
+msgstr "ファイルを解凍:"
+
+msgid "F&avorites"
+msgstr "お気に入り"
+
+msgid "F3 View"
+msgstr "F3 表示"
+
+msgid "F4 Edit"
+msgstr "F4 編集"
+
+msgid "F5 Copy"
+msgstr "F5 コピー"
+
+msgid "F6 Move"
+msgstr "F6 移動/変名"
+
+msgid "F7 New folder"
+msgstr "F7 ディレクトリを作成"
+
+msgid "F8 Delete"
+msgstr "F8 削除"
+
+msgid "F9 Terminal"
+msgstr "F9 端末"
+
+msgid "FLOAT"
+msgstr "小数"
+
+msgid "Favorite Tabs"
+msgstr "お気に入りのタブ"
+
+msgid "Favorite tabs"
+msgstr "お気に入りのタブ"
+
+msgid "Feed to panel"
+msgstr "リストボックスへ送付"
+
+msgid "File"
+msgstr "ファイル"
+
+msgid "File associations"
+msgstr "ファイルの関連づけ"
+
+msgid "File masks"
+msgstr "ファイルマスク"
+
+msgid "File not found: {}"
+msgstr "ファイル＜{}＞が見つかりません."
+
+msgid "File operation log file"
+msgstr "ファイル操作のログファイル"
+
+msgid "File operations"
+msgstr "ファイル操作"
+
+msgid "File panels"
+msgstr "ファイルパネル"
+
+msgid "File size format:"
+msgstr "ファイルサイズのフォーマット："
+
+msgid "File system"
+msgstr "ファイル システム"
+
+msgid "File types"
+msgstr "ファイルの種類"
+
+msgid "File {} exists, overwrite?"
+msgstr "ファイル＜{}＞が存在します.上書きしますか？"
+
+msgid "Files views"
+msgstr "ファイルビュー"
+
+msgid "Files: {}, Dirs: {}, Size: {} ({} bytes)"
+msgstr "ファイル：{},ディレクトリ：{},サイズ：{} ({} バイト)"
+
+msgid "Filter:"
+msgstr "フィルタ:"
+
+msgid "Find"
+msgstr "検索"
+
+msgid "Find files"
+msgstr "ファイルの検索"
+
+msgid "Find text"
+msgstr "ファイル内のテキストを検索"
+
+msgid "Flat buttons"
+msgstr "平らなボタン"
+
+msgid "Folder"
+msgstr "ディレクトリの作成"
+
+msgid "Folder tabs"
+msgstr "フォルダのタブ"
+
+msgid "Folder {} exists. Merge into it?"
+msgstr "フォルダ＜{}＞が存在します.マージしますか？"
+
+msgid "Follow links"
+msgstr "リンクを辿る"
+
+msgid "Fonts"
+msgstr "フォント"
+
+msgid "Format parsing mode:"
+msgstr "フォーマットの構文解析モード："
+
+msgid "Formatting"
+msgstr "フォーマット中"
+
+msgid "From:"
+msgstr "From ："
+
+msgid "Full"
+msgstr "詳細"
+
+msgid "Function key buttons"
+msgstr "機能キーボタンを表示"
+
+msgid "Gigabytes"
+msgstr "Gバイト"
+
+msgid "Go to Double Commander special path..."
+msgstr "ダブル・コマンダー専用のパスへ移動…"
+
+msgid "Go to environment variable..."
+msgstr "環境変数を取得…"
+
+msgid "Go to file"
+msgstr "ファイルに移動"
+
+msgid "Group"
+msgstr "グループ"
+
+msgid "Hide these drives (masks, separated by ;)"
+msgstr "ドライブのブラックリスト"
+
+msgid "Home folder"
+msgstr "ホームディレクトリに移動"
+
+msgid "Hot keys"
+msgstr "ホットキー"
+
+msgid "Hotdir name"
+msgstr "ホットディレクトリ名"
+
+msgid "Hotdir path"
+msgstr "ホットディレクトリのパス"
+
+msgid "ID position"
+msgstr "IDの位置"
+
+msgid "ID seek range"
+msgstr "IDの探査レンジ"
+
+msgid "Icon"
+msgstr "アイコン"
+
+msgid "Icon size"
+msgstr "アイコンサイズ"
+
+msgid "Ignore"
+msgstr "無視（n）"
+
+msgid "Ignore All"
+msgstr "全て無視"
+
+msgid "Ignore list"
+msgstr "無視するリスト"
+
+msgid "Import…"
+msgstr "インポート…"
+
+msgid "Include date in log filename"
+msgstr "ログファイル名に日付を含める"
+
+msgid "Info: "
+msgstr "情報: "
+
+msgid "Insert"
+msgstr "挿入"
+
+msgid "Italic"
+msgstr "イタリック"
+
+msgid "Keep existing tabs"
+msgstr "キープする既存のタブ"
+
+msgid "Keep made thumbnails in the desktop's thumbnail cache"
+msgstr "キャッシュにあるサムネールを保存"
+
+msgid "Keep the terminal open afterwards"
+msgstr "プログラムの実行後も端末のウィンドウを開いたままにする"
+
+msgid "Keyboard"
+msgstr "キー設定"
+
+msgid "Kilobytes"
+msgstr "Kバイト"
+
+msgid "Language"
+msgstr "表示言語"
+
+msgid "Launch external"
+msgstr "外部コマンドを起動"
+
+msgid "Layout"
+msgstr "レイアウト"
+
+msgid "Left"
+msgstr "左"
+
+msgid "Left panel shows the right one's folder"
+msgstr "右側のパネルの現在のディレクトリを左側のパネルに表示"
+
+msgid "Limit tab title length to"
+msgstr "タブに表示するタイトルをこの長さに制限する"
+
+msgid "Link name"
+msgstr "リンク名"
+
+msgid "Link to"
+msgstr "リンク先"
+
+msgid "List"
+msgstr "リスト"
+
+msgid "List of \"Find files\" windows"
+msgstr "”ファイル検索”ウィンドウのリスト"
+
+msgid "Listing format"
+msgstr "リスト表示　フォーマット"
+
+msgid "Load"
+msgstr "ロード"
+
+msgid "Load Selection from Clip&board"
+msgstr "クリップボードから選択した項目を開く(&b)"
+
+msgid "Load names from file…  (F3)"
+msgstr "名前をファイルからロード…  (F3)"
+
+msgid "Load tabs from Favorite Tabs"
+msgstr "お気に入りのタブからタブをロード"
+
+msgid "Locked with &Directory Changes Allowed"
+msgstr "ロック済み：ディレクトリの変更は同じタブで(&D)"
+
+msgid "Locked with Directories Opened in New &Tabs"
+msgstr "ロック済み：ディレクトリの変更は新しいタブで(&T)"
+
+msgid "Log"
+msgstr "ログ"
+
+msgid "Log errors"
+msgstr "エラーメッセージをログファイルに記録"
+
+msgid "Log information messages"
+msgstr "情報メッセージをログファイルに記録"
+
+msgid "Log operations"
+msgstr "操作をログファイルに記録"
+
+msgid "Log result"
+msgstr "ログ結果"
+
+msgid "Log successful operations"
+msgstr "成功した操作をログファイルに記録"
+
+msgid "Main"
+msgstr "メイン"
+
+msgid "Main font"
+msgstr "メインフォント"
+
+msgid "Make path absolute"
+msgstr "パスを絶対パスにする"
+
+msgid "Make relative to Double Commander special path..."
+msgstr "ダブル・コマンダーの特別パスに対しての相対パスにする…"
+
+msgid "Make relative to environment variable..."
+msgstr "環境変数に対しての相対パスにする…"
+
+msgid "Make relative to hotdir path"
+msgstr "ホットディレクトリパスに対して相対にする"
+
+msgid "Megabytes"
+msgstr "Mバイト"
+
+msgid "Menu"
+msgstr "メニュー"
+
+msgid "Merge"
+msgstr "マージ"
+
+msgid "Merge All"
+msgstr "全てマージ"
+
+msgid "Miscellaneous"
+msgstr "その他"
+
+msgid "Missing"
+msgstr "紛失"
+
+msgid "Mode"
+msgstr "モード"
+
+msgid "Modification date/time"
+msgstr "修正 日付/時間"
+
+msgid "Mouse"
+msgstr "マウス"
+
+msgid "Move"
+msgstr "移動/変名"
+
+msgid "Move \"{}\" to the trash?"
+msgstr "選択した＜{}＞をゴミ箱に入れて削除しますか？"
+
+msgid "Move file {}"
+msgstr "ファイル＜{}＞を移動"
+
+msgid "Move to archive"
+msgstr "アーカイブに移動"
+
+msgid "Move {} items to the trash?"
+msgstr "選択した {} 個のファイル/ディレクトリをごみ箱に入れて削除しますか？"
+
+msgid "Move/rename {} to:"
+msgstr "ファイルの移動:"
+
+msgid "Move…"
+msgstr "移動…"
+
+msgid "Moving"
+msgstr "移動中"
+
+msgid "Multi-&Rename Tool"
+msgstr "複数リネーム・ツール(&R)"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Name without extension"
+msgstr "拡張子なしのファイル名"
+
+msgid "Name, a-z"
+msgstr "名前,a ~ z"
+
+msgid "Network &Connect..."
+msgstr "ネットワーク接続(&C)…"
+
+msgid "Network &Disconnect"
+msgstr "ネットワーク切断(&D)"
+
+msgid "Network &Quick Connect..."
+msgstr "ネットワークへの（お急ぎ）接続(&Q)…"
+
+msgid "New"
+msgstr "新規"
+
+msgid "New (Ins)"
+msgstr "新規 (Ins)"
+
+msgid "New file"
+msgstr "新しいファイル"
+
+msgid "New name"
+msgstr "新しい名前"
+
+msgid "New name:"
+msgstr "新しい名前:"
+
+msgid "New preset name"
+msgstr "新しいプリセット名を入力"
+
+msgid "New search instance..."
+msgstr "新規検索インスタンス…"
+
+msgid "New tab name:"
+msgstr "新しいタブの名前："
+
+msgid "No"
+msgstr "いいえ"
+
+msgid "None"
+msgstr "なし"
+
+msgid "Not containing"
+msgstr "指定したテキストを含まないファイルを検索"
+
+msgid "Number of wipe passes:"
+msgstr "完全削除（抹殺）の実行回数："
+
+msgid "OCTAL"
+msgstr "8進法"
+
+msgid "Octal"
+msgstr "8 進 数"
+
+msgid "Old name"
+msgstr "古いファイル名"
+
+msgid "Open"
+msgstr "開く"
+
+msgid "Open &Folder in a New Tab"
+msgstr "新しいタブでフォルダを開く(&F)"
+
+msgid "Open &VFS List"
+msgstr "仮想ファイルシステム（VFS）リストを開く(&V)"
+
+msgid "Open new tabs next to the current tab (else at the end)"
+msgstr "新しいタブを現在のタブの近くに開く"
+
+msgid "Operation status"
+msgstr "操作の状態"
+
+msgid "Operations &Viewer"
+msgstr "オペレーション・ビューア(&V)"
+
+msgid "Options"
+msgstr "オプション"
+
+msgid "Options (F2)"
+msgstr "オプション (F2)"
+
+msgid "Others"
+msgstr "その他"
+
+msgid "Overwrite"
+msgstr "上書き"
+
+msgid "Overwrite All"
+msgstr "全て上書き"
+
+msgid "Overwrite All Larger"
+msgstr "全ての大きい項目を上書き"
+
+msgid "Overwrite All Older"
+msgstr "全ての古い項目を上書き"
+
+msgid "Overwrite All Smaller"
+msgstr "全ての小さい項目を上書き"
+
+msgid "Overwrite existing files"
+msgstr "既存のファイルを上書き"
+
+msgid "Overwrite larger"
+msgstr "全ての大きい項目を上書き"
+
+msgid "Overwrite smaller"
+msgstr "全ての小さい項目を上書き"
+
+msgid "Overwrite:"
+msgstr "上書き："
+
+msgid "Owner"
+msgstr "所有者"
+
+msgid "Pack \"{}\" to the archive:"
+msgstr "ファイル（複数可）をこのファイルに詰める："
+
+msgid "Pack to file {}"
+msgstr "ファイル＜{}＞に圧縮"
+
+msgid "Pack {} items to the archive:"
+msgstr "ファイル（複数可）をこのファイルに詰める："
+
+msgid "Pack/Unpack"
+msgstr "圧縮/展開"
+
+msgid "Parameters"
+msgstr "パラメータ"
+
+msgid "Parent folder"
+msgstr "親ディレクトリに移動"
+
+msgid "Partial name"
+msgstr "ファイル名の一部を検索"
+
+msgid "Password"
+msgstr "パスワード"
+
+msgid "Paste"
+msgstr "貼り付け"
+
+msgid "Path"
+msgstr "パス"
+
+msgid "Pause"
+msgstr "一時停止"
+
+msgid "Please select only checksum files!"
+msgstr "チェックサムファイルだけを選択して下さい！"
+
+msgid "Plugin"
+msgstr "プラグイン"
+
+msgid "Plugins"
+msgstr "プラグイン"
+
+msgid "Preset \"{name}\" already exists. Overwrite?"
+msgstr "プリセット＜{}＞が既に存在します.上書きしますか？"
+
+msgid "Preset name"
+msgstr "プリセット名"
+
+msgid "Presets"
+msgstr "プリセット"
+
+msgid "Process comments with files and folders (descript.ion)"
+msgstr "ファイル/フォルダのコメントを処理"
+
+msgid "Program shutdown"
+msgstr "プログラムのシャットダウン"
+
+msgid "Program start"
+msgstr "プログラムの開始"
+
+msgid "Queue (Shift+Enter)"
+msgstr "キュー (Shift+Enter)"
+
+msgid "Quick search/filter"
+msgstr "クイック検索/フィルタ"
+
+msgid "Re&verse Order"
+msgstr "順序を逆転(&v)"
+
+msgid "Read"
+msgstr "読み込み"
+
+msgid "Regular expression"
+msgstr "正規表現"
+
+msgid "Regular expressions"
+msgstr "正規表現"
+
+msgid "Reload the last Favorite Tabs loaded"
+msgstr "最後に読み込まれたお気に入りタブを再読み込み"
+
+msgid "Remove"
+msgstr "削除"
+
+msgid "Remove (Del)"
+msgstr "削除 (Del)"
+
+msgid "Remove all inactive tabs?"
+msgstr "全てのアクティブでないタブを削除しますか？"
+
+msgid "Remove directory {}"
+msgstr "ディレクトリ＜{}＞を削除"
+
+msgid "Remove selection"
+msgstr "選択を削除"
+
+msgid "Rename"
+msgstr "名前の変更"
+
+msgid "Rename (F9)"
+msgstr "名前の変更 (F9)"
+
+msgid "Rename existing"
+msgstr "ターゲットファイルの自動リネーム"
+
+msgid "Rename…  (Shift+F6)"
+msgstr "名前の変更…  (Shift+F6)"
+
+msgid "Replace"
+msgstr "置換"
+
+msgid "Replace with"
+msgstr "置換後の文字列"
+
+msgid "Require a CRC32 verification file"
+msgstr "CRC32の検証ファイルが必要"
+
+msgid "Resave on the last Favorite Tabs loaded"
+msgstr "最後に読み込まれたお気に入りタブに再保存"
+
+msgid "Reserve space"
+msgstr "スペースを確保"
+
+msgid "Reset (Ctrl+R)"
+msgstr "リセット (Ctrl+R)"
+
+msgid "Restore"
+msgstr "復元"
+
+msgid "Resume"
+msgstr "再開"
+
+msgid "Retry"
+msgstr "再試行"
+
+msgid "Reverse copy direction"
+msgstr "コピー方向を逆転"
+
+msgid "Right"
+msgstr "右"
+
+msgid "Right panel shows the left one's folder"
+msgstr "左側のパネルの現在のディレクトリを右側のパネルに表示"
+
+msgid "Root folder"
+msgstr "ルート ディレクトリに移動"
+
+msgid "Run &Terminal"
+msgstr "端末をこのディレクトリで実行(&T)"
+
+msgid "Run in terminal"
+msgstr "端末内で実行"
+
+msgid "Sa&ve Selection"
+msgstr "選択し項目を保存(&v)"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Save  (Ctrl+S)"
+msgstr "保存  (Ctrl+S)"
+
+msgid "Save Position"
+msgstr "位置を保存"
+
+msgid "Save S&election to File..."
+msgstr "選択した項目をファイルに保存(&e)…"
+
+msgid "Save Settings"
+msgstr "設定を保存する"
+
+msgid "Save as…  (F12)"
+msgstr "名前を付けて保存…  (F12)"
+
+msgid "Save checksum file(s) to:"
+msgstr "チェックサム ファイルを保存："
+
+msgid "Save current tabs to a New Favorite Tabs"
+msgstr "現在のタブを新しいお気に入りタブに保存"
+
+msgid "Save preset as"
+msgstr "プリセットを別名で保存"
+
+msgid "Save the directory history"
+msgstr "ディレクトリの訪問履歴を保存"
+
+msgid "Saved left tabs go"
+msgstr "左側で保存したタブの復元先"
+
+msgid "Saved right tabs go"
+msgstr "右側で保存したタブの復元先"
+
+msgid "Search"
+msgstr "検索"
+
+msgid "Search in"
+msgstr "開始するディレクトリ"
+
+msgid "Search in archives"
+msgstr "アーカイブ中を探索"
+
+msgid "Search:"
+msgstr "検索:"
+
+msgid "Select All with the Same E&xtension"
+msgstr "同じ拡張子の項目を全て選択(&x)"
+
+msgid "Select a &Group..."
+msgstr "グループを選択(&G)..."
+
+msgid "Select for copying (default direction)"
+msgstr "コピー対象として選択 (既定の方向)"
+
+msgid "Select for copying -> (left to right)"
+msgstr "コピー対象として選択 -> (左から右)"
+
+msgid "Select for copying <- (right to left)"
+msgstr "コピー対象として選択 <-(右から左)"
+
+msgid "Select for deleting -> (right)"
+msgstr "削除対象として選択 -> (右)"
+
+msgid "Select for deleting <- (left)"
+msgstr "削除対象として選択 <- (左)"
+
+msgid "Select for deleting <-> (both)"
+msgstr "削除対象として選択 <-> (両方)"
+
+msgid "Selected: {} of {}, files: {} of {}, folders: {} of {}"
+msgstr "選択済みファイル：{}バイト（{}バイト中）ファイル個数：{}個（{}個中）ディレクトリ個数：{}個（{}個中）"
+
+msgid "Separator"
+msgstr "区切り"
+
+msgid "Set all tabs to Locked"
+msgstr "全てのタブをロック状態にする"
+
+msgid "Set all tabs to Normal"
+msgstr "全てのタブを通常状態にする"
+
+msgid "Settings file"
+msgstr "設定ファイル"
+
+msgid "Sho&w Occupied Space"
+msgstr "占有スペースを表示(&w)"
+
+msgid "Show &File Properties"
+msgstr "ファイル属性の表示(&F)"
+
+msgid "Show &Hidden/System Files"
+msgstr "システムファイルの表示/非表示(&H)"
+
+msgid "Show a confirmation window for:"
+msgstr "確認ウィンドウの表示："
+
+msgid "Show a tooltip for files in the panels"
+msgstr "ファイルパネル内のファイルに対してツールチップを表示します"
+
+msgid "Show captions"
+msgstr "キャプションを表示"
+
+msgid "Show file extensions"
+msgstr "ファイル拡張子を表示"
+
+msgid "Show locked tabs with an asterisk *"
+msgstr "ロックされたタブにはアスタリスク（*）を表示"
+
+msgid "Show square brackets around directories"
+msgstr "ディレクトリ名を[角かっこ]で囲んで表示"
+
+msgid "Show the copy/move dialog after a drop"
+msgstr "ドロップした後,確認ダイアログボックスを表示"
+
+msgid "Show the progress of operations at first in:"
+msgstr "操作の進行状況を最初ここに表示:"
+
+msgid "Show the tab row also when there is only one tab"
+msgstr "タブが１つしかなくてもタブヘッダを表示する"
+
+msgid "Show toolbar"
+msgstr "ツールバーを表示"
+
+msgid "Show:"
+msgstr "表示："
+
+msgid "Size"
+msgstr "サイズ"
+
+msgid "Skip"
+msgstr "スキップ"
+
+msgid "Skip All"
+msgstr "全てスキップ"
+
+msgid "Skip errors of file operations without asking"
+msgstr "ファイル操作エラーはスキップして,そのエラーをログウィンドウに書く"
+
+msgid "Sorry, no \"Find files\" window yet..."
+msgstr "”ファイル検索\"ウィンドウがまだありません…"
+
+msgid "Sort by &Attributes"
+msgstr "属性でソート(&A)"
+
+msgid "Sort by &Date"
+msgstr "日付でソート(&D)"
+
+msgid "Sort by &Extension"
+msgstr "拡張子でソート(&E)"
+
+msgid "Sort by &Name"
+msgstr "名前でソート(&N)"
+
+msgid "Sort by &Size"
+msgstr "サイズでソート(&S)"
+
+msgid "Sorting"
+msgstr "ソート中"
+
+msgid "Sorting directories:"
+msgstr "ディレクトリをソート中："
+
+msgid "Special Dirs"
+msgstr "特別なディレクトリ"
+
+msgid "Speed {}/s, time remaining {}"
+msgstr "スピード {}/s,残り時間 {}"
+
+msgid "Spl&it File..."
+msgstr "ファイルの分割(&i)…"
+
+msgid "Split the file to directory:"
+msgstr "ファイルをディレクトに分割:"
+
+msgid "Start"
+msgstr "開始"
+
+msgid "Start (Enter)"
+msgstr "開始 (Enter)"
+
+msgid "Start path"
+msgstr "開始パス"
+
+msgid "Start/shutdown"
+msgstr "起動/シャットダウン"
+
+msgid "Status line"
+msgstr "ステータスバーの表示"
+
+msgid "Sticky"
+msgstr "スティッキー"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Stopped"
+msgstr "停止済み"
+
+msgid "Style"
+msgstr "スタイル"
+
+msgid "Subfolders"
+msgstr "検索するサブディレクトリ"
+
+msgid "Submenu name"
+msgstr "サブメニューの名前"
+
+msgid "Swap &Panels"
+msgstr "パネルの交換(&P)"
+
+msgid "Switch to &Previous Tab"
+msgstr "前のタブに切り替え(&P)"
+
+msgid "Switch to Nex&t Tab"
+msgstr "次のタブに切り替え(&t)"
+
+msgid "Symbolic link"
+msgstr "シンボリックリンク"
+
+msgid "Syn&chronize dirs..."
+msgstr "ディレクトリの同期…"
+
+msgid "Synchronize"
+msgstr "同期"
+
+msgid "Synchronize directories"
+msgstr "ディレクトリの同期"
+
+msgid "Synchronize:"
+msgstr "同期:"
+
+msgid "Tab &Options"
+msgstr "タブのオプション(&O)"
+
+msgid "Tabs"
+msgstr "タブ"
+
+msgid "Target"
+msgstr "ターゲット"
+
+msgid "Target &= Source"
+msgstr "ターゲット <= ソース"
+
+msgid "Terabytes"
+msgstr "Tバイト"
+
+msgid "Terminal"
+msgstr "端末"
+
+msgid "Test file integrity {}"
+msgstr "ファイル＜{}＞の完全性をテスト"
+
+msgid "Text"
+msgstr "テキスト"
+
+msgid "The passwords differ. "
+msgstr "パスワードが一致しません！"
+
+msgid "There is not enough free space. Copy it anyway?"
+msgstr "ターゲットドライブには十分な空きスペースがありません.継続しますか？"
+
+msgid "This tab ({title}) is locked! Open directory in another tab?"
+msgstr "このタブ＜{}＞はロックされています！　他のタブで開きますか？"
+
+msgid "Thumbnails"
+msgstr "サムネイル"
+
+msgid "Time"
+msgstr "時間"
+
+msgid "To panel"
+msgstr "パネルに"
+
+msgid "To:"
+msgstr "To："
+
+msgid "Toolbar"
+msgstr "ツールバー"
+
+msgid "Tools"
+msgstr "ツール"
+
+msgid "Tooltip"
+msgstr "ツールのヒント"
+
+msgid "Tooltips"
+msgstr "ツールのヒント"
+
+msgid "Tree view menu"
+msgstr "ツリー表示メニュー"
+
+msgid "Type"
+msgstr "種類"
+
+msgid "Unix file attributes"
+msgstr "UNIXファイル属性"
+
+msgid "Unselect All with the Same Ex&tension"
+msgstr "同じ拡張子の項目を全て選択解除(&t)"
+
+msgid "Unselect a Gro&up..."
+msgstr "グループの選択を解除(&u)..."
+
+msgid "Up"
+msgstr "上へ"
+
+msgid "Up (Alt+↑)"
+msgstr "上へ (Alt+↑)"
+
+msgid "Use Double Commander special path..."
+msgstr "ダブル・コマンダーの特別パスを使用…"
+
+msgid "Use an external differ"
+msgstr "使用する外部プログラム"
+
+msgid "Use an external editor (F4)"
+msgstr "使用する外部プログラム"
+
+msgid "Use an external viewer (F3)"
+msgstr "使用する外部プログラム"
+
+msgid "Use archive name without extension as list"
+msgstr "拡張子のないアーカイブ名をリストとして使用"
+
+msgid "Use environment variable..."
+msgstr "環境変数を使用…"
+
+msgid "Use hotdir path"
+msgstr "ホットディレクトリパスを使用します"
+
+msgid "Use relative path when possible"
+msgstr "可能な場合は相対パスを使用"
+
+msgid "User interface"
+msgstr "ユーザインタフェース"
+
+msgid "Variable"
+msgstr "変数"
+
+msgid "Version"
+msgstr "バージョン"
+
+msgid "View"
+msgstr "表示"
+
+msgid "View all"
+msgstr "全てを見る"
+
+msgid "View current search instances"
+msgstr "現在の検索インスタンスを表示"
+
+msgid "View left"
+msgstr "左の項目を表示"
+
+msgid "View right"
+msgstr "右の項目を表示"
+
+msgid "Viewer"
+msgstr "ビューア"
+
+msgid "When cannot set property"
+msgstr "属性を設定できない場合"
+
+msgid "When directory exists"
+msgstr "ディレクトリが存在する場合"
+
+msgid "When file exists"
+msgstr "ファイルが存在する場合"
+
+msgid "Whole words"
+msgstr "単語のみ"
+
+msgid "Width"
+msgstr "幅"
+
+msgid "Windows file attributes"
+msgstr "Windowsファイルの属性"
+
+msgid "Wipe"
+msgstr "完全削除（抹殺）"
+
+msgid "Wipe file {}"
+msgstr "ファイル＜{}＞を完全消去（抹殺）"
+
+msgid "Wipe selected \"{}\"?"
+msgstr "選択した＜{}＞を完全削除（抹殺）しますか？"
+
+msgid "Wipe {} selected files/directories?"
+msgstr "選択した＜{}＞個のファイル/ディレクトリを完全削除（抹殺）しますか？"
+
+msgid "With file:"
+msgstr "ファイル："
+
+msgid "Write"
+msgstr "書き込み"
+
+msgid "Yes"
+msgstr "はい"
+
+msgid "all"
+msgstr "全て"
+
+msgid "asking"
+msgstr "ユーザの応答を待機中"
+
+msgid "by content"
+msgstr "内容で"
+
+msgid "characters"
+msgstr "文字"
+
+msgid "content"
+msgstr "同じコンテンツ"
+
+msgid "days"
+msgstr "日"
+
+msgid "hash"
+msgstr "同じハッシュ"
+
+msgid "hours"
+msgstr "時"
+
+msgid "minutes"
+msgstr "分"
+
+msgid "months"
+msgstr "月"
+
+msgid "name"
+msgstr "同じ名前"
+
+msgid "paused"
+msgstr "一時停止"
+
+msgid "seconds"
+msgstr "秒"
+
+msgid "size"
+msgstr "同じサイズ"
+
+msgid "weeks"
+msgstr "週"
+
+msgid "years"
+msgstr "年"
+
+msgid "{} is read-only or hidden. Delete it?"
+msgstr "ファイル {} は読み取り専用/非表示/システムとしてマークされます.それでも削除しますか?"

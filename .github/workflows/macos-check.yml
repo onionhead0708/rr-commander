@@ -1,0 +1,48 @@
+# Tries clipboard, dragging and the window place of an app that "macOS build"
+# made before, without building again (ADR-000078, ADR-000083). By hand only.
+name: macOS check
+
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: Run number (id) of the macOS build
+        required: true
+      machine:
+        description: Build machine
+        type: choice
+        default: macos-26
+        options:
+          - macos-26
+          - macos-15
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  check:
+    runs-on: ${{ inputs.machine }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Get the app
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD: ${{ inputs.build }}
+        run: |
+          gh run download "$BUILD" -n dblcmdr-aarch64-apple-darwin -D app
+          ditto -x -k app/*.zip app
+
+      - name: Try the clipboard and dragging
+        run: scripts/macos-input-check.sh "app/RR Commander.app" check/input
+
+      - name: Upload the screenshots and log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: input-check
+          path: check
+          if-no-files-found: ignore
+          retention-days: 5

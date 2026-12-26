@@ -1,0 +1,259 @@
+--- a/gpui-pre-macos/Cargo.toml
++++ b/gpui-pre-macos/Cargo.toml
+@@ -155,14 +155,19 @@
+ features = [
+     "NSAlert",
+     "NSApplication",
++    "NSBitmapImageRep",
+     "NSButton",
+     "NSControl",
+     "NSDraggingItem",
++    "NSFilePromiseProvider",
++    "NSFilePromiseReceiver",
+     "NSGraphics",
+     "NSImage",
++    "NSImageRep",
+     "NSOpenPanel",
+     "NSPanel",
+     "NSPasteboard",
++    "NSPasteboardItem",
+     "NSResponder",
+     "NSSavePanel",
+     "NSScreen",
+@@ -214,6 +219,7 @@
+     "NSNull",
+     "NSObjCRuntime",
+     "NSObject",
++    "NSOperation",
+     "NSProcessInfo",
+     "NSRange",
+     "NSRunLoop",
+@@ -305,3 +311,9 @@
+ [lints.rust.unexpected_cfgs]
+ level = "allow"
+ priority = 0
++
++# The cocoa crate is deprecated as a whole; as a path dependency this crate
++# does not get the lint cap of registry crates.
++[lints.rust.deprecated]
++level = "allow"
++priority = 0
+--- a/gpui-pre-macos/src/pasteboard.rs
++++ b/gpui-pre-macos/src/pasteboard.rs
+@@ -11,6 +11,11 @@
+     foundation::{NSArray, NSData, NSFastEnumeration, NSString},
+ };
+ use objc::{msg_send, rc::StrongPtr, runtime::Object, sel, sel_impl};
++use objc2::{rc::autoreleasepool as objc2_pool, runtime::ProtocolObject};
++use objc2_app_kit::{NSPasteboard as Objc2NSPasteboard, NSPasteboardItem, NSPasteboardWriting};
++use objc2_foundation::{
++    NSArray as Objc2NSArray, NSData as Objc2NSData, NSString as Objc2NSString, NSURL,
++};
+ use smallvec::SmallVec;
+ use strum::IntoEnumIterator as _;
+ 
+@@ -19,6 +24,29 @@
+     ClipboardEntry, ClipboardItem, ClipboardString, ExternalPaths, Image, ImageFormat, hash,
+ };
+ 
++const URI_LIST: &str = "text/uri-list";
++const FILE_URL_TYPE: &str = "public.file-url";
++const TEXT_TYPE: &str = "public.utf8-plain-text";
++
++/// The pasteboard type for a MIME type AppKit has no name for. Pasteboard items
++/// refuse types that are not uniform type identifiers (letters, digits, `-`
++/// and `.`), so other characters are written as their code.
++fn type_for_mime(mime_type: &str) -> String {
++    let mut name = String::from("org.gpui.mime.");
++    for character in mime_type.chars() {
++        match character {
++            '/' => name.push('.'),
++            'a'..='z' | 'A'..='Z' | '0'..='9' | '-' | '.' => name.push(character),
++            other => name.push_str(&format!("-{:x}-", other as u32)),
++        }
++    }
++    name
++}
++
++fn is_plain_text(mime_type: &str) -> bool {
++    mime_type == "text/plain" || mime_type.eq_ignore_ascii_case("text/plain;charset=utf-8")
++}
++
+ pub struct Pasteboard {
+     inner: StrongPtr,
+     text_hash_type: StrongPtr,
+@@ -201,6 +229,108 @@
+         }
+     }
+ 
++    fn objc2(&self) -> &Objc2NSPasteboard {
++        // SAFETY: `inner` is a retained NSPasteboard that lives as long as `self`;
++        // both crates describe the same Objective-C object.
++        unsafe { &*(*self.inner as *const Objc2NSPasteboard) }
++    }
++
++    /// Writes data in several formats, as one unit. A `text/uri-list` becomes
++    /// one item per URI with its file URL, which is how the Finder and other
++    /// apps exchange files; all other formats belong to the first item.
++    pub fn write_formats(&self, formats: Vec<(String, Vec<u8>)>) {
++        objc2_pool(|_| {
++            let uris: Vec<String> = formats
++                .iter()
++                .find(|(mime_type, _)| mime_type == URI_LIST)
++                .map(|(_, data)| {
++                    String::from_utf8_lossy(data)
++                        .lines()
++                        .filter(|line| !line.is_empty() && !line.starts_with('#'))
++                        .map(str::to_owned)
++                        .collect()
++                })
++                .unwrap_or_default();
++            let mut items = vec![NSPasteboardItem::new()];
++            for (index, uri) in uris.iter().enumerate() {
++                if index > 0 {
++                    items.push(NSPasteboardItem::new());
++                }
++                items[index].setString_forType(
++                    &Objc2NSString::from_str(uri),
++                    &Objc2NSString::from_str(FILE_URL_TYPE),
++                );
++            }
++            let mut has_text = false;
++            for (mime_type, data) in &formats {
++                let kind = match mime_type.as_str() {
++                    URI_LIST => continue,
++                    text if is_plain_text(text) => {
++                        if std::mem::replace(&mut has_text, true) {
++                            continue;
++                        }
++                        TEXT_TYPE.to_owned()
++                    }
++                    other => type_for_mime(other),
++                };
++                if !items[0].setData_forType(
++                    &Objc2NSData::with_bytes(data),
++                    &Objc2NSString::from_str(&kind),
++                ) {
++                    log::warn!("pasteboard refused {mime_type}");
++                }
++            }
++            let items: Vec<&ProtocolObject<dyn NSPasteboardWriting>> = items
++                .iter()
++                .map(|item| ProtocolObject::from_ref(&**item))
++                .collect();
++            let pasteboard = self.objc2();
++            pasteboard.clearContents();
++            if !formats.is_empty() && !pasteboard.writeObjects(&Objc2NSArray::from_slice(&items)) {
++                log::warn!("pasteboard refused the data");
++            }
++        })
++    }
++
++    /// The first of `mime_types` on the pasteboard, with its data.
++    pub fn read_format(&self, mime_types: &[String]) -> Option<(String, Vec<u8>)> {
++        objc2_pool(|_| {
++            mime_types.iter().find_map(|mime_type| {
++                let data = match mime_type.as_str() {
++                    URI_LIST => self.file_uris()?.into_bytes(),
++                    other => {
++                        let kind = if is_plain_text(other) {
++                            TEXT_TYPE.to_owned()
++                        } else {
++                            type_for_mime(other)
++                        };
++                        self.objc2()
++                            .dataForType(&Objc2NSString::from_str(&kind))?
++                            .to_vec()
++                    }
++                };
++                Some((mime_type.clone(), data))
++            })
++        })
++    }
++
++    /// The files on the pasteboard as a `text/uri-list`.
++    fn file_uris(&self) -> Option<String> {
++        let kind = Objc2NSString::from_str(FILE_URL_TYPE);
++        let uris: Vec<String> = self
++            .objc2()
++            .pasteboardItems()?
++            .iter()
++            .filter_map(|item| {
++                let url = NSURL::URLWithString(&*item.stringForType(&kind)?)?;
++                // The Finder may give `file:///.file/id=…`; ask for the path.
++                let url = url.filePathURL()?;
++                Some(url.absoluteString()?.to_string())
++            })
++            .collect();
++        (!uris.is_empty()).then(|| uris.join("\r\n"))
++    }
++
+     fn write_plaintext(&self, string: &ClipboardString) {
+         unsafe {
+             self.inner.clearContents();
+@@ -417,6 +547,46 @@
+     }
+ 
+     #[test]
++    fn test_mime_types_become_uniform_type_identifiers() {
++        assert_eq!(
++            type_for_mime("x-special/gnome-copied-files"),
++            "org.gpui.mime.x-special.gnome-copied-files"
++        );
++        assert_eq!(type_for_mime("a/b;c"), "org.gpui.mime.a.b-3b-c");
++    }
++
++    #[test]
++    fn test_formats() {
++        let pasteboard = Pasteboard::unique();
++        let custom = "x-special/gnome-copied-files".to_string();
++        let uris = b"file:///tmp/a%20b\r\nfile:///tmp/c".to_vec();
++        pasteboard.write_formats(vec![
++            (custom.clone(), b"cut".to_vec()),
++            (URI_LIST.to_string(), uris.clone()),
++            ("text/plain".to_string(), b"/tmp/a b".to_vec()),
++        ]);
++        assert_eq!(
++            pasteboard.read_format(&[custom.clone(), URI_LIST.to_string()]),
++            Some((custom.clone(), b"cut".to_vec()))
++        );
++        assert_eq!(
++            pasteboard.read_format(&[URI_LIST.to_string()]),
++            Some((URI_LIST.to_string(), uris))
++        );
++        let item = pasteboard.read().expect("files");
++        assert!(
++            matches!(&item.entries[0], ClipboardEntry::ExternalPaths(paths)
++            if paths.paths() == [PathBuf::from("/tmp/a b"), PathBuf::from("/tmp/c")])
++        );
++
++        pasteboard.write(ClipboardItem::new_string("other".to_string()));
++        assert_eq!(
++            pasteboard.read_format(&[custom, URI_LIST.to_string()]),
++            None
++        );
++    }
++
++    #[test]
+     fn test_read_external_path() {
+         let pasteboard = Pasteboard::unique();
+ 
+--- a/gpui-pre-macos/src/platform.rs
++++ b/gpui-pre-macos/src/platform.rs
+@@ -1239,6 +1239,16 @@
+         state.general_pasteboard.write(item);
+     }
+ 
++    fn write_clipboard_formats(&self, formats: Vec<(String, Vec<u8>)>) {
++        let state = self.0.lock();
++        state.general_pasteboard.write_formats(formats);
++    }
++
++    fn read_clipboard_format(&self, mime_types: &[String]) -> Option<(String, Vec<u8>)> {
++        let state = self.0.lock();
++        state.general_pasteboard.read_format(mime_types)
++    }
++
+     fn read_from_find_pasteboard(&self) -> Option<ClipboardItem> {
+         let state = self.0.lock();
+         state.find_pasteboard.read()

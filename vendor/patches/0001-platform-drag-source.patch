@@ -1,0 +1,464 @@
+diff -ruN a/gpui-pre/src/gpui.rs b/gpui-pre/src/gpui.rs
+--- a/gpui-pre/src/gpui.rs	2026-12-05 23:41:26.259493845 +0000
++++ b/gpui-pre/src/gpui.rs	2026-12-05 23:41:42.320336853 +0000
+@@ -33,6 +33,7 @@
+ mod keymap;
+ mod path_builder;
+ mod platform;
++mod platform_drag;
+ pub mod prelude;
+ /// Profiling utilities for task, frame, and thread performance tracking.
+ pub mod profiler;
+@@ -193,6 +194,7 @@
+ pub use keymap::*;
+ pub use path_builder::*;
+ pub use platform::*;
++pub use platform_drag::*;
+ pub use profiler::*;
+ #[cfg(any(target_os = "windows", target_os = "linux", target_family = "wasm"))]
+ pub use queue::{PriorityQueueReceiver, PriorityQueueSender};
+diff -ruN a/gpui-pre/src/platform_drag.rs b/gpui-pre/src/platform_drag.rs
+--- a/gpui-pre/src/platform_drag.rs	1970-01-01 01:00:00.000000000 +0100
++++ b/gpui-pre/src/platform_drag.rs	2026-12-05 23:41:42.323958708 +0000
+@@ -0,0 +1,117 @@
++//! Outbound OS drag sessions started directly by the application.
++//!
++//! Added by the dblcmdr fork (see `vendor/README.md`). Unlike GPUI's built-in
++//! `external_drag_payload` (which promotes an in-app drag to a platform drag
++//! once the pointer leaves the window), this API starts the OS drag *at once*,
++//! from inside the input handler that decided a drag begins. The platform drag
++//! session is then the only drag: in-window drops arrive back as ordinary
++//! platform drops.
++//!
++//! The data model is MIME based: the caller lists the formats it offers and is
++//! asked to write the bytes for one of them only when a drop target requests
++//! it. This is how Wayland (`wl_data_source`) and X11 (XDND) work; other
++//! platforms will extend this type when they are implemented.
++
++use std::fs::File;
++
++bitflags::bitflags! {
++    /// The set of actions a drag source allows.
++    #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
++    pub struct DragActions: u8 {
++        /// The target may copy the data.
++        const COPY = 1 << 0;
++        /// The target may move the data.
++        const MOVE = 1 << 1;
++        /// The target should ask the user which action to perform.
++        const ASK = 1 << 2;
++    }
++}
++
++/// A single drag action, as negotiated between source, target and compositor.
++#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
++pub enum DragAction {
++    /// Copy.
++    Copy,
++    /// Move.
++    Move,
++    /// Ask the user.
++    Ask,
++}
++
++/// Something that happened to a drag session started with
++/// [`crate::Window::start_platform_drag`]. Events are delivered on the main
++/// thread, in order. Exactly one of [`DragSourceEvent::Finished`] or
++/// [`DragSourceEvent::Cancelled`] is the last event of a session.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub enum DragSourceEvent {
++    /// The target under the pointer accepts this MIME type (`None`: it accepts nothing).
++    TargetAccepted(Option<String>),
++    /// The action that would be performed if the drop happened now.
++    ActionChanged(Option<DragAction>),
++    /// The user released the button over a target that accepts the drag. The
++    /// target may still be reading data.
++    Dropped,
++    /// The target finished the drop with this action. For [`DragAction::Move`]
++    /// the *target* has already moved the data; the source must not delete anything.
++    Finished(Option<DragAction>),
++    /// The drag was cancelled, refused or replaced by another drag.
++    Cancelled,
++}
++
++/// Callback that writes the data for one MIME type into `sink` and then drops it.
++///
++/// It runs on the main thread. `sink` is in blocking mode; when the data may
++/// not fit in a pipe buffer (~64 KiB), move it to a background thread before
++/// writing, otherwise a slow reader stalls the UI.
++pub type DragDataWriter = Box<dyn FnMut(&str, File) + 'static>;
++
++/// Callback that receives [`DragSourceEvent`]s.
++pub type DragEventHandler = Box<dyn FnMut(DragSourceEvent) + 'static>;
++
++/// A request to start an outbound OS drag.
++pub struct DragSourceRequest {
++    /// The offered MIME types, most preferred first.
++    pub mime_types: Vec<String>,
++    /// The actions the target may choose from. Must not be empty.
++    pub actions: DragActions,
++    /// Writes the data for a requested MIME type.
++    pub write_data: DragDataWriter,
++    /// Receives session events.
++    pub on_event: DragEventHandler,
++}
++
++impl std::fmt::Debug for DragSourceRequest {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        f.debug_struct("DragSourceRequest")
++            .field("mime_types", &self.mime_types)
++            .field("actions", &self.actions)
++            .finish_non_exhaustive()
++    }
++}
++
++/// Why a platform drag could not be started.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub enum StartDragError {
++    /// The platform (or this backend) does not implement outbound drags yet.
++    Unsupported,
++    /// The request offers no MIME types or allows no actions.
++    EmptyRequest,
++    /// No pointer button press is known to start the drag from. On Wayland a
++    /// drag must carry the serial of the press that started it.
++    NoInputEvent,
++    /// The platform refused to start the drag.
++    Platform(String),
++}
++
++impl std::fmt::Display for StartDragError {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        match self {
++            Self::Unsupported => f.write_str("outbound drag is not supported on this platform"),
++            Self::EmptyRequest => f.write_str("drag request offers no data or no actions"),
++            Self::NoInputEvent => f.write_str("no pointer press to start the drag from"),
++            Self::Platform(message) => write!(f, "platform refused the drag: {message}"),
++        }
++    }
++}
++
++impl std::error::Error for StartDragError {}
+diff -ruN a/gpui-pre/src/platform.rs b/gpui-pre/src/platform.rs
+--- a/gpui-pre/src/platform.rs	2026-12-05 23:41:26.260984110 +0000
++++ b/gpui-pre/src/platform.rs	2026-12-05 23:41:42.321586856 +0000
+@@ -1329,6 +1329,13 @@
+     fn start_external_drag(&self, _payload: &ExternalDragPayload) -> bool {
+         false
+     }
++    /// Starts an outbound OS drag now. See [`crate::Window::start_platform_drag`].
++    fn start_platform_drag(
++        &self,
++        _request: crate::DragSourceRequest,
++    ) -> Result<(), crate::StartDragError> {
++        Err(crate::StartDragError::Unsupported)
++    }
+     fn start_window_resize(&self, _edge: ResizeEdge) {}
+     fn set_exclusive_zone(&self, _zone: Pixels) {}
+     #[cfg(all(target_os = "linux", feature = "wayland"))]
+diff -ruN a/gpui-pre/src/window.rs b/gpui-pre/src/window.rs
+--- a/gpui-pre/src/window.rs	2026-12-05 23:41:26.264357110 +0000
++++ b/gpui-pre/src/window.rs	2026-12-05 23:41:42.323781123 +0000
+@@ -3007,6 +3007,26 @@
+         self.platform_window.start_window_move()
+     }
+ 
++    /// Starts an outbound OS drag session immediately.
++    ///
++    /// Call this synchronously from the mouse handler that decides a drag
++    /// begins (typically a `MouseMoveEvent` crossing a drag threshold while a
++    /// button is held). Some platforms tie the drag to that input event and
++    /// refuse a drag started later.
++    ///
++    /// The platform owns the pointer until the session ends; the window does
++    /// not receive the button release. Session progress, including the end,
++    /// is reported through [`DragSourceRequest::on_event`].
++    pub fn start_platform_drag(
++        &mut self,
++        request: crate::DragSourceRequest,
++    ) -> Result<(), crate::StartDragError> {
++        if request.mime_types.is_empty() || request.actions.is_empty() {
++            return Err(crate::StartDragError::EmptyRequest);
++        }
++        self.platform_window.start_platform_drag(request)
++    }
++
+     /// When using client side decorations, set this to the width of the invisible decorations (Wayland and X11)
+     pub fn set_client_inset(&mut self, inset: Pixels) {
+         self.client_inset = Some(inset);
+diff -ruN a/gpui-pre-linux/src/linux/wayland/client.rs b/gpui-pre-linux/src/linux/wayland/client.rs
+--- a/gpui-pre-linux/src/linux/wayland/client.rs	2026-12-05 23:41:26.269061834 +0000
++++ b/gpui-pre-linux/src/linux/wayland/client.rs	2026-12-05 23:41:43.096548423 +0000
+@@ -84,6 +84,9 @@
+     window::{ImeInput, WaylandWindowStatePtr},
+ };
+ 
++#[path = "platform_drag.rs"]
++mod platform_drag;
++
+ use crate::linux::{
+     DOUBLE_CLICK_INTERVAL, LinuxCommon, LinuxKeyboardLayout, PIPE_READ_TIMEOUT, SCROLL_LINES,
+     capslock_from_xkb, cursor_style_to_icon_names, get_xkb_compose_state, is_within_click_distance,
+@@ -384,6 +387,7 @@
+     compose_state: Option<xkb::compose::State>,
+     drag: DragState,
+     external_drag: Option<ExternalDrag>,
++    platform_drag: Option<platform_drag::PlatformDrag>,
+     click: ClickState,
+     repeat: KeyRepeat,
+     pub modifiers: Modifiers,
+@@ -511,6 +515,7 @@
+ pub(crate) enum DataSourceKind {
+     Clipboard,
+     Drag,
++    PlatformDrag,
+ }
+ 
+ pub(crate) struct ExternalDrag {
+@@ -1089,6 +1094,7 @@
+                 uri_read_generation: 0,
+             },
+             external_drag: None,
++            platform_drag: None,
+             click: ClickState {
+                 last_click: Instant::now(),
+                 last_mouse_button: None,
+@@ -3040,6 +3046,10 @@
+         _: &Connection,
+         _: &QueueHandle<Self>,
+     ) {
++        if *kind == DataSourceKind::PlatformDrag {
++            platform_drag::handle_source_event(this, data_source, event);
++            return;
++        }
+         let client = this.get_client();
+         let mut state = client.borrow_mut();
+ 
+diff -ruN a/gpui-pre-linux/src/linux/wayland/platform_drag.rs b/gpui-pre-linux/src/linux/wayland/platform_drag.rs
+--- a/gpui-pre-linux/src/linux/wayland/platform_drag.rs	1970-01-01 01:00:00.000000000 +0100
++++ b/gpui-pre-linux/src/linux/wayland/platform_drag.rs	2026-12-05 23:41:43.097090597 +0000
+@@ -0,0 +1,204 @@
++//! Outbound drag sessions started with `Window::start_platform_drag`.
++//!
++//! Added by the dblcmdr fork (see `vendor/README.md`). This is a child module
++//! of `client` so it can reach the client state without widening visibility.
++//!
++//! Protocol notes (wayland.xml, `wl_data_device_manager` v3):
++//! - `start_drag` must carry the serial of the *button press* that started the
++//!   drag, or the compositor silently ignores the request.
++//! - `set_actions` must be called before `start_drag`.
++//! - The session ends with exactly one of `dnd_finished` or `cancelled`; the
++//!   source is destroyed afterwards.
++
++use std::{fs::File, os::fd::AsRawFd as _, os::fd::OwnedFd};
++
++use gpui::{
++    DragAction, DragActions, DragDataWriter, DragEventHandler, DragSourceEvent, DragSourceRequest,
++    FileDropEvent, PlatformInput, StartDragError,
++};
++use wayland_backend::protocol::WEnum;
++use wayland_client::Proxy as _;
++use wayland_client::protocol::{
++    wl_data_device_manager::DndAction, wl_data_source::WlDataSource, wl_surface::WlSurface,
++};
++
++use super::{DataSourceKind, SerialKind, WaylandClientStatePtr, get_window};
++use crate::linux::wayland::window::WaylandWindowStatePtr;
++
++pub(crate) struct PlatformDrag {
++    source: WlDataSource,
++    window: WaylandWindowStatePtr,
++    write_data: DragDataWriter,
++    on_event: DragEventHandler,
++    /// The last action announced by the compositor (`wl_data_source.action`).
++    last_action: Option<DragAction>,
++}
++
++impl WaylandClientStatePtr {
++    pub fn start_platform_drag(
++        &self,
++        surface: &WlSurface,
++        request: DragSourceRequest,
++    ) -> Result<(), StartDragError> {
++        let client = self.get_client();
++        let mut state = client.borrow_mut();
++
++        let Some(window) = get_window(&mut state, &surface.id()) else {
++            return Err(StartDragError::Platform("unknown surface".into()));
++        };
++        let (Some(manager), Some(data_device)) = (
++            state.globals.data_device_manager.clone(),
++            state.data_device.clone(),
++        ) else {
++            return Err(StartDragError::Unsupported);
++        };
++        let serial = state.serial_tracker.get(SerialKind::MousePress).as_raw();
++        if serial == 0 {
++            return Err(StartDragError::NoInputEvent);
++        }
++
++        let source = manager.create_data_source(&state.globals.qh, DataSourceKind::PlatformDrag);
++        for mime_type in &request.mime_types {
++            source.offer(mime_type.clone());
++        }
++        source.set_actions(to_dnd_actions(request.actions));
++        // TODO(dblcmdr): drag icon surface.
++        data_device.start_drag(Some(&source), surface, None, serial);
++        log::debug!(
++            "platform drag started: serial={serial}, mime_types={:?}",
++            request.mime_types
++        );
++
++        let previous = state.platform_drag.replace(PlatformDrag {
++            source,
++            window,
++            write_data: request.write_data,
++            on_event: request.on_event,
++            last_action: None,
++        });
++        drop(state);
++        if let Some(mut previous) = previous {
++            previous.source.destroy();
++            (previous.on_event)(DragSourceEvent::Cancelled);
++        }
++        Ok(())
++    }
++}
++
++/// Handles an event for a source created with [`DataSourceKind::PlatformDrag`].
++pub(super) fn handle_source_event(
++    this: &WaylandClientStatePtr,
++    data_source: &WlDataSource,
++    event: wayland_client::protocol::wl_data_source::Event,
++) {
++    use wayland_client::protocol::wl_data_source::Event;
++
++    let client = this.get_client();
++    let mut state = client.borrow_mut();
++    let is_current = state
++        .platform_drag
++        .as_ref()
++        .is_some_and(|drag| drag.source == *data_source);
++    if !is_current {
++        // A stale source, e.g. one replaced by a newer drag.
++        if matches!(
++            event,
++            Event::Send { .. } | Event::Cancelled | Event::DndFinished
++        ) {
++            data_source.destroy();
++        }
++        return;
++    }
++    let mut drag = state.platform_drag.take().expect("checked above");
++    // Run callbacks without holding the client borrow: they may call back into GPUI.
++    drop(state);
++
++    let mut ended = false;
++    match event {
++        Event::Target { mime_type } => (drag.on_event)(DragSourceEvent::TargetAccepted(mime_type)),
++        Event::Send { mime_type, fd } => match into_blocking_file(fd) {
++            Ok(file) => (drag.write_data)(&mime_type, file),
++            Err(err) => log::error!("platform drag: cannot prepare fd for {mime_type}: {err}"),
++        },
++        Event::Action { dnd_action } => {
++            drag.last_action = from_dnd_action(dnd_action);
++            (drag.on_event)(DragSourceEvent::ActionChanged(drag.last_action))
++        }
++        Event::DndDropPerformed => (drag.on_event)(DragSourceEvent::Dropped),
++        Event::DndFinished => {
++            // The last `action` event names the action the target performed.
++            (drag.on_event)(DragSourceEvent::Finished(drag.last_action));
++            ended = true;
++        }
++        Event::Cancelled => {
++            (drag.on_event)(DragSourceEvent::Cancelled);
++            ended = true;
++        }
++        _ => {}
++    }
++
++    if ended {
++        drag.source.destroy();
++        // The compositor held the pointer grab, so the window never saw the
++        // button release. Reset GPUI's drag/pointer state.
++        drag.window
++            .handle_input(PlatformInput::FileDrop(FileDropEvent::Ended));
++        return;
++    }
++    let mut state = client.borrow_mut();
++    if state.platform_drag.is_none() {
++        state.platform_drag = Some(drag);
++    } else {
++        // A callback started a new drag; this one is over.
++        drop(state);
++        drag.source.destroy();
++        (drag.on_event)(DragSourceEvent::Cancelled);
++    }
++}
++
++fn to_dnd_actions(actions: DragActions) -> DndAction {
++    let mut result = DndAction::empty();
++    if actions.contains(DragActions::COPY) {
++        result |= DndAction::Copy;
++    }
++    if actions.contains(DragActions::MOVE) {
++        result |= DndAction::Move;
++    }
++    if actions.contains(DragActions::ASK) {
++        result |= DndAction::Ask;
++    }
++    result
++}
++
++fn from_dnd_action(action: WEnum<DndAction>) -> Option<DragAction> {
++    let WEnum::Value(action) = action else {
++        return None;
++    };
++    if action.contains(DndAction::Ask) {
++        Some(DragAction::Ask)
++    } else if action.contains(DndAction::Move) {
++        Some(DragAction::Move)
++    } else if action.contains(DndAction::Copy) {
++        Some(DragAction::Copy)
++    } else {
++        None
++    }
++}
++
++/// The receiving client creates the pipe and may have made our end non-blocking.
++fn into_blocking_file(fd: OwnedFd) -> std::io::Result<File> {
++    let raw = fd.as_raw_fd();
++    // SAFETY: `raw` is a valid descriptor owned by `fd` for the duration of these calls.
++    unsafe {
++        let flags = libc::fcntl(raw, libc::F_GETFL);
++        if flags < 0 {
++            return Err(std::io::Error::last_os_error());
++        }
++        if flags & libc::O_NONBLOCK != 0
++            && libc::fcntl(raw, libc::F_SETFL, flags & !libc::O_NONBLOCK) < 0
++        {
++            return Err(std::io::Error::last_os_error());
++        }
++    }
++    Ok(File::from(fd))
++}
+diff -ruN a/gpui-pre-linux/src/linux/wayland/window.rs b/gpui-pre-linux/src/linux/wayland/window.rs
+--- a/gpui-pre-linux/src/linux/wayland/window.rs	2026-12-05 23:41:26.269750917 +0000
++++ b/gpui-pre-linux/src/linux/wayland/window.rs	2026-12-05 23:41:43.097019553 +0000
+@@ -2099,6 +2099,17 @@
+         state.client.start_external_drag(&state.surface, payload)
+     }
+ 
++    fn start_platform_drag(
++        &self,
++        request: gpui::DragSourceRequest,
++    ) -> Result<(), gpui::StartDragError> {
++        let (client, surface) = {
++            let state = self.borrow();
++            (state.client.clone(), state.surface.clone())
++        };
++        client.start_platform_drag(&surface, request)
++    }
++
+     fn start_window_resize(&self, edge: gpui::ResizeEdge) {
+         let state = self.borrow();
+         if let Some(toplevel) = state.surface_state.toplevel() {

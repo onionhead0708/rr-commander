@@ -1,0 +1,137 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "examples/dnd-lab"]
+# Forked upstream crates, wired in through [patch.crates-io] below.
+exclude = ["vendor"]
+
+[workspace.package]
+version = "0.8.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+authors = ["Raymond Chiu"]
+repository = "https://github.com/onionhead0708/rr-commander"
+publish = false
+
+[workspace.dependencies]
+# Internal crates
+dc-core = { path = "crates/dc-core" }
+dc-vfs-local = { path = "crates/dc-vfs-local" }
+dc-vfs-archive = { path = "crates/dc-vfs-archive" }
+dc-vfs-net = { path = "crates/dc-vfs-net" }
+dc-vfs-trash = { path = "crates/dc-vfs-trash" }
+dc-plugins = { path = "crates/dc-plugins" }
+dc-config = { path = "crates/dc-config" }
+dc-platform = { path = "crates/dc-platform" }
+dc-dnd = { path = "crates/dc-dnd" }
+
+# GPUI: crates.io snapshot of Zed's gpui (zed@93d7456), the version
+# gpui-component 0.8 pins. Patched copies live in vendor/ (see vendor/README.md).
+gpui = { package = "gpui-pre", version = "=0.3.9" }
+# The Linux backends are opt-in: without these features GPUI silently runs
+# headless (no window, no error). On macOS, GPUI draws no text without
+# font-kit; runtime_shaders does without Xcode's separate Metal toolchain
+# (ADR-000078). Each backend ignores the others' features.
+gpui_platform = { package = "gpui-pre-platform", version = "=0.3.9", features = ["wayland", "x11", "font-kit", "runtime_shaders"] }
+# Widgets (ADR-000002); pins gpui-pre =0.3.9.
+gpui-component = "=0.8.0"
+gpui-base = "=0.8.0"
+gpui-kit-assets = "=0.8.0"
+
+# Third party
+# The shared thumbnail cache and the installed *.thumbnailer programs. Young
+# crate, reviewed at this version (ADR-000067): read the diff before updating.
+hyprforge-thumbnails = "=0.1.15"
+id3 = "1"
+# The version and formats GPUI uses.
+image = { version = "0.25", default-features = false, features = ["bmp", "gif", "ico", "jpeg", "png", "pnm", "qoi", "tga", "tiff", "webp"] }
+anyhow = "1"
+ashpd = { version = "0.13", default-features = false, features = ["async-io", "documents"] }
+bitflags = "2"
+unicode-normalization = "0.1"
+futures = "0.3"
+libc = "0.2"
+mime_guess = { version = "2", default-features = false }
+# macOS only; the versions gpui-component brings.
+block2 = "0.6"
+objc2 = "0.6"
+objc2-app-kit = "0.3"
+objc2-foundation = "0.3"
+objc2-quick-look-thumbnailing = "0.3"
+objc2-quick-look-ui = { version = "0.3", default-features = false, features = ["std", "objc2-app-kit", "QLPreviewItem", "QLPreviewPanel", "QLPreviewView"] }
+# The version GPUI uses.
+raw-window-handle = "0.6"
+libloading = "0.8"
+memchr = "2"
+# Content plugins written in Lua (ADR-000074). 5.1 as upstream, built along.
+mlua = { version = "0.12", features = ["lua51", "vendored"] }
+regex = "1"
+rustls-native-certs = "0.8"
+russh = { version = "0.66", default-features = false, features = ["ring", "flate2", "key-rsa", "key-ecdsa", "key-encryption", "kex-ecdh", "kex-dh", "kex-mlkem", "cipher-aes-gcm", "cipher-aes-ctr", "hash-sha1"] }
+russh-sftp = { version = "4", features = ["raw-string"] }
+# Windows shares. 0.x: look at the changes before a new minor version.
+smb2 = "0.44"
+suppaftp = { version = "13", features = ["tokio-rustls-ring", "deprecated"] }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "time", "io-util", "sync", "macros"] }
+encoding_rs = "0.8"
+chardetng = "1"
+unicode-properties = { version = "0.1", default-features = false, features = ["general-category"] }
+notify = "9"
+xattr = "1"
+trash = "5"
+# `canonicalize` without `\\?\` in front of every path on Windows.
+dunce = "1"
+# The version `russh` and others use.
+windows-sys = "0.61"
+# The versions of GPUI, for the COM interfaces of the shell.
+windows = "0.62"
+windows-core = "0.62"
+windows-version = "0.1"
+# The icon of the Windows program.
+embed-resource = "3"
+zip = { version = "9", default-features = false, features = ["deflate", "deflate64", "bzip2", "lzma", "xz", "zstd", "time"] }
+tar = "0.4"
+flate2 = "1"
+bzip2 = "0.6"
+lzma-rust2 = { version = "0.26", default-features = false, features = ["std", "encoder", "optimization", "xz"] }
+zstd = "0.14"
+sevenz-rust2 = { version = "0.27", default-features = false, features = ["bzip2", "deflate", "zstd", "compress"] }
+jiff = "0.2"
+roxmltree = "0.21"
+# Text of office files (ADR-000133).
+calamine = "0.40"
+quick-xml = "0.42"
+json5 = "1"
+toml = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Checksums; the versions russh and others bring, where they do.
+blake2 = "0.11"
+blake3 = "1"
+crc32fast = "1"
+md-5 = "0.10"
+sha1 = "0.11"
+sha2 = "0.10"
+sha3 = "0.12"
+xxhash-rust = { version = "0.8", features = ["xxh3"] }
+schemars = "1"
+sys-locale = "0.3"
+tempfile = "3"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+base64 = "0.22"
+url = "2"
+uuid = { version = "1", features = ["v4"] }
+
+# Full debug data made target/ grow to 170 GB. Panics still name file and line.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+[patch.crates-io]
+gpui-pre = { path = "vendor/gpui-pre" }
+gpui-pre-linux = { path = "vendor/gpui-pre-linux" }
+gpui-pre-macos = { path = "vendor/gpui-pre-macos" }
+gpui-pre-windows = { path = "vendor/gpui-pre-windows" }

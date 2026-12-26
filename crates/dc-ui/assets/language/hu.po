@@ -1,0 +1,2735 @@
+# Made from Double Commander's translation by scripts/update-languages.py.
+# Copyright (C) its translators; GPL-2.0-or-later. Do not edit by hand.
+msgid ""
+msgstr ""
+"Language: hu\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Native-Language: Magyar\n"
+
+msgctxt "cm_About.caption"
+msgid "&About"
+msgstr "&Névjegy"
+
+msgctxt "cm_ActivateTabByIndex.caption"
+msgid "Activate Tab By Index"
+msgstr "Lap aktiválása index alapján"
+
+msgctxt "cm_AddFilenameToCmdLine.caption"
+msgid "Add file name to command line"
+msgstr "Fájlnév hozzáadása a parancssorhoz"
+
+msgctxt "cm_AddNewSearch.caption"
+msgid "New search instance..."
+msgstr "Új keresési példány..."
+
+msgctxt "cm_AddPathAndFilenameToCmdLine.caption"
+msgid "Add path and file name to command line"
+msgstr "Útvonal és fájlnév hozzáadása a parancssorhoz"
+
+msgctxt "cm_AddPathToCmdLine.caption"
+msgid "Copy path to command line"
+msgstr "Útvonal másolása a parancssorba"
+
+msgctxt "cm_AddPlugin.caption"
+msgid "Add Plugin"
+msgstr "Bővítmény hozzáadása"
+
+msgctxt "cm_AddToStash.caption"
+msgid "Add to Stash"
+msgstr "Hozzáadás a gyűjteményhez"
+
+msgctxt "cm_Benchmark.caption"
+msgid "&Benchmark"
+msgstr "&Teljesítményteszt"
+
+msgctxt "cm_BriefView.caption"
+msgid "Brief view"
+msgstr "Rövid nézet"
+
+msgctxt "cm_BriefView.hint"
+msgid "Brief View"
+msgstr "Rövid nézet"
+
+msgctxt "cm_CalculateSpace.caption"
+msgid "Calculate &Occupied Space"
+msgstr "&Foglalt terület számítása"
+
+msgctxt "cm_CallPlatformFunctions.caption"
+msgid "Call platform functions"
+msgstr "Platformfunkciók hívása"
+
+msgctxt "cm_CallPlatformFunctions.hint"
+msgid "Call platform functions (the function to be called is specified by the parameter 'func')"
+msgstr "Platformfüggvények meghívása (a meghívandó függvényt a „func” paraméter határozza meg)"
+
+msgctxt "cm_ChangeDir.caption"
+msgid "Change directory"
+msgstr "Könyvtár váltás"
+
+msgctxt "cm_ChangeDirToHome.caption"
+msgid "Change directory to home"
+msgstr "Váltás saját könyvtárra"
+
+msgctxt "cm_ChangeDirToParent.caption"
+msgid "Change Directory To Parent"
+msgstr "Váltás szülőkönyvtárra"
+
+msgctxt "cm_ChangeDirToRoot.caption"
+msgid "Change directory to root"
+msgstr "Váltás gyökérmappára"
+
+msgctxt "cm_CheckSumCalc.caption"
+msgid "Calculate Check&sum..."
+msgstr "Ellenőrző&összeg számítása..."
+
+msgctxt "cm_CheckSumVerify.caption"
+msgid "&Verify Checksum..."
+msgstr "Ellenőrzőösszeg &ellenőrzése..."
+
+msgctxt "cm_ClearLogFile.caption"
+msgid "Clear log file"
+msgstr "Naplófájl törlése"
+
+msgctxt "cm_ClearLogWindow.caption"
+msgid "Clear log window"
+msgstr "Naplóablak törlése"
+
+msgctxt "cm_CloseAllTabs.caption"
+msgid "Close &All Tabs"
+msgstr "Összes lap &bezárása"
+
+msgctxt "cm_CloseDuplicateTabs.caption"
+msgid "Close Duplicate Tabs"
+msgstr "Duplikált lapok bezárása"
+
+msgctxt "cm_CloseTab.caption"
+msgid "&Close Tab"
+msgstr "Lap &bezárása"
+
+msgctxt "cm_CmdLineNext.caption"
+msgid "Next Command Line"
+msgstr "Következő parancssor"
+
+msgctxt "cm_CmdLineNext.hint"
+msgid "Set command line to next command in history"
+msgstr "Parancssor beállítása a következő parancsra az előzményekből"
+
+msgctxt "cm_CmdLinePrev.caption"
+msgid "Previous Command Line"
+msgstr "Előző parancssor"
+
+msgctxt "cm_CmdLinePrev.hint"
+msgid "Set command line to previous command in history"
+msgstr "Parancssor beállítása az előző parancsra az előzményekből"
+
+msgctxt "cm_ColumnsView.caption"
+msgid "Full"
+msgstr "Teljes"
+
+msgctxt "cm_ColumnsView.hint"
+msgid "Columns View"
+msgstr "Oszlopnézet"
+
+msgctxt "cm_CompareContents.caption"
+msgid "Compare by &Contents"
+msgstr "Összehasonlítás &tartalom alapján"
+
+msgctxt "cm_CompareDirectories.caption"
+msgid "Compare Directories"
+msgstr "Könyvtárak összehasonlítása"
+
+msgctxt "cm_CompareDirectories.hint"
+msgid "Compare Directories"
+msgstr "Könyvtárak összehasonlítása"
+
+msgctxt "cm_ConfigArchivers.caption"
+msgid "Configuration of Archivers"
+msgstr "Archiválók beállítása"
+
+msgctxt "cm_ConfigDirHotList.caption"
+msgid "Configuration of Directory Hotlist"
+msgstr "Gyakori mappalista beállítása"
+
+msgctxt "cm_ConfigFavoriteTabs.caption"
+msgid "Configuration of Favorite Tabs"
+msgstr "Kedvenc lapok beállítása"
+
+msgctxt "cm_ConfigFolderTabs.caption"
+msgid "Configuration of folder tabs"
+msgstr "Mappalapok beállítása"
+
+msgctxt "cm_ConfigHotKeys.caption"
+msgid "Configuration of hot keys"
+msgstr "Gyorsbillentyűk beállítása"
+
+msgctxt "cm_ConfigPlugins.caption"
+msgid "Configuration of Plugins"
+msgstr "Pluginek beállítása"
+
+msgctxt "cm_ConfigSavePos.caption"
+msgid "Save Position"
+msgstr "Pozíció mentése"
+
+msgctxt "cm_ConfigSaveSettings.caption"
+msgid "Save Settings"
+msgstr "Beállítások mentése"
+
+msgctxt "cm_ConfigSearches.caption"
+msgid "Configuration of searches"
+msgstr "Keresések beállítása"
+
+msgctxt "cm_ConfigToolbars.caption"
+msgid "Toolbar..."
+msgstr "Eszköztár..."
+
+msgctxt "cm_ConfigTooltips.caption"
+msgid "Configuration of tooltips"
+msgstr "Buboréksúlyok beállítása"
+
+msgctxt "cm_ConfigTreeViewMenus.caption"
+msgid "Configuration of Tree View Menu"
+msgstr "Fastruktúra menü beállítása"
+
+msgctxt "cm_ConfigTreeViewMenusColors.caption"
+msgid "Configuration of Tree View Menu Colors"
+msgstr "Fastruktúra menü színeinek beállítása"
+
+msgctxt "cm_ContextMenu.caption"
+msgid "Show context menu"
+msgstr "Helyi menü megjelenítése"
+
+msgctxt "cm_Copy.caption"
+msgid "Copy"
+msgstr "Másolás"
+
+msgctxt "cm_CopyAllTabsToOpposite.caption"
+msgid "Copy all tabs to opposite side"
+msgstr "Minden lap másolása a másik oldalra"
+
+msgctxt "cm_CopyFileDetailsToClip.caption"
+msgid "Copy all shown &columns"
+msgstr "Összes megjelenített oszlop másolása"
+
+msgctxt "cm_CopyFullNamesToClip.caption"
+msgid "Copy Filename(s) with Full &Path"
+msgstr "Fájlnév(ek) másolása teljes útvonallal"
+
+msgctxt "cm_CopyNamesToClip.caption"
+msgid "Copy &Filename(s) to Clipboard"
+msgstr "Fájlnév(ek) másolása a vágólapra"
+
+msgctxt "cm_CopyNetNamesToClip.caption"
+msgid "Copy names with UNC path"
+msgstr "Név másolása UNC elérési úttal"
+
+msgctxt "cm_CopyNoAsk.caption"
+msgid "Copy files without asking for confirmation"
+msgstr "Fájlok másolása megerősítés kérése nélkül"
+
+msgctxt "cm_CopyPathNoSepOfFilesToClip.caption"
+msgid "Copy Full Path of selected file(s) with no ending dir separator"
+msgstr "Kijelölt fájl(ok) teljes elérési útjának másolása lezáró könyvtárjelölő nélkül"
+
+msgctxt "cm_CopyPathOfFilesToClip.caption"
+msgid "Copy Full Path of selected file(s)"
+msgstr "Kijelölt fájl(ok) teljes elérési útjának másolása"
+
+msgctxt "cm_CopySamePanel.caption"
+msgid "Copy to same panel"
+msgstr "Másolás ugyanarra a panelre"
+
+msgctxt "cm_CopyToClipboard.caption"
+msgid "&Copy"
+msgstr "&Másolás"
+
+msgctxt "cm_CountDirContent.caption"
+msgid "Sho&w Occupied Space"
+msgstr "Foglalt tár&hely mutatása"
+
+msgctxt "cm_CutToClipboard.caption"
+msgid "Cu&t"
+msgstr "K&ivágás"
+
+msgctxt "cm_DebugShowCommandParameters.caption"
+msgid "Show Command Parameters"
+msgstr "Parancs paraméterek megjelenítése"
+
+msgctxt "cm_Delete.caption"
+msgid "Delete"
+msgstr "Törlés"
+
+msgctxt "cm_DeleteSearches.caption"
+msgid "For all searches, cancel, close and free memory"
+msgstr "Az összes keresés megszakítása, bezárása és memória felszabadítása"
+
+msgctxt "cm_DirHistory.caption"
+msgid "Directory history"
+msgstr "Mappa előzmények"
+
+msgctxt "cm_DirHotList.caption"
+msgid "Directory &Hotlist"
+msgstr "&Gyorsmappák"
+
+msgctxt "cm_DoAnyCmCommand.caption"
+msgid "Execute &internal command..."
+msgstr "Belső &parancs végrehajtása..."
+
+msgctxt "cm_DoAnyCmCommand.hint"
+msgid "Select any command and execute it"
+msgstr "Válasszon ki egy parancsot és hajtsa végre"
+
+msgctxt "cm_Edit.caption"
+msgid "Edit"
+msgstr "Szerkesztés"
+
+msgctxt "cm_EditComment.caption"
+msgid "Edit Co&mment..."
+msgstr "Megjegyzés szerk&esztése..."
+
+msgctxt "cm_EditNew.caption"
+msgid "Edit new file"
+msgstr "Új fájl szerkesztése"
+
+msgctxt "cm_EditPath.caption"
+msgid "Edit path field above file list"
+msgstr "Elérési út mező szerkesztése a fájllista felett"
+
+msgctxt "cm_EmptyStash.caption"
+msgid "Empty Stash"
+msgstr "Gyűjtemény kiűrítése"
+
+msgctxt "cm_Exchange.caption"
+msgid "Swap &Panels"
+msgstr "Panelek &cseréje"
+
+msgctxt "cm_ExecuteScript.caption"
+msgid "Execute Script"
+msgstr "Szkript végrehajtása"
+
+msgctxt "cm_Exit.caption"
+msgid "E&xit"
+msgstr "Kilépé&s"
+
+msgctxt "cm_ExtractFiles.caption"
+msgid "&Extract Files..."
+msgstr "Fájlok kibontása..."
+
+msgctxt "cm_FileAssoc.caption"
+msgid "Configuration of File &Associations"
+msgstr "Fájltársítások beállítása"
+
+msgctxt "cm_FileLinker.caption"
+msgid "Com&bine Files..."
+msgstr "Fájlok &összefésülése..."
+
+msgctxt "cm_FileProperties.caption"
+msgid "Show &File Properties"
+msgstr "Fájl&tulajdonságok megjelenítése"
+
+msgctxt "cm_FileSpliter.caption"
+msgid "Spl&it File..."
+msgstr "Fájl feldarabolá&sa..."
+
+msgctxt "cm_FlatView.caption"
+msgid "&Flat view"
+msgstr "Lapos nézet"
+
+msgctxt "cm_FlatViewSel.caption"
+msgid "&Flat view, only selected"
+msgstr "Lapos nézet, csak kijelöltek"
+
+msgctxt "cm_FocusCmdLine.caption"
+msgid "Focus command line"
+msgstr "Parancssor fókuszálása"
+
+msgctxt "cm_FocusSwap.caption"
+msgid "Swap focus"
+msgstr "Fókusz váltás"
+
+msgctxt "cm_FocusSwap.hint"
+msgid "Switch between left and right file list"
+msgstr "Váltás a bal és jobb oldali fájllista között"
+
+msgctxt "cm_FocusTreeView.caption"
+msgid "Focus on tree view"
+msgstr "Fastruktúra nézet fókuszálása"
+
+msgctxt "cm_FocusTreeView.hint"
+msgid "Switch between current file list and tree view (if enabled)"
+msgstr "Váltás a jelenlegi fájllista és a fastruktúra nézet között (ha engedélyezett)"
+
+msgctxt "cm_GoToFirstEntry.caption"
+msgid "Place cursor on first folder or file"
+msgstr "Kurzor az első mappára vagy fájlra"
+
+msgctxt "cm_GoToFirstFile.caption"
+msgid "Place cursor on first file in list"
+msgstr "Kurzor a lista első fájljára"
+
+msgctxt "cm_GoToLastEntry.caption"
+msgid "Place cursor on last folder or file"
+msgstr "Kurzor az utolsó mappára vagy fájlra"
+
+msgctxt "cm_GoToLastFile.caption"
+msgid "Place cursor on last file in list"
+msgstr "Kurzor a lista utolsó fájljára"
+
+msgctxt "cm_GoToNextEntry.caption"
+msgid "Place cursor on next folder or file"
+msgstr "Kurzor a következő mappára vagy fájlra"
+
+msgctxt "cm_GoToPrevEntry.caption"
+msgid "Place cursor on previous folder or file"
+msgstr "Kurzor az előző mappára vagy fájlra"
+
+msgctxt "cm_HardLink.caption"
+msgid "Create &Hard Link..."
+msgstr "&Hardlink létrehozása..."
+
+msgctxt "cm_HelpIndex.caption"
+msgid "&Contents"
+msgstr "&Tartalom"
+
+msgctxt "cm_HorizontalFilePanels.caption"
+msgid "&Horizontal Panels Mode"
+msgstr "&Vízszintes panel mód"
+
+msgctxt "cm_Keyboard.caption"
+msgid "&Keyboard"
+msgstr "&Billentyűzet"
+
+msgctxt "cm_LeftBriefView.caption"
+msgid "Brief view on left panel"
+msgstr "Rövid nézet a bal oldali panelen"
+
+msgctxt "cm_LeftColumnsView.caption"
+msgid "Columns view on left panel"
+msgstr "Oszlopnézet a bal oldali panelen"
+
+msgctxt "cm_LeftEqualRight.caption"
+msgid "Left &= Right"
+msgstr "Bal &= Jobb"
+
+msgctxt "cm_LeftFlatView.caption"
+msgid "&Flat view on left panel"
+msgstr "&Lapos nézet a bal oldali panelen"
+
+msgctxt "cm_LeftOpenDrives.caption"
+msgid "Open left drive list"
+msgstr "Bal oldali meghajtólista megnyitása"
+
+msgctxt "cm_LeftReverseOrder.caption"
+msgid "Re&verse order on left panel"
+msgstr "Fordí&tott sorrend a bal oldali panelen"
+
+msgctxt "cm_LeftSortByAttr.caption"
+msgid "Sort left panel by &Attributes"
+msgstr "Bal panel rendezése &attribútum szerint"
+
+msgctxt "cm_LeftSortByDate.caption"
+msgid "Sort left panel by &Date"
+msgstr "Bal panel rendezése &dátum szerint"
+
+msgctxt "cm_LeftSortByExt.caption"
+msgid "Sort left panel by &Extension"
+msgstr "Bal panel rendezése &kiterjesztés szerint"
+
+msgctxt "cm_LeftSortByName.caption"
+msgid "Sort left panel by &Name"
+msgstr "Bal panel rendezése &név szerint"
+
+msgctxt "cm_LeftSortBySize.caption"
+msgid "Sort left panel by &Size"
+msgstr "Bal panel rendezése &méret szerint"
+
+msgctxt "cm_LeftThumbView.caption"
+msgid "Thumbnails view on left panel"
+msgstr "Bélyegképes nézet a bal oldali panelen"
+
+msgctxt "cm_LoadFavoriteTabs.caption"
+msgid "Load tabs from Favorite Tabs"
+msgstr "Lapok betöltése a Kedvenc lapokból"
+
+msgctxt "cm_LoadList.caption"
+msgid "Load List"
+msgstr "Lista betöltése"
+
+msgctxt "cm_LoadList.hint"
+msgid "Load list of files/folders from the specified text file"
+msgstr "Fájlok/mappák listájának betöltése a megadott szöveges fájlból"
+
+msgctxt "cm_LoadSelectionFromClip.caption"
+msgid "Load Selection from Clip&board"
+msgstr "Kijelölés betöltése a vágólapról"
+
+msgctxt "cm_LoadSelectionFromFile.caption"
+msgid "&Load Selection from File..."
+msgstr "Kijelölés betöltése fájlból..."
+
+msgctxt "cm_LoadTabs.caption"
+msgid "&Load Tabs from File"
+msgstr "Lapok betöltése fájlból"
+
+msgctxt "cm_MainFontZoomIn.caption"
+msgid "Zoom In"
+msgstr "Nagyítás"
+
+msgctxt "cm_MainFontZoomOut.caption"
+msgid "Zoom Out"
+msgstr "Kicsinyítés"
+
+msgctxt "cm_MakeDir.caption"
+msgid "Create &Directory"
+msgstr "&Mappa létrehozása"
+
+msgctxt "cm_MapNetworkDrive.caption"
+msgid "Map Network Drive..."
+msgstr "Hálózati meghajtó csatolása..."
+
+msgctxt "cm_MarkCurrentExtension.caption"
+msgid "Select All with the Same E&xtension"
+msgstr "Mind kijelölése azonos &kiterjesztéssel"
+
+msgctxt "cm_MarkCurrentName.caption"
+msgid "Select all files with same name"
+msgstr "Azonos nevű fájlok kijelölése"
+
+msgctxt "cm_MarkCurrentNameExt.caption"
+msgid "Select all files with same name and extension"
+msgstr "Azonos nevű és kiterjesztésű fájlok kijelölése"
+
+msgctxt "cm_MarkCurrentPath.caption"
+msgid "Select all in same path"
+msgstr "Összes kijelölése azonos útvonalon"
+
+msgctxt "cm_MarkInvert.caption"
+msgid "&Invert Selection"
+msgstr "Kijelölés meg&fordítása"
+
+msgctxt "cm_MarkMarkAll.caption"
+msgid "&Select All"
+msgstr "Összes ki&jelölése"
+
+msgctxt "cm_MarkMinus.caption"
+msgid "Unselect a Gro&up..."
+msgstr "Csoport &kijelölésének megszüntetése..."
+
+msgctxt "cm_MarkPlus.caption"
+msgid "Select a &Group..."
+msgstr "Csoport ki&jelölése..."
+
+msgctxt "cm_MarkUnmarkAll.caption"
+msgid "&Unselect All"
+msgstr "Összes kijelölésének &megszüntetése"
+
+msgctxt "cm_Minimize.caption"
+msgid "Minimize window"
+msgstr "Ablak minimalizálása"
+
+msgctxt "cm_MoveTabLeft.caption"
+msgid "Move current tab to the left"
+msgstr "Aktuális lap balra mozgatása"
+
+msgctxt "cm_MoveTabRight.caption"
+msgid "Move current tab to the right"
+msgstr "Aktuális lap jobbra mozgatása"
+
+msgctxt "cm_MultiRename.caption"
+msgid "Multi-&Rename Tool"
+msgstr "(Több)fájl átnevezése"
+
+msgctxt "cm_NetworkConnect.caption"
+msgid "Network &Connect..."
+msgstr "Hálózat &csatlakozás..."
+
+msgctxt "cm_NetworkDisconnect.caption"
+msgid "Network &Disconnect"
+msgstr "Hálózat &leválasztás"
+
+msgctxt "cm_NetworkQuickConnect.caption"
+msgid "Network &Quick Connect..."
+msgstr "Hálózat &gyors csatlakozás..."
+
+msgctxt "cm_NewTab.caption"
+msgid "&New Tab"
+msgstr "Új &lap"
+
+msgctxt "cm_NextFavoriteTabs.caption"
+msgid "Load the Next Favorite Tabs in the list"
+msgstr "Következő kedvenc lap betöltése a listából"
+
+msgctxt "cm_NextTab.caption"
+msgid "Switch to Nex&t Tab"
+msgstr "Ugrás a köve&tkező lapra"
+
+msgctxt "cm_Open.caption"
+msgid "Open"
+msgstr "Megnyitás"
+
+msgctxt "cm_OpenArchive.caption"
+msgid "Try open archive"
+msgstr "Archívum megnyitásának próbálása"
+
+msgctxt "cm_OpenBar.caption"
+msgid "Open bar file"
+msgstr "Bar fájl megnyitása"
+
+msgctxt "cm_OpenDirInNewTab.caption"
+msgid "Open &Folder in a New Tab"
+msgstr "Mappa megnyitása ú&j lapon"
+
+msgctxt "cm_OpenDriveByIndex.caption"
+msgid "Open Drive by Index"
+msgstr "Meghajtó megnyitása index alapján"
+
+msgctxt "cm_OpenVirtualFileSystemList.caption"
+msgid "Open &VFS List"
+msgstr "&VFS lista megnyitása"
+
+msgctxt "cm_OperationsViewer.caption"
+msgid "Operations &Viewer"
+msgstr "Művelet &Megjelenítő"
+
+msgctxt "cm_Options.caption"
+msgid "&Options..."
+msgstr "&Beállítások..."
+
+msgctxt "cm_PackFiles.caption"
+msgid "&Pack Files..."
+msgstr "Fájlok &Csomagolása..."
+
+msgctxt "cm_PanelsSplitterPerPos.caption"
+msgid "Set splitter position"
+msgstr "Elválasztó pozíció beállítása"
+
+msgctxt "cm_PasteFromClipboard.caption"
+msgid "&Paste"
+msgstr "&Beillesztés"
+
+msgctxt "cm_PreviousFavoriteTabs.caption"
+msgid "Load the Previous Favorite Tabs in the list"
+msgstr "Előző kedvenc lapok betöltése a listából"
+
+msgctxt "cm_PrevTab.caption"
+msgid "Switch to &Previous Tab"
+msgstr "Váltás &előző lapra"
+
+msgctxt "cm_QuickFilter.caption"
+msgid "Quick filter"
+msgstr "Gyorsszűrő"
+
+msgctxt "cm_QuickSearch.caption"
+msgid "Quick search"
+msgstr "Gyorskeresés"
+
+msgctxt "cm_QuickView.caption"
+msgid "&Quick View Panel"
+msgstr "&Gyorsnézet panel"
+
+msgctxt "cm_Refresh.caption"
+msgid "&Refresh"
+msgstr "&Frissítés"
+
+msgctxt "cm_ReloadFavoriteTabs.caption"
+msgid "Reload the last Favorite Tabs loaded"
+msgstr "Utoljára betöltött Kedvenc Lapok újratöltése"
+
+msgctxt "cm_RemoveFromStash.caption"
+msgid "Remove Stash Items"
+msgstr "Gyűjteményelemek eltávolítása"
+
+msgctxt "cm_Rename.caption"
+msgid "Move"
+msgstr "Áthelyezés"
+
+msgctxt "cm_RenameNoAsk.caption"
+msgid "Move/Rename files without asking for confirmation"
+msgstr "Fájlok áthelyezése/átnevezése megerősítés kérése nélkül"
+
+msgctxt "cm_RenameOnly.caption"
+msgid "Rename"
+msgstr "Átnevezés"
+
+msgctxt "cm_RenameTab.caption"
+msgid "&Rename Tab"
+msgstr "Lap át&nevezése"
+
+msgctxt "cm_ResaveFavoriteTabs.caption"
+msgid "Resave on the last Favorite Tabs loaded"
+msgstr "Utoljára betöltött Kedvenc Lapok újramentése"
+
+msgctxt "cm_RestoreSelection.caption"
+msgid "&Restore Selection"
+msgstr "Kijelölés vissza&állítása"
+
+msgctxt "cm_ReverseOrder.caption"
+msgid "Re&verse Order"
+msgstr "Sorrend megfo&rdítása"
+
+msgctxt "cm_RightBriefView.caption"
+msgid "Brief view on right panel"
+msgstr "Rövid nézet a jobb oldali panelen"
+
+msgctxt "cm_RightColumnsView.caption"
+msgid "Columns view on right panel"
+msgstr "Oszlopos nézet a jobb oldali panelen"
+
+msgctxt "cm_RightEqualLeft.caption"
+msgid "Right &= Left"
+msgstr "Jobb oldal &= Bal oldal"
+
+msgctxt "cm_RightFlatView.caption"
+msgid "&Flat view on right panel"
+msgstr "Lapos nézet a jobb &oldali panelen"
+
+msgctxt "cm_RightOpenDrives.caption"
+msgid "Open right drive list"
+msgstr "Meghajtólista megnyitása jobb oldalon"
+
+msgctxt "cm_RightReverseOrder.caption"
+msgid "Re&verse order on right panel"
+msgstr "Fordított sorrend jobb oldali panelen"
+
+msgctxt "cm_RightSortByAttr.caption"
+msgid "Sort right panel by &Attributes"
+msgstr "Rendezés jobb oldali panelen &attribútum szerint"
+
+msgctxt "cm_RightSortByDate.caption"
+msgid "Sort right panel by &Date"
+msgstr "Rendezés jobb oldali panelen &dátum szerint"
+
+msgctxt "cm_RightSortByExt.caption"
+msgid "Sort right panel by &Extension"
+msgstr "Rendezés jobb oldali panelen &kiterjesztés szerint"
+
+msgctxt "cm_RightSortByName.caption"
+msgid "Sort right panel by &Name"
+msgstr "Rendezés jobb oldali panelen &név szerint"
+
+msgctxt "cm_RightSortBySize.caption"
+msgid "Sort right panel by &Size"
+msgstr "Rendezés jobb oldali panelen &méret szerint"
+
+msgctxt "cm_RightThumbView.caption"
+msgid "Thumbnails view on right panel"
+msgstr "Bélyegképes nézet jobb oldali panelen"
+
+msgctxt "cm_RunTerm.caption"
+msgid "Run &Terminal"
+msgstr "&Terminál indítása"
+
+msgctxt "cm_SaveFavoriteTabs.caption"
+msgid "Save current tabs to a New Favorite Tabs"
+msgstr "Aktuális lapok mentése új kedvenc lapokként"
+
+msgctxt "cm_SaveFileDetailsToFile.caption"
+msgid "Save all shown columns to file"
+msgstr "Minden megjelenített oszlop mentése fájlba"
+
+msgctxt "cm_SaveSelection.caption"
+msgid "Sa&ve Selection"
+msgstr "Kijelölés menté&se"
+
+msgctxt "cm_SaveSelectionToFile.caption"
+msgid "Save S&election to File..."
+msgstr "Kijelölés mentése fájl&ba..."
+
+msgctxt "cm_SaveTabs.caption"
+msgid "&Save Tabs to File"
+msgstr "Lapok mentése fájl&ba"
+
+msgctxt "cm_Search.caption"
+msgid "&Search..."
+msgstr "Kere&sés..."
+
+msgctxt "cm_SetAllTabsOptionDirsInNewTab.caption"
+msgid "All tabs Locked with Dir Opened in New Tabs"
+msgstr "Minden lap zárt, új könyvtárak új lapon nyílnak"
+
+msgctxt "cm_SetAllTabsOptionNormal.caption"
+msgid "Set all tabs to Normal"
+msgstr "Összes lap visszaállítása normál módra"
+
+msgctxt "cm_SetAllTabsOptionPathLocked.caption"
+msgid "Set all tabs to Locked"
+msgstr "Összes lap zárolása"
+
+msgctxt "cm_SetAllTabsOptionPathResets.caption"
+msgid "All tabs Locked with Dir Changes Allowed"
+msgstr "Minden lap zárt, de könyvtárváltás engedélyezett"
+
+msgctxt "cm_SetFileProperties.caption"
+msgid "Change &Attributes..."
+msgstr "Attribútumok módosítá&sa..."
+
+msgctxt "cm_SetSortMode.caption"
+msgid "Set Sort Mode"
+msgstr "Rendezési mód beállítása"
+
+msgctxt "cm_SetTabOptionDirsInNewTab.caption"
+msgid "Locked with Directories Opened in New &Tabs"
+msgstr "Zárt, új könyvtárak új la&pon nyílnak"
+
+msgctxt "cm_SetTabOptionNormal.caption"
+msgid "&Normal"
+msgstr "&Normál"
+
+msgctxt "cm_SetTabOptionPathLocked.caption"
+msgid "&Locked"
+msgstr "&Zárolt"
+
+msgctxt "cm_SetTabOptionPathResets.caption"
+msgid "Locked with &Directory Changes Allowed"
+msgstr "Zárolt, de &könyvtárváltás engedélyezett"
+
+msgctxt "cm_ShellExecute.caption"
+msgid "Open"
+msgstr "Megnyitás"
+
+msgctxt "cm_ShellExecute.hint"
+msgid "Open using system associations"
+msgstr "Megnyitás rendszerhozzárendeléssel"
+
+msgctxt "cm_ShowButtonMenu.caption"
+msgid "Show button menu"
+msgstr "Gomb menü megjelenítése"
+
+msgctxt "cm_ShowCmdLineHistory.caption"
+msgid "Show command line history"
+msgstr "Parancssor előzmények megjelenítése"
+
+msgctxt "cm_ShowMainMenu.caption"
+msgid "Menu"
+msgstr "Menü"
+
+msgctxt "cm_ShowSysFiles.caption"
+msgid "Show &Hidden/System Files"
+msgstr "&Rejtett/Rendszerfájlok mutatása"
+
+msgctxt "cm_ShowTabsList.caption"
+msgid "Show Tabs List"
+msgstr "Lapok listájának megjelenítése"
+
+msgctxt "cm_ShowTabsList.hint"
+msgid "Show list of all open tabs"
+msgstr "Az összes nyitott lap listájának megjelenítése"
+
+msgctxt "cm_SortByAttr.caption"
+msgid "Sort by &Attributes"
+msgstr "Rendezés &attribútum szerint"
+
+msgctxt "cm_SortByDate.caption"
+msgid "Sort by &Date"
+msgstr "Rendezés dátu&m szerint"
+
+msgctxt "cm_SortByExt.caption"
+msgid "Sort by &Extension"
+msgstr "Rendezés kiterjeszté&s szerint"
+
+msgctxt "cm_SortByName.caption"
+msgid "Sort by &Name"
+msgstr "Rendezés né&v szerint"
+
+msgctxt "cm_SortBySize.caption"
+msgid "Sort by &Size"
+msgstr "Rendezés mé&ret szerint"
+
+msgctxt "cm_SrcOpenDrives.caption"
+msgid "Open drive list"
+msgstr "Meghajtólista megnyitása"
+
+msgctxt "cm_SwitchIgnoreList.caption"
+msgid "Enable/disable ignore list file to not show file names"
+msgstr "Mellőzési lista be/ki - fájlnevek elrejtése"
+
+msgctxt "cm_SymLink.caption"
+msgid "Create Symbolic &Link..."
+msgstr "Szimbolikus &hivatkozás létrehozása..."
+
+msgctxt "cm_SyncChangeDir.caption"
+msgid "Synchronous navigation"
+msgstr "Szinkron navigáció"
+
+msgctxt "cm_SyncChangeDir.hint"
+msgid "Synchronous directory changing in both panels"
+msgstr "Szinkron könyvtárváltás mindkét panelen"
+
+msgctxt "cm_SyncDirs.caption"
+msgid "Syn&chronize dirs..."
+msgstr "Könyvtárak szinkronizálása..."
+
+msgctxt "cm_TargetEqualSource.caption"
+msgid "Target &= Source"
+msgstr "Cél &= Forrás"
+
+msgctxt "cm_TestArchive.caption"
+msgid "&Test Archive(s)"
+msgstr "&Teszt archívum(ok)"
+
+msgctxt "cm_ThumbnailsView.caption"
+msgid "Thumbnails"
+msgstr "Bélyegképek"
+
+msgctxt "cm_ThumbnailsView.hint"
+msgid "Thumbnails View"
+msgstr "Bélyegkép nézet"
+
+msgctxt "cm_ToggleFullscreenConsole.caption"
+msgid "Toggle fullscreen mode console"
+msgstr "Teljes képernyős konzol mód váltása"
+
+msgctxt "cm_TransferLeft.caption"
+msgid "Transfer dir under cursor to left window"
+msgstr "Kurzor alatti könyvtár áthelyezése a bal ablakba"
+
+msgctxt "cm_TransferRight.caption"
+msgid "Transfer dir under cursor to right window"
+msgstr "Kurzor alatti könyvtár áthelyezése a jobb ablakba"
+
+msgctxt "cm_TreeView.caption"
+msgid "&Tree View Panel"
+msgstr "&Fastruktúra panel"
+
+msgctxt "cm_UniversalSingleDirectSort.caption"
+msgid "Sort according to parameters"
+msgstr "Rendezés a paraméterek szerint"
+
+msgctxt "cm_UnmarkCurrentExtension.caption"
+msgid "Unselect All with the Same Ex&tension"
+msgstr "Kijelölés megszüntetése azonos kiterjesztéssel rendelkező fájlokon"
+
+msgctxt "cm_UnmarkCurrentName.caption"
+msgid "Unselect all files with same name"
+msgstr "Kijelölés megszüntetése azonos nevű fájlokon"
+
+msgctxt "cm_UnmarkCurrentNameExt.caption"
+msgid "Unselect all files with same name and extension"
+msgstr "Kijelölés megszüntetése azonos névvel és kiterjesztéssel rendelkező fájlokon"
+
+msgctxt "cm_UnmarkCurrentPath.caption"
+msgid "Unselect all in same path"
+msgstr "Kijelölés megszüntetése azonos útvonalon"
+
+msgctxt "cm_View.caption"
+msgid "View"
+msgstr "Nézet"
+
+msgctxt "cm_ViewHistory.caption"
+msgid "Show history of visited paths for active view"
+msgstr "Aktív nézet megtekintett útvonalainak előzményeinek megjelenítése"
+
+msgctxt "cm_ViewHistoryNext.caption"
+msgid "Go to next entry in history"
+msgstr "Ugrás a következő előzménybe"
+
+msgctxt "cm_ViewHistoryPrev.caption"
+msgid "Go to previous entry in history"
+msgstr "Ugrás az előző előzménybe"
+
+msgctxt "cm_ViewLogFile.caption"
+msgid "View log file"
+msgstr "Naplófájl megtekintése"
+
+msgctxt "cm_ViewSearches.caption"
+msgid "View current search instances"
+msgstr "Aktuális keresések megtekintése"
+
+msgctxt "cm_VisitHomePage.caption"
+msgid "&Visit Double Commander Website"
+msgstr "Double Commander &weboldal meglátogatása"
+
+msgctxt "cm_Wipe.caption"
+msgid "Wipe"
+msgstr "Törlés"
+
+msgctxt "cm_WorkWithDirectoryHotlist.caption"
+msgid "Work with Directory Hotlist and parameters"
+msgstr "Munkakönyvtár-lista és paraméterek kezelése"
+
+msgid "&About"
+msgstr "&Névjegy"
+
+msgid "&Close Tab"
+msgstr "Lap &bezárása"
+
+msgid "&Commands"
+msgstr "&Parancsok"
+
+msgid "&Contents"
+msgstr "&Tartalom"
+
+msgid "&Copy..."
+msgstr "Másolás..."
+
+msgid "&Delete"
+msgstr "&Törlés"
+
+msgid "&Edit"
+msgstr "&Szerkesztés"
+
+msgid "&Extract Files..."
+msgstr "Fájlok kibontása..."
+
+msgid "&Files"
+msgstr "&Fájlok"
+
+msgid "&Flat view"
+msgstr "Lapos nézet"
+
+msgid "&Help"
+msgstr "&Súgó"
+
+msgid "&Horizontal Panels Mode"
+msgstr "&Vízszintes panel mód"
+
+msgid "&Invert Selection"
+msgstr "Kijelölés meg&fordítása"
+
+msgid "&Keyboard"
+msgstr "&Billentyűzet"
+
+msgid "&Load Selection from File..."
+msgstr "Kijelölés betöltése fájlból..."
+
+msgid "&Load Tabs from File"
+msgstr "Lapok betöltése fájlból"
+
+msgid "&Locked"
+msgstr "&Zárolt"
+
+msgid "&Mark"
+msgstr "Jelö&lés"
+
+msgid "&Move..."
+msgstr "Áthelyezés..."
+
+msgid "&Network"
+msgstr "Háló&zat"
+
+msgid "&New Tab"
+msgstr "Új &lap"
+
+msgid "&Normal"
+msgstr "&Normál"
+
+msgid "&Options..."
+msgstr "&Beállítások..."
+
+msgid "&Pack Files..."
+msgstr "Fájlok &Csomagolása..."
+
+msgid "&Quick View Panel"
+msgstr "&Gyorsnézet panel"
+
+msgid "&Refresh"
+msgstr "&Frissítés"
+
+msgid "&Rename Tab"
+msgstr "Lap át&nevezése"
+
+msgid "&Restore Selection"
+msgstr "Kijelölés vissza&állítása"
+
+msgid "&Save Tabs to File"
+msgstr "Lapok mentése fájl&ba"
+
+msgid "&Search..."
+msgstr "Kere&sés..."
+
+msgid "&Select All"
+msgstr "Összes ki&jelölése"
+
+msgid "&Show"
+msgstr "Megjele&ntés"
+
+msgid "&Tabs"
+msgstr "La&pok"
+
+msgid "&Test Archive(s)"
+msgstr "&Teszt archívum(ok)"
+
+msgid "&Toolbar..."
+msgstr "Eszköztár..."
+
+msgid "&Tree View Panel"
+msgstr "&Fastruktúra panel"
+
+msgid "&Unselect All"
+msgstr "Összes kijelölésének &megszüntetése"
+
+msgid "&Verify Checksum..."
+msgstr "Ellenőrzőösszeg &ellenőrzése..."
+
+msgid "&Visit Double Commander Website"
+msgstr "Double Commander &weboldal meglátogatása"
+
+msgid "&{text}"
+msgstr "{}"
+
+msgid "A double click on a tab:"
+msgstr "Művelet lap dupla kattintáskor:"
+
+msgid "Abort"
+msgstr "Megszakítás"
+
+msgid "About"
+msgstr "Névjegy"
+
+msgid "Access date/time"
+msgstr "Hozzáférés dátuma/ideje"
+
+msgid "Accessed"
+msgstr "Utolsó hozzáférés"
+
+msgid "Action name"
+msgstr "Művelet neve"
+
+msgid "Active"
+msgstr "Aktív"
+
+msgid "Add"
+msgstr "Hozzáadás"
+
+msgid "Add column"
+msgstr "Oszlop hozzáadása"
+
+msgid "Add current dir"
+msgstr "Aktuális könyvtár hozzáadása"
+
+msgid "Add path from active frame"
+msgstr "Útvonal hozzáadása az aktív panelről"
+
+msgid "Add path from inactive frame"
+msgstr "Útvonal hozzáadása az inaktív panelről"
+
+msgid "Add selected names"
+msgstr "Kijelölt nevek hozzáadása"
+
+msgid "Add selected names with full path"
+msgstr "Kijelölt nevek hozzáadása teljes útvonallal"
+
+msgid "Add separator"
+msgstr "Elválasztó hozzáadása"
+
+msgid "Add sub-menu"
+msgstr "Almenü hozzáadása"
+
+msgid "Add to Stash"
+msgstr "Hozzáadás a gyűjteményhez"
+
+msgid "Add {} selected dirs"
+msgstr "{} kiválasztott könyvtár hozzáadása"
+
+msgid "Algorithm"
+msgstr "Algoritmus"
+
+msgid "Align"
+msgstr "Igazítás"
+
+msgid "All"
+msgstr "Mind"
+
+msgid "All (unlimited)"
+msgstr "mind (korlátlan mélység)"
+
+msgid "All tabs Locked with Dir Changes Allowed"
+msgstr "Minden lap zárt, de könyvtárváltás engedélyezett"
+
+msgid "All tabs Locked with Dir Opened in New Tabs"
+msgstr "Minden lap zárt, új könyvtárak új lapon nyílnak"
+
+msgid "Alphabetical order"
+msgstr "Ábécé sorrend"
+
+msgid "Also in the extension"
+msgstr "Csere a fájl kiterjesztésekben is"
+
+msgid "Alt+X Exit"
+msgstr "Alt+X Kilépés"
+
+msgid "Append"
+msgstr "Hozzáfűzés"
+
+msgid "Apply"
+msgstr "Alkalmaz"
+
+msgid "Archiver"
+msgstr "Archiváló"
+
+msgid "Archivers"
+msgstr "Archiválók"
+
+msgid "At the beginning"
+msgstr "Hozzáadás az elejéhez"
+
+msgid "At the end"
+msgstr "Hozzáadás a végéhez"
+
+msgid "Attr"
+msgstr "Attrib"
+
+msgid "Attributes"
+msgstr "Attribútumok"
+
+msgid "Auto configure"
+msgstr "Automatikus beállítás"
+
+msgid "Auto refresh"
+msgstr "Automatikus frissítés"
+
+msgid "Auto-rename"
+msgstr "Forrásfájlok átnevezése"
+
+msgid "BYTE"
+msgstr "Bájt"
+
+msgid "Backup"
+msgstr "Mentés"
+
+msgid "Behaviors"
+msgstr "Viselkedések"
+
+msgid "Bold"
+msgstr "Félkövér"
+
+msgid "Brief"
+msgstr "Rövid"
+
+msgid "Brief view"
+msgstr "Rövid nézet"
+
+msgid "Browse and use selected path"
+msgstr "Tallózás és a kiválasztott útvonal használata"
+
+msgid "Buffer size for file operations (KiB):"
+msgstr "Fájlműveletek puffer mérete (kB-ban):"
+
+msgid "Bytes"
+msgstr "Bájt"
+
+msgid "C&onfiguration"
+msgstr "B&eállítások"
+
+msgid "Calculate &Occupied Space"
+msgstr "&Foglalt terület számítása"
+
+msgid "Calculate Check&sum..."
+msgstr "Ellenőrző&összeg számítása..."
+
+msgid "Cancel"
+msgstr "Mégse"
+
+msgid "Cancel (Esc)"
+msgstr "Mégse (Esc)"
+
+msgid "Cannot copy or move a file onto itself: {}"
+msgstr "A(z) \"{}\" fájlt nem másolhatja/helyezheti át önmagába!"
+
+msgid "Cannot copy the special file {}"
+msgstr "Nem másolható speciális fájl {}"
+
+msgid "Cannot overwrite folder {} with a file"
+msgstr "Már létezik \"{}\" nevű könyvtár."
+
+msgid "Case sensitive"
+msgstr "Kis- és nagybetű érzékeny"
+
+msgid "Center"
+msgstr "Középre"
+
+msgid "Change &Attributes..."
+msgstr "Attribútumok módosítá&sa..."
+
+msgid "Change date/time"
+msgstr "Módosítás dátuma/ideje"
+
+msgid "Check free space"
+msgstr "Szabad hely ellenőrzése"
+
+msgid "Choose"
+msgstr "Kiválasztás"
+
+msgid "Clone"
+msgstr "Klonozás"
+
+msgid "Close"
+msgstr "Bezárás"
+
+msgid "Close &All Tabs"
+msgstr "Összes lap &bezárása"
+
+msgid "Close (Esc)"
+msgstr "Bezárás (Esc)"
+
+msgid "Close Duplicate Tabs"
+msgstr "Duplikált lapok bezárása"
+
+msgid "Colors"
+msgstr "Színek"
+
+msgid "Columns"
+msgstr "Oszlopok"
+
+msgid "Columns view"
+msgstr "Oszlopnézet"
+
+msgid "Com&bine Files..."
+msgstr "Fájlok &összefésülése..."
+
+msgid "Command"
+msgstr "Parancs"
+
+msgid "Command for just running a terminal (F9):"
+msgstr "Parancs csak a terminál indításához:"
+
+msgid "Command for running a command in a terminal and closing it afterwards:"
+msgstr "Parancs terminálban való futtatására és bezárásra utána:"
+
+msgid "Command for running a command in a terminal that stays open:"
+msgstr "Parancs terminálban való futtatására és nyitva maradásra:"
+
+msgid "Command line"
+msgstr "Parancssor"
+
+msgid "Command line history"
+msgstr "Parancssor előzmények"
+
+msgid "Commands"
+msgstr "Parancsok"
+
+msgid "Comment"
+msgstr "Megjegyzés"
+
+msgid "Commit"
+msgstr "Véglegesítés (commit)"
+
+msgid "Compare"
+msgstr "Összehasonlítás"
+
+msgid "Compare Directories"
+msgstr "Könyvtárak összehasonlítása"
+
+msgid "Compare by &Contents"
+msgstr "Összehasonlítás &tartalom alapján"
+
+msgid "Comparing…"
+msgstr "Összehasonlítás..."
+
+msgid "Compressed size"
+msgstr "Tömörített méret"
+
+msgid "Configuration"
+msgstr "Beállítások"
+
+msgid "Configuration of &Plugins"
+msgstr "Pluginek beállítása"
+
+msgid "Configuration of Archivers"
+msgstr "Archiválók beállítása"
+
+msgid "Configuration of Directory Hotlist"
+msgstr "Gyakori mappalista beállítása"
+
+msgid "Configuration of Favorite Tabs"
+msgstr "Kedvenc lapok beállítása"
+
+msgid "Configuration of File &Associations"
+msgstr "Fájltársítások beállítása"
+
+msgid "Configuration of folder tabs"
+msgstr "Mappalapok beállítása"
+
+msgid "Configure custom columns"
+msgstr "Egyéni oszlopok beállítása"
+
+msgid "Confirm overwrites"
+msgstr "Felülírások megerősítése"
+
+msgid "Connect"
+msgstr "Kapcsolódás"
+
+msgid "Copy"
+msgstr "Másolás"
+
+msgid "Copy &Filename(s) to Clipboard"
+msgstr "Fájlnév(ek) másolása a vágólapra"
+
+msgid "Copy Filename(s) with Full &Path"
+msgstr "Fájlnév(ek) másolása teljes útvonallal"
+
+msgid "Copy all shown &columns"
+msgstr "Összes megjelenített oszlop másolása"
+
+msgid "Copy attributes"
+msgstr "Attribútumok másolása"
+
+msgid "Copy date/time"
+msgstr "Dátum/idő másolása"
+
+msgid "Copy file {}"
+msgstr "{} fájl másolása"
+
+msgid "Copy ownership"
+msgstr "Tulajdonjog másolása"
+
+msgid "Copy to clipboard"
+msgstr "Másolás vágólapra"
+
+msgid "Copy {} to:"
+msgstr "Fájl(ok) másolása:"
+
+msgid "Copy/Move/Create link/symlink"
+msgstr "Másolás/Mozgatás/Link/szimbólum link létrehozása"
+
+msgid "Copying"
+msgstr "Másolás"
+
+msgid "Copy…"
+msgstr "Másolás…"
+
+msgid "Correct links"
+msgstr "Linkek javítása"
+
+msgid "Counter"
+msgstr "Számláló"
+
+msgid "Create &Directory"
+msgstr "&Mappa létrehozása"
+
+msgid "Create &Hard Link..."
+msgstr "&Hardlink létrehozása..."
+
+msgid "Create &link..."
+msgstr "Hivatkozás létrehozása..."
+
+msgid "Create &symlink..."
+msgstr "Szimbolikus link létrehozása..."
+
+msgid "Create Symbolic &Link..."
+msgstr "Szimbolikus &hivatkozás létrehozása..."
+
+msgid "Create a log file:"
+msgstr "Naplófájl létrehozása:"
+
+msgid "Create directory {name}"
+msgstr "{} könyvtár létrehozása"
+
+msgid "Create directory {}"
+msgstr "{} könyvtár létrehozása"
+
+msgid "Create hard link"
+msgstr "Hardlink létrehozása"
+
+msgid "Create link {}"
+msgstr "{} link létrehozása"
+
+msgid "Create new directory:"
+msgstr "Új könyvtár létrehozása:"
+
+msgid "Create separate archives, one per selected file/dir"
+msgstr "Külön archívumok készítése minden kijelölt fájlhoz/mappához"
+
+msgid "Create separate checksum file for each directory"
+msgstr "Külön ellenőrzőösszeg fájl létrehozása minden könyvtárhoz"
+
+msgid "Create separate checksum file for each file"
+msgstr "Külön ellenőrzőösszeg fájl létrehozása minden fájlhoz"
+
+msgid "Create symbolic link"
+msgstr "Szimbolikus link létrehozása"
+
+msgid "Create/Delete directories"
+msgstr "Máppák létrehozása/Törlése"
+
+msgid "Created"
+msgstr "Létrehozva"
+
+msgid "Creation date/time"
+msgstr "Létrehozás dátuma/ideje"
+
+msgid "Current folder only"
+msgstr "csak aktuális könyvtár"
+
+msgid "Current operation:"
+msgstr "Aktuális művelet:"
+
+msgid "Custom columns"
+msgstr "Egyéni oszlopok"
+
+msgid "Cut"
+msgstr "Kivágás"
+
+msgid "Date"
+msgstr "Dátum"
+
+msgid "Date and time format:"
+msgstr "Dátum és idő formátuma:"
+
+msgid "Default"
+msgstr "Alapértelmezett"
+
+msgid "Delete"
+msgstr "Törlés"
+
+msgid "Delete  (Ctrl+D)"
+msgstr "Törlés  (Ctrl+D)"
+
+msgid "Delete \"{}\"?"
+msgstr "Kiválasztott \"{}\" törlése?"
+
+msgid "Delete file {}"
+msgstr "{} fájl törlése"
+
+msgid "Delete preset \"{name}\"?"
+msgstr "Biztosan törölni szeretné a \"{}\" előbeállítást?"
+
+msgid "Delete {} items?"
+msgstr "{} kiválasztott fájl/könyvtár törlése?"
+
+msgid "Deleted"
+msgstr "Törölve"
+
+msgid "Delete… (Del)"
+msgstr "Törlés… (Del)"
+
+msgid "Deleting"
+msgstr "Törlés"
+
+msgid "Description"
+msgstr "Leírás"
+
+msgid "Destination that the link will point to"
+msgstr "A link által mutatott célfájl"
+
+msgid "Differ"
+msgstr "Különbségkereső"
+
+msgid "Directory &Hotlist"
+msgstr "&Gyorsmappák"
+
+msgid "Directory Hotlist"
+msgstr "Gyorsmenü könyvtárakhoz"
+
+msgid "Directory history"
+msgstr "Mappa előzmények"
+
+msgid "Directory hotlist"
+msgstr "Gyorsmenü könyvtárakhoz"
+
+msgid "Disable all"
+msgstr "Mind letiltása"
+
+msgid "Do command"
+msgstr "Parancs végrehajtása"
+
+msgid "Do you want to test selected archives?"
+msgstr "Tesztelni szeretné a kiválasztott archívumokat?"
+
+msgid "Do you want to verify selected checksums?"
+msgstr "Ellenőrizni szeretné a kiválasztott ellenőrzőösszegeket?"
+
+msgid "Don't show the files and folders below"
+msgstr "A következő fájlok és mappák figyelmen kívül hagyása (ne jelenjenek meg)"
+
+msgid "Done: "
+msgstr "Kész: "
+
+msgid "Down"
+msgstr "Lefelé"
+
+msgid "Down (Alt+↓)"
+msgstr "Lefelé (Alt+↓)"
+
+msgid "Drag & drop"
+msgstr "Húzd és ejtsd"
+
+msgid "Drives"
+msgstr "Meghajtók"
+
+msgid "Duplicated name auto-rename style:"
+msgstr "Duplikált név automatikus átnevezési stílusa:"
+
+msgid "E&xit"
+msgstr "Kilé&pés"
+
+msgid "Edit"
+msgstr "Szerkesztés"
+
+msgid "Edit Co&mment..."
+msgstr "Megjegyzés szerk&esztése..."
+
+msgid "Edit names…  (F4)"
+msgstr "Nevek szerkesztése...  (F4)"
+
+msgid "Edit new file"
+msgstr "Új fájl szerkesztése"
+
+msgid "Editor"
+msgstr "Szerkesztő"
+
+msgid "Empty Stash"
+msgstr "Gyűjtemény kiűrítése"
+
+msgid "Enable all"
+msgstr "Mind engedélyezése"
+
+msgid "Enabled"
+msgstr "Bekapcsolva"
+
+msgid "Encodings"
+msgstr "Kódolás"
+
+msgid "Encrypt"
+msgstr "Titkosítás"
+
+msgid "Encrypt (asks for a password)"
+msgstr "Titkosítás"
+
+msgid "Error: "
+msgstr "Hiba: "
+
+msgid "Exclude files"
+msgstr "Fájlok kizárása"
+
+msgid "Execute"
+msgstr "Végrehajtás"
+
+msgid "Execute &internal command..."
+msgstr "Belső &parancs végrehajtása..."
+
+msgid "Executing operations"
+msgstr "Műveletek végrehajtása"
+
+msgid "Export selected…"
+msgstr "Kiválasztottak exportálása…"
+
+msgid "Ext"
+msgstr "Kit"
+
+msgid "Extension"
+msgstr "Kiterjesztés"
+
+msgid "Extensions"
+msgstr "Kiterjesztések"
+
+msgid "External command line execution"
+msgstr "Külső parancssori futtatás"
+
+msgid "Extract"
+msgstr "Kibontás"
+
+msgid "Extract \"{}\" to:"
+msgstr "Fájlok kibontása:"
+
+msgid "Extract file {}"
+msgstr "{} fájl kibontása"
+
+msgid "Extract without path"
+msgstr "Kibontás útvonal nélkül"
+
+msgid "Extract {} archives to:"
+msgstr "Fájlok kibontása:"
+
+msgid "F&avorites"
+msgstr "Ked&vencek"
+
+msgid "F3 View"
+msgstr "F3 Nézet"
+
+msgid "F4 Edit"
+msgstr "F4 Szerkesztés"
+
+msgid "F5 Copy"
+msgstr "F5 Másolás"
+
+msgid "F6 Move"
+msgstr "F6 Áthelyezés"
+
+msgid "F7 New folder"
+msgstr "F7 Mappa létrehozása"
+
+msgid "F8 Delete"
+msgstr "F8 Törlés"
+
+msgid "F9 Terminal"
+msgstr "F9 Terminál"
+
+msgid "FLOAT"
+msgstr "lebegő"
+
+msgid "Favorite Tabs"
+msgstr "Kedvenc lapok"
+
+msgid "Favorite tabs"
+msgstr "Kedvenc lapok"
+
+msgid "Feed to panel"
+msgstr "Bevitel a listába"
+
+msgid "File"
+msgstr "Fájl"
+
+msgid "File associations"
+msgstr "Fájltársítások"
+
+msgid "File masks"
+msgstr "Fájlmaszk"
+
+msgid "File not found: {}"
+msgstr "A(z) \"{}\" fájl nem található."
+
+msgid "File operation log file"
+msgstr "Fájlműveletek naplófájlja"
+
+msgid "File operations"
+msgstr "Fájlműveletek"
+
+msgid "File panels"
+msgstr "Fájl panelek"
+
+msgid "File size format:"
+msgstr "Fájlméret formátuma:"
+
+msgid "File system"
+msgstr "Fájlrendszer"
+
+msgid "File system plugins"
+msgstr "Fájlrendszer bővítmények"
+
+msgid "File types"
+msgstr "Fájltípusok"
+
+msgid "File {} exists, overwrite?"
+msgstr "A(z) {} fájl létezik, felülírja?"
+
+msgid "Files views"
+msgstr "Fájlnézetek"
+
+msgid "Files: {}, Dirs: {}, Size: {} ({} bytes)"
+msgstr "Fájlok: {}, Mappák: {}, Méret: {} ({} bájt)"
+
+msgid "Filter:"
+msgstr "Szűrő:"
+
+msgid "Find"
+msgstr "Keresés"
+
+msgid "Find files"
+msgstr "Fájlkeresés"
+
+msgid "Find text"
+msgstr "Szöveg keresése a fájlban"
+
+msgid "First match only"
+msgstr "Csak egyszer cseréljen fájlonként"
+
+msgid "Flat buttons"
+msgstr "Lapos gombok"
+
+msgid "Folder"
+msgstr "Könyvtár"
+
+msgid "Folder tabs"
+msgstr "Mappalapok"
+
+msgid "Folder {} exists. Merge into it?"
+msgstr "A(z) {} mappa létezik, összeolvasztja?"
+
+msgid "Follow links"
+msgstr "Linkek követése"
+
+msgid "Fonts"
+msgstr "Betűtípusok"
+
+msgid "Format parsing mode:"
+msgstr "Formátumelemzési mód:"
+
+msgid "Formatting"
+msgstr "Formázás"
+
+msgid "From:"
+msgstr "Forrás:"
+
+msgid "Full"
+msgstr "Teljes"
+
+msgid "Function key buttons"
+msgstr "Funkciógombok megjelenítése"
+
+msgid "Gigabytes"
+msgstr "Gigabájt"
+
+msgid "Go to Double Commander special path..."
+msgstr "Ugrás a Double Commander speciális útvonalára..."
+
+msgid "Go to environment variable..."
+msgstr "Ugrás a környezeti változóra..."
+
+msgid "Go to file"
+msgstr "Ugrás a fájlhoz"
+
+msgid "Group"
+msgstr "Csoport"
+
+msgid "Hide these drives (masks, separated by ;)"
+msgstr "Meghajtók tiltslistája"
+
+msgid "Home folder"
+msgstr "Ugrás a saját könyvtárba"
+
+msgid "Hot keys"
+msgstr "Gyorsbillentyűk"
+
+msgid "Hotdir name"
+msgstr "Hotdir név"
+
+msgid "Hotdir path"
+msgstr "Hotdir útvonal"
+
+msgid "ID"
+msgstr "ID (azonosító )"
+
+msgid "ID position"
+msgstr "ID pozíciója"
+
+msgid "ID seek range"
+msgstr "ID keresési tartomány"
+
+msgid "Icon"
+msgstr "Ikon"
+
+msgid "Icon size"
+msgstr "Ikon méret"
+
+msgid "Ignore"
+msgstr "Figyelmen kívül hagyás"
+
+msgid "Ignore All"
+msgstr "Mindet figyelmen kívül hagy"
+
+msgid "Ignore list"
+msgstr "Mellőzési lista"
+
+msgid "Import…"
+msgstr "Importálás..."
+
+msgid "Include date in log filename"
+msgstr "Dátum felvétele a naplófájl nevébe"
+
+msgid "Info: "
+msgstr "Infó: "
+
+msgid "Insert"
+msgstr "Beszúrás"
+
+msgid "Italic"
+msgstr "Dőlt"
+
+msgid "Keep existing tabs"
+msgstr "Megtartandó meglévő lapok"
+
+msgid "Keep made thumbnails in the desktop's thumbnail cache"
+msgstr "Bélyegképek tárolása a gyorsítótárban"
+
+msgid "Keep the terminal open afterwards"
+msgstr "Terminál ablak nyitva tartása a program végrehajtása után"
+
+msgid "Keyboard"
+msgstr "Billentyűk"
+
+msgid "Kilobytes"
+msgstr "Kilobájt"
+
+msgid "Language"
+msgstr "Nyelv"
+
+msgid "Launch external"
+msgstr "Külső indítása"
+
+msgid "Layout"
+msgstr "Elrendezés"
+
+msgid "Left"
+msgstr "Bal"
+
+msgid "Left panel shows the right one's folder"
+msgstr "A jobb panel aktuális könyvtárának megjelenítése a bal panelen"
+
+msgid "Limit tab title length to"
+msgstr "Lapcím hosszának korlátozása"
+
+msgid "Link name"
+msgstr "Link neve"
+
+msgid "Link to"
+msgstr "Linkelve ide"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "List of \"Find files\" windows"
+msgstr "\"Fájlkeresés\" ablakok listája"
+
+msgid "Listing format"
+msgstr "Listázási formátum"
+
+msgid "Load"
+msgstr "Betöltés"
+
+msgid "Load Selection from Clip&board"
+msgstr "Kijelölés betöltése a vágólapról"
+
+msgid "Load names from clipboard"
+msgstr "Nevek betöltése Vágólapról"
+
+msgid "Load names from file…  (F3)"
+msgstr "Nevek betöltése fájlból...  (F3)"
+
+msgid "Load tabs from Favorite Tabs"
+msgstr "Lapok betöltése a Kedvenc lapokból"
+
+msgid "Locked with &Directory Changes Allowed"
+msgstr "Zárolt, de &könyvtárváltás engedélyezett"
+
+msgid "Locked with Directories Opened in New &Tabs"
+msgstr "Zárt, új könyvtárak új la&pon nyílnak"
+
+msgid "Log"
+msgstr "Napló"
+
+msgid "Log errors"
+msgstr "Hibák naplózása"
+
+msgid "Log information messages"
+msgstr "Információs üzenetek naplózása"
+
+msgid "Log operations"
+msgstr "Műveletek naplózása"
+
+msgid "Log result"
+msgstr "Eredmény naplózása"
+
+msgid "Log successful operations"
+msgstr "Sikeres műveletek naplózása"
+
+msgid "Main"
+msgstr "Fő"
+
+msgid "Main font"
+msgstr "Fő betűtípus"
+
+msgid "Make path absolute"
+msgstr "Abszolút útvonal létrehozása"
+
+msgid "Make relative to Double Commander special path..."
+msgstr "Relatívvá tétel a Double Commander speciális útvonalához..."
+
+msgid "Make relative to environment variable..."
+msgstr "Relatívvá tétel a környezeti változóhoz..."
+
+msgid "Make relative to hotdir path"
+msgstr "Relatívvá tétel a hotdir útvonalhoz"
+
+msgid "Media type"
+msgstr "Médiatípus"
+
+msgid "Megabytes"
+msgstr "Megabájt"
+
+msgid "Menu"
+msgstr "Menü"
+
+msgid "Merge"
+msgstr "Összeolvasztás"
+
+msgid "Merge All"
+msgstr "Mindet összeolvasztja"
+
+msgid "Miscellaneous"
+msgstr "Egyéb"
+
+msgid "Missing"
+msgstr "Hiányzó"
+
+msgid "Mode"
+msgstr "Mód"
+
+msgid "Modification date/time"
+msgstr "Módosítás dátuma/ideje"
+
+msgid "Modified"
+msgstr "Módosítva"
+
+msgid "Mouse"
+msgstr "Egér"
+
+msgid "Move"
+msgstr "Áthelyezés"
+
+msgid "Move \"{}\" to the trash?"
+msgstr "Kiválasztott \"{}\" törlése a kukába?"
+
+msgid "Move file {}"
+msgstr "{} fájl áthelyezése"
+
+msgid "Move to archive"
+msgstr "Áthelyezés az archívumba"
+
+msgid "Move {} items to the trash?"
+msgstr "{} kiválasztott fájl/könyvtár törlése a kukába?"
+
+msgid "Move/rename {} to:"
+msgstr "Fájl(ok) áthelyezése:"
+
+msgid "Move…"
+msgstr "Áthelyezés…"
+
+msgid "Moving"
+msgstr "Áthelyezés"
+
+msgid "Multi-&Rename Tool"
+msgstr "(Több)fájl átnevezése"
+
+msgid "Name"
+msgstr "Név"
+
+msgid "Name without extension"
+msgstr "Név kiterjesztés nélkül"
+
+msgid "Name, a-z"
+msgstr "Név, a-z"
+
+msgid "Network &Connect..."
+msgstr "Hálózat &csatlakozás..."
+
+msgid "Network &Disconnect"
+msgstr "Hálózat &leválasztás"
+
+msgid "Network &Quick Connect..."
+msgstr "Hálózat &gyors csatlakozás..."
+
+msgid "New"
+msgstr "Új"
+
+msgid "New (Ins)"
+msgstr "Új (Ins)"
+
+msgid "New file"
+msgstr "Új fájl"
+
+msgid "New name"
+msgstr "Új név"
+
+msgid "New name:"
+msgstr "Új név:"
+
+msgid "New preset name"
+msgstr "Adja meg az új előbeállítás nevét"
+
+msgid "New search instance..."
+msgstr "Új keresési példány..."
+
+msgid "New tab name:"
+msgstr "Új lapnév:"
+
+msgid "No"
+msgstr "Nem"
+
+msgid "None"
+msgstr "Egyik sem"
+
+msgid "Not containing"
+msgstr "A szöveget NEM tartalmazó fájlok keresése"
+
+msgid "Number of wipe passes:"
+msgstr "Törlési passzok száma:"
+
+msgid "OCTAL"
+msgstr "Oktális"
+
+msgid "Octal"
+msgstr "Oktális"
+
+msgid "Old name"
+msgstr "Régi fájlnév"
+
+msgid "Open"
+msgstr "Megnyitás"
+
+msgid "Open &Folder in a New Tab"
+msgstr "Mappa megnyitása ú&j lapon"
+
+msgid "Open &VFS List"
+msgstr "&VFS lista megnyitása"
+
+msgid "Open Stash"
+msgstr "Gyűjtemény megnyitása"
+
+msgid "Open new tabs next to the current tab (else at the end)"
+msgstr "Új lapok nyitása az aktuális mellett"
+
+msgid "Operation status"
+msgstr "Művelet állapota"
+
+msgid "Operations &Viewer"
+msgstr "Művelet &Megjelenítő"
+
+msgid "Options"
+msgstr "Beállítások"
+
+msgid "Options (F2)"
+msgstr "Beállítások (F2)"
+
+msgid "Others"
+msgstr "Egyéb"
+
+msgid "Overwrite"
+msgstr "Felülírás"
+
+msgid "Overwrite All"
+msgstr "Mindet felülír"
+
+msgid "Overwrite All Larger"
+msgstr "Mindet felülírja, ha nagyobb"
+
+msgid "Overwrite All Older"
+msgstr "Mindet felülírja, ha régebbi"
+
+msgid "Overwrite All Smaller"
+msgstr "Mindet felülírja, ha kisebb"
+
+msgid "Overwrite existing files"
+msgstr "Meglévő fájlok felülírása"
+
+msgid "Overwrite larger"
+msgstr "Mindet felülírja, ha nagyobb"
+
+msgid "Overwrite smaller"
+msgstr "Mindet felülírja, ha kisebb"
+
+msgid "Overwrite:"
+msgstr "Felülírás:"
+
+msgid "Owner"
+msgstr "Tulajdonos"
+
+msgid "Pack \"{}\" to the archive:"
+msgstr "Fájl(ok) csomagolása ebbe a fájlba:"
+
+msgid "Pack to file {}"
+msgstr "{} fájlba csomagolás"
+
+msgid "Pack {} items to the archive:"
+msgstr "Fájl(ok) csomagolása ebbe a fájlba:"
+
+msgid "Pack/Unpack"
+msgstr "Becsomagolás/Kicsomagolás"
+
+msgid "Parameters"
+msgstr "Paraméterek"
+
+msgid "Parent folder"
+msgstr "Ugrás a szülőkönyvtárba"
+
+msgid "Partial name"
+msgstr "Fájlnév részletének keresése"
+
+msgid "Password"
+msgstr "Jelszó"
+
+msgid "Paste"
+msgstr "Beillesztés"
+
+msgid "Path"
+msgstr "Útvonal"
+
+msgid "Pause"
+msgstr "Szüneteltés"
+
+msgid "Please select only checksum files!"
+msgstr "Kérem csak ellenőrzőösszeg fájlokat válasszon!"
+
+msgid "Plugin"
+msgstr "Bővítmény"
+
+msgid "Plugins"
+msgstr "Bővítmények"
+
+msgid "Preset \"{name}\" already exists. Overwrite?"
+msgstr "A(z) \"{}\" előbeállítás már létezik. Felülírja?"
+
+msgid "Preset name"
+msgstr "Előbeállítás neve"
+
+msgid "Presets"
+msgstr "Előre beállított sablonok"
+
+msgid "Process comments with files and folders (descript.ion)"
+msgstr "Megjegyzések feldolgozása a fájlokkal/mappákkal"
+
+msgid "Program shutdown"
+msgstr "Program leállítása"
+
+msgid "Program start"
+msgstr "Program indítása"
+
+msgid "Queue (Shift+Enter)"
+msgstr "Sor (Shift+Enter)"
+
+msgid "Quick search/filter"
+msgstr "Gyorskeresés/szűrő"
+
+msgid "Re&verse Order"
+msgstr "Sorrend megfo&rdítása"
+
+msgid "Read"
+msgstr "Olvasás"
+
+msgid "Regular expression"
+msgstr "Reguláris kifejezés"
+
+msgid "Regular expressions"
+msgstr "Reguláris kifejezések"
+
+msgid "Reload the last Favorite Tabs loaded"
+msgstr "Utoljára betöltött Kedvenc Lapok újratöltése"
+
+msgid "Remove"
+msgstr "Eltávolítás"
+
+msgid "Remove (Del)"
+msgstr "Eltávolítás (Del)"
+
+msgid "Remove Stash Items"
+msgstr "Gyűjteményelemek eltávolítása"
+
+msgid "Remove all inactive tabs?"
+msgstr "Eltávolítja az összes inaktív lapot?"
+
+msgid "Remove directory {}"
+msgstr "{} könyvtár törlése"
+
+msgid "Remove selection"
+msgstr "Kijelölés törlése"
+
+msgid "Rename"
+msgstr "Átnevezés"
+
+msgid "Rename (F9)"
+msgstr "Átnevezés (F9)"
+
+msgid "Rename existing"
+msgstr "Célfájlok átnevezése"
+
+msgid "Rename…  (Shift+F6)"
+msgstr "Átnevezés…  (Shift+F6)"
+
+msgid "Replace"
+msgstr "Csere"
+
+msgid "Replace with"
+msgstr "Csere erre"
+
+msgid "Require a CRC32 verification file"
+msgstr "CRC32 ellenőrzőfájl készítése"
+
+msgid "Resave on the last Favorite Tabs loaded"
+msgstr "Utoljára betöltött Kedvenc Lapok újramentése"
+
+msgid "Reserve space"
+msgstr "Hely foglalása"
+
+msgid "Reset (Ctrl+R)"
+msgstr "Visszaállítás (Ctrl+R)"
+
+msgid "Restore"
+msgstr "Visszaállítás"
+
+msgid "Resume"
+msgstr "Folytatás"
+
+msgid "Retry"
+msgstr "Újra"
+
+msgid "Reverse copy direction"
+msgstr "Másolási irány megfordítása"
+
+msgid "Right"
+msgstr "Jobb"
+
+msgid "Right panel shows the left one's folder"
+msgstr "A bal panel aktuális könyvtárának megjelenítése a jobb panelen"
+
+msgid "Root folder"
+msgstr "Ugrás a gyökérkönyvtárra"
+
+msgid "Run &Terminal"
+msgstr "&Terminál indítása"
+
+msgid "Run in terminal"
+msgstr "Futtatás terminálban"
+
+msgid "Sa&ve Selection"
+msgstr "Kijelölés menté&se"
+
+msgid "Save"
+msgstr "Mentés"
+
+msgid "Save  (Ctrl+S)"
+msgstr "Mentés  (Ctrl+S)"
+
+msgid "Save Position"
+msgstr "Pozíció mentése"
+
+msgid "Save S&election to File..."
+msgstr "Kijelölés mentése fájl&ba..."
+
+msgid "Save Settings"
+msgstr "Beállítások mentése"
+
+msgid "Save as…  (F12)"
+msgstr "Mentés másként...  (F12)"
+
+msgid "Save checksum file(s) to:"
+msgstr "Ellenőrzőösszeg fájl(ok) mentése ide:"
+
+msgid "Save current tabs to a New Favorite Tabs"
+msgstr "Aktuális lapok mentése új kedvenc lapokként"
+
+msgid "Save preset as"
+msgstr "Előbeállítás mentése mint"
+
+msgid "Save the directory history"
+msgstr "Könyvtár előzmények mentése"
+
+msgid "Saved left tabs go"
+msgstr "A bal oldalon mentett lapok visszaállítása ide"
+
+msgid "Saved right tabs go"
+msgstr "A jobb oldalon mentett lapok visszaállítása ide"
+
+msgid "Search"
+msgstr "Keresés"
+
+msgid "Search in"
+msgstr "Kezdés a könyvtárban"
+
+msgid "Search in archives"
+msgstr "Keresés archívumokban"
+
+msgid "Search:"
+msgstr "Keresés:"
+
+msgid "Select All with the Same E&xtension"
+msgstr "Mind kijelölése azonos &kiterjesztéssel"
+
+msgid "Select a &Group..."
+msgstr "Csoport ki&jelölése..."
+
+msgid "Select for copying (default direction)"
+msgstr "Kijelölés másoláshoz (alapértelmezett irány)"
+
+msgid "Select for copying -> (left to right)"
+msgstr "Kijelölés másoláshoz -> (balról jobbra)"
+
+msgid "Select for copying <- (right to left)"
+msgstr "Kijelölés másoláshoz <- (jobbról balra)"
+
+msgid "Select for deleting -> (right)"
+msgstr "Kijelölés törléshez -> (jobb oldal)"
+
+msgid "Select for deleting <- (left)"
+msgstr "Kijelölés törléshez <- (bal oldal)"
+
+msgid "Select for deleting <-> (both)"
+msgstr "Kijelölés törléshez <-> (mindkét oldal)"
+
+msgid "Selected: {} of {}, files: {} of {}, folders: {} of {}"
+msgstr "Kijelölt: {} / {}, fájlok: {} / {}, mappák: {} / {}"
+
+msgid "Separator"
+msgstr "Elválasztó"
+
+msgid "Set all tabs to Locked"
+msgstr "Összes lap zárolása"
+
+msgid "Set all tabs to Normal"
+msgstr "Összes lap visszaállítása normál módra"
+
+msgid "Settings file"
+msgstr "Konfigurációs fájl"
+
+msgid "Sho&w Occupied Space"
+msgstr "Foglalt tár&hely mutatása"
+
+msgid "Show &File Properties"
+msgstr "Fájl&tulajdonságok megjelenítése"
+
+msgid "Show &Hidden/System Files"
+msgstr "&Rejtett/Rendszerfájlok mutatása"
+
+msgid "Show a confirmation window for:"
+msgstr "Megerősítő ablak megjelenítése ehhez:"
+
+msgid "Show a tooltip for files in the panels"
+msgstr "Fájlpanelben lévő fájlok elemleírásának megjelenítése"
+
+msgid "Show captions"
+msgstr "Feliratok megjelenítése"
+
+msgid "Show file extensions"
+msgstr "Fájlkiterjesztések megjelenítése"
+
+msgid "Show locked tabs with an asterisk *"
+msgstr "Zárolt lapok megjelenítése csillaggal *"
+
+msgid "Show square brackets around directories"
+msgstr "Szögletes zárójelek megjelenítése [mappák] körül"
+
+msgid "Show the active folder in the window title"
+msgstr "Aktuális könyvtár megjelenítése az ablak cím sorában"
+
+msgid "Show the copy/move dialog after a drop"
+msgstr "Megerősítő párbeszédablak megjelenítése ejtés után"
+
+msgid "Show the progress of operations at first in:"
+msgstr "Műveletek folyamatának kezdeti megjelenítése:"
+
+msgid "Show the tab row also when there is only one tab"
+msgstr "Lapfejléc megjelenítése, ha csak egy lap van"
+
+msgid "Show toolbar"
+msgstr "Eszköztár mutatása"
+
+msgid "Show:"
+msgstr "Megjelenítés:"
+
+msgid "Size"
+msgstr "Méret"
+
+msgid "Skip"
+msgstr "Kihagyás"
+
+msgid "Skip All"
+msgstr "Mindet kihagy"
+
+msgid "Skip errors of file operations without asking"
+msgstr "Fájlműveleti hibák átugrása és naplózása"
+
+msgid "Sorry, no \"Find files\" window yet..."
+msgstr "Sajnálom, még nincs \"Fájlkeresés\" ablak..."
+
+msgid "Sort by &Attributes"
+msgstr "Rendezés &attribútum szerint"
+
+msgid "Sort by &Date"
+msgstr "Rendezés dátu&m szerint"
+
+msgid "Sort by &Extension"
+msgstr "Rendezés kiterjeszté&s szerint"
+
+msgid "Sort by &Name"
+msgstr "Rendezés né&v szerint"
+
+msgid "Sort by &Size"
+msgstr "Rendezés mé&ret szerint"
+
+msgid "Sorting"
+msgstr "Rendezés"
+
+msgid "Sorting directories:"
+msgstr "Mappák rendezése:"
+
+msgid "Special Dirs"
+msgstr "Különleges Mappák"
+
+msgid "Speed {}/s, time remaining {}"
+msgstr "Sebesség {}/s, hátralévő idő {}"
+
+msgid "Spl&it File..."
+msgstr "Fájl feldarabolá&sa..."
+
+msgid "Split the file to directory:"
+msgstr "Fájl felosztása a könyvtárba:"
+
+msgid "Start"
+msgstr "Indítás"
+
+msgid "Start (Enter)"
+msgstr "Indítás (Enter)"
+
+msgid "Start path"
+msgstr "Kezdő útvonal"
+
+msgid "Start/shutdown"
+msgstr "Indítás/leállítás"
+
+msgid "Stash"
+msgstr "Gyűjtemény"
+
+msgid "Status line"
+msgstr "Állapotsor mutatása"
+
+msgid "Sticky"
+msgstr "Ragadós"
+
+msgid "Stop"
+msgstr "Leállítás"
+
+msgid "Stopped"
+msgstr "Leállítva"
+
+msgid "Style"
+msgstr "Stílus"
+
+msgid "Subfolders"
+msgstr "Alkönyvtárak keresése"
+
+msgid "Submenu name"
+msgstr "Almenü neve"
+
+msgid "Swap &Panels"
+msgstr "Panelek &cseréje"
+
+msgid "Switch to &Previous Tab"
+msgstr "Váltás &előző lapra"
+
+msgid "Switch to Nex&t Tab"
+msgstr "Ugrás a köve&tkező lapra"
+
+msgid "Symbolic link"
+msgstr "Szimbolikus link"
+
+msgid "Syn&chronize dirs..."
+msgstr "Könyvtárak szinkronizálása..."
+
+msgid "Synchronize"
+msgstr "Szinkronizálás"
+
+msgid "Synchronize directories"
+msgstr "Könyvtárak szinkronizálása"
+
+msgid "Synchronize:"
+msgstr "Szinkronizálás:"
+
+msgid "Tab &Options"
+msgstr "Lap &beállítások"
+
+msgid "Tabs"
+msgstr "Lapok"
+
+msgid "Target"
+msgstr "Cél"
+
+msgid "Target &= Source"
+msgstr "Cél = Forrás"
+
+msgid "Terabytes"
+msgstr "Terabájt"
+
+msgid "Terminal"
+msgstr "Terminál"
+
+msgid "Test"
+msgstr "Teszt"
+
+msgid "Test file integrity {}"
+msgstr "{} fájl integritás tesztelése"
+
+msgid "Text"
+msgstr "Szöveg"
+
+msgid "The passwords differ. "
+msgstr "A jelszavak nem egyeznek!"
+
+msgid "There is not enough free space. Copy it anyway?"
+msgstr "Nincs elég szabad hely a célmeghajtón, Folytatja?"
+
+msgid "This tab ({title}) is locked! Open directory in another tab?"
+msgstr "Ez a lap ({}) zárolva van! Nyissa meg a könyvtárat egy másik lapon?"
+
+msgid "Thumbnails"
+msgstr "Bélyegképek"
+
+msgid "Time"
+msgstr "Idő"
+
+msgid "To panel"
+msgstr "Panelra"
+
+msgid "To:"
+msgstr "Cél:"
+
+msgid "Toolbar"
+msgstr "Eszköztár"
+
+msgid "Tools"
+msgstr "Eszközök"
+
+msgid "Tooltip"
+msgstr "Buboréksúgó"
+
+msgid "Tooltips"
+msgstr "Buboréksúgók"
+
+msgid "Tree view menu"
+msgstr "Fastruktúra menü"
+
+msgid "Type"
+msgstr "Típus"
+
+msgid "Unix file attributes"
+msgstr "Unix fájl attribútumok"
+
+msgid "Unselect All with the Same Ex&tension"
+msgstr "Kijelölés megszüntetése azonos kiterjesztéssel rendelkező fájlokon"
+
+msgid "Unselect a Gro&up..."
+msgstr "Csoport &kijelölésének megszüntetése..."
+
+msgid "Up"
+msgstr "Fel"
+
+msgid "Up (Alt+↑)"
+msgstr "Fel (Alt+↑)"
+
+msgid "Use Double Commander special path..."
+msgstr "Double Commander speciális útvonal használata..."
+
+msgid "Use an external differ"
+msgstr "Külső program használata"
+
+msgid "Use an external editor (F4)"
+msgstr "Külső program használata"
+
+msgid "Use an external viewer (F3)"
+msgstr "Külső program használata"
+
+msgid "Use archive name without extension as list"
+msgstr "Archívum nevének használata kiterjesztés nélkül listaként"
+
+msgid "Use environment variable..."
+msgstr "Környezeti változó használata..."
+
+msgid "Use hotdir path"
+msgstr "Hotdir útvonal használata"
+
+msgid "Use relative path when possible"
+msgstr "Relatív útvonal használata lehetőség szerint"
+
+msgid "User interface"
+msgstr "Felhasználói felület"
+
+msgid "Variable"
+msgstr "Változó"
+
+msgid "Version"
+msgstr "Verzió"
+
+msgid "View"
+msgstr "Nézet"
+
+msgid "View all"
+msgstr "Összes megtekintése"
+
+msgid "View current search instances"
+msgstr "Aktuális keresések megtekintése"
+
+msgid "View left"
+msgstr "Bal oldal megtekintése"
+
+msgid "View right"
+msgstr "Jobb oldal megtekintése"
+
+msgid "Viewer"
+msgstr "Nézegető"
+
+msgid "When cannot set property"
+msgstr "Ha a tulajdonság nem állítható be"
+
+msgid "When directory exists"
+msgstr "Ha a könyvtár létezik"
+
+msgid "When file exists"
+msgstr "Ha a fájl már létezik"
+
+msgid "Whole words"
+msgstr "Csak teljes szavak"
+
+msgid "Width"
+msgstr "Szélesség"
+
+msgid "Windows file attributes"
+msgstr "Windows fájl attribútumok"
+
+msgid "Wipe"
+msgstr "Törlés"
+
+msgid "Wipe file {}"
+msgstr "{} fájl törlése"
+
+msgid "Wipe selected \"{}\"?"
+msgstr "Törölje a kijelölt \"{}\" fájlt?"
+
+msgid "Wipe {} selected files/directories?"
+msgstr "Töröl {} kijelölt fájlt/könyvtárat?"
+
+msgid "With file:"
+msgstr "Fájllal:"
+
+msgid "Write"
+msgstr "Írás"
+
+msgid "Yes"
+msgstr "Igen"
+
+msgid "all"
+msgstr "Mind"
+
+msgid "asking"
+msgstr "Várakozás felhasználói válaszra"
+
+msgid "by content"
+msgstr "tartalom alapján"
+
+msgid "characters"
+msgstr "karakter"
+
+msgid "content"
+msgstr "azonos tartalom"
+
+msgid "days"
+msgstr "Nap(ok)"
+
+msgid "hash"
+msgstr "azonos hash"
+
+msgid "hours"
+msgstr "Óra(k)"
+
+msgid "minutes"
+msgstr "Perc(ek)"
+
+msgid "months"
+msgstr "Hónap(ok)"
+
+msgid "name"
+msgstr "azonos név"
+
+msgid "paused"
+msgstr "Szüneteltetve"
+
+msgid "seconds"
+msgstr "Másodperc(ek)"
+
+msgid "size"
+msgstr "azonos méret"
+
+msgid "weeks"
+msgstr "Hét(ek)"
+
+msgid "years"
+msgstr "Év(ek)"
+
+msgid "{} is read-only or hidden. Delete it?"
+msgstr "A(z) {} fájl csak olvasható/rejtett/rendszer. Törli?"

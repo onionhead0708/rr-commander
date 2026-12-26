@@ -1,0 +1,1351 @@
+# Made from Double Commander's translation by scripts/update-languages.py.
+# Copyright (C) its translators; GPL-2.0-or-later. Do not edit by hand.
+msgid ""
+msgstr ""
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Native-Language: Türkçe\n"
+
+msgctxt "cm_About.caption"
+msgid "&About"
+msgstr "&Hakkında"
+
+msgctxt "cm_AddFilenameToCmdLine.caption"
+msgid "Add file name to command line"
+msgstr "Dosya adını komut satırına ekle"
+
+msgctxt "cm_AddPathAndFilenameToCmdLine.caption"
+msgid "Add path and file name to command line"
+msgstr "Yolu ve dosya adını komut satırına ekle"
+
+msgctxt "cm_AddPathToCmdLine.caption"
+msgid "Copy path to command line"
+msgstr "Komut satırına yolu kopyala"
+
+msgctxt "cm_CalculateSpace.caption"
+msgid "Calculate &Occupied Space"
+msgstr "Kullanılan alanı hesapla"
+
+msgctxt "cm_ChangeDir.caption"
+msgid "Change directory"
+msgstr "Dizin Değiştir"
+
+msgctxt "cm_ChangeDirToParent.caption"
+msgid "Change Directory To Parent"
+msgstr "Ana dizini değiştir"
+
+msgctxt "cm_ChangeDirToRoot.caption"
+msgid "Change directory to root"
+msgstr "Kök dizini Değiştir"
+
+msgctxt "cm_CheckSumCalc.caption"
+msgid "Calculate Check&sum..."
+msgstr "Sağlama toplamı hesapla..."
+
+msgctxt "cm_CheckSumVerify.caption"
+msgid "&Verify Checksum..."
+msgstr "Sağlama toplamı doğrula..."
+
+msgctxt "cm_ClearLogFile.caption"
+msgid "Clear log file"
+msgstr "Boş günlük dosyası"
+
+msgctxt "cm_ClearLogWindow.caption"
+msgid "Clear log window"
+msgstr "Günlüğü Temizle penceresi"
+
+msgctxt "cm_CompareContents.caption"
+msgid "Compare by &Contents"
+msgstr "Içeriğine göre karşılaştır"
+
+msgctxt "cm_ContextMenu.caption"
+msgid "Show context menu"
+msgstr "Bağlam menüsünü göster"
+
+msgctxt "cm_CopyFullNamesToClip.caption"
+msgid "Copy Filename(s) with Full &Path"
+msgstr "Dosya ad(ları) tam  yolu ile kopyala"
+
+msgctxt "cm_CopyNamesToClip.caption"
+msgid "Copy &Filename(s) to Clipboard"
+msgstr "Dosya ad(ları) Panoya Kopyala"
+
+msgctxt "cm_CopyNoAsk.caption"
+msgid "Copy files without asking for confirmation"
+msgstr "Onay istemeden dosya(ları) kopyala"
+
+msgctxt "cm_CopySamePanel.caption"
+msgid "Copy to same panel"
+msgstr "Aynı panele kopyala"
+
+msgctxt "cm_CopyToClipboard.caption"
+msgid "&Copy"
+msgstr "Kopyala"
+
+msgctxt "cm_CountDirContent.caption"
+msgid "Sho&w Occupied Space"
+msgstr "&Kullanılan alanı göster"
+
+msgctxt "cm_CutToClipboard.caption"
+msgid "Cu&t"
+msgstr "K&es"
+
+msgctxt "cm_DirHistory.caption"
+msgid "Directory history"
+msgstr "Dizin geçmişi"
+
+msgctxt "cm_DirHotList.caption"
+msgid "Directory &Hotlist"
+msgstr "Sık Kullanılanlar &klasörü"
+
+msgctxt "cm_EditComment.caption"
+msgid "Edit Co&mment..."
+msgstr "Açıklamayı D&üzenle"
+
+msgctxt "cm_EditNew.caption"
+msgid "Edit new file"
+msgstr "Yeni dosya Düzenle"
+
+msgctxt "cm_EditPath.caption"
+msgid "Edit path field above file list"
+msgstr "Dosya listesi üzerinde Yol alanını düzenle"
+
+msgctxt "cm_Exchange.caption"
+msgid "Swap &Panels"
+msgstr "Panoları &Değiştir"
+
+msgctxt "cm_Exit.caption"
+msgid "E&xit"
+msgstr "Ç&ıkış"
+
+msgctxt "cm_ExtractFiles.caption"
+msgid "&Extract Files..."
+msgstr "&Dosyaları Ayıkla"
+
+msgctxt "cm_FileLinker.caption"
+msgid "Com&bine Files..."
+msgstr "&Dosya(ları) birleştir"
+
+msgctxt "cm_FileProperties.caption"
+msgid "Show &File Properties"
+msgstr "Dosya Özelliklerini &Göster"
+
+msgctxt "cm_FileSpliter.caption"
+msgid "Spl&it File..."
+msgstr "&Dosyayı Parçala"
+
+msgctxt "cm_FocusCmdLine.caption"
+msgid "Focus command line"
+msgstr "Komut satırında odakla"
+
+msgctxt "cm_GoToFirstFile.caption"
+msgid "Place cursor on first file in list"
+msgstr "Listedeki ilk öğeye ekleme noktasını(imleç) ayarla"
+
+msgctxt "cm_GoToLastFile.caption"
+msgid "Place cursor on last file in list"
+msgstr "Listedeki son madde için imleci ayarlayın"
+
+msgctxt "cm_HardLink.caption"
+msgid "Create &Hard Link..."
+msgstr "&Sabit bağlantı oluştur"
+
+msgctxt "cm_HelpIndex.caption"
+msgid "&Contents"
+msgstr "&İçindekiler"
+
+msgctxt "cm_HorizontalFilePanels.caption"
+msgid "&Horizontal Panels Mode"
+msgstr "&Panoları yatay bölme modu"
+
+msgctxt "cm_Keyboard.caption"
+msgid "&Keyboard"
+msgstr "&Klavye"
+
+msgctxt "cm_LeftEqualRight.caption"
+msgid "Left &= Right"
+msgstr "Sol  &= Sağ"
+
+msgctxt "cm_LeftOpenDrives.caption"
+msgid "Open left drive list"
+msgstr "Sol sürücü listesini aç"
+
+msgctxt "cm_LoadSelectionFromClip.caption"
+msgid "Load Selection from Clip&board"
+msgstr "Panoya &Yükle öğesini seç"
+
+msgctxt "cm_LoadSelectionFromFile.caption"
+msgid "&Load Selection from File..."
+msgstr "&Dosya Yükle öğesini seç"
+
+msgctxt "cm_MainFontZoomIn.caption"
+msgid "Zoom In"
+msgstr "Yakınlaştır"
+
+msgctxt "cm_MainFontZoomOut.caption"
+msgid "Zoom Out"
+msgstr "Uzaklaştır"
+
+msgctxt "cm_MarkCurrentExtension.caption"
+msgid "Select All with the Same E&xtension"
+msgstr "Ayni uzantıya &sahip olanların tümünü seç"
+
+msgctxt "cm_MarkInvert.caption"
+msgid "&Invert Selection"
+msgstr "&Seçimi tersine çevir"
+
+msgctxt "cm_MarkMarkAll.caption"
+msgid "&Select All"
+msgstr "&Tümünü Seç"
+
+msgctxt "cm_MarkMinus.caption"
+msgid "Unselect a Gro&up..."
+msgstr "Gruptan& seçimi kaldır"
+
+msgctxt "cm_MarkPlus.caption"
+msgid "Select a &Group..."
+msgstr "&Grup seç"
+
+msgctxt "cm_MarkUnmarkAll.caption"
+msgid "&Unselect All"
+msgstr "&Tüm Seçimi Kaldır"
+
+msgctxt "cm_Minimize.caption"
+msgid "Minimize window"
+msgstr "Pencereyi simge durumuna küçült"
+
+msgctxt "cm_MultiRename.caption"
+msgid "Multi-&Rename Tool"
+msgstr "Çoklu &yeniden adlandırma aracı"
+
+msgctxt "cm_NetworkConnect.caption"
+msgid "Network &Connect..."
+msgstr "Ağ  &Bağlantısı..."
+
+msgctxt "cm_NetworkDisconnect.caption"
+msgid "Network &Disconnect"
+msgstr "Ağ  &Bağlantısını kes"
+
+msgctxt "cm_NetworkQuickConnect.caption"
+msgid "Network &Quick Connect..."
+msgstr "Hızlı &Ağ Bağlantısı..."
+
+msgctxt "cm_NewTab.caption"
+msgid "&New Tab"
+msgstr "&Yeni Sekme"
+
+msgctxt "cm_NextTab.caption"
+msgid "Switch to Nex&t Tab"
+msgstr "Sonraki &Sekmeye Geç"
+
+msgctxt "cm_Open.caption"
+msgid "Open"
+msgstr "Açık"
+
+msgctxt "cm_OpenArchive.caption"
+msgid "Try open archive"
+msgstr "Arşivi açmak için tekrar dene"
+
+msgctxt "cm_OpenBar.caption"
+msgid "Open bar file"
+msgstr "Dosya Çubuğu Aç"
+
+msgctxt "cm_OpenDirInNewTab.caption"
+msgid "Open &Folder in a New Tab"
+msgstr "Klasörü &Yeni Sekmede Aç"
+
+msgctxt "cm_OpenVirtualFileSystemList.caption"
+msgid "Open &VFS List"
+msgstr "Sanal Dosya Sistemi &listesi(VFS) aç"
+
+msgctxt "cm_OperationsViewer.caption"
+msgid "Operations &Viewer"
+msgstr "İşlemleri & Görüntüle"
+
+msgctxt "cm_Options.caption"
+msgid "&Options..."
+msgstr "&Seçenekler..."
+
+msgctxt "cm_PackFiles.caption"
+msgid "&Pack Files..."
+msgstr "&Sıkıştırılmış Dosya(lar)"
+
+msgctxt "cm_PanelsSplitterPerPos.caption"
+msgid "Set splitter position"
+msgstr "Parçalamanın konumunu ayarla"
+
+msgctxt "cm_PasteFromClipboard.caption"
+msgid "&Paste"
+msgstr "&Yapıştır"
+
+msgctxt "cm_PrevTab.caption"
+msgid "Switch to &Previous Tab"
+msgstr "Bir önceki &sekmeye geç"
+
+msgctxt "cm_QuickFilter.caption"
+msgid "Quick filter"
+msgstr "Hızlı süzgeç"
+
+msgctxt "cm_QuickSearch.caption"
+msgid "Quick search"
+msgstr "Hızlı ara"
+
+msgctxt "cm_QuickView.caption"
+msgid "&Quick View Panel"
+msgstr "&Hızlı Görünüm paneli"
+
+msgctxt "cm_Refresh.caption"
+msgid "&Refresh"
+msgstr "&Yenile"
+
+msgctxt "cm_RenameNoAsk.caption"
+msgid "Move/Rename files without asking for confirmation"
+msgstr "Dosya(ları) onay istemeden  Yeniden adlandır/ Taşı"
+
+msgctxt "cm_RenameOnly.caption"
+msgid "Rename"
+msgstr "Yeniden Adlandır"
+
+msgctxt "cm_RestoreSelection.caption"
+msgid "&Restore Selection"
+msgstr "&Seçimi geri yükle"
+
+msgctxt "cm_ReverseOrder.caption"
+msgid "Re&verse Order"
+msgstr "Te&rs Sırala"
+
+msgctxt "cm_RightEqualLeft.caption"
+msgid "Right &= Left"
+msgstr "Sağ &= Sol"
+
+msgctxt "cm_RightOpenDrives.caption"
+msgid "Open right drive list"
+msgstr "Sağ sürücü listesini aç"
+
+msgctxt "cm_RunTerm.caption"
+msgid "Run &Terminal"
+msgstr "Komut istemi penceresini aç"
+
+msgctxt "cm_SaveSelection.caption"
+msgid "Sa&ve Selection"
+msgstr "Seçimi &Kaydet"
+
+msgctxt "cm_SaveSelectionToFile.caption"
+msgid "Save S&election to File..."
+msgstr "Seçimi dosyaya &Kaydet"
+
+msgctxt "cm_Search.caption"
+msgid "&Search..."
+msgstr "&Araştır"
+
+msgctxt "cm_SetFileProperties.caption"
+msgid "Change &Attributes..."
+msgstr "Öznitelikleri &Değiştir"
+
+msgctxt "cm_SetTabOptionDirsInNewTab.caption"
+msgid "Locked with Directories Opened in New &Tabs"
+msgstr "Kilitli Dizinleri &Yeni Sekmede Aç"
+
+msgctxt "cm_SetTabOptionNormal.caption"
+msgid "&Normal"
+msgstr "Normal"
+
+msgctxt "cm_SetTabOptionPathLocked.caption"
+msgid "&Locked"
+msgstr "Kilitli"
+
+msgctxt "cm_SetTabOptionPathResets.caption"
+msgid "Locked with &Directory Changes Allowed"
+msgstr "Kilitli, ancak &izin verilenler değiştirilebilir"
+
+msgctxt "cm_ShellExecute.caption"
+msgid "Open"
+msgstr "Açık"
+
+msgctxt "cm_ShowButtonMenu.caption"
+msgid "Show button menu"
+msgstr "Düğme menüsünü göster"
+
+msgctxt "cm_ShowCmdLineHistory.caption"
+msgid "Show command line history"
+msgstr "Komut satırı geçmişi göster"
+
+msgctxt "cm_ShowSysFiles.caption"
+msgid "Show &Hidden/System Files"
+msgstr "Gizli/sistem &dosyalarını göster"
+
+msgctxt "cm_SortByAttr.caption"
+msgid "Sort by &Attributes"
+msgstr "Özniteliklerine &Göre Sırala"
+
+msgctxt "cm_SortByDate.caption"
+msgid "Sort by &Date"
+msgstr "Tarihine &Göre Sırala"
+
+msgctxt "cm_SortByExt.caption"
+msgid "Sort by &Extension"
+msgstr "Uzantısına &Göre Sırala"
+
+msgctxt "cm_SortByName.caption"
+msgid "Sort by &Name"
+msgstr "Adına &Göre Sırala"
+
+msgctxt "cm_SortBySize.caption"
+msgid "Sort by &Size"
+msgstr "Boyutuna &Göre Sırala"
+
+msgctxt "cm_SwitchIgnoreList.caption"
+msgid "Enable/disable ignore list file to not show file names"
+msgstr "Etkinleştirme/devre dışı bırakma yoksayma listesi dosyaları için dosya adları"
+
+msgctxt "cm_SymLink.caption"
+msgid "Create Symbolic &Link..."
+msgstr "Simgesel bağlantı &Oluştur"
+
+msgctxt "cm_TargetEqualSource.caption"
+msgid "Target &= Source"
+msgstr "Hedef &= Kaynak"
+
+msgctxt "cm_TestArchive.caption"
+msgid "&Test Archive(s)"
+msgstr "&Arşivi(leri)Test Et"
+
+msgctxt "cm_TransferLeft.caption"
+msgid "Transfer dir under cursor to left window"
+msgstr "Sol penceredeki seçilen klasörü taşı"
+
+msgctxt "cm_TransferRight.caption"
+msgid "Transfer dir under cursor to right window"
+msgstr "sağ penceredeki seçilen klasörü taşı"
+
+msgctxt "cm_UnmarkCurrentExtension.caption"
+msgid "Unselect All with the Same Ex&tension"
+msgstr "Ayni uzantılı olanların tümünün seçimini kaldır"
+
+msgctxt "cm_ViewHistory.caption"
+msgid "Show history of visited paths for active view"
+msgstr "Ziyaret edilen yolun etkin görüntüsünün geçmişini göster\""
+
+msgctxt "cm_ViewHistoryNext.caption"
+msgid "Go to next entry in history"
+msgstr "Git sonraki giriş tarihi"
+
+msgctxt "cm_ViewHistoryPrev.caption"
+msgid "Go to previous entry in history"
+msgstr "Git önceki giriş tarihi"
+
+msgctxt "cm_Wipe.caption"
+msgid "Wipe"
+msgstr "Temizle"
+
+msgid "&About"
+msgstr "&Hakkında"
+
+msgid "&Commands"
+msgstr "&Komutlar"
+
+msgid "&Contents"
+msgstr "&İçindekiler"
+
+msgid "&Copy..."
+msgstr "Kopyala..."
+
+msgid "&Delete"
+msgstr "&Sil"
+
+msgid "&Edit"
+msgstr "&Düzenle"
+
+msgid "&Extract Files..."
+msgstr "&Dosyaları Ayıkla..."
+
+msgid "&Files"
+msgstr "&Dosyalar"
+
+msgid "&Help"
+msgstr "&Yardım"
+
+msgid "&Horizontal Panels Mode"
+msgstr "&Panoları yatay bölme modu"
+
+msgid "&Invert Selection"
+msgstr "&Seçimi tersine çevir"
+
+msgid "&Keyboard"
+msgstr "&Klavye"
+
+msgid "&Load Selection from File..."
+msgstr "&Dosya Yükle öğesini seç..."
+
+msgid "&Locked"
+msgstr "Kilitli"
+
+msgid "&Mark"
+msgstr "&İşaretle"
+
+msgid "&Move..."
+msgstr "Taşı..."
+
+msgid "&Network"
+msgstr "Ağ"
+
+msgid "&New Tab"
+msgstr "&Yeni Sekme"
+
+msgid "&Normal"
+msgstr "Normal"
+
+msgid "&Options..."
+msgstr "&Seçenekler..."
+
+msgid "&Pack Files..."
+msgstr "&Sıkıştırılmış Dosya(lar)..."
+
+msgid "&Quick View Panel"
+msgstr "&Hızlı Görünüm paneli"
+
+msgid "&Refresh"
+msgstr "&Yenile"
+
+msgid "&Restore Selection"
+msgstr "&Seçimi geri yükle"
+
+msgid "&Search..."
+msgstr "&Araştır..."
+
+msgid "&Select All"
+msgstr "&Tümünü Seç"
+
+msgid "&Show"
+msgstr "&Görünüm"
+
+msgid "&Tabs"
+msgstr "&Sekmeler"
+
+msgid "&Test Archive(s)"
+msgstr "&Arşivi(leri)Test Et"
+
+msgid "&Unselect All"
+msgstr "&Tüm Seçimi Kaldır"
+
+msgid "&Verify Checksum..."
+msgstr "Sağlama toplamı doğrula..."
+
+msgid "Abort"
+msgstr "Iptal et"
+
+msgid "About"
+msgstr "Hakkında"
+
+msgid "Access date/time"
+msgstr "Tarih/saat Erişimi"
+
+msgid "Accessed"
+msgstr "Son erişim"
+
+msgid "Action name"
+msgstr "Eylem"
+
+msgid "Active"
+msgstr "Etkin"
+
+msgid "Add"
+msgstr "Ekle"
+
+msgid "Add selected names with full path"
+msgstr "Seçilen isimler ile tam yolu ekle"
+
+msgid "Align"
+msgstr "Hizala"
+
+msgid "All"
+msgstr "Tüm"
+
+msgid "All (unlimited)"
+msgstr "Tüm (sınırsız derinlik)"
+
+msgid "Alt+X Exit"
+msgstr "Alt+X Çıkış"
+
+msgid "Apply"
+msgstr "Uygula"
+
+msgid "Archivers"
+msgstr "Sıkıştır"
+
+msgid "Attr"
+msgstr "Öznitelik"
+
+msgid "Attributes"
+msgstr "Öznitelikleri"
+
+msgid "Auto refresh"
+msgstr "Otomatik Yenileme"
+
+msgid "Behaviors"
+msgstr "Davranış"
+
+msgid "Bold"
+msgstr "Kalın"
+
+msgid "C&onfiguration"
+msgstr "&Yapılandır"
+
+msgid "Calculate &Occupied Space"
+msgstr "Kullanılan alanı hesapla"
+
+msgid "Calculate Check&sum..."
+msgstr "Sağlama toplamı hesapla..."
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "Cancel (Esc)"
+msgstr "İptal (Esc)"
+
+msgid "Change &Attributes..."
+msgstr "Öznitelikleri &Değiştir..."
+
+msgid "Close"
+msgstr "Kapat"
+
+msgid "Close (Esc)"
+msgstr "Kapat (Esc)"
+
+msgid "Colors"
+msgstr "Renkler"
+
+msgid "Columns"
+msgstr "Sütunlar"
+
+msgid "Com&bine Files..."
+msgstr "&Dosya(ları) birleştir..."
+
+msgid "Comment"
+msgstr "Açıklama"
+
+msgid "Compare"
+msgstr "Karşılaştır"
+
+msgid "Compare by &Contents"
+msgstr "Içeriğine göre karşılaştır"
+
+msgid "Configuration"
+msgstr "Yapılandırma"
+
+msgid "Configure custom columns"
+msgstr "Özel sütunları yapılandır"
+
+msgid "Copy"
+msgstr "Kopyala"
+
+msgid "Copy &Filename(s) to Clipboard"
+msgstr "Dosya ad(ları) Panoya Kopyala"
+
+msgid "Copy Filename(s) with Full &Path"
+msgstr "Dosya ad(ları) tam  yolu ile kopyala"
+
+msgid "Copy file {}"
+msgstr "Dosyayı kopyala {}"
+
+msgid "Copy to clipboard"
+msgstr "Panoya kopyala"
+
+msgid "Copy {} to:"
+msgstr "Dosya(ları) Kopyala:"
+
+msgid "Copy…"
+msgstr "Kopyala…"
+
+msgid "Counter"
+msgstr "Sayaç"
+
+msgid "Create &Hard Link..."
+msgstr "&Sabit bağlantı oluştur..."
+
+msgid "Create &link..."
+msgstr "Bağlantı oluştur..."
+
+msgid "Create &symlink..."
+msgstr "Sembolik bağ oluştur..."
+
+msgid "Create Symbolic &Link..."
+msgstr "Simgesel bağlantı &Oluştur..."
+
+msgid "Create directory {name}"
+msgstr "Dizin oluştur {}"
+
+msgid "Create directory {}"
+msgstr "Dizin oluştur {}"
+
+msgid "Create hard link"
+msgstr "Sabit bağlantı oluştur"
+
+msgid "Create link {}"
+msgstr "Bağlantı oluştur {}"
+
+msgid "Create new directory:"
+msgstr "Yeni  dizin oluştur:"
+
+msgid "Create symbolic link"
+msgstr "Sembolik bağlantı oluştur"
+
+msgid "Created"
+msgstr "Oluşturulan"
+
+msgid "Creation date/time"
+msgstr "Tarih/saat oluştur"
+
+msgid "Current folder only"
+msgstr "Yalnızca geçerli dizin"
+
+msgid "Cut"
+msgstr "Kes"
+
+msgid "Date"
+msgstr "Tarih"
+
+msgid "Default"
+msgstr "Varsayılan"
+
+msgid "Delete"
+msgstr "Sil"
+
+msgid "Delete  (Ctrl+D)"
+msgstr "Sil  (Ctrl+D)"
+
+msgid "Delete \"{}\"?"
+msgstr "Seçilenleri sil \"{}\"?"
+
+msgid "Delete file {}"
+msgstr "Dosya Sil {}"
+
+msgid "Delete {} items?"
+msgstr "Seçili {} dosyaları/dizinleri sil ?"
+
+msgid "Delete… (Del)"
+msgstr "Sil… (Del)"
+
+msgid "Deleting"
+msgstr "Sil"
+
+msgid "Differ"
+msgstr "Karşılaştır"
+
+msgid "Directory &Hotlist"
+msgstr "Sık Kullanılanlar &klasörü"
+
+msgid "Directory Hotlist"
+msgstr "Önemli Liste Dizini"
+
+msgid "Directory history"
+msgstr "Dizin geçmişi"
+
+msgid "Directory hotlist"
+msgstr "Sık Kullanılanlar klasörü"
+
+msgid "Don't show the files and folders below"
+msgstr "Aşağıdaki dosya ve klasörleri Yoksay (görmezden gel)"
+
+msgid "Done: "
+msgstr "Bitmiş:"
+
+msgid "Down"
+msgstr "Aşağı"
+
+msgid "Down (Alt+↓)"
+msgstr "Aşağı (Alt+↓)"
+
+msgid "E&xit"
+msgstr "Ç&ıkış"
+
+msgid "Edit"
+msgstr "Düzenle"
+
+msgid "Edit Co&mment..."
+msgstr "Açıklamayı D&üzenle..."
+
+msgid "Edit new file"
+msgstr "Yeni dosya Düzenle"
+
+msgid "Editor"
+msgstr "Araç Düzenleyicisi"
+
+msgid "Encrypt"
+msgstr "Şifrelemek"
+
+msgid "Encrypt (asks for a password)"
+msgstr "Şifrelemek"
+
+msgid "Error: "
+msgstr "Hata:"
+
+msgid "Execute"
+msgstr "Çalıştır"
+
+msgid "Ext"
+msgstr "Dahili"
+
+msgid "Extension"
+msgstr "Uzantı"
+
+msgid "Extensions"
+msgstr "Uzantıları"
+
+msgid "Extract \"{}\" to:"
+msgstr "Dosya(ları) aç:"
+
+msgid "Extract file {}"
+msgstr "Dosya ayıkla {}"
+
+msgid "Extract without path"
+msgstr "Yol olmadan Çıkart"
+
+msgid "Extract {} archives to:"
+msgstr "Dosya(ları) aç:"
+
+msgid "F3 View"
+msgstr "F3 Göster"
+
+msgid "F4 Edit"
+msgstr "F4 Düzenle"
+
+msgid "F5 Copy"
+msgstr "F5 Kopyala"
+
+msgid "F6 Move"
+msgstr "F6 Taşı"
+
+msgid "F8 Delete"
+msgstr "F8 Sil"
+
+msgid "F9 Terminal"
+msgstr "F9 Komut İstemi F9"
+
+msgid "Feed to panel"
+msgstr "Liste kutusunu besle"
+
+msgid "File"
+msgstr "Dosya"
+
+msgid "File associations"
+msgstr "Dosya ilişkileri"
+
+msgid "File masks"
+msgstr "Dosya Maskesi"
+
+msgid "File operation log file"
+msgstr "Günlük dosyası İşlemi"
+
+msgid "File operations"
+msgstr "Dosya işlemleri"
+
+msgid "File panels"
+msgstr "Dosya penceresi"
+
+msgid "File types"
+msgstr "Dosya türü"
+
+msgid "File {} exists, overwrite?"
+msgstr "Dosya {} zaten var üzerine yazılsın mı?"
+
+msgid "Files: {}, Dirs: {}, Size: {} ({} bytes)"
+msgstr "Dosya: {}, endeks : {}, Boyut: {} ({} bayt)"
+
+msgid "Filter:"
+msgstr "Süzgeç:"
+
+msgid "Find"
+msgstr "Bul"
+
+msgid "Find files"
+msgstr "Dosyaları bul"
+
+msgid "Find text"
+msgstr "Dosyadaki metni bul"
+
+msgid "Folder"
+msgstr "Dizin"
+
+msgid "Folder tabs"
+msgstr "Klasör sekmeleri"
+
+msgid "Fonts"
+msgstr "Yazı tipleri"
+
+msgid "Format parsing mode:"
+msgstr "Format ayrıştırma modu:"
+
+msgid "From:"
+msgstr "Kaynak:"
+
+msgid "Go to file"
+msgstr "Dosya'ya git"
+
+msgid "Group"
+msgstr "Grup"
+
+msgid "Home folder"
+msgstr "Dizinin Başına Git"
+
+msgid "Hot keys"
+msgstr "Kısayol tuşları"
+
+msgid "ID"
+msgstr "KİMLİK(ID)"
+
+msgid "ID position"
+msgstr "(ID)Kimlik konumu"
+
+msgid "ID seek range"
+msgstr "ID Kimlik arama aralığı (isteğe bağlı)"
+
+msgid "Icon"
+msgstr "Simge"
+
+msgid "Ignore list"
+msgstr "Yoksayma listesi"
+
+msgid "Info: "
+msgstr "Bilgi: "
+
+msgid "Italic"
+msgstr "Yatık"
+
+msgid "Language"
+msgstr "lisan"
+
+msgid "Layout"
+msgstr "Düzen"
+
+msgid "Left panel shows the right one's folder"
+msgstr "Sol paneldeki sağ panelin geçerli dizini göster"
+
+msgid "Limit tab title length to"
+msgstr "Sekme başlık(alınlık) uzunluğunu sınırla"
+
+msgid "Link to"
+msgstr "Bağlantı"
+
+msgid "Load"
+msgstr "Yükle"
+
+msgid "Load Selection from Clip&board"
+msgstr "Panoya &Yükle öğesini seç"
+
+msgid "Locked with &Directory Changes Allowed"
+msgstr "Kilitli, ancak &izin verilenler değiştirilebilir"
+
+msgid "Locked with Directories Opened in New &Tabs"
+msgstr "Kilitli Dizinleri &Yeni Sekmede Aç"
+
+msgid "Log"
+msgstr "Günlük"
+
+msgid "Log errors"
+msgstr "Günlük hataları"
+
+msgid "Log successful operations"
+msgstr "Günlük başarılı işlemler"
+
+msgid "Miscellaneous"
+msgstr "Çeşitli"
+
+msgid "Modification date/time"
+msgstr "Tarih/saat Son değiştirilme tarihi"
+
+msgid "Move"
+msgstr "Taşı"
+
+msgid "Move \"{}\" to the trash?"
+msgstr "Seçilenleri sil\"{}\" çöp kutusuna at?"
+
+msgid "Move file {}"
+msgstr "Dosyayı Taşı {}"
+
+msgid "Move/rename {} to:"
+msgstr "Dosya(ları) Taşı:"
+
+msgid "Move…"
+msgstr "Taşı..."
+
+msgid "Multi-&Rename Tool"
+msgstr "Çoklu &yeniden adlandırma aracı"
+
+msgid "Name"
+msgstr "Adı"
+
+msgid "Name without extension"
+msgstr "Adı, uzantısı hariç"
+
+msgid "Network &Connect..."
+msgstr "Ağ  &Bağlantısı..."
+
+msgid "Network &Disconnect"
+msgstr "Ağ  &Bağlantısını kes"
+
+msgid "Network &Quick Connect..."
+msgstr "Hızlı &Ağ Bağlantısı..."
+
+msgid "New"
+msgstr "Yeni"
+
+msgid "New (Ins)"
+msgstr "Yeni (Ins)"
+
+msgid "New file"
+msgstr "Yeni dosya"
+
+msgid "New tab name:"
+msgstr "Yni sekme adı:"
+
+msgid "Not containing"
+msgstr "Metin içermeyen dosyaları bul"
+
+msgid "OCTAL"
+msgstr "Sekizli"
+
+msgid "OK"
+msgstr "TAMAM"
+
+msgid "Old name"
+msgstr "Eski dosya adı"
+
+msgid "Open"
+msgstr "Açık"
+
+msgid "Open &Folder in a New Tab"
+msgstr "Klasörü &Yeni Sekmede Aç"
+
+msgid "Open &VFS List"
+msgstr "Sanal Dosya Sistemi &listesi(VFS) aç"
+
+msgid "Open new tabs next to the current tab (else at the end)"
+msgstr "Geçerli sekmenin yanında yeni bir sekme ekle"
+
+msgid "Operations &Viewer"
+msgstr "İşlemleri & Görüntüle"
+
+msgid "Options"
+msgstr "Seçenekler"
+
+msgid "Options (F2)"
+msgstr "Seçenekler (F2)"
+
+msgid "Others"
+msgstr "Diğer"
+
+msgid "Overwrite"
+msgstr "Üzerine yaz"
+
+msgid "Overwrite All"
+msgstr "Tüm dosyaların üzerine yaz"
+
+msgid "Owner"
+msgstr "Sahibi"
+
+msgid "Pack \"{}\" to the archive:"
+msgstr "Dosya;Sıkıştırma dosya(lar)ına :"
+
+msgid "Pack to file {}"
+msgstr "Doyayı Sıkıştır {}"
+
+msgid "Pack {} items to the archive:"
+msgstr "Dosya;Sıkıştırma dosya(lar)ına :"
+
+msgid "Parameters"
+msgstr "Değişkenler"
+
+msgid "Parent folder"
+msgstr "Ana dizinine git"
+
+msgid "Password"
+msgstr "Şifre"
+
+msgid "Paste"
+msgstr "Yapıştır"
+
+msgid "Path"
+msgstr "Yol"
+
+msgid "Plugin"
+msgstr "Eklenti"
+
+msgid "Plugins"
+msgstr "Eklentiler"
+
+msgid "Preset \"{name}\" already exists. Overwrite?"
+msgstr "Ön ayar \"{}\" zaten var.Üzerine yazılsın mı?"
+
+msgid "Presets"
+msgstr "Ön ayarlı"
+
+msgid "Quick search/filter"
+msgstr "Hızlı arama/süzgeç"
+
+msgid "Re&verse Order"
+msgstr "Te&rs Sırala"
+
+msgid "Read"
+msgstr "Okuma"
+
+msgid "Regular expressions"
+msgstr "Kısaltılmış metin karekterleri"
+
+msgid "Remove"
+msgstr "Kaldır"
+
+msgid "Remove (Del)"
+msgstr "Kaldır (Del)"
+
+msgid "Remove all inactive tabs?"
+msgstr "Tüm etkin olmayan sekmeler kaldırılsın mı?"
+
+msgid "Remove directory {}"
+msgstr "Dizini Kaldır {}"
+
+msgid "Rename"
+msgstr "Yeniden Adlandır"
+
+msgid "Rename (F9)"
+msgstr "Yeniden Adlandır (F9)"
+
+msgid "Rename…  (Shift+F6)"
+msgstr "Yeniden Adlandır…  (Shift+F6)"
+
+msgid "Replace"
+msgstr "Değiştir"
+
+msgid "Replace with"
+msgstr "İle değiştirin"
+
+msgid "Restore"
+msgstr "Eski haline getir"
+
+msgid "Retry"
+msgstr "Yeniden dene"
+
+msgid "Right panel shows the left one's folder"
+msgstr "Sağ paneldeki sol panelin geçerli dizini göster"
+
+msgid "Root folder"
+msgstr "Kök Dizinine Git"
+
+msgid "Run &Terminal"
+msgstr "Komut istemi penceresini aç"
+
+msgid "Run in terminal"
+msgstr "Konsol penceresinde çalıştırın"
+
+msgid "Sa&ve Selection"
+msgstr "Seçimi &Kaydet"
+
+msgid "Save"
+msgstr "Kaydet"
+
+msgid "Save  (Ctrl+S)"
+msgstr "Kaydet  (Ctrl+S)"
+
+msgid "Save S&election to File..."
+msgstr "Seçimi dosyaya &Kaydet..."
+
+msgid "Save as…  (F12)"
+msgstr "Farklı Kaydet ...  (F12)"
+
+msgid "Search"
+msgstr "Ara"
+
+msgid "Search:"
+msgstr "Ara:"
+
+msgid "Select All with the Same E&xtension"
+msgstr "Ayni uzantıya &sahip olanların tümünü seç"
+
+msgid "Select a &Group..."
+msgstr "&Grup seç..."
+
+msgid "Sho&w Occupied Space"
+msgstr "&Kullanılan alanı göster"
+
+msgid "Show &File Properties"
+msgstr "Dosya Özelliklerini &Göster"
+
+msgid "Show &Hidden/System Files"
+msgstr "Gizli/sistem &dosyalarını göster"
+
+msgid "Show locked tabs with an asterisk *"
+msgstr "Kilitli sekmeleri yıldız işareti * ile göster"
+
+msgid "Show the tab row also when there is only one tab"
+msgstr "Sadece bir sekme olduğunda da sekme başlığı göster"
+
+msgid "Size"
+msgstr "Boyutu"
+
+msgid "Skip"
+msgstr "Atla"
+
+msgid "Skip All"
+msgstr "Tümünü Atla"
+
+msgid "Sort by &Attributes"
+msgstr "Özniteliklerine &Göre Sırala"
+
+msgid "Sort by &Date"
+msgstr "Tarihine &Göre Sırala"
+
+msgid "Sort by &Extension"
+msgstr "Uzantısına &Göre Sırala"
+
+msgid "Sort by &Name"
+msgstr "Adına &Göre Sırala"
+
+msgid "Sort by &Size"
+msgstr "Boyutuna &Göre Sırala"
+
+msgid "Sorting"
+msgstr "Sınıflandır"
+
+msgid "Speed {}/s, time remaining {}"
+msgstr "Hız {}/s, kalan süre {}"
+
+msgid "Spl&it File..."
+msgstr "&Dosyayı Parçala..."
+
+msgid "Start"
+msgstr "Başlat"
+
+msgid "Start (Enter)"
+msgstr "Başlat (Enter)"
+
+msgid "Status line"
+msgstr "Durum çubuğunu göster"
+
+msgid "Sticky"
+msgstr "Yapışkan"
+
+msgid "Stopped"
+msgstr "Durmuş"
+
+msgid "Subfolders"
+msgstr "Alt dizinleri ara"
+
+msgid "Swap &Panels"
+msgstr "Panoları &Değiştir"
+
+msgid "Switch to &Previous Tab"
+msgstr "Bir önceki &sekmeye geç"
+
+msgid "Switch to Nex&t Tab"
+msgstr "Sonraki &Sekmeye Geç"
+
+msgid "Symbolic link"
+msgstr "Sembolik bağlantı"
+
+msgid "Tabs"
+msgstr "Sekmeler"
+
+msgid "Target &= Source"
+msgstr "Hedef = Kaynak"
+
+msgid "Terminal"
+msgstr "Komut İstemi F9"
+
+msgid "Test file integrity {}"
+msgstr "Dosya bütünlüğünü sına {}"
+
+msgid "Text"
+msgstr "Metin"
+
+msgid "There is not enough free space. Copy it anyway?"
+msgstr "Hedef sürücüde yeterli boşluk yok.Yine de devam edilsin mi?"
+
+msgid "Time"
+msgstr "Tarih"
+
+msgid "To:"
+msgstr "Sonra:"
+
+msgid "Tools"
+msgstr "Araçlar"
+
+msgid "Tooltips"
+msgstr "Araç ipuçları"
+
+msgid "Type"
+msgstr "Türü"
+
+msgid "Unselect All with the Same Ex&tension"
+msgstr "Ayni uzantılı olanların tümünün seçimini kaldır"
+
+msgid "Unselect a Gro&up..."
+msgstr "Gruptan& seçimi kaldır..."
+
+msgid "Up"
+msgstr "Yukarı"
+
+msgid "Up (Alt+↑)"
+msgstr "Yukarı (Alt+↑)"
+
+msgid "View"
+msgstr "Göster"
+
+msgid "Viewer"
+msgstr "Göster"
+
+msgid "When file exists"
+msgstr "Dosya mevcutsa"
+
+msgid "Whole words"
+msgstr "Sadece tüm kelimeler"
+
+msgid "Width"
+msgstr "Genişlik"
+
+msgid "Wipe"
+msgstr "Temizle"
+
+msgid "Wipe selected \"{}\"?"
+msgstr "Tam silme Seçili \"{}\"?"
+
+msgid "Wipe {} selected files/directories?"
+msgstr "Tam sil {} Seçilen dosya/dizinler?"
+
+msgid "Write"
+msgstr "Yaz"
+
+msgid "Yes"
+msgstr "Evet"
+
+msgid "all"
+msgstr "Tümü"
+
+msgid "asking"
+msgstr "Kullanıcı yanıtı bekleniyor"
+
+msgid "characters"
+msgstr "karakterler"
+
+msgid "days"
+msgstr "Gün(ler)"
+
+msgid "hours"
+msgstr "saat(ler)"
+
+msgid "minutes"
+msgstr "Dakika (lar)"
+
+msgid "months"
+msgstr "Ay(lar)"
+
+msgid "paused"
+msgstr "Duraklatıldı"
+
+msgid "seconds"
+msgstr "Saniye (ler)"
+
+msgid "weeks"
+msgstr "Hafta(lar)"
+
+msgid "years"
+msgstr "Yıl(lar)"

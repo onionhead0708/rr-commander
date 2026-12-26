@@ -1,0 +1,62 @@
+# Builds the packages of a version and puts them on a draft release page
+# (ADR-000156). Started by pushing the tag vVERSION; nobody sees the page
+# until it is published by hand.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  # Before anything is built.
+  version:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: The tag must be the version in Cargo.toml
+        run: |
+          version=$(scripts/package-version.sh)
+          echo "$version"
+          [ "v$version" = "$GITHUB_REF_NAME" ]
+
+  linux:
+    needs: version
+    uses: ./.github/workflows/linux-package.yml
+
+  windows:
+    needs: version
+    uses: ./.github/workflows/windows-package.yml
+
+  macos:
+    needs: version
+    uses: ./.github/workflows/macos.yml
+    with:
+      target: aarch64-apple-darwin
+
+  page:
+    needs: [linux, windows, macos]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          path: parts
+
+      - name: Make the draft page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          mkdir files
+          mv parts/packages-*/* files/
+          mv parts/dblcmdr-aarch64-apple-darwin/*.zip "files/dblcmdr-$version-macos-arm64.zip"
+          (cd files && sha256sum -- * > SHA256SUMS && cat SHA256SUMS)
+          sed "s/@VERSION@/$version/g; s|@REPOSITORY@|$GITHUB_REPOSITORY|" docs/release-notes.md > notes.md
+          gh release create "$GITHUB_REF_NAME" --verify-tag --draft \
+            --title "RR Commander $version" --notes-file notes.md files/*

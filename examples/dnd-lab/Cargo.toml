@@ -1,0 +1,36 @@
+[package]
+name = "dnd-lab"
+description = "Phase-0 drag-and-drop spike and manual test bench"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+autoexamples = false
+
+# Run with `cargo run --example dnd-lab [DIR]`.
+[[example]]
+name = "dnd-lab"
+path = "main.rs"
+
+# Test helper: scripted input for a headless Sway (scripts/headless-drag.sh).
+[[example]]
+name = "wl-input"
+path = "wl-input.rs"
+
+[dependencies]
+anyhow.workspace = true
+dc-dnd.workspace = true
+futures.workspace = true
+gpui.workspace = true
+gpui_platform.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+wayland-client = "0.31"
+wayland-protocols-misc = { version = "0.3", features = ["client"] }
+wayland-protocols-wlr = { version = "0.3", features = ["client"] }
+xkbcommon = { version = "0.8", default-features = false }

@@ -1,0 +1,1904 @@
+# Made from Double Commander's translation by scripts/update-languages.py.
+# Copyright (C) its translators; GPL-2.0-or-later. Do not edit by hand.
+msgid ""
+msgstr ""
+"Language: ro\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Native-Language: Română\n"
+
+msgctxt "cm_About.caption"
+msgid "&About"
+msgstr "Despre (&a)"
+
+msgctxt "cm_AddFilenameToCmdLine.caption"
+msgid "Add file name to command line"
+msgstr "Adaugă numele de fișiere liniei de comandă"
+
+msgctxt "cm_AddPathAndFilenameToCmdLine.caption"
+msgid "Add path and file name to command line"
+msgstr "Adaugă cale și nume de fișier liniei de comandă"
+
+msgctxt "cm_AddPathToCmdLine.caption"
+msgid "Copy path to command line"
+msgstr "Copiază calea la linia de comandă"
+
+msgctxt "cm_BriefView.caption"
+msgid "Brief view"
+msgstr "Pe scurt"
+
+msgctxt "cm_BriefView.hint"
+msgid "Brief View"
+msgstr "Vizualizare pe Scurt"
+
+msgctxt "cm_CalculateSpace.caption"
+msgid "Calculate &Occupied Space"
+msgstr "Calculează spațiul &ocupat"
+
+msgctxt "cm_ChangeDir.caption"
+msgid "Change directory"
+msgstr "Schimbă directorul"
+
+msgctxt "cm_ChangeDirToHome.caption"
+msgid "Change directory to home"
+msgstr "Schimbă directorul la acasă"
+
+msgctxt "cm_ChangeDirToParent.caption"
+msgid "Change Directory To Parent"
+msgstr "Schimbă Directorul la Părinte"
+
+msgctxt "cm_ChangeDirToRoot.caption"
+msgid "Change directory to root"
+msgstr "Schimbă directorul la rădăcină"
+
+msgctxt "cm_CheckSumCalc.caption"
+msgid "Calculate Check&sum..."
+msgstr "Calculează &suma de control..."
+
+msgctxt "cm_CheckSumVerify.caption"
+msgid "&Verify Checksum..."
+msgstr "&Verificare sumă de control..."
+
+msgctxt "cm_ClearLogFile.caption"
+msgid "Clear log file"
+msgstr "Curăță fișierul jurnal"
+
+msgctxt "cm_ClearLogWindow.caption"
+msgid "Clear log window"
+msgstr "Golește fereastra de jurnal"
+
+msgctxt "cm_CloseAllTabs.caption"
+msgid "Close &All Tabs"
+msgstr "Închide to&ate Filele"
+
+msgctxt "cm_CloseTab.caption"
+msgid "&Close Tab"
+msgstr "În&chide fila"
+
+msgctxt "cm_CmdLineNext.caption"
+msgid "Next Command Line"
+msgstr "Următoarea Linie de Comandă"
+
+msgctxt "cm_CmdLineNext.hint"
+msgid "Set command line to next command in history"
+msgstr "Setează linia de comandă la comanda următoare în istoric"
+
+msgctxt "cm_CmdLinePrev.caption"
+msgid "Previous Command Line"
+msgstr "Linia de Comandă Precedentă"
+
+msgctxt "cm_CmdLinePrev.hint"
+msgid "Set command line to previous command in history"
+msgstr "Setează linia de comandă la comanda precedentă în istoric"
+
+msgctxt "cm_ColumnsView.caption"
+msgid "Full"
+msgstr "Plin"
+
+msgctxt "cm_ColumnsView.hint"
+msgid "Columns View"
+msgstr "Vizualizare Coloane"
+
+msgctxt "cm_CompareContents.caption"
+msgid "Compare by &Contents"
+msgstr "Compară după &Conținut"
+
+msgctxt "cm_CompareDirectories.caption"
+msgid "Compare Directories"
+msgstr "&Compară Dosare"
+
+msgctxt "cm_CompareDirectories.hint"
+msgid "Compare Directories"
+msgstr "Compară Dosarele"
+
+msgctxt "cm_ContextMenu.caption"
+msgid "Show context menu"
+msgstr "Arată meniul contextual"
+
+msgctxt "cm_Copy.caption"
+msgid "Copy"
+msgstr "Copiază"
+
+msgctxt "cm_CopyFileDetailsToClip.caption"
+msgid "Copy all shown &columns"
+msgstr "Copiază toate &coloanele afișate"
+
+msgctxt "cm_CopyFullNamesToClip.caption"
+msgid "Copy Filename(s) with Full &Path"
+msgstr "Co&piază numele de fișier(e) cu căi complete"
+
+msgctxt "cm_CopyNamesToClip.caption"
+msgid "Copy &Filename(s) to Clipboard"
+msgstr "Copiază numele de &fișier(e) în Clipboard"
+
+msgctxt "cm_CopyNoAsk.caption"
+msgid "Copy files without asking for confirmation"
+msgstr "Copiază fișierele fără a cere confirmarea"
+
+msgctxt "cm_CopySamePanel.caption"
+msgid "Copy to same panel"
+msgstr "Copiază în același panou"
+
+msgctxt "cm_CopyToClipboard.caption"
+msgid "&Copy"
+msgstr "&Copiază"
+
+msgctxt "cm_CountDirContent.caption"
+msgid "Sho&w Occupied Space"
+msgstr "Afișează Spațiu Ocupat (&w)"
+
+msgctxt "cm_CutToClipboard.caption"
+msgid "Cu&t"
+msgstr "&Taie"
+
+msgctxt "cm_Delete.caption"
+msgid "Delete"
+msgstr "Șterge"
+
+msgctxt "cm_DirHistory.caption"
+msgid "Directory history"
+msgstr "Istoricul dosarelor"
+
+msgctxt "cm_DirHotList.caption"
+msgid "Directory &Hotlist"
+msgstr "Listă dosare (&h)"
+
+msgctxt "cm_Edit.caption"
+msgid "Edit"
+msgstr "Editează"
+
+msgctxt "cm_EditComment.caption"
+msgid "Edit Co&mment..."
+msgstr "Editează Co&mentariu..."
+
+msgctxt "cm_EditNew.caption"
+msgid "Edit new file"
+msgstr "Editează un fișier nou"
+
+msgctxt "cm_EditPath.caption"
+msgid "Edit path field above file list"
+msgstr "Editează calea deasupra fișierului listă"
+
+msgctxt "cm_Exchange.caption"
+msgid "Swap &Panels"
+msgstr "Comută &Panourile"
+
+msgctxt "cm_Exit.caption"
+msgid "E&xit"
+msgstr "Ieșire (&x)"
+
+msgctxt "cm_ExtractFiles.caption"
+msgid "&Extract Files..."
+msgstr "D&ezarhivare fișiere..."
+
+msgctxt "cm_FileAssoc.caption"
+msgid "Configuration of File &Associations"
+msgstr "Configurarea &asocierilor de fișiere..."
+
+msgctxt "cm_FileLinker.caption"
+msgid "Com&bine Files..."
+msgstr "Com&binare Fișiere..."
+
+msgctxt "cm_FileProperties.caption"
+msgid "Show &File Properties"
+msgstr "Arată Proprietățile &Fișierului"
+
+msgctxt "cm_FileSpliter.caption"
+msgid "Spl&it File..."
+msgstr "Desparte F&ișierul..."
+
+msgctxt "cm_FlatView.caption"
+msgid "&Flat view"
+msgstr "Vizualizare plată (&f)"
+
+msgctxt "cm_FocusCmdLine.caption"
+msgid "Focus command line"
+msgstr "Evidențiază linia de comandă"
+
+msgctxt "cm_GoToFirstFile.caption"
+msgid "Place cursor on first file in list"
+msgstr "Pune cursorul pe primul fișier din listă"
+
+msgctxt "cm_GoToLastFile.caption"
+msgid "Place cursor on last file in list"
+msgstr "Pune cursorul pe ultimul fișier din listă"
+
+msgctxt "cm_HardLink.caption"
+msgid "Create &Hard Link..."
+msgstr "Creează Legătură (&h) Dură..."
+
+msgctxt "cm_HelpIndex.caption"
+msgid "&Contents"
+msgstr "&Conținut"
+
+msgctxt "cm_HorizontalFilePanels.caption"
+msgid "&Horizontal Panels Mode"
+msgstr "Mod Panou Orizontal (&h)"
+
+msgctxt "cm_Keyboard.caption"
+msgid "&Keyboard"
+msgstr "Tastatură (&k)"
+
+msgctxt "cm_LeftEqualRight.caption"
+msgid "Left &= Right"
+msgstr "Stânga &= Dreapta"
+
+msgctxt "cm_LeftOpenDrives.caption"
+msgid "Open left drive list"
+msgstr "Deschide lista discului din stânga"
+
+msgctxt "cm_LoadSelectionFromClip.caption"
+msgid "Load Selection from Clip&board"
+msgstr "Încarcă Selecția din Clip&board"
+
+msgctxt "cm_LoadSelectionFromFile.caption"
+msgid "&Load Selection from File..."
+msgstr "Încarcă Se&lecția din Fișier..."
+
+msgctxt "cm_LoadTabs.caption"
+msgid "&Load Tabs from File"
+msgstr "Încarcă fi&le din fișier"
+
+msgctxt "cm_MainFontZoomIn.caption"
+msgid "Zoom In"
+msgstr "Mărește"
+
+msgctxt "cm_MainFontZoomOut.caption"
+msgid "Zoom Out"
+msgstr "Micșorează"
+
+msgctxt "cm_MakeDir.caption"
+msgid "Create &Directory"
+msgstr "Creează &dosar"
+
+msgctxt "cm_MarkCurrentExtension.caption"
+msgid "Select All with the Same E&xtension"
+msgstr "Selectează Toate cu aceeași E&xtensie"
+
+msgctxt "cm_MarkInvert.caption"
+msgid "&Invert Selection"
+msgstr "&Inversare Selecție"
+
+msgctxt "cm_MarkMarkAll.caption"
+msgid "&Select All"
+msgstr "&Selectează Toate"
+
+msgctxt "cm_MarkMinus.caption"
+msgid "Unselect a Gro&up..."
+msgstr "Deselectează un Gr&up..."
+
+msgctxt "cm_MarkPlus.caption"
+msgid "Select a &Group..."
+msgstr "Selectează un &Grup..."
+
+msgctxt "cm_MarkUnmarkAll.caption"
+msgid "&Unselect All"
+msgstr "Deselectează Tot&ul"
+
+msgctxt "cm_Minimize.caption"
+msgid "Minimize window"
+msgstr "Minimizează fereastra"
+
+msgctxt "cm_MultiRename.caption"
+msgid "Multi-&Rename Tool"
+msgstr "Unealtă &Redenumire Multiplă"
+
+msgctxt "cm_NetworkConnect.caption"
+msgid "Network &Connect..."
+msgstr "&Conexiune Rețea..."
+
+msgctxt "cm_NetworkDisconnect.caption"
+msgid "Network &Disconnect"
+msgstr "&Deconectare Rețea"
+
+msgctxt "cm_NetworkQuickConnect.caption"
+msgid "Network &Quick Connect..."
+msgstr "Conexiunea Rapidă (&q) Rețea..."
+
+msgctxt "cm_NewTab.caption"
+msgid "&New Tab"
+msgstr "Filă &Nouă"
+
+msgctxt "cm_NextTab.caption"
+msgid "Switch to Nex&t Tab"
+msgstr "Schimbă la Fila Urmă&toare"
+
+msgctxt "cm_Open.caption"
+msgid "Open"
+msgstr "Deschide"
+
+msgctxt "cm_OpenArchive.caption"
+msgid "Try open archive"
+msgstr "Încearcă deschiderea arhivei"
+
+msgctxt "cm_OpenBar.caption"
+msgid "Open bar file"
+msgstr "Deschide fișier bară"
+
+msgctxt "cm_OpenDirInNewTab.caption"
+msgid "Open &Folder in a New Tab"
+msgstr "Deschide Dosarul într-o &Filă Nouă"
+
+msgctxt "cm_OpenVirtualFileSystemList.caption"
+msgid "Open &VFS List"
+msgstr "Deschide Listă &VFS"
+
+msgctxt "cm_OperationsViewer.caption"
+msgid "Operations &Viewer"
+msgstr "&Vizualizator de Operații"
+
+msgctxt "cm_Options.caption"
+msgid "&Options..."
+msgstr "&Opțiuni..."
+
+msgctxt "cm_PackFiles.caption"
+msgid "&Pack Files..."
+msgstr "Îm&pachetează Fișierele..."
+
+msgctxt "cm_PanelsSplitterPerPos.caption"
+msgid "Set splitter position"
+msgstr "Determină poziția separatorului"
+
+msgctxt "cm_PasteFromClipboard.caption"
+msgid "&Paste"
+msgstr "Li&pește"
+
+msgctxt "cm_PrevTab.caption"
+msgid "Switch to &Previous Tab"
+msgstr "Comută la Fila &precedentă"
+
+msgctxt "cm_QuickFilter.caption"
+msgid "Quick filter"
+msgstr "Filtru rapid"
+
+msgctxt "cm_QuickSearch.caption"
+msgid "Quick search"
+msgstr "Căutare rapidă"
+
+msgctxt "cm_QuickView.caption"
+msgid "&Quick View Panel"
+msgstr "Panou Vizualizare Rapidă (&q)"
+
+msgctxt "cm_Refresh.caption"
+msgid "&Refresh"
+msgstr "&Reîmprospătează"
+
+msgctxt "cm_Rename.caption"
+msgid "Move"
+msgstr "Mută"
+
+msgctxt "cm_RenameNoAsk.caption"
+msgid "Move/Rename files without asking for confirmation"
+msgstr "Mută/Redenumește fișierele fără a cere confirmare"
+
+msgctxt "cm_RenameOnly.caption"
+msgid "Rename"
+msgstr "Redenumește"
+
+msgctxt "cm_RenameTab.caption"
+msgid "&Rename Tab"
+msgstr "&Redenumește Fila"
+
+msgctxt "cm_RestoreSelection.caption"
+msgid "&Restore Selection"
+msgstr "&Restaurează Selecția"
+
+msgctxt "cm_ReverseOrder.caption"
+msgid "Re&verse Order"
+msgstr "In&versează Ordinea"
+
+msgctxt "cm_RightEqualLeft.caption"
+msgid "Right &= Left"
+msgstr "Dreapta &= Stânga"
+
+msgctxt "cm_RightOpenDrives.caption"
+msgid "Open right drive list"
+msgstr "Deschide lista discului din dreapta"
+
+msgctxt "cm_RunTerm.caption"
+msgid "Run &Terminal"
+msgstr "Rulează &Terminalul"
+
+msgctxt "cm_SaveSelection.caption"
+msgid "Sa&ve Selection"
+msgstr "Sal&vează Selecția"
+
+msgctxt "cm_SaveSelectionToFile.caption"
+msgid "Save S&election to File..."
+msgstr "Salvează S&elecția în Fișierul..."
+
+msgctxt "cm_SaveTabs.caption"
+msgid "&Save Tabs to File"
+msgstr "&Salvează file în fișier"
+
+msgctxt "cm_Search.caption"
+msgid "&Search..."
+msgstr "Caută (&s)..."
+
+msgctxt "cm_SetFileProperties.caption"
+msgid "Change &Attributes..."
+msgstr "Schimbă &Atributele..."
+
+msgctxt "cm_SetTabOptionDirsInNewTab.caption"
+msgid "Locked with Directories Opened in New &Tabs"
+msgstr "Bloca&t cu Dosarele Deschise în File Noi"
+
+msgctxt "cm_SetTabOptionPathLocked.caption"
+msgid "&Locked"
+msgstr "B&locat"
+
+msgctxt "cm_SetTabOptionPathResets.caption"
+msgid "Locked with &Directory Changes Allowed"
+msgstr "Blocat cu Schimbările &Dosarului Permise"
+
+msgctxt "cm_ShellExecute.caption"
+msgid "Open"
+msgstr "Deschide"
+
+msgctxt "cm_ShellExecute.hint"
+msgid "Open using system associations"
+msgstr "Deschide utilizând asocierile de sistem"
+
+msgctxt "cm_ShowButtonMenu.caption"
+msgid "Show button menu"
+msgstr "Arată meniul butonului"
+
+msgctxt "cm_ShowCmdLineHistory.caption"
+msgid "Show command line history"
+msgstr "Arată istoricul liniei de comandă"
+
+msgctxt "cm_ShowMainMenu.caption"
+msgid "Menu"
+msgstr "Meniu"
+
+msgctxt "cm_ShowSysFiles.caption"
+msgid "Show &Hidden/System Files"
+msgstr "Arată Fișierele (&h) Ascunse/Sistem"
+
+msgctxt "cm_SortByAttr.caption"
+msgid "Sort by &Attributes"
+msgstr "Sortează după &Atribute"
+
+msgctxt "cm_SortByDate.caption"
+msgid "Sort by &Date"
+msgstr "Sortează după &Dată"
+
+msgctxt "cm_SortByExt.caption"
+msgid "Sort by &Extension"
+msgstr "Sortează după &Extensie"
+
+msgctxt "cm_SortByName.caption"
+msgid "Sort by &Name"
+msgstr "Sortează după &Nume"
+
+msgctxt "cm_SortBySize.caption"
+msgid "Sort by &Size"
+msgstr "&Sortează după Mărime"
+
+msgctxt "cm_SwitchIgnoreList.caption"
+msgid "Enable/disable ignore list file to not show file names"
+msgstr "Activează/dezactivează ca fișierul conținând lista de ignorați să arate numele de fișier"
+
+msgctxt "cm_SymLink.caption"
+msgid "Create Symbolic &Link..."
+msgstr "Creează &Legătură Simbolică..."
+
+msgctxt "cm_SyncDirs.caption"
+msgid "Syn&chronize dirs..."
+msgstr "Se sincronizează dosarele..."
+
+msgctxt "cm_TargetEqualSource.caption"
+msgid "Target &= Source"
+msgstr "Țintă &= Sursă"
+
+msgctxt "cm_TestArchive.caption"
+msgid "&Test Archive(s)"
+msgstr "&Testează Arhivă/Arhive"
+
+msgctxt "cm_ThumbnailsView.caption"
+msgid "Thumbnails"
+msgstr "Miniaturi"
+
+msgctxt "cm_ThumbnailsView.hint"
+msgid "Thumbnails View"
+msgstr "Vizualizare în miniatură"
+
+msgctxt "cm_ToggleFullscreenConsole.caption"
+msgid "Toggle fullscreen mode console"
+msgstr "Comută modul ecran complet al consolei"
+
+msgctxt "cm_TransferLeft.caption"
+msgid "Transfer dir under cursor to left window"
+msgstr "Transferă dosarul de sub cursor spre fereastra din stânga"
+
+msgctxt "cm_TransferRight.caption"
+msgid "Transfer dir under cursor to right window"
+msgstr "Transferă dosarul de sub cursor spre fereastra din dreapta"
+
+msgctxt "cm_UnmarkCurrentExtension.caption"
+msgid "Unselect All with the Same Ex&tension"
+msgstr "Deselectează Toate cu Aceeași Ex&tensie"
+
+msgctxt "cm_View.caption"
+msgid "View"
+msgstr "Vizualizează"
+
+msgctxt "cm_ViewHistory.caption"
+msgid "Show history of visited paths for active view"
+msgstr "Arată istoricul căilor vizitate pentru zona activă"
+
+msgctxt "cm_ViewHistoryNext.caption"
+msgid "Go to next entry in history"
+msgstr "Du-te la următoarea intrare în istoric"
+
+msgctxt "cm_ViewHistoryPrev.caption"
+msgid "Go to previous entry in history"
+msgstr "Du-te la intrarea precedentă în istoric"
+
+msgctxt "cm_VisitHomePage.caption"
+msgid "&Visit Double Commander Website"
+msgstr "&Vizitați Situl Double Commander"
+
+msgctxt "cm_Wipe.caption"
+msgid "Wipe"
+msgstr "Ștergere definitivă"
+
+msgid "&About"
+msgstr "Despre (&a)"
+
+msgid "&Close Tab"
+msgstr "În&chide fila"
+
+msgid "&Commands"
+msgstr "&Comenzi"
+
+msgid "&Contents"
+msgstr "&Conținut"
+
+msgid "&Copy..."
+msgstr "Copiază..."
+
+msgid "&Delete"
+msgstr "Șterge (&d)"
+
+msgid "&Edit"
+msgstr "&Editează"
+
+msgid "&Extract Files..."
+msgstr "D&ezarhivare fișiere..."
+
+msgid "&Files"
+msgstr "&Fișiere"
+
+msgid "&Flat view"
+msgstr "Vizualizare plată (&f)"
+
+msgid "&Help"
+msgstr "Ajutor (&h)"
+
+msgid "&Horizontal Panels Mode"
+msgstr "Mod Panou Orizontal (&h)"
+
+msgid "&Invert Selection"
+msgstr "&Inversare Selecție"
+
+msgid "&Keyboard"
+msgstr "Tastatură (&k)"
+
+msgid "&Load Selection from File..."
+msgstr "Încarcă Se&lecția din Fișier..."
+
+msgid "&Load Tabs from File"
+msgstr "Încarcă fi&le din fișier"
+
+msgid "&Locked"
+msgstr "B&locat"
+
+msgid "&Mark"
+msgstr "&Marchează"
+
+msgid "&Move..."
+msgstr "Mută..."
+
+msgid "&Network"
+msgstr "Rețea"
+
+msgid "&New Tab"
+msgstr "Filă &Nouă"
+
+msgid "&Options..."
+msgstr "&Opțiuni..."
+
+msgid "&Pack Files..."
+msgstr "Îm&pachetează Fișierele..."
+
+msgid "&Quick View Panel"
+msgstr "Panou Vizualizare Rapidă (&q)"
+
+msgid "&Refresh"
+msgstr "&Reîmprospătează"
+
+msgid "&Rename Tab"
+msgstr "&Redenumește Fila"
+
+msgid "&Restore Selection"
+msgstr "&Restaurează Selecția"
+
+msgid "&Save Tabs to File"
+msgstr "&Salvează file în fișier"
+
+msgid "&Search..."
+msgstr "Caută (&s)..."
+
+msgid "&Select All"
+msgstr "&Selectează Toate"
+
+msgid "&Show"
+msgstr "Arată (&s)"
+
+msgid "&Tabs"
+msgstr "File (&t)"
+
+msgid "&Test Archive(s)"
+msgstr "&Testează Arhivă/Arhive"
+
+msgid "&Toolbar..."
+msgstr "Bară de unelte..."
+
+msgid "&Unselect All"
+msgstr "Deselectează Tot&ul"
+
+msgid "&Verify Checksum..."
+msgstr "&Verificare sumă de control..."
+
+msgid "&Visit Double Commander Website"
+msgstr "&Vizitați Situl Double Commander"
+
+msgid "&{text}"
+msgstr "{}"
+
+msgid "Abort"
+msgstr "Renunță"
+
+msgid "About"
+msgstr "Despre"
+
+msgid "Access date/time"
+msgstr "Accesează dată/timp"
+
+msgid "Accessed"
+msgstr "Ultima accesare"
+
+msgid "Action name"
+msgstr "Numele acțiunii"
+
+msgid "Active"
+msgstr "Activ"
+
+msgid "Add"
+msgstr "Adaugă"
+
+msgid "Add column"
+msgstr "Adaugă o coloană"
+
+msgid "Add selected names"
+msgstr "Adaugă numele selectate"
+
+msgid "Add selected names with full path"
+msgstr "Adaugă numele selectate cu calea completă"
+
+msgid "Add sub-menu"
+msgstr "Adaugă sub-meniu"
+
+msgid "Align"
+msgstr "Aliniază"
+
+msgid "All"
+msgstr "Toate"
+
+msgid "All (unlimited)"
+msgstr "toate (adâncime nelimitată)"
+
+msgid "Alt+X Exit"
+msgstr "Alt+X Ieșire"
+
+msgid "Apply"
+msgstr "Aplică"
+
+msgid "Archiver"
+msgstr "Arhivator"
+
+msgid "Archivers"
+msgstr "Arhivatoare"
+
+msgid "Attr"
+msgstr "Atribut"
+
+msgid "Attributes"
+msgstr "Atribute"
+
+msgid "Auto configure"
+msgstr "Configurare Automată"
+
+msgid "Auto refresh"
+msgstr "Reîmprospătează automat"
+
+msgid "Auto-rename"
+msgstr "Auto redenumește fișierele sursă"
+
+msgid "Backup"
+msgstr "Copie de rezervă"
+
+msgid "Behaviors"
+msgstr "Comportamente"
+
+msgid "Bold"
+msgstr "Îngroșat"
+
+msgid "Brief"
+msgstr "Pe scurt"
+
+msgid "Brief view"
+msgstr "Pe scurt"
+
+msgid "Buffer size for file operations (KiB):"
+msgstr "Mărime tampon pentru operațiile cu fișiere (în KB):"
+
+msgid "Bytes"
+msgstr "Octeți"
+
+msgid "C&onfiguration"
+msgstr "C&onfigurare"
+
+msgid "Calculate &Occupied Space"
+msgstr "Calculează spațiul &ocupat"
+
+msgid "Calculate Check&sum..."
+msgstr "Calculează &suma de control..."
+
+msgid "Cancel"
+msgstr "Renunță"
+
+msgid "Cancel (Esc)"
+msgstr "Renunță (Esc)"
+
+msgid "Cannot copy or move a file onto itself: {}"
+msgstr "Nu puteți copia/muta un fișier \"{}\" la sine însuși!"
+
+msgid "Cannot overwrite folder {} with a file"
+msgstr "Există deja un dosar cu numele de \"{}\"."
+
+msgid "Case sensitive"
+msgstr "Sensibil la Majuscule"
+
+msgid "Change &Attributes..."
+msgstr "Schimbă &Atributele..."
+
+msgid "Check free space"
+msgstr "Verifică spațiul liber"
+
+msgid "Close"
+msgstr "Închide"
+
+msgid "Close &All Tabs"
+msgstr "Închide to&ate Filele"
+
+msgid "Close (Esc)"
+msgstr "Închide (Esc)"
+
+msgid "Colors"
+msgstr "Culori"
+
+msgid "Columns"
+msgstr "Coloane"
+
+msgid "Columns view"
+msgstr "Vizualizare Coloane"
+
+msgid "Com&bine Files..."
+msgstr "Com&binare Fișiere..."
+
+msgid "Command"
+msgstr "Comandă"
+
+msgid "Command line history"
+msgstr "Istoricul liniei de comandă"
+
+msgid "Comment"
+msgstr "Comentariu"
+
+msgid "Compare"
+msgstr "Compară"
+
+msgid "Compare Directories"
+msgstr "Compară Dosare"
+
+msgid "Compare by &Contents"
+msgstr "Compară după &Conținut"
+
+msgid "Compressed size"
+msgstr "Mărime comprimată"
+
+msgid "Configuration"
+msgstr "Configurare"
+
+msgid "Configuration of File &Associations"
+msgstr "Configurarea &asocierilor de fișiere..."
+
+msgid "Configure custom columns"
+msgstr "Configurează coloane personalizate"
+
+msgid "Confirm overwrites"
+msgstr "Confirmă suprascrierile"
+
+msgid "Connect"
+msgstr "Conectează"
+
+msgid "Copy"
+msgstr "Copiază"
+
+msgid "Copy &Filename(s) to Clipboard"
+msgstr "Copiază numele de &fișier(e) în Clipboard"
+
+msgid "Copy Filename(s) with Full &Path"
+msgstr "Co&piază numele de fișier(e) cu căi complete"
+
+msgid "Copy all shown &columns"
+msgstr "Copiază toate &coloanele afișate"
+
+msgid "Copy attributes"
+msgstr "Copiază atribute"
+
+msgid "Copy date/time"
+msgstr "Copiază dată/timp"
+
+msgid "Copy file {}"
+msgstr "Copiază fișierul {}"
+
+msgid "Copy ownership"
+msgstr "Copiază posesor"
+
+msgid "Copy to clipboard"
+msgstr "Copiază în clipboard"
+
+msgid "Copy {} to:"
+msgstr "Copiază fișier(e):"
+
+msgid "Copy/Move/Create link/symlink"
+msgstr "Copiază/Mută/Creează legătură/legătură simbolică"
+
+msgid "Copying"
+msgstr "Se copiază"
+
+msgid "Copy…"
+msgstr "Copiază…"
+
+msgid "Correct links"
+msgstr "Corectează legături"
+
+msgid "Counter"
+msgstr "Contor"
+
+msgid "Create &Directory"
+msgstr "Creează &dosar"
+
+msgid "Create &Hard Link..."
+msgstr "Creează Legătură (&h) Dură..."
+
+msgid "Create &link..."
+msgstr "Creează o legătură..."
+
+msgid "Create &symlink..."
+msgstr "Creează legătură simbolică..."
+
+msgid "Create Symbolic &Link..."
+msgstr "Creează &Legătură Simbolică..."
+
+msgid "Create a log file:"
+msgstr "Creează un fișier jurnal:"
+
+msgid "Create directory {name}"
+msgstr "Creează dosarul {}"
+
+msgid "Create directory {}"
+msgstr "Creează dosarul {}"
+
+msgid "Create hard link"
+msgstr "Creează legătură dură"
+
+msgid "Create link {}"
+msgstr "Creează legătura {}"
+
+msgid "Create new directory:"
+msgstr "Creează dosar nou:"
+
+msgid "Create separate archives, one per selected file/dir"
+msgstr "Creează arhive separate, una per fișierul/dosarul selectat"
+
+msgid "Create separate checksum file for each file"
+msgstr "Creează sume de control separate pentru fiecare fișier"
+
+msgid "Create symbolic link"
+msgstr "Creează legătură simbolică"
+
+msgid "Create/Delete directories"
+msgstr "Creează/Șterge dosarele"
+
+msgid "Created"
+msgstr "Creat"
+
+msgid "Creation date/time"
+msgstr "Data/timpul creării"
+
+msgid "Current folder only"
+msgstr "numai dosarul curent"
+
+msgid "Current operation:"
+msgstr "Operațiunea curentă:"
+
+msgid "Custom columns"
+msgstr "Coloane personalizate"
+
+msgid "Cut"
+msgstr "Taie"
+
+msgid "Date"
+msgstr "Dată"
+
+msgid "Date and time format:"
+msgstr "Format dată și timp:"
+
+msgid "Default"
+msgstr "Implicit"
+
+msgid "Delete"
+msgstr "Șterge"
+
+msgid "Delete  (Ctrl+D)"
+msgstr "Șterge  (Ctrl+D)"
+
+msgid "Delete \"{}\"?"
+msgstr "Se șterge selecția \"{}\"?"
+
+msgid "Delete file {}"
+msgstr "Șterge fișierul {}"
+
+msgid "Delete {} items?"
+msgstr "Se șterge {} fișiere/dosare selectate?"
+
+msgid "Delete… (Del)"
+msgstr "Șterge… (Del)"
+
+msgid "Deleting"
+msgstr "Se șterge"
+
+msgid "Description"
+msgstr "Descriere"
+
+msgid "Destination that the link will point to"
+msgstr "Destinația spre care va duce legătura"
+
+msgid "Differ"
+msgstr "Comparator"
+
+msgid "Directory &Hotlist"
+msgstr "Listă dosare (&h)"
+
+msgid "Directory Hotlist"
+msgstr "Listă dosare"
+
+msgid "Directory history"
+msgstr "Istoricul dosarelor"
+
+msgid "Directory hotlist"
+msgstr "Listă dosare"
+
+msgid "Don't show the files and folders below"
+msgstr "Ignoră (nu arăta) fișierele și dosarele următoare"
+
+msgid "Done: "
+msgstr "Gata: "
+
+msgid "Down"
+msgstr "În jos"
+
+msgid "Down (Alt+↓)"
+msgstr "În jos (Alt+↓)"
+
+msgid "Drag & drop"
+msgstr "Trage și mută"
+
+msgid "Duplicated name auto-rename style:"
+msgstr "Stilul de auto-redenumire a numelor duplicate:"
+
+msgid "E&xit"
+msgstr "Ieșire (&x)"
+
+msgid "Edit"
+msgstr "Editează"
+
+msgid "Edit Co&mment..."
+msgstr "Editează Co&mentariu..."
+
+msgid "Edit new file"
+msgstr "Editează un fișier nou"
+
+msgid "Enabled"
+msgstr "Activat"
+
+msgid "Encodings"
+msgstr "Codificare"
+
+msgid "Encrypt"
+msgstr "Criptează"
+
+msgid "Encrypt (asks for a password)"
+msgstr "Criptează"
+
+msgid "Error: "
+msgstr "Eroare: "
+
+msgid "Exclude files"
+msgstr "Exclude fișierele"
+
+msgid "Execute"
+msgstr "Execută"
+
+msgid "Executing operations"
+msgstr "Operații în executare"
+
+msgid "Extension"
+msgstr "Extensie"
+
+msgid "Extensions"
+msgstr "Extensii"
+
+msgid "Extract"
+msgstr "Extrage"
+
+msgid "Extract \"{}\" to:"
+msgstr "Despachetează fișiere:"
+
+msgid "Extract file {}"
+msgstr "Dezarhivare fișierul {}"
+
+msgid "Extract without path"
+msgstr "Extrage fără cale"
+
+msgid "Extract {} archives to:"
+msgstr "Despachetează fișiere:"
+
+msgid "F3 View"
+msgstr "F3 Vizualizează"
+
+msgid "F4 Edit"
+msgstr "F4 Editează"
+
+msgid "F5 Copy"
+msgstr "F5 Copiază"
+
+msgid "F6 Move"
+msgstr "F6 Mută"
+
+msgid "F7 New folder"
+msgstr "F7 Creează dosar"
+
+msgid "F8 Delete"
+msgstr "F8 Șterge"
+
+msgid "FLOAT"
+msgstr "float"
+
+msgid "Feed to panel"
+msgstr "Aprovizionează caseta cu liste"
+
+msgid "File"
+msgstr "Fișier"
+
+msgid "File associations"
+msgstr "Asocieri de fișier"
+
+msgid "File masks"
+msgstr "Mască fișier"
+
+msgid "File not found: {}"
+msgstr "Fișierul \"{}\" nu a fost găsit."
+
+msgid "File operation log file"
+msgstr "Jurnalul operațiilor cu fișiere"
+
+msgid "File operations"
+msgstr "Operații cu fișiere"
+
+msgid "File panels"
+msgstr "Panouri fișiere"
+
+msgid "File size format:"
+msgstr "Format mărime fișier:"
+
+msgid "File types"
+msgstr "Tipuri de fișier"
+
+msgid "File {} exists, overwrite?"
+msgstr "Fișierul {} există, se suprascrie?"
+
+msgid "Files views"
+msgstr "Vedere fișiere"
+
+msgid "Files: {}, Dirs: {}, Size: {} ({} bytes)"
+msgstr "Fișiere: {}, Dosare: {}, Mărime: {} ({} octeți)"
+
+msgid "Filter:"
+msgstr "Filtru:"
+
+msgid "Find"
+msgstr "Găsește"
+
+msgid "Find files"
+msgstr "Găsește fișiere"
+
+msgid "Find text"
+msgstr "Găsește text în fișier"
+
+msgid "Flat buttons"
+msgstr "Butoane plate"
+
+msgid "Folder"
+msgstr "Dosar"
+
+msgid "Folder tabs"
+msgstr "Filele dosarelor"
+
+msgid "Folder {} exists. Merge into it?"
+msgstr "Dosarul {} există, se combină?"
+
+msgid "Follow links"
+msgstr "Urmărește legăturile"
+
+msgid "Fonts"
+msgstr "Fonturi"
+
+msgid "Format parsing mode:"
+msgstr "Formatează modul analiză:"
+
+msgid "Formatting"
+msgstr "Formatare"
+
+msgid "From:"
+msgstr "Din:"
+
+msgid "Full"
+msgstr "Plin"
+
+msgid "Function key buttons"
+msgstr "Arată butoanele funcției cheie"
+
+msgid "Gigabytes"
+msgstr "Gigaocteți"
+
+msgid "Go to file"
+msgstr "Du-te la fișier"
+
+msgid "Group"
+msgstr "Grup"
+
+msgid "Hide these drives (masks, separated by ;)"
+msgstr "Dispozitive interzise"
+
+msgid "Home folder"
+msgstr "Mergi la dosarul acasă"
+
+msgid "Hot keys"
+msgstr "Taste rapide"
+
+msgid "ID position"
+msgstr "Poziție ID"
+
+msgid "ID seek range"
+msgstr "Rază de căutare ID"
+
+msgid "Icon"
+msgstr "Iconiță"
+
+msgid "Icon size"
+msgstr "Mărime iconiță"
+
+msgid "Ignore All"
+msgstr "Ignoră toate"
+
+msgid "Ignore list"
+msgstr "Listă de ignorate"
+
+msgid "Import…"
+msgstr "Importă..."
+
+msgid "Info: "
+msgstr "Informații: "
+
+msgid "Italic"
+msgstr "Cursiv"
+
+msgid "Keep made thumbnails in the desktop's thumbnail cache"
+msgstr "Salvează miniaturile în cache"
+
+msgid "Keep the terminal open afterwards"
+msgstr "Păstrează fereastra terminal deschisă după execuția programului"
+
+msgid "Keyboard"
+msgstr "Taste"
+
+msgid "Kilobytes"
+msgstr "Kiloocteți"
+
+msgid "Language"
+msgstr "Limbă"
+
+msgid "Layout"
+msgstr "Aranjament"
+
+msgid "Left panel shows the right one's folder"
+msgstr "Arată dosarul curent pentru panoul din dreapta în panoul din stânga"
+
+msgid "Limit tab title length to"
+msgstr "Limitează mărimea titlului filei la"
+
+msgid "Link name"
+msgstr "Nume legătură"
+
+msgid "Link to"
+msgstr "Leagă la"
+
+msgid "List"
+msgstr "Listă"
+
+msgid "Listing format"
+msgstr "Formatul listării"
+
+msgid "Load"
+msgstr "Încarcă"
+
+msgid "Load Selection from Clip&board"
+msgstr "Încarcă Selecția din Clip&board"
+
+msgid "Locked with &Directory Changes Allowed"
+msgstr "Blocat cu Schimbările &Dosarului Permise"
+
+msgid "Locked with Directories Opened in New &Tabs"
+msgstr "Bloca&t cu Dosarele Deschise în File Noi"
+
+msgid "Log"
+msgstr "Jurnal"
+
+msgid "Log errors"
+msgstr "Jurnalizează erorile"
+
+msgid "Log information messages"
+msgstr "Jurnalizează mesajele de informare"
+
+msgid "Log operations"
+msgstr "Jurnalizează operații"
+
+msgid "Log successful operations"
+msgstr "Jurnalizează operațiile cu succes"
+
+msgid "Main"
+msgstr "Principal"
+
+msgid "Main font"
+msgstr "Fontul principal"
+
+msgid "Megabytes"
+msgstr "Megaocteți"
+
+msgid "Menu"
+msgstr "Meniu"
+
+msgid "Merge"
+msgstr "Combină"
+
+msgid "Merge All"
+msgstr "Combină toate"
+
+msgid "Miscellaneous"
+msgstr "Diverse"
+
+msgid "Missing"
+msgstr "Lipsă"
+
+msgid "Mode"
+msgstr "Mod"
+
+msgid "Modification date/time"
+msgstr "Data/timpul modificării"
+
+msgid "Mouse"
+msgstr "Maus"
+
+msgid "Move"
+msgstr "Mută"
+
+msgid "Move \"{}\" to the trash?"
+msgstr "Se mută selecția \"{}\" la gunoi?"
+
+msgid "Move file {}"
+msgstr "Mută fișierul {}"
+
+msgid "Move to archive"
+msgstr "Mută în arhivă"
+
+msgid "Move {} items to the trash?"
+msgstr "Mutați {} fișiere/dosare selectate la gunoi?"
+
+msgid "Move/rename {} to:"
+msgstr "Mută fișier(e):"
+
+msgid "Move…"
+msgstr "Mută…"
+
+msgid "Moving"
+msgstr "Se mută"
+
+msgid "Multi-&Rename Tool"
+msgstr "Unealtă &Redenumire Multiplă"
+
+msgid "Name"
+msgstr "Nume"
+
+msgid "Name without extension"
+msgstr "Nume fișier fără extensie"
+
+msgid "Name, a-z"
+msgstr "Nume, a-z"
+
+msgid "Network &Connect..."
+msgstr "&Conexiune Rețea..."
+
+msgid "Network &Disconnect"
+msgstr "&Deconectare Rețea"
+
+msgid "Network &Quick Connect..."
+msgstr "Conexiunea Rapidă (&q) Rețea..."
+
+msgid "New"
+msgstr "Nou"
+
+msgid "New (Ins)"
+msgstr "Nou (Ins)"
+
+msgid "New file"
+msgstr "Fișier nou"
+
+msgid "New tab name:"
+msgstr "Noul nume al filei:"
+
+msgid "No"
+msgstr "Nu"
+
+msgid "Not containing"
+msgstr "Găsește fișierele care NU conțin textul"
+
+msgid "Number of wipe passes:"
+msgstr "Număr de treceri pentru ștergere definitivă:"
+
+msgid "OCTAL"
+msgstr "Octal"
+
+msgid "Old name"
+msgstr "Vechiul Nume de Fișier"
+
+msgid "Open"
+msgstr "Deschide"
+
+msgid "Open &Folder in a New Tab"
+msgstr "Deschide Dosarul într-o &Filă Nouă"
+
+msgid "Open &VFS List"
+msgstr "Deschide Listă &VFS"
+
+msgid "Open new tabs next to the current tab (else at the end)"
+msgstr "Deschide o filă nouă în fila curentă"
+
+msgid "Operation status"
+msgstr "Starea operației"
+
+msgid "Operations &Viewer"
+msgstr "&Vizualizator de Operații"
+
+msgid "Options"
+msgstr "Opțiuni"
+
+msgid "Options (F2)"
+msgstr "Opțiuni (F2)"
+
+msgid "Others"
+msgstr "Altele"
+
+msgid "Overwrite"
+msgstr "Suprascrie"
+
+msgid "Overwrite All"
+msgstr "Suprascrie Toate"
+
+msgid "Overwrite All Larger"
+msgstr "Suprascrie Toate Mai Mari"
+
+msgid "Overwrite All Older"
+msgstr "Suprascrie Toate Mai Vechi"
+
+msgid "Overwrite All Smaller"
+msgstr "Suprascrie Toate Mai Mici"
+
+msgid "Overwrite existing files"
+msgstr "Suprascrie fișierele existente"
+
+msgid "Overwrite larger"
+msgstr "Suprascrie Toate Mai Mari"
+
+msgid "Overwrite smaller"
+msgstr "Suprascrie Toate Mai Mici"
+
+msgid "Overwrite:"
+msgstr "Suprascrie:"
+
+msgid "Owner"
+msgstr "Proprietar"
+
+msgid "Pack \"{}\" to the archive:"
+msgstr "Împachetează fișierul/fișierele în fișierul:"
+
+msgid "Pack to file {}"
+msgstr "Împachetează în fișierul {}"
+
+msgid "Pack {} items to the archive:"
+msgstr "Împachetează fișierul/fișierele în fișierul:"
+
+msgid "Pack/Unpack"
+msgstr "Împachetează/Despachetează"
+
+msgid "Parameters"
+msgstr "Parametri"
+
+msgid "Parent folder"
+msgstr "Mergi în dosarul părinte"
+
+msgid "Partial name"
+msgstr "Caută după o parte din numele fișierului"
+
+msgid "Password"
+msgstr "Parolă"
+
+msgid "Paste"
+msgstr "Lipește"
+
+msgid "Path"
+msgstr "Cale"
+
+msgid "Pause"
+msgstr "Pauză"
+
+msgid "Please select only checksum files!"
+msgstr "Vă rugăm să selectați doar fișierele sumă de control!"
+
+msgid "Plugin"
+msgstr "Modul"
+
+msgid "Plugins"
+msgstr "Module"
+
+msgid "Preset \"{name}\" already exists. Overwrite?"
+msgstr "Fișierul predefinit \"{}\" există deja. Suprascrieți?"
+
+msgid "Presets"
+msgstr "Presetări"
+
+msgid "Process comments with files and folders (descript.ion)"
+msgstr "Procesează comentariile cu fișiere/dosare"
+
+msgid "Queue (Shift+Enter)"
+msgstr "Coadă (Shift+Enter)"
+
+msgid "Quick search/filter"
+msgstr "Căutare/filtru rapid"
+
+msgid "Re&verse Order"
+msgstr "In&versează Ordinea"
+
+msgid "Read"
+msgstr "Citește"
+
+msgid "Regular expression"
+msgstr "Expresii regulate"
+
+msgid "Regular expressions"
+msgstr "Expresii regulate"
+
+msgid "Remove"
+msgstr "Înlătură"
+
+msgid "Remove (Del)"
+msgstr "Înlătură (Del)"
+
+msgid "Remove all inactive tabs?"
+msgstr "Se înlătură toate filele inactive?"
+
+msgid "Remove directory {}"
+msgstr "Elimină dosarul {}"
+
+msgid "Rename"
+msgstr "Redenumește"
+
+msgid "Rename (F9)"
+msgstr "Redenumește (F9)"
+
+msgid "Rename…  (Shift+F6)"
+msgstr "Redenumește…  (Shift+F6)"
+
+msgid "Replace"
+msgstr "Înlocuire"
+
+msgid "Replace with"
+msgstr "Înlocuire cu"
+
+msgid "Reserve space"
+msgstr "Rezervă spațiu"
+
+msgid "Reset (Ctrl+R)"
+msgstr "Resetează (Ctrl+R)"
+
+msgid "Restore"
+msgstr "Restaurează"
+
+msgid "Resume"
+msgstr "Reia"
+
+msgid "Retry"
+msgstr "Reîncearcă"
+
+msgid "Right panel shows the left one's folder"
+msgstr "Arată dosarul curent pentru panoul din stânga în panoul din dreapta"
+
+msgid "Root folder"
+msgstr "Mergi în dosarul rădăcină"
+
+msgid "Run &Terminal"
+msgstr "Rulează &Terminalul"
+
+msgid "Run in terminal"
+msgstr "Rulează în terminal"
+
+msgid "Sa&ve Selection"
+msgstr "Sal&vează Selecția"
+
+msgid "Save"
+msgstr "Salvează"
+
+msgid "Save  (Ctrl+S)"
+msgstr "Salvează  (Ctrl+S)"
+
+msgid "Save S&election to File..."
+msgstr "Salvează S&elecția în Fișierul..."
+
+msgid "Save as…  (F12)"
+msgstr "Salvează ca...  (F12)"
+
+msgid "Save checksum file(s) to:"
+msgstr "Salvează fișierul/fișierele sumă de control în:"
+
+msgid "Search"
+msgstr "Caută"
+
+msgid "Search in"
+msgstr "Pornește în dosarul"
+
+msgid "Search:"
+msgstr "Caută:"
+
+msgid "Select All with the Same E&xtension"
+msgstr "Selectează Toate cu aceeași E&xtensie"
+
+msgid "Select a &Group..."
+msgstr "Selectează un &Grup..."
+
+msgid "Selected: {} of {}, files: {} of {}, folders: {} of {}"
+msgstr "Selectate: {} din {}, fișiere: {} din {}, dosare: {} din {}"
+
+msgid "Sho&w Occupied Space"
+msgstr "Afișează Spațiu Ocupat (&w)"
+
+msgid "Show &File Properties"
+msgstr "Arată Proprietățile &Fișierului"
+
+msgid "Show &Hidden/System Files"
+msgstr "Arată Fișierele (&h) Ascunse/Sistem"
+
+msgid "Show a confirmation window for:"
+msgstr "Arată fereastra de confirmare pentru:"
+
+msgid "Show a tooltip for files in the panels"
+msgstr "Arată indiciu pentru fișierele din panoul de fișiere"
+
+msgid "Show file extensions"
+msgstr "Arată extensiile fișierelor"
+
+msgid "Show locked tabs with an asterisk *"
+msgstr "Arată filele blocate cu asterisc *"
+
+msgid "Show square brackets around directories"
+msgstr "Arată paranteze pătrate în jurul dosarelor"
+
+msgid "Show the copy/move dialog after a drop"
+msgstr "Arată fereastra de confirmare după renunțare"
+
+msgid "Show the progress of operations at first in:"
+msgstr "Afișează progresul operațiilor inițial în:"
+
+msgid "Show the tab row also when there is only one tab"
+msgstr "Arată antetul filei când există o singură filă"
+
+msgid "Show toolbar"
+msgstr "Arată bara de unelte"
+
+msgid "Show:"
+msgstr "Arată:"
+
+msgid "Size"
+msgstr "Mărime"
+
+msgid "Skip"
+msgstr "Sari"
+
+msgid "Skip All"
+msgstr "Sari peste toate"
+
+msgid "Skip errors of file operations without asking"
+msgstr "Sari peste erorile din operațiile cu fișiere și scrie-le în fereastra jurnal"
+
+msgid "Sort by &Attributes"
+msgstr "Sortează după &Atribute"
+
+msgid "Sort by &Date"
+msgstr "Sortează după &Dată"
+
+msgid "Sort by &Extension"
+msgstr "Sortează după &Extensie"
+
+msgid "Sort by &Name"
+msgstr "Sortează după &Nume"
+
+msgid "Sort by &Size"
+msgstr "&Sortează după Mărime"
+
+msgid "Sorting"
+msgstr "Sortare"
+
+msgid "Sorting directories:"
+msgstr "Sortarea dosarelor:"
+
+msgid "Speed {}/s, time remaining {}"
+msgstr "Viteză {}/s, timp rămas {}"
+
+msgid "Spl&it File..."
+msgstr "Desparte F&ișierul..."
+
+msgid "Start"
+msgstr "Pornește"
+
+msgid "Start (Enter)"
+msgstr "Pornește (Enter)"
+
+msgid "Start path"
+msgstr "Cale de pornire"
+
+msgid "Status line"
+msgstr "Arată bara de stare"
+
+msgid "Sticky"
+msgstr "Persistent"
+
+msgid "Stopped"
+msgstr "Oprit"
+
+msgid "Subfolders"
+msgstr "Caută subdosarele"
+
+msgid "Swap &Panels"
+msgstr "Comută &Panourile"
+
+msgid "Switch to &Previous Tab"
+msgstr "Comută la Fila &precedentă"
+
+msgid "Switch to Nex&t Tab"
+msgstr "Schimbă la Fila Urmă&toare"
+
+msgid "Symbolic link"
+msgstr "Legătură simbolică"
+
+msgid "Syn&chronize dirs..."
+msgstr "Se sincronizează dosarele..."
+
+msgid "Synchronize"
+msgstr "Sincronizează"
+
+msgid "Synchronize directories"
+msgstr "Sincronizează dosarele"
+
+msgid "Synchronize:"
+msgstr "Sincronizează:"
+
+msgid "Tab &Options"
+msgstr "&Opțiuni tab"
+
+msgid "Tabs"
+msgstr "File"
+
+msgid "Target &= Source"
+msgstr "Țintă = Sursă"
+
+msgid "Terabytes"
+msgstr "Teraocteți"
+
+msgid "Test file integrity {}"
+msgstr "Testează integritatea fișierului {}"
+
+msgid "The passwords differ. "
+msgstr "Parolele sunt diferite!"
+
+msgid "There is not enough free space. Copy it anyway?"
+msgstr "Nu există spațiu suficient pe dispozitivul țintă, continuați?"
+
+msgid "Thumbnails"
+msgstr "Miniaturi"
+
+msgid "Time"
+msgstr "Timpu"
+
+msgid "To panel"
+msgstr "La panou"
+
+msgid "To:"
+msgstr "La:"
+
+msgid "Toolbar"
+msgstr "Bară de unelte"
+
+msgid "Tools"
+msgstr "Unelte"
+
+msgid "Tooltip"
+msgstr "Indiciu"
+
+msgid "Tooltips"
+msgstr "Trucuri"
+
+msgid "Type"
+msgstr "Tip"
+
+msgid "Unselect All with the Same Ex&tension"
+msgstr "Deselectează Toate cu Aceeași Ex&tensie"
+
+msgid "Unselect a Gro&up..."
+msgstr "Deselectează un Gr&up..."
+
+msgid "Up"
+msgstr "În sus"
+
+msgid "Up (Alt+↑)"
+msgstr "În sus (Alt+↑)"
+
+msgid "Use an external differ"
+msgstr "Utilizează un program extern"
+
+msgid "Use an external editor (F4)"
+msgstr "Utilizează un program extern"
+
+msgid "Use an external viewer (F3)"
+msgstr "Utilizează un program extern"
+
+msgid "User interface"
+msgstr "Interfața cu utilizatorul"
+
+msgid "Version"
+msgstr "Versiune"
+
+msgid "View"
+msgstr "Vizualizează"
+
+msgid "View all"
+msgstr "Vizualizează toate"
+
+msgid "Viewer"
+msgstr "Vizualizator"
+
+msgid "When cannot set property"
+msgstr "Când nu se poate seta proprietate"
+
+msgid "When directory exists"
+msgstr "Când directorul există"
+
+msgid "When file exists"
+msgstr "Când fișierul există"
+
+msgid "Whole words"
+msgstr "Numai cuvinte întregi"
+
+msgid "Width"
+msgstr "Lățime"
+
+msgid "Wipe"
+msgstr "Ștergere definitivă"
+
+msgid "Wipe file {}"
+msgstr "Șterge definitiv fișierul {}"
+
+msgid "Wipe selected \"{}\"?"
+msgstr "Se șterge definitiv selecția \"{}\"?"
+
+msgid "Wipe {} selected files/directories?"
+msgstr "Se șterg definitiv {} fișiere/dosare selectate?"
+
+msgid "With file:"
+msgstr "Cu fișierul:"
+
+msgid "Write"
+msgstr "Scrie"
+
+msgid "Yes"
+msgstr "Da"
+
+msgid "all"
+msgstr "Toate"
+
+msgid "asking"
+msgstr "Se așteaptă răspunsul utilizatorului"
+
+msgid "by content"
+msgstr "după conținut"
+
+msgid "characters"
+msgstr "caractere"
+
+msgid "days"
+msgstr "Zi(le)"
+
+msgid "hours"
+msgstr "Oră/Ore"
+
+msgid "minutes"
+msgstr "Minut(e)"
+
+msgid "months"
+msgstr "Lună/Luni"
+
+msgid "paused"
+msgstr "Pauzat"
+
+msgid "seconds"
+msgstr "Secundă/Secunde"
+
+msgid "weeks"
+msgstr "Săptămână/Săptămâni"
+
+msgid "years"
+msgstr "An(i)"
+
+msgid "{} is read-only or hidden. Delete it?"
+msgstr "Fișierul {} e marcat ca doar citibil/ascuns/sistem. Se șterge?"

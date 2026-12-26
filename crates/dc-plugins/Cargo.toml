@@ -1,0 +1,95 @@
+[package]
+name = "dc-plugins"
+description = "Total Commander plugin ABI host (WCX, WFX, WDX, DSX)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+autoexamples = false
+
+[dependencies]
+dc-core.workspace = true
+dc-platform.workspace = true
+dc-vfs-archive.workspace = true
+dc-vfs-local.workspace = true
+bitflags.workspace = true
+chardetng.workspace = true
+encoding_rs.workspace = true
+jiff.workspace = true
+libloading.workspace = true
+mlua.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+unicode-properties.workspace = true
+
+[build-dependencies]
+embed-resource.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+libc.workspace = true
+windows-sys = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_System_Console",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Threading",
+] }
+
+# Test fixtures, built by `cargo test`: a plugin with only the ANSI functions,
+# one with only the Unicode ones, and a small program for the helper process.
+[[example]]
+name = "mock_wcx_ansi"
+path = "examples/mock_wcx/ansi.rs"
+crate-type = ["cdylib"]
+
+[[example]]
+name = "mock_wcx_wide"
+path = "examples/mock_wcx/wide.rs"
+crate-type = ["cdylib"]
+
+[[example]]
+name = "mock_wfx_ansi"
+path = "examples/mock_wfx/ansi_content.rs"
+crate-type = ["cdylib"]
+
+# Without content fields, columns and icons.
+[[example]]
+name = "mock_wfx_plain"
+path = "examples/mock_wfx/ansi.rs"
+crate-type = ["cdylib"]
+
+[[example]]
+name = "mock_wfx_wide"
+path = "examples/mock_wfx/wide.rs"
+crate-type = ["cdylib"]
+
+[[example]]
+name = "mock_wdx_ansi"
+path = "examples/mock_wdx/ansi.rs"
+crate-type = ["cdylib"]
+
+[[example]]
+name = "mock_wdx_wide"
+path = "examples/mock_wdx/wide.rs"
+crate-type = ["cdylib"]
+
+[[example]]
+name = "mock_wdx_both"
+path = "examples/mock_wdx/both.rs"
+crate-type = ["cdylib"]
+
+[[example]]
+name = "mock_dsx"
+path = "examples/mock_dsx/lib.rs"
+crate-type = ["cdylib"]
+
+[[example]]
+name = "plugin_helper"
+path = "examples/plugin_helper.rs"

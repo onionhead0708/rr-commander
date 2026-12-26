@@ -1,0 +1,2729 @@
+# Made from Double Commander's translation by scripts/update-languages.py.
+# Copyright (C) its translators; GPL-2.0-or-later. Do not edit by hand.
+msgid ""
+msgstr ""
+"Language: he\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Native-Language: עברית\n"
+
+msgctxt "cm_About.caption"
+msgid "&About"
+msgstr "&אודות"
+
+msgctxt "cm_ActivateTabByIndex.caption"
+msgid "Activate Tab By Index"
+msgstr "הפעלת כרטיסייה לפי אינדקס"
+
+msgctxt "cm_AddFilenameToCmdLine.caption"
+msgid "Add file name to command line"
+msgstr "הוספת שם קובץ לשורת הפקודה"
+
+msgctxt "cm_AddNewSearch.caption"
+msgid "New search instance..."
+msgstr "מופע חיפוש חדש..."
+
+msgctxt "cm_AddPathAndFilenameToCmdLine.caption"
+msgid "Add path and file name to command line"
+msgstr "הוספת נתיב ושם קובץ לשורת הפקודה"
+
+msgctxt "cm_AddPathToCmdLine.caption"
+msgid "Copy path to command line"
+msgstr "העתקת נתיב לשורת הפקודה"
+
+msgctxt "cm_AddPlugin.caption"
+msgid "Add Plugin"
+msgstr "הוספת תוסף"
+
+msgctxt "cm_AddToStash.caption"
+msgid "Add to Stash"
+msgstr "הוספה ל-Stash"
+
+msgctxt "cm_Benchmark.caption"
+msgid "&Benchmark"
+msgstr "&בנצ׳מרק"
+
+msgctxt "cm_BriefView.caption"
+msgid "Brief view"
+msgstr "תצוגה מקוצרת"
+
+msgctxt "cm_BriefView.hint"
+msgid "Brief View"
+msgstr "תצוגה מקוצרת"
+
+msgctxt "cm_CalculateSpace.caption"
+msgid "Calculate &Occupied Space"
+msgstr "חישוב &שטח תפוס"
+
+msgctxt "cm_CallPlatformFunctions.caption"
+msgid "Call platform functions"
+msgstr "קריאה לפונקציות פלטפורמה"
+
+msgctxt "cm_CallPlatformFunctions.hint"
+msgid "Call platform functions (the function to be called is specified by the parameter 'func')"
+msgstr "קריאה לפונקציות פלטפורמה (הפונקציה שיש לקרוא מוגדרת בפרמטר 'func')"
+
+msgctxt "cm_ChangeDir.caption"
+msgid "Change directory"
+msgstr "שינוי תיקייה"
+
+msgctxt "cm_ChangeDirToHome.caption"
+msgid "Change directory to home"
+msgstr "מעבר לתיקיית הבית"
+
+msgctxt "cm_ChangeDirToParent.caption"
+msgid "Change Directory To Parent"
+msgstr "מעבר לתיקיית האב"
+
+msgctxt "cm_ChangeDirToRoot.caption"
+msgid "Change directory to root"
+msgstr "מעבר לתיקיית השורש"
+
+msgctxt "cm_CheckSumCalc.caption"
+msgid "Calculate Check&sum..."
+msgstr "חישוב סכ&ום ביקורת..."
+
+msgctxt "cm_CheckSumVerify.caption"
+msgid "&Verify Checksum..."
+msgstr "&אימות סכום ביקורת..."
+
+msgctxt "cm_ClearLogFile.caption"
+msgid "Clear log file"
+msgstr "ניקוי קובץ היומן"
+
+msgctxt "cm_ClearLogWindow.caption"
+msgid "Clear log window"
+msgstr "ניקוי חלון היומן"
+
+msgctxt "cm_CloseAllTabs.caption"
+msgid "Close &All Tabs"
+msgstr "סגירת &כל הכרטיסיות"
+
+msgctxt "cm_CloseDuplicateTabs.caption"
+msgid "Close Duplicate Tabs"
+msgstr "סגירת כרטיסיות כפולות"
+
+msgctxt "cm_CloseTab.caption"
+msgid "&Close Tab"
+msgstr "&סגירת כרטיסייה"
+
+msgctxt "cm_CmdLineNext.caption"
+msgid "Next Command Line"
+msgstr "שורת הפקודה הבאה"
+
+msgctxt "cm_CmdLineNext.hint"
+msgid "Set command line to next command in history"
+msgstr "הגדרת שורת הפקודה לפקודה הבאה בהיסטוריה"
+
+msgctxt "cm_CmdLinePrev.caption"
+msgid "Previous Command Line"
+msgstr "שורת הפקודה הקודמת"
+
+msgctxt "cm_CmdLinePrev.hint"
+msgid "Set command line to previous command in history"
+msgstr "הגדרת שורת הפקודה לפקודה הקודמת בהיסטוריה"
+
+msgctxt "cm_ColumnsView.caption"
+msgid "Full"
+msgstr "מלא"
+
+msgctxt "cm_ColumnsView.hint"
+msgid "Columns View"
+msgstr "תצוגת עמודות"
+
+msgctxt "cm_CompareContents.caption"
+msgid "Compare by &Contents"
+msgstr "השוואה לפי &תוכן"
+
+msgctxt "cm_CompareDirectories.caption"
+msgid "Compare Directories"
+msgstr "השוואת תיקיות"
+
+msgctxt "cm_CompareDirectories.hint"
+msgid "Compare Directories"
+msgstr "השוואת תיקיות"
+
+msgctxt "cm_ConfigArchivers.caption"
+msgid "Configuration of Archivers"
+msgstr "הגדרת ארכיונים"
+
+msgctxt "cm_ConfigDirHotList.caption"
+msgid "Configuration of Directory Hotlist"
+msgstr "הגדרת רשימת תיקיות חמות"
+
+msgctxt "cm_ConfigFavoriteTabs.caption"
+msgid "Configuration of Favorite Tabs"
+msgstr "הגדרת כרטיסיות מועדפות"
+
+msgctxt "cm_ConfigFolderTabs.caption"
+msgid "Configuration of folder tabs"
+msgstr "הגדרת כרטיסיות תיקיות"
+
+msgctxt "cm_ConfigHotKeys.caption"
+msgid "Configuration of hot keys"
+msgstr "הגדרת מקשי קיצור"
+
+msgctxt "cm_ConfigPlugins.caption"
+msgid "Configuration of Plugins"
+msgstr "הגדרת תוספים"
+
+msgctxt "cm_ConfigSavePos.caption"
+msgid "Save Position"
+msgstr "שמירת מיקום"
+
+msgctxt "cm_ConfigSaveSettings.caption"
+msgid "Save Settings"
+msgstr "שמירת הגדרות"
+
+msgctxt "cm_ConfigSearches.caption"
+msgid "Configuration of searches"
+msgstr "הגדרת חיפושים"
+
+msgctxt "cm_ConfigToolbars.caption"
+msgid "Toolbar..."
+msgstr "סרגל כלים..."
+
+msgctxt "cm_ConfigTooltips.caption"
+msgid "Configuration of tooltips"
+msgstr "הגדרת רמזים"
+
+msgctxt "cm_ConfigTreeViewMenus.caption"
+msgid "Configuration of Tree View Menu"
+msgstr "הגדרת תפריט תצוגת עץ"
+
+msgctxt "cm_ConfigTreeViewMenusColors.caption"
+msgid "Configuration of Tree View Menu Colors"
+msgstr "הגדרת צבעי תפריט תצוגת עץ"
+
+msgctxt "cm_ContextMenu.caption"
+msgid "Show context menu"
+msgstr "הצגת תפריט הקשר"
+
+msgctxt "cm_Copy.caption"
+msgid "Copy"
+msgstr "העתקה"
+
+msgctxt "cm_CopyAllTabsToOpposite.caption"
+msgid "Copy all tabs to opposite side"
+msgstr "העתקת כל הכרטיסיות לצד הנגדי"
+
+msgctxt "cm_CopyFileDetailsToClip.caption"
+msgid "Copy all shown &columns"
+msgstr "העתקת כל ה&עמודות המוצגות"
+
+msgctxt "cm_CopyFullNamesToClip.caption"
+msgid "Copy Filename(s) with Full &Path"
+msgstr "העתקת שמות קבצים עם &נתיב מלא"
+
+msgctxt "cm_CopyNamesToClip.caption"
+msgid "Copy &Filename(s) to Clipboard"
+msgstr "העתקת &שמות קבצים ללוח"
+
+msgctxt "cm_CopyNetNamesToClip.caption"
+msgid "Copy names with UNC path"
+msgstr "העתקת שמות עם נתיב UNC"
+
+msgctxt "cm_CopyNoAsk.caption"
+msgid "Copy files without asking for confirmation"
+msgstr "העתקת קבצים ללא בקשת אישור"
+
+msgctxt "cm_CopyPathNoSepOfFilesToClip.caption"
+msgid "Copy Full Path of selected file(s) with no ending dir separator"
+msgstr "העתקת נתיב מלא של קבצים נבחרים ללא מפריד תיקייה בסוף"
+
+msgctxt "cm_CopyPathOfFilesToClip.caption"
+msgid "Copy Full Path of selected file(s)"
+msgstr "העתקת נתיב מלא של קבצים נבחרים"
+
+msgctxt "cm_CopySamePanel.caption"
+msgid "Copy to same panel"
+msgstr "העתקה לאותה חלונית"
+
+msgctxt "cm_CopyToClipboard.caption"
+msgid "&Copy"
+msgstr "&העתקה"
+
+msgctxt "cm_CountDirContent.caption"
+msgid "Sho&w Occupied Space"
+msgstr "הצ&גת שטח תפוס"
+
+msgctxt "cm_CutToClipboard.caption"
+msgid "Cu&t"
+msgstr "ג&זירה"
+
+msgctxt "cm_DebugShowCommandParameters.caption"
+msgid "Show Command Parameters"
+msgstr "הצגת פרמטרי פקודה"
+
+msgctxt "cm_Delete.caption"
+msgid "Delete"
+msgstr "מחיקה"
+
+msgctxt "cm_DeleteSearches.caption"
+msgid "For all searches, cancel, close and free memory"
+msgstr "עבור כל החיפושים, ביטול, סגירה ושחרור זיכרון"
+
+msgctxt "cm_DirHistory.caption"
+msgid "Directory history"
+msgstr "היסטוריית תיקיות"
+
+msgctxt "cm_DirHotList.caption"
+msgid "Directory &Hotlist"
+msgstr "רשימת תיקיות &חמות"
+
+msgctxt "cm_DoAnyCmCommand.caption"
+msgid "Execute &internal command..."
+msgstr "הרצת &פקודה פנימית..."
+
+msgctxt "cm_DoAnyCmCommand.hint"
+msgid "Select any command and execute it"
+msgstr "בחירת כל פקודה והרצתה"
+
+msgctxt "cm_Edit.caption"
+msgid "Edit"
+msgstr "עריכה"
+
+msgctxt "cm_EditComment.caption"
+msgid "Edit Co&mment..."
+msgstr "עריכת ה&ערה..."
+
+msgctxt "cm_EditNew.caption"
+msgid "Edit new file"
+msgstr "עריכת קובץ חדש"
+
+msgctxt "cm_EditPath.caption"
+msgid "Edit path field above file list"
+msgstr "עריכת שדה הנתיב מעל רשימת הקבצים"
+
+msgctxt "cm_EmptyStash.caption"
+msgid "Empty Stash"
+msgstr "ריקון Stash"
+
+msgctxt "cm_Exchange.caption"
+msgid "Swap &Panels"
+msgstr "החלפת &חלוניות"
+
+msgctxt "cm_ExecuteScript.caption"
+msgid "Execute Script"
+msgstr "הרצת סקריפט"
+
+msgctxt "cm_Exit.caption"
+msgid "E&xit"
+msgstr "י&ציאה"
+
+msgctxt "cm_ExtractFiles.caption"
+msgid "&Extract Files..."
+msgstr "&חילוץ קבצים..."
+
+msgctxt "cm_FileAssoc.caption"
+msgid "Configuration of File &Associations"
+msgstr "הגדרת &שיוכי קבצים"
+
+msgctxt "cm_FileLinker.caption"
+msgid "Com&bine Files..."
+msgstr "&מיזוג קבצים..."
+
+msgctxt "cm_FileProperties.caption"
+msgid "Show &File Properties"
+msgstr "הצגת &מאפייני קובץ"
+
+msgctxt "cm_FileSpliter.caption"
+msgid "Spl&it File..."
+msgstr "&פיצול קובץ..."
+
+msgctxt "cm_FlatView.caption"
+msgid "&Flat view"
+msgstr "&תצוגה שטוחה"
+
+msgctxt "cm_FlatViewSel.caption"
+msgid "&Flat view, only selected"
+msgstr "&תצוגה שטוחה, רק נבחרים"
+
+msgctxt "cm_FocusCmdLine.caption"
+msgid "Focus command line"
+msgstr "מיקוד שורת הפקודה"
+
+msgctxt "cm_FocusSwap.caption"
+msgid "Swap focus"
+msgstr "החלפת מיקוד"
+
+msgctxt "cm_FocusSwap.hint"
+msgid "Switch between left and right file list"
+msgstr "מעבר בין רשימת הקבצים השמאלית והימנית"
+
+msgctxt "cm_FocusTreeView.caption"
+msgid "Focus on tree view"
+msgstr "מיקוד על תצוגת העץ"
+
+msgctxt "cm_FocusTreeView.hint"
+msgid "Switch between current file list and tree view (if enabled)"
+msgstr "מעבר בין רשימת הקבצים הנוכחית לתצוגת העץ (אם מופעלת)"
+
+msgctxt "cm_GoToFirstEntry.caption"
+msgid "Place cursor on first folder or file"
+msgstr "הצבת הסמן על התיקייה או הקובץ הראשון"
+
+msgctxt "cm_GoToFirstFile.caption"
+msgid "Place cursor on first file in list"
+msgstr "הצבת הסמן על הקובץ הראשון ברשימה"
+
+msgctxt "cm_GoToLastEntry.caption"
+msgid "Place cursor on last folder or file"
+msgstr "הצבת הסמן על התיקייה או הקובץ האחרון"
+
+msgctxt "cm_GoToLastFile.caption"
+msgid "Place cursor on last file in list"
+msgstr "הצבת הסמן על הקובץ האחרון ברשימה"
+
+msgctxt "cm_GoToNextEntry.caption"
+msgid "Place cursor on next folder or file"
+msgstr "הצבת הסמן על התיקייה או הקובץ הבא"
+
+msgctxt "cm_GoToPrevEntry.caption"
+msgid "Place cursor on previous folder or file"
+msgstr "הצבת הסמן על התיקייה או הקובץ הקודם"
+
+msgctxt "cm_HardLink.caption"
+msgid "Create &Hard Link..."
+msgstr "יצירת &קישור קשיח..."
+
+msgctxt "cm_HelpIndex.caption"
+msgid "&Contents"
+msgstr "&תוכן"
+
+msgctxt "cm_HorizontalFilePanels.caption"
+msgid "&Horizontal Panels Mode"
+msgstr "מצב חלוניות &אופקי"
+
+msgctxt "cm_Keyboard.caption"
+msgid "&Keyboard"
+msgstr "&מקלדת"
+
+msgctxt "cm_LeftBriefView.caption"
+msgid "Brief view on left panel"
+msgstr "תצוגה מקוצרת בחלונית השמאלית"
+
+msgctxt "cm_LeftColumnsView.caption"
+msgid "Columns view on left panel"
+msgstr "תצוגת עמודות בחלונית השמאלית"
+
+msgctxt "cm_LeftEqualRight.caption"
+msgid "Left &= Right"
+msgstr "שמאל &= ימין"
+
+msgctxt "cm_LeftFlatView.caption"
+msgid "&Flat view on left panel"
+msgstr "&תצוגה שטוחה בחלונית השמאלית"
+
+msgctxt "cm_LeftOpenDrives.caption"
+msgid "Open left drive list"
+msgstr "פתיחת רשימת הכוננים השמאלית"
+
+msgctxt "cm_LeftReverseOrder.caption"
+msgid "Re&verse order on left panel"
+msgstr "סדר &הפוך בחלונית השמאלית"
+
+msgctxt "cm_LeftSortByAttr.caption"
+msgid "Sort left panel by &Attributes"
+msgstr "מיון החלונית השמאלית לפי &מאפיינים"
+
+msgctxt "cm_LeftSortByDate.caption"
+msgid "Sort left panel by &Date"
+msgstr "מיון החלונית השמאלית לפי &תאריך"
+
+msgctxt "cm_LeftSortByExt.caption"
+msgid "Sort left panel by &Extension"
+msgstr "מיון החלונית השמאלית לפי &סיומת"
+
+msgctxt "cm_LeftSortByName.caption"
+msgid "Sort left panel by &Name"
+msgstr "מיון החלונית השמאלית לפי &שם"
+
+msgctxt "cm_LeftSortBySize.caption"
+msgid "Sort left panel by &Size"
+msgstr "מיון החלונית השמאלית לפי &גודל"
+
+msgctxt "cm_LeftThumbView.caption"
+msgid "Thumbnails view on left panel"
+msgstr "תצוגת תמונות ממוזערות בחלונית השמאלית"
+
+msgctxt "cm_LoadFavoriteTabs.caption"
+msgid "Load tabs from Favorite Tabs"
+msgstr "טעינת כרטיסיות מהכרטיסיות המועדפות"
+
+msgctxt "cm_LoadList.caption"
+msgid "Load List"
+msgstr "טעינת רשימה"
+
+msgctxt "cm_LoadList.hint"
+msgid "Load list of files/folders from the specified text file"
+msgstr "טעינת רשימת קבצים/תיקיות מקובץ הטקסט שצוין"
+
+msgctxt "cm_LoadSelectionFromClip.caption"
+msgid "Load Selection from Clip&board"
+msgstr "טעינת בחירה מה&לוח"
+
+msgctxt "cm_LoadSelectionFromFile.caption"
+msgid "&Load Selection from File..."
+msgstr "&טעינת בחירה מקובץ..."
+
+msgctxt "cm_LoadTabs.caption"
+msgid "&Load Tabs from File"
+msgstr "&טעינת כרטיסיות מקובץ"
+
+msgctxt "cm_MainFontZoomIn.caption"
+msgid "Zoom In"
+msgstr "הגדלה"
+
+msgctxt "cm_MainFontZoomOut.caption"
+msgid "Zoom Out"
+msgstr "הקטנה"
+
+msgctxt "cm_MakeDir.caption"
+msgid "Create &Directory"
+msgstr "יצירת &תיקייה"
+
+msgctxt "cm_MapNetworkDrive.caption"
+msgid "Map Network Drive..."
+msgstr "מיפוי כונן רשת..."
+
+msgctxt "cm_MarkCurrentExtension.caption"
+msgid "Select All with the Same E&xtension"
+msgstr "בחירת כל הקבצים עם אותה &סיומת"
+
+msgctxt "cm_MarkCurrentName.caption"
+msgid "Select all files with same name"
+msgstr "בחירת כל הקבצים עם אותו שם"
+
+msgctxt "cm_MarkCurrentNameExt.caption"
+msgid "Select all files with same name and extension"
+msgstr "בחירת כל הקבצים עם אותו שם וסיומת"
+
+msgctxt "cm_MarkCurrentPath.caption"
+msgid "Select all in same path"
+msgstr "בחירת כל הקבצים באותו נתיב"
+
+msgctxt "cm_MarkInvert.caption"
+msgid "&Invert Selection"
+msgstr "&היפוך בחירה"
+
+msgctxt "cm_MarkMarkAll.caption"
+msgid "&Select All"
+msgstr "&בחירת הכל"
+
+msgctxt "cm_MarkMinus.caption"
+msgid "Unselect a Gro&up..."
+msgstr "ביטול בחירת &קבוצה..."
+
+msgctxt "cm_MarkPlus.caption"
+msgid "Select a &Group..."
+msgstr "בחירת &קבוצה..."
+
+msgctxt "cm_MarkUnmarkAll.caption"
+msgid "&Unselect All"
+msgstr "&ביטול בחירת הכל"
+
+msgctxt "cm_Minimize.caption"
+msgid "Minimize window"
+msgstr "מזעור חלון"
+
+msgctxt "cm_MoveTabLeft.caption"
+msgid "Move current tab to the left"
+msgstr "הזזת הכרטיסייה הנוכחית שמאלה"
+
+msgctxt "cm_MoveTabRight.caption"
+msgid "Move current tab to the right"
+msgstr "הזזת הכרטיסייה הנוכחית ימינה"
+
+msgctxt "cm_MultiRename.caption"
+msgid "Multi-&Rename Tool"
+msgstr "כלי &לשינוי שמות מרובים"
+
+msgctxt "cm_NetworkConnect.caption"
+msgid "Network &Connect..."
+msgstr "&חיבור רשת..."
+
+msgctxt "cm_NetworkDisconnect.caption"
+msgid "Network &Disconnect"
+msgstr "&ניתוק רשת"
+
+msgctxt "cm_NetworkQuickConnect.caption"
+msgid "Network &Quick Connect..."
+msgstr "&חיבור מהיר לרשת..."
+
+msgctxt "cm_NewTab.caption"
+msgid "&New Tab"
+msgstr "&כרטיסייה חדשה"
+
+msgctxt "cm_NextFavoriteTabs.caption"
+msgid "Load the Next Favorite Tabs in the list"
+msgstr "טעינת הכרטיסיות המועדפות הבאות ברשימה"
+
+msgctxt "cm_NextTab.caption"
+msgid "Switch to Nex&t Tab"
+msgstr "מעבר לכרטיסייה ה&בא"
+
+msgctxt "cm_Open.caption"
+msgid "Open"
+msgstr "פתיחה"
+
+msgctxt "cm_OpenArchive.caption"
+msgid "Try open archive"
+msgstr "ניסיון פתיחת ארכיון"
+
+msgctxt "cm_OpenBar.caption"
+msgid "Open bar file"
+msgstr "פתיחת קובץ bar"
+
+msgctxt "cm_OpenDirInNewTab.caption"
+msgid "Open &Folder in a New Tab"
+msgstr "פתיחת &תיקייה בכרטיסייה חדשה"
+
+msgctxt "cm_OpenDriveByIndex.caption"
+msgid "Open Drive by Index"
+msgstr "פתיחת כונן לפי אינדקס"
+
+msgctxt "cm_OpenVirtualFileSystemList.caption"
+msgid "Open &VFS List"
+msgstr "פתיחת רשימת &VFS"
+
+msgctxt "cm_OperationsViewer.caption"
+msgid "Operations &Viewer"
+msgstr "&צופה הפעולות"
+
+msgctxt "cm_Options.caption"
+msgid "&Options..."
+msgstr "&אפשרויות..."
+
+msgctxt "cm_PackFiles.caption"
+msgid "&Pack Files..."
+msgstr "&אריזת קבצים..."
+
+msgctxt "cm_PanelsSplitterPerPos.caption"
+msgid "Set splitter position"
+msgstr "הגדרת מיקום המפריד"
+
+msgctxt "cm_PasteFromClipboard.caption"
+msgid "&Paste"
+msgstr "&הדבקה"
+
+msgctxt "cm_PreviousFavoriteTabs.caption"
+msgid "Load the Previous Favorite Tabs in the list"
+msgstr "טעינת הכרטיסיות המועדפות הקודמות ברשימה"
+
+msgctxt "cm_PrevTab.caption"
+msgid "Switch to &Previous Tab"
+msgstr "מעבר לכרטיסייה ה&קודמת"
+
+msgctxt "cm_QuickFilter.caption"
+msgid "Quick filter"
+msgstr "סינון מהיר"
+
+msgctxt "cm_QuickSearch.caption"
+msgid "Quick search"
+msgstr "חיפוש מהיר"
+
+msgctxt "cm_QuickView.caption"
+msgid "&Quick View Panel"
+msgstr "חלונית &תצוגה מהירה"
+
+msgctxt "cm_Refresh.caption"
+msgid "&Refresh"
+msgstr "&רענון"
+
+msgctxt "cm_ReloadFavoriteTabs.caption"
+msgid "Reload the last Favorite Tabs loaded"
+msgstr "טעינה מחדש של הכרטיסיות המועדפות האחרונות שנטענו"
+
+msgctxt "cm_RemoveFromStash.caption"
+msgid "Remove Stash Items"
+msgstr "הסרת פריטי Stash"
+
+msgctxt "cm_Rename.caption"
+msgid "Move"
+msgstr "העברה"
+
+msgctxt "cm_RenameNoAsk.caption"
+msgid "Move/Rename files without asking for confirmation"
+msgstr "העברה/שינוי שמות קבצים ללא בקשת אישור"
+
+msgctxt "cm_RenameOnly.caption"
+msgid "Rename"
+msgstr "שינוי שם"
+
+msgctxt "cm_RenameTab.caption"
+msgid "&Rename Tab"
+msgstr "&שינוי שם כרטיסייה"
+
+msgctxt "cm_ResaveFavoriteTabs.caption"
+msgid "Resave on the last Favorite Tabs loaded"
+msgstr "שמירה מחדש על הכרטיסיות המועדפות האחרונות שנטענו"
+
+msgctxt "cm_RestoreSelection.caption"
+msgid "&Restore Selection"
+msgstr "&שחזור בחירה"
+
+msgctxt "cm_ReverseOrder.caption"
+msgid "Re&verse Order"
+msgstr "סדר &הפוך"
+
+msgctxt "cm_RightBriefView.caption"
+msgid "Brief view on right panel"
+msgstr "תצוגה מקוצרת בחלונית הימנית"
+
+msgctxt "cm_RightColumnsView.caption"
+msgid "Columns view on right panel"
+msgstr "תצוגת עמודות בחלונית הימנית"
+
+msgctxt "cm_RightEqualLeft.caption"
+msgid "Right &= Left"
+msgstr "ימין &= שמאל"
+
+msgctxt "cm_RightFlatView.caption"
+msgid "&Flat view on right panel"
+msgstr "&תצוגה שטוחה בחלונית הימנית"
+
+msgctxt "cm_RightOpenDrives.caption"
+msgid "Open right drive list"
+msgstr "פתיחת רשימת הכוננים הימנית"
+
+msgctxt "cm_RightReverseOrder.caption"
+msgid "Re&verse order on right panel"
+msgstr "סדר &הפוך בחלונית הימנית"
+
+msgctxt "cm_RightSortByAttr.caption"
+msgid "Sort right panel by &Attributes"
+msgstr "מיון החלונית הימנית לפי &מאפיינים"
+
+msgctxt "cm_RightSortByDate.caption"
+msgid "Sort right panel by &Date"
+msgstr "מיון החלונית הימנית לפי &תאריך"
+
+msgctxt "cm_RightSortByExt.caption"
+msgid "Sort right panel by &Extension"
+msgstr "מיון החלונית הימנית לפי &סיומת"
+
+msgctxt "cm_RightSortByName.caption"
+msgid "Sort right panel by &Name"
+msgstr "מיון החלונית הימנית לפי &שם"
+
+msgctxt "cm_RightSortBySize.caption"
+msgid "Sort right panel by &Size"
+msgstr "מיון החלונית הימנית לפי &גודל"
+
+msgctxt "cm_RightThumbView.caption"
+msgid "Thumbnails view on right panel"
+msgstr "תצוגת תמונות ממוזערות בחלונית הימנית"
+
+msgctxt "cm_RunTerm.caption"
+msgid "Run &Terminal"
+msgstr "הרצת &טרמינל"
+
+msgctxt "cm_SaveFavoriteTabs.caption"
+msgid "Save current tabs to a New Favorite Tabs"
+msgstr "שמירת הכרטיסיות הנוכחיות ככרטיסיות מועדפות חדשות"
+
+msgctxt "cm_SaveFileDetailsToFile.caption"
+msgid "Save all shown columns to file"
+msgstr "שמירת כל העמודות המוצגות לקובץ"
+
+msgctxt "cm_SaveSelection.caption"
+msgid "Sa&ve Selection"
+msgstr "&שמירת בחירה"
+
+msgctxt "cm_SaveSelectionToFile.caption"
+msgid "Save S&election to File..."
+msgstr "שמירת ב&חירה לקובץ..."
+
+msgctxt "cm_SaveTabs.caption"
+msgid "&Save Tabs to File"
+msgstr "&שמירת כרטיסיות לקובץ"
+
+msgctxt "cm_Search.caption"
+msgid "&Search..."
+msgstr "&חיפוש..."
+
+msgctxt "cm_SetAllTabsOptionDirsInNewTab.caption"
+msgid "All tabs Locked with Dir Opened in New Tabs"
+msgstr "כל הכרטיסיות נעולות עם פתיחת תיקייה בכרטיסיות חדשות"
+
+msgctxt "cm_SetAllTabsOptionNormal.caption"
+msgid "Set all tabs to Normal"
+msgstr "הגדרת כל הכרטיסיות לרגיל"
+
+msgctxt "cm_SetAllTabsOptionPathLocked.caption"
+msgid "Set all tabs to Locked"
+msgstr "הגדרת כל הכרטיסיות לנעולות"
+
+msgctxt "cm_SetAllTabsOptionPathResets.caption"
+msgid "All tabs Locked with Dir Changes Allowed"
+msgstr "כל הכרטיסיות נעולות עם אישור שינויי תיקיות"
+
+msgctxt "cm_SetFileProperties.caption"
+msgid "Change &Attributes..."
+msgstr "שינוי &מאפיינים..."
+
+msgctxt "cm_SetSortMode.caption"
+msgid "Set Sort Mode"
+msgstr "הגדרת מצב מיון"
+
+msgctxt "cm_SetTabOptionDirsInNewTab.caption"
+msgid "Locked with Directories Opened in New &Tabs"
+msgstr "נעולה עם פתיחת תיקיות בכרטיסיות &חדשות"
+
+msgctxt "cm_SetTabOptionNormal.caption"
+msgid "&Normal"
+msgstr "&רגיל"
+
+msgctxt "cm_SetTabOptionPathLocked.caption"
+msgid "&Locked"
+msgstr "&נעולה"
+
+msgctxt "cm_SetTabOptionPathResets.caption"
+msgid "Locked with &Directory Changes Allowed"
+msgstr "נעולה עם אישור שינויי &תיקיות"
+
+msgctxt "cm_ShellExecute.caption"
+msgid "Open"
+msgstr "פתיחה"
+
+msgctxt "cm_ShellExecute.hint"
+msgid "Open using system associations"
+msgstr "פתיחה באמצעות שיוכי המערכת"
+
+msgctxt "cm_ShowButtonMenu.caption"
+msgid "Show button menu"
+msgstr "הצגת תפריט לחצן"
+
+msgctxt "cm_ShowCmdLineHistory.caption"
+msgid "Show command line history"
+msgstr "הצגת היסטוריית שורת הפקודה"
+
+msgctxt "cm_ShowMainMenu.caption"
+msgid "Menu"
+msgstr "תפריט"
+
+msgctxt "cm_ShowSysFiles.caption"
+msgid "Show &Hidden/System Files"
+msgstr "הצגת קבצים &נסתרים/של המערכת"
+
+msgctxt "cm_ShowTabsList.caption"
+msgid "Show Tabs List"
+msgstr "הצגת רשימת הכרטיסיות"
+
+msgctxt "cm_ShowTabsList.hint"
+msgid "Show list of all open tabs"
+msgstr "הצגת רשימת כל הכרטיסיות הפתוחות"
+
+msgctxt "cm_SortByAttr.caption"
+msgid "Sort by &Attributes"
+msgstr "מיון לפי &מאפיינים"
+
+msgctxt "cm_SortByDate.caption"
+msgid "Sort by &Date"
+msgstr "מיון לפי &תאריך"
+
+msgctxt "cm_SortByExt.caption"
+msgid "Sort by &Extension"
+msgstr "מיון לפי &סיומת"
+
+msgctxt "cm_SortByName.caption"
+msgid "Sort by &Name"
+msgstr "מיון לפי &שם"
+
+msgctxt "cm_SortBySize.caption"
+msgid "Sort by &Size"
+msgstr "מיון לפי &גודל"
+
+msgctxt "cm_SrcOpenDrives.caption"
+msgid "Open drive list"
+msgstr "פתיחת רשימת כוננים"
+
+msgctxt "cm_SwitchIgnoreList.caption"
+msgid "Enable/disable ignore list file to not show file names"
+msgstr "הפעלה/ביטול קובץ רשימת התעלמות כדי לא להציג שמות קבצים"
+
+msgctxt "cm_SymLink.caption"
+msgid "Create Symbolic &Link..."
+msgstr "יצירת קישור &סימבולי..."
+
+msgctxt "cm_SyncChangeDir.caption"
+msgid "Synchronous navigation"
+msgstr "ניווט סינכרוני"
+
+msgctxt "cm_SyncChangeDir.hint"
+msgid "Synchronous directory changing in both panels"
+msgstr "שינוי תיקיות סינכרוני בשתי החלוניות"
+
+msgctxt "cm_SyncDirs.caption"
+msgid "Syn&chronize dirs..."
+msgstr "&סנכרון תיקיות..."
+
+msgctxt "cm_TargetEqualSource.caption"
+msgid "Target &= Source"
+msgstr "יעד &= מקור"
+
+msgctxt "cm_TestArchive.caption"
+msgid "&Test Archive(s)"
+msgstr "&בדיקת ארכיונים"
+
+msgctxt "cm_ThumbnailsView.caption"
+msgid "Thumbnails"
+msgstr "תמונות ממוזערות"
+
+msgctxt "cm_ThumbnailsView.hint"
+msgid "Thumbnails View"
+msgstr "תצוגת תמונות ממוזערות"
+
+msgctxt "cm_ToggleFullscreenConsole.caption"
+msgid "Toggle fullscreen mode console"
+msgstr "מעבר למצב מסך מלא בקונסולה"
+
+msgctxt "cm_TransferLeft.caption"
+msgid "Transfer dir under cursor to left window"
+msgstr "העברת התיקייה שתחת הסמן לחלון השמאלי"
+
+msgctxt "cm_TransferRight.caption"
+msgid "Transfer dir under cursor to right window"
+msgstr "העברת התיקייה שתחת הסמן לחלון הימני"
+
+msgctxt "cm_TreeView.caption"
+msgid "&Tree View Panel"
+msgstr "חלונית &תצוגת עץ"
+
+msgctxt "cm_UniversalSingleDirectSort.caption"
+msgid "Sort according to parameters"
+msgstr "מיון לפי פרמטרים"
+
+msgctxt "cm_UnmarkCurrentExtension.caption"
+msgid "Unselect All with the Same Ex&tension"
+msgstr "ביטול בחירת כל הקבצים עם אותה &סיומת"
+
+msgctxt "cm_UnmarkCurrentName.caption"
+msgid "Unselect all files with same name"
+msgstr "ביטול בחירת כל הקבצים עם אותו שם"
+
+msgctxt "cm_UnmarkCurrentNameExt.caption"
+msgid "Unselect all files with same name and extension"
+msgstr "ביטול בחירת כל הקבצים עם אותו שם וסיומת"
+
+msgctxt "cm_UnmarkCurrentPath.caption"
+msgid "Unselect all in same path"
+msgstr "ביטול בחירת כל הקבצים באותו נתיב"
+
+msgctxt "cm_View.caption"
+msgid "View"
+msgstr "תצוגה"
+
+msgctxt "cm_ViewHistory.caption"
+msgid "Show history of visited paths for active view"
+msgstr "הצגת היסטוריית נתיבים שביקרו בהם עבור התצוגה הפעילה"
+
+msgctxt "cm_ViewHistoryNext.caption"
+msgid "Go to next entry in history"
+msgstr "מעבר לערך הבא בהיסטוריה"
+
+msgctxt "cm_ViewHistoryPrev.caption"
+msgid "Go to previous entry in history"
+msgstr "מעבר לערך הקודם בהיסטוריה"
+
+msgctxt "cm_ViewLogFile.caption"
+msgid "View log file"
+msgstr "צפייה בקובץ היומן"
+
+msgctxt "cm_ViewSearches.caption"
+msgid "View current search instances"
+msgstr "צפייה במופעי החיפוש הנוכחיים"
+
+msgctxt "cm_VisitHomePage.caption"
+msgid "&Visit Double Commander Website"
+msgstr "&ביקור באתר Double Commander"
+
+msgctxt "cm_Wipe.caption"
+msgid "Wipe"
+msgstr "מחיקה מאובטחת"
+
+msgctxt "cm_WorkWithDirectoryHotlist.caption"
+msgid "Work with Directory Hotlist and parameters"
+msgstr "עבודה עם רשימת תיקיות חמות ופרמטרים"
+
+msgid "&About"
+msgstr "&אודות"
+
+msgid "&Close Tab"
+msgstr "&סגירת כרטיסייה"
+
+msgid "&Commands"
+msgstr "&פקודות"
+
+msgid "&Contents"
+msgstr "&תוכן"
+
+msgid "&Copy..."
+msgstr "העתקה..."
+
+msgid "&Delete"
+msgstr "&מחיקה"
+
+msgid "&Edit"
+msgstr "&עריכה"
+
+msgid "&Extract Files..."
+msgstr "&חילוץ קבצים..."
+
+msgid "&Files"
+msgstr "&קבצים"
+
+msgid "&Flat view"
+msgstr "&תצוגה שטוחה"
+
+msgid "&Help"
+msgstr "&עזרה"
+
+msgid "&Horizontal Panels Mode"
+msgstr "מצב חלוניות &אופקי"
+
+msgid "&Invert Selection"
+msgstr "&היפוך בחירה"
+
+msgid "&Keyboard"
+msgstr "&מקלדת"
+
+msgid "&Load Selection from File..."
+msgstr "&טעינת בחירה מקובץ..."
+
+msgid "&Load Tabs from File"
+msgstr "&טעינת כרטיסיות מקובץ"
+
+msgid "&Locked"
+msgstr "&נעולה"
+
+msgid "&Mark"
+msgstr "&סימון"
+
+msgid "&Move..."
+msgstr "העברה..."
+
+msgid "&Network"
+msgstr "&רשת"
+
+msgid "&New Tab"
+msgstr "&כרטיסייה חדשה"
+
+msgid "&Normal"
+msgstr "&רגיל"
+
+msgid "&Options..."
+msgstr "&אפשרויות..."
+
+msgid "&Pack Files..."
+msgstr "&אריזת קבצים..."
+
+msgid "&Quick View Panel"
+msgstr "חלונית &תצוגה מהירה"
+
+msgid "&Refresh"
+msgstr "&רענון"
+
+msgid "&Rename Tab"
+msgstr "&שינוי שם כרטיסייה"
+
+msgid "&Restore Selection"
+msgstr "&שחזור בחירה"
+
+msgid "&Save Tabs to File"
+msgstr "&שמירת כרטיסיות לקובץ"
+
+msgid "&Search..."
+msgstr "&חיפוש..."
+
+msgid "&Select All"
+msgstr "&בחירת הכל"
+
+msgid "&Show"
+msgstr "&הצגה"
+
+msgid "&Tabs"
+msgstr "&כרטיסיות"
+
+msgid "&Test Archive(s)"
+msgstr "&בדיקת ארכיונים"
+
+msgid "&Toolbar..."
+msgstr "סרגל כלים..."
+
+msgid "&Tree View Panel"
+msgstr "חלונית &תצוגת עץ"
+
+msgid "&Unselect All"
+msgstr "&ביטול בחירת הכל"
+
+msgid "&Verify Checksum..."
+msgstr "&אימות סכום ביקורת..."
+
+msgid "&Visit Double Commander Website"
+msgstr "&ביקור באתר Double Commander"
+
+msgid "&{text}"
+msgstr "{}"
+
+msgid "A double click on a tab:"
+msgstr "פעולה לביצוע בעת לחיצה כפולה על כרטיסייה:"
+
+msgid "Abort"
+msgstr "הפסקה"
+
+msgid "About"
+msgstr "אודות"
+
+msgid "Access date/time"
+msgstr "תאריך/שעת גישה"
+
+msgid "Accessed"
+msgstr "גישה אחרונה"
+
+msgid "Action name"
+msgstr "שם פעולה"
+
+msgid "Active"
+msgstr "פעיל"
+
+msgid "Add"
+msgstr "הוספה"
+
+msgid "Add column"
+msgstr "הוספת עמודה"
+
+msgid "Add current dir"
+msgstr "הוספת התיקייה הנוכחית"
+
+msgid "Add path from active frame"
+msgstr "הוספת נתיב מהמסגרת הפעילה"
+
+msgid "Add path from inactive frame"
+msgstr "הוספת נתיב מהמסגרת הלא פעילה"
+
+msgid "Add selected names"
+msgstr "הוספת שמות נבחרים"
+
+msgid "Add selected names with full path"
+msgstr "הוספת שמות נבחרים עם נתיב מלא"
+
+msgid "Add separator"
+msgstr "הוספת מפריד"
+
+msgid "Add sub-menu"
+msgstr "הוספת תפריט משנה"
+
+msgid "Add to Stash"
+msgstr "הוספה ל-Stash"
+
+msgid "Add {} selected dirs"
+msgstr "הוספת {} תיקיות נבחרות"
+
+msgid "Algorithm"
+msgstr "אלגוריתם"
+
+msgid "Align"
+msgstr "יישור"
+
+msgid "All"
+msgstr "הכל"
+
+msgid "All (unlimited)"
+msgstr "הכל (עומק בלתי מוגבל)"
+
+msgid "All tabs Locked with Dir Changes Allowed"
+msgstr "כל הכרטיסיות נעולות עם אישור שינויי תיקיות"
+
+msgid "All tabs Locked with Dir Opened in New Tabs"
+msgstr "כל הכרטיסיות נעולות עם פתיחת תיקייה בכרטיסיות חדשות"
+
+msgid "Alphabetical order"
+msgstr "מיון אלפביתי"
+
+msgid "Also in the extension"
+msgstr "החלפה גם בסיומות קבצים"
+
+msgid "Alt+X Exit"
+msgstr "Alt+X יציאה"
+
+msgid "Append"
+msgstr "הוספה"
+
+msgid "Apply"
+msgstr "החל"
+
+msgid "Archiver"
+msgstr "ארכיון"
+
+msgid "Archivers"
+msgstr "ארכיונים"
+
+msgid "At the beginning"
+msgstr "הוספה בהתחלה"
+
+msgid "At the end"
+msgstr "הוספה בסוף"
+
+msgid "Attr"
+msgstr "מאפ."
+
+msgid "Attributes"
+msgstr "מאפיינים"
+
+msgid "Auto configure"
+msgstr "הגדרה אוטומטית"
+
+msgid "Auto refresh"
+msgstr "רענון אוטומטי"
+
+msgid "Auto-rename"
+msgstr "שינוי שמות אוטומטי של קבצי המקור"
+
+msgid "BYTE"
+msgstr "בייט"
+
+msgid "Backup"
+msgstr "גיבוי"
+
+msgid "Behaviors"
+msgstr "התנהגויות"
+
+msgid "Bold"
+msgstr "מודגש"
+
+msgid "Brief"
+msgstr "מקוצר"
+
+msgid "Brief view"
+msgstr "תצוגה מקוצרת"
+
+msgid "Browse and use selected path"
+msgstr "עיון ושימוש בנתיב הנבחר"
+
+msgid "Buffer size for file operations (KiB):"
+msgstr "גודל חוצץ עבור פעולות קבצים (ב-KB):"
+
+msgid "Bytes"
+msgstr "בתים"
+
+msgid "C&onfiguration"
+msgstr "ה&גדרות"
+
+msgid "Calculate &Occupied Space"
+msgstr "חישוב &שטח תפוס"
+
+msgid "Calculate Check&sum..."
+msgstr "חישוב סכ&ום ביקורת..."
+
+msgid "Cancel"
+msgstr "ביטול"
+
+msgid "Cancel (Esc)"
+msgstr "ביטול (Esc)"
+
+msgid "Cannot copy or move a file onto itself: {}"
+msgstr "אינך יכול להעתיק/להעביר קובץ \"{}\" אל עצמו!"
+
+msgid "Cannot copy the special file {}"
+msgstr "לא ניתן להעתיק קובץ מיוחד {}"
+
+msgid "Cannot overwrite folder {} with a file"
+msgstr "כבר קיימת תיקייה בשם \"{}\"."
+
+msgid "Case sensitive"
+msgstr "רגישות לרישיות"
+
+msgid "Center"
+msgstr "מרכז"
+
+msgid "Change &Attributes..."
+msgstr "שינוי &מאפיינים..."
+
+msgid "Change date/time"
+msgstr "תאריך/שעת שינוי"
+
+msgid "Check free space"
+msgstr "בדיקת שטח פנוי"
+
+msgid "Choose"
+msgstr "בחירה"
+
+msgid "Clone"
+msgstr "שכפול"
+
+msgid "Close"
+msgstr "סגירה"
+
+msgid "Close &All Tabs"
+msgstr "סגירת &כל הכרטיסיות"
+
+msgid "Close (Esc)"
+msgstr "סגירה (Esc)"
+
+msgid "Close Duplicate Tabs"
+msgstr "סגירת כרטיסיות כפולות"
+
+msgid "Colors"
+msgstr "צבעים"
+
+msgid "Columns"
+msgstr "עמודות"
+
+msgid "Columns view"
+msgstr "תצוגת עמודות"
+
+msgid "Com&bine Files..."
+msgstr "&מיזוג קבצים..."
+
+msgid "Command"
+msgstr "פקודה"
+
+msgid "Command for just running a terminal (F9):"
+msgstr "פקודה להרצת טרמינל בלבד:"
+
+msgid "Command for running a command in a terminal and closing it afterwards:"
+msgstr "פקודה להרצת פקודה בטרמינל וסגירה לאחר מכן:"
+
+msgid "Command for running a command in a terminal that stays open:"
+msgstr "פקודה להרצת פקודה בטרמינל והשארתו פתוח:"
+
+msgid "Command line"
+msgstr "שורת פקודה"
+
+msgid "Command line history"
+msgstr "היסטוריית שורת פקודה"
+
+msgid "Commands"
+msgstr "פקודות"
+
+msgid "Comment"
+msgstr "הערה"
+
+msgid "Compare"
+msgstr "השוואה"
+
+msgid "Compare Directories"
+msgstr "השוואת תיקיות"
+
+msgid "Compare by &Contents"
+msgstr "השוואה לפי &תוכן"
+
+msgid "Comparing…"
+msgstr "משווה..."
+
+msgid "Compressed size"
+msgstr "גודל דחוס"
+
+msgid "Configuration"
+msgstr "הגדרות"
+
+msgid "Configuration of &Plugins"
+msgstr "הגדרת תוספים"
+
+msgid "Configuration of Archivers"
+msgstr "הגדרת ארכיונים"
+
+msgid "Configuration of Directory Hotlist"
+msgstr "הגדרת רשימת תיקיות חמות"
+
+msgid "Configuration of Favorite Tabs"
+msgstr "הגדרת כרטיסיות מועדפות"
+
+msgid "Configuration of File &Associations"
+msgstr "הגדרת &שיוכי קבצים"
+
+msgid "Configuration of folder tabs"
+msgstr "הגדרת כרטיסיות תיקיות"
+
+msgid "Configure custom columns"
+msgstr "הגדרת עמודות מותאמות אישית"
+
+msgid "Confirm overwrites"
+msgstr "אישור החלפות"
+
+msgid "Connect"
+msgstr "חיבור"
+
+msgid "Copy"
+msgstr "העתקה"
+
+msgid "Copy &Filename(s) to Clipboard"
+msgstr "העתקת &שמות קבצים ללוח"
+
+msgid "Copy Filename(s) with Full &Path"
+msgstr "העתקת שמות קבצים עם &נתיב מלא"
+
+msgid "Copy all shown &columns"
+msgstr "העתקת כל ה&עמודות המוצגות"
+
+msgid "Copy attributes"
+msgstr "העתקת מאפיינים"
+
+msgid "Copy date/time"
+msgstr "העתקת תאריך/שעה"
+
+msgid "Copy file {}"
+msgstr "העתקת קובץ {}"
+
+msgid "Copy ownership"
+msgstr "העתקת בעלות"
+
+msgid "Copy to clipboard"
+msgstr "העתקה ללוח"
+
+msgid "Copy {} to:"
+msgstr "העתקת קבצים:"
+
+msgid "Copy/Move/Create link/symlink"
+msgstr "העתקה/העברה/יצירת קישור/קישור סימבולי"
+
+msgid "Copying"
+msgstr "מעתיק"
+
+msgid "Copy…"
+msgstr "העתקה…"
+
+msgid "Correct links"
+msgstr "תיקון קישורים"
+
+msgid "Counter"
+msgstr "מונה"
+
+msgid "Create &Directory"
+msgstr "יצירת &תיקייה"
+
+msgid "Create &Hard Link..."
+msgstr "יצירת &קישור קשיח..."
+
+msgid "Create &link..."
+msgstr "יצירת קישור..."
+
+msgid "Create &symlink..."
+msgstr "יצירת קישור סימבולי..."
+
+msgid "Create Symbolic &Link..."
+msgstr "יצירת קישור &סימבולי..."
+
+msgid "Create a log file:"
+msgstr "יצירת קובץ יומן:"
+
+msgid "Create directory {name}"
+msgstr "יצירת תיקייה {}"
+
+msgid "Create directory {}"
+msgstr "יצירת תיקייה {}"
+
+msgid "Create hard link"
+msgstr "יצירת קישור קשיח"
+
+msgid "Create link {}"
+msgstr "יצירת קישור {}"
+
+msgid "Create new directory:"
+msgstr "יצירת תיקייה חדשה:"
+
+msgid "Create separate archives, one per selected file/dir"
+msgstr "יצירת ארכיונים נפרדים, אחד לכל קובץ/תיקייה נבחרים"
+
+msgid "Create separate checksum file for each directory"
+msgstr "יצירת קובץ סכום ביקורת נפרד לכל תיקייה"
+
+msgid "Create separate checksum file for each file"
+msgstr "יצירת קובץ סכום ביקורת נפרד לכל קובץ"
+
+msgid "Create symbolic link"
+msgstr "יצירת קישור סימבולי"
+
+msgid "Create/Delete directories"
+msgstr "יצירה/מחיקת תיקיות"
+
+msgid "Created"
+msgstr "נוצר"
+
+msgid "Creation date/time"
+msgstr "תאריך/שעת יצירה"
+
+msgid "Current folder only"
+msgstr "רק התיקייה הנוכחית"
+
+msgid "Current operation:"
+msgstr "הפעולה הנוכחית:"
+
+msgid "Custom columns"
+msgstr "עמודות מותאמות אישית"
+
+msgid "Cut"
+msgstr "גזירה"
+
+msgid "Date"
+msgstr "תאריך"
+
+msgid "Date and time format:"
+msgstr "פורמט תאריך ושעה:"
+
+msgid "Default"
+msgstr "ברירת מחדל"
+
+msgid "Delete"
+msgstr "מחיקה"
+
+msgid "Delete  (Ctrl+D)"
+msgstr "מחיקה  (Ctrl+D)"
+
+msgid "Delete \"{}\"?"
+msgstr "למחוק את \"{}\" שנבחר?"
+
+msgid "Delete file {}"
+msgstr "מחיקת קובץ {}"
+
+msgid "Delete preset \"{name}\"?"
+msgstr "האם אתה בטוח שברצונך למחוק את התבנית \"{}\"?"
+
+msgid "Delete {} items?"
+msgstr "למחוק {} קבצים/תיקיות נבחרים?"
+
+msgid "Deleted"
+msgstr "נמחק"
+
+msgid "Delete… (Del)"
+msgstr "מחיקה… (Del)"
+
+msgid "Deleting"
+msgstr "מוחק"
+
+msgid "Description"
+msgstr "תיאור"
+
+msgid "Destination that the link will point to"
+msgstr "היעד שאליו יצביע הקישור"
+
+msgid "Differ"
+msgstr "השוואה"
+
+msgid "Directory &Hotlist"
+msgstr "רשימת תיקיות &חמות"
+
+msgid "Directory Hotlist"
+msgstr "רשימת תיקיות חמות"
+
+msgid "Directory history"
+msgstr "היסטוריית תיקיות"
+
+msgid "Directory hotlist"
+msgstr "רשימת תיקיות חמות"
+
+msgid "Disable all"
+msgstr "ביטול הכל"
+
+msgid "Do command"
+msgstr "ביצוע פקודה"
+
+msgid "Do you want to test selected archives?"
+msgstr "האם ברצונך לבדוק את הארכיונים הנבחרים?"
+
+msgid "Do you want to verify selected checksums?"
+msgstr "האם ברצונך לאמת את סכומי הביקורת הנבחרים?"
+
+msgid "Don't show the files and folders below"
+msgstr "התעלם (אל תציג) מהקבצים והתיקיות הבאים"
+
+msgid "Done: "
+msgstr "בוצע: "
+
+msgid "Down"
+msgstr "למטה"
+
+msgid "Down (Alt+↓)"
+msgstr "למטה (Alt+↓)"
+
+msgid "Drag & drop"
+msgstr "גרירה & שחרור"
+
+msgid "Drives"
+msgstr "כוננים"
+
+msgid "Duplicated name auto-rename style:"
+msgstr "סגנון שינוי שם אוטומטי לשם כפול:"
+
+msgid "E&xit"
+msgstr "י&ציאה"
+
+msgid "Edit"
+msgstr "עריכה"
+
+msgid "Edit Co&mment..."
+msgstr "עריכת ה&ערה..."
+
+msgid "Edit names…  (F4)"
+msgstr "עריכת שמות...  (F4)"
+
+msgid "Edit new file"
+msgstr "עריכת קובץ חדש"
+
+msgid "Editor"
+msgstr "עורך"
+
+msgid "Empty Stash"
+msgstr "ריקון Stash"
+
+msgid "Enable all"
+msgstr "הפעלת הכל"
+
+msgid "Enabled"
+msgstr "מופעל"
+
+msgid "Encodings"
+msgstr "קידוד"
+
+msgid "Encrypt"
+msgstr "הצפנה"
+
+msgid "Encrypt (asks for a password)"
+msgstr "הצפנה"
+
+msgid "Error: "
+msgstr "שגיאה: "
+
+msgid "Exclude files"
+msgstr "הוצאת קבצים"
+
+msgid "Execute"
+msgstr "הרצה"
+
+msgid "Execute &internal command..."
+msgstr "הרצת &פקודה פנימית..."
+
+msgid "Executing operations"
+msgstr "ביצוע פעולות"
+
+msgid "Export selected…"
+msgstr "ייצוא נבחרים…"
+
+msgid "Ext"
+msgstr "סיומת"
+
+msgid "Extension"
+msgstr "סיומת"
+
+msgid "Extensions"
+msgstr "סיומות"
+
+msgid "External command line execution"
+msgstr "הרצת שורת פקודה חיצונית"
+
+msgid "Extract"
+msgstr "חילוץ"
+
+msgid "Extract \"{}\" to:"
+msgstr "פירוק קבצים:"
+
+msgid "Extract file {}"
+msgstr "חילוץ קובץ {}"
+
+msgid "Extract without path"
+msgstr "חילוץ ללא נתיב"
+
+msgid "Extract {} archives to:"
+msgstr "פירוק קבצים:"
+
+msgid "F&avorites"
+msgstr "&מועדפים"
+
+msgid "F3 View"
+msgstr "F3 תצוגה"
+
+msgid "F4 Edit"
+msgstr "F4 עריכה"
+
+msgid "F5 Copy"
+msgstr "F5 העתקה"
+
+msgid "F6 Move"
+msgstr "F6 העברה"
+
+msgid "F7 New folder"
+msgstr "F7 יצירת תיקייה"
+
+msgid "F8 Delete"
+msgstr "F8 מחיקה"
+
+msgid "F9 Terminal"
+msgstr "F9 טרמינל"
+
+msgid "FLOAT"
+msgstr "צף"
+
+msgid "Favorite Tabs"
+msgstr "כרטיסיות מועדפות"
+
+msgid "Favorite tabs"
+msgstr "כרטיסיות מועדפות"
+
+msgid "Feed to panel"
+msgstr "הזנה לתיבת רשימה"
+
+msgid "File"
+msgstr "קובץ"
+
+msgid "File associations"
+msgstr "שיוכי קבצים"
+
+msgid "File masks"
+msgstr "מסכת קבצים"
+
+msgid "File not found: {}"
+msgstr "הקובץ \"{}\" לא נמצא."
+
+msgid "File operation log file"
+msgstr "קובץ יומן פעולות קבצים"
+
+msgid "File operations"
+msgstr "פעולות קבצים"
+
+msgid "File panels"
+msgstr "חלוניות קבצים"
+
+msgid "File size format:"
+msgstr "פורמט גודל קובץ:"
+
+msgid "File system"
+msgstr "מערכת קבצים"
+
+msgid "File system plugins"
+msgstr "תוספי מערכת קבצים"
+
+msgid "File types"
+msgstr "סוגי קבצים"
+
+msgid "File {} exists, overwrite?"
+msgstr "הקובץ {} קיים, להחליף?"
+
+msgid "Files views"
+msgstr "תצוגות קבצים"
+
+msgid "Files: {}, Dirs: {}, Size: {} ({} bytes)"
+msgstr "קבצים: {}, תיקיות: {}, גודל: {} ({} בתים)"
+
+msgid "Filter:"
+msgstr "מסנן:"
+
+msgid "Find"
+msgstr "חיפוש"
+
+msgid "Find files"
+msgstr "חיפוש קבצים"
+
+msgid "Find text"
+msgstr "חיפוש טקסט בקובץ"
+
+msgid "First match only"
+msgstr "החלפה רק פעם אחת לכל קובץ"
+
+msgid "Flat buttons"
+msgstr "לחצנים שטוחים"
+
+msgid "Folder"
+msgstr "תיקייה"
+
+msgid "Folder tabs"
+msgstr "כרטיסיות תיקיות"
+
+msgid "Folder {} exists. Merge into it?"
+msgstr "התיקייה {} קיימת, למזג?"
+
+msgid "Follow links"
+msgstr "מעקב אחר קישורים"
+
+msgid "Fonts"
+msgstr "גופנים"
+
+msgid "Format parsing mode:"
+msgstr "מצב ניתוח פורמט:"
+
+msgid "Formatting"
+msgstr "עיצוב"
+
+msgid "From:"
+msgstr "מאת:"
+
+msgid "Full"
+msgstr "מלא"
+
+msgid "Function key buttons"
+msgstr "הצגת לחצני מקשי פונקציה"
+
+msgid "Gigabytes"
+msgstr "גיגה-בייטים"
+
+msgid "Go to Double Commander special path..."
+msgstr "מעבר לנתיב מיוחד של Double Commander..."
+
+msgid "Go to environment variable..."
+msgstr "מעבר למשתנה סביבה..."
+
+msgid "Go to file"
+msgstr "מעבר לקובץ"
+
+msgid "Group"
+msgstr "קבוצה"
+
+msgid "Hide these drives (masks, separated by ;)"
+msgstr "רשימה שחורה של כוננים"
+
+msgid "Home folder"
+msgstr "מעבר לתיקיית הבית"
+
+msgid "Hot keys"
+msgstr "מקשים חמים"
+
+msgid "Hotdir name"
+msgstr "שם תיקייה חמה"
+
+msgid "Hotdir path"
+msgstr "נתיב תיקייה חמה"
+
+msgid "ID"
+msgstr "מזהה"
+
+msgid "ID position"
+msgstr "מיקום ה-ID"
+
+msgid "ID seek range"
+msgstr "טווח חיפוש ID"
+
+msgid "Icon"
+msgstr "סמל"
+
+msgid "Icon size"
+msgstr "גודל סמל"
+
+msgid "Ignore"
+msgstr "התעלם"
+
+msgid "Ignore All"
+msgstr "התעלם מהכל"
+
+msgid "Ignore list"
+msgstr "רשימת התעלמות"
+
+msgid "Import…"
+msgstr "ייבוא..."
+
+msgid "Include date in log filename"
+msgstr "הכללת תאריך בשם קובץ היומן"
+
+msgid "Info: "
+msgstr "מידע: "
+
+msgid "Insert"
+msgstr "הכנסה"
+
+msgid "Italic"
+msgstr "נטוי"
+
+msgid "Keep existing tabs"
+msgstr "כרטיסיות קיימות לשמירה"
+
+msgid "Keep made thumbnails in the desktop's thumbnail cache"
+msgstr "שמירת תמונות ממוזערות במטמון"
+
+msgid "Keep the terminal open afterwards"
+msgstr "שמירת חלון הטרמינל פתוח לאחר הרצת התוכנית"
+
+msgid "Keyboard"
+msgstr "מקשים"
+
+msgid "Kilobytes"
+msgstr "קילו-בייטים"
+
+msgid "Language"
+msgstr "שפה"
+
+msgid "Launch external"
+msgstr "הפעלה חיצונית"
+
+msgid "Layout"
+msgstr "פריסה"
+
+msgid "Left"
+msgstr "שמאל"
+
+msgid "Left panel shows the right one's folder"
+msgstr "הצגת התיקייה הנוכחית של החלונית הימנית בחלונית השמאלית"
+
+msgid "Limit tab title length to"
+msgstr "הגבלת אורך כותרת הכרטיסייה ל"
+
+msgid "Link name"
+msgstr "שם הקישור"
+
+msgid "Link to"
+msgstr "קישור אל"
+
+msgid "List"
+msgstr "רשימה"
+
+msgid "List of \"Find files\" windows"
+msgstr "רשימת חלונות ״חיפוש קבצים״"
+
+msgid "Listing format"
+msgstr "פורמט רשימה"
+
+msgid "Load"
+msgstr "טעינה"
+
+msgid "Load Selection from Clip&board"
+msgstr "טעינת בחירה מה&לוח"
+
+msgid "Load names from clipboard"
+msgstr "טעינת שמות מהלוח"
+
+msgid "Load names from file…  (F3)"
+msgstr "טעינת שמות מקובץ...  (F3)"
+
+msgid "Load tabs from Favorite Tabs"
+msgstr "טעינת כרטיסיות מהכרטיסיות המועדפות"
+
+msgid "Locked with &Directory Changes Allowed"
+msgstr "נעולה עם אישור שינויי &תיקיות"
+
+msgid "Locked with Directories Opened in New &Tabs"
+msgstr "נעולה עם פתיחת תיקיות בכרטיסיות &חדשות"
+
+msgid "Log"
+msgstr "יומן"
+
+msgid "Log errors"
+msgstr "רישום שגיאות ביומן"
+
+msgid "Log information messages"
+msgstr "רישום הודעות מידע ביומן"
+
+msgid "Log operations"
+msgstr "רישום פעולות ביומן"
+
+msgid "Log result"
+msgstr "רישום תוצאה ביומן"
+
+msgid "Log successful operations"
+msgstr "רישום פעולות מוצלחות ביומן"
+
+msgid "Main"
+msgstr "ראשי"
+
+msgid "Main font"
+msgstr "גופן ראשי"
+
+msgid "Make path absolute"
+msgstr "הפיכת נתיב למוחלט"
+
+msgid "Make relative to Double Commander special path..."
+msgstr "הפיכה ליחסי לנתיב מיוחד של Double Commander..."
+
+msgid "Make relative to environment variable..."
+msgstr "הפיכה ליחסי למשתנה סביבה..."
+
+msgid "Make relative to hotdir path"
+msgstr "הפיכה ליחסי לנתיב התיקייה החמה"
+
+msgid "Media type"
+msgstr "סוג מדיה"
+
+msgid "Megabytes"
+msgstr "מגה-בייטים"
+
+msgid "Menu"
+msgstr "תפריט"
+
+msgid "Merge"
+msgstr "מיזוג"
+
+msgid "Merge All"
+msgstr "מיזוג הכל"
+
+msgid "Miscellaneous"
+msgstr "שונות"
+
+msgid "Missing"
+msgstr "חסר"
+
+msgid "Mode"
+msgstr "מצב"
+
+msgid "Modification date/time"
+msgstr "תאריך/שעת שינוי"
+
+msgid "Modified"
+msgstr "שונה"
+
+msgid "Mouse"
+msgstr "עכבר"
+
+msgid "Move"
+msgstr "העברה"
+
+msgid "Move \"{}\" to the trash?"
+msgstr "למחוק את \"{}\" שנבחר לפח האשפה?"
+
+msgid "Move file {}"
+msgstr "העברת קובץ {}"
+
+msgid "Move to archive"
+msgstr "העברה לארכיון"
+
+msgid "Move {} items to the trash?"
+msgstr "למחוק {} קבצים/תיקיות נבחרים לפח האשפה?"
+
+msgid "Move/rename {} to:"
+msgstr "העברת קבצים:"
+
+msgid "Move…"
+msgstr "העברה…"
+
+msgid "Moving"
+msgstr "מעביר"
+
+msgid "Multi-&Rename Tool"
+msgstr "כלי &לשינוי שמות מרובים"
+
+msgid "Name"
+msgstr "שם"
+
+msgid "Name without extension"
+msgstr "שם ללא סיומת"
+
+msgid "Name, a-z"
+msgstr "שם, א-ת"
+
+msgid "Network &Connect..."
+msgstr "&חיבור רשת..."
+
+msgid "Network &Disconnect"
+msgstr "&ניתוק רשת"
+
+msgid "Network &Quick Connect..."
+msgstr "&חיבור מהיר לרשת..."
+
+msgid "New"
+msgstr "חדש"
+
+msgid "New (Ins)"
+msgstr "חדש (Ins)"
+
+msgid "New file"
+msgstr "קובץ חדש"
+
+msgid "New name"
+msgstr "שם חדש"
+
+msgid "New name:"
+msgstr "שם חדש:"
+
+msgid "New preset name"
+msgstr "הזן שם תבנית חדש"
+
+msgid "New search instance..."
+msgstr "מופע חיפוש חדש..."
+
+msgid "New tab name:"
+msgstr "שם כרטיסייה חדש:"
+
+msgid "No"
+msgstr "לא"
+
+msgid "None"
+msgstr "ללא"
+
+msgid "Not containing"
+msgstr "חיפוש קבצים שלא מכילים את הטקסט"
+
+msgid "Number of wipe passes:"
+msgstr "מספר מעברי המחיקה המאובטחת:"
+
+msgid "OCTAL"
+msgstr "אוקטלי"
+
+msgid "OK"
+msgstr "אישור"
+
+msgid "Octal"
+msgstr "אוקטלי"
+
+msgid "Old name"
+msgstr "שם קובץ ישן"
+
+msgid "Open"
+msgstr "פתיחה"
+
+msgid "Open &Folder in a New Tab"
+msgstr "פתיחת &תיקייה בכרטיסייה חדשה"
+
+msgid "Open &VFS List"
+msgstr "פתיחת רשימת &VFS"
+
+msgid "Open Stash"
+msgstr "פתיחת Stash"
+
+msgid "Open new tabs next to the current tab (else at the end)"
+msgstr "פתיחת כרטיסיות חדשות ליד הכרטיסייה הנוכחית"
+
+msgid "Operation status"
+msgstr "מצב פעולה"
+
+msgid "Operations &Viewer"
+msgstr "&צופה הפעולות"
+
+msgid "Options"
+msgstr "אפשרויות"
+
+msgid "Options (F2)"
+msgstr "אפשרויות (F2)"
+
+msgid "Others"
+msgstr "אחר"
+
+msgid "Overwrite"
+msgstr "החלפה"
+
+msgid "Overwrite All"
+msgstr "החלפת הכל"
+
+msgid "Overwrite All Larger"
+msgstr "החלפת כל הגדולים"
+
+msgid "Overwrite All Older"
+msgstr "החלפת כל הישנים"
+
+msgid "Overwrite All Smaller"
+msgstr "החלפת כל הקטנים"
+
+msgid "Overwrite existing files"
+msgstr "החלפת קבצים קיימים"
+
+msgid "Overwrite larger"
+msgstr "החלפת כל הגדולים"
+
+msgid "Overwrite smaller"
+msgstr "החלפת כל הקטנים"
+
+msgid "Overwrite:"
+msgstr "החלפה:"
+
+msgid "Owner"
+msgstr "בעלים"
+
+msgid "Pack \"{}\" to the archive:"
+msgstr "אריזת קבצים לקובץ:"
+
+msgid "Pack to file {}"
+msgstr "אריזה לקובץ {}"
+
+msgid "Pack {} items to the archive:"
+msgstr "אריזת קבצים לקובץ:"
+
+msgid "Pack/Unpack"
+msgstr "אריזה/פירוק"
+
+msgid "Parameters"
+msgstr "פרמטרים"
+
+msgid "Parent folder"
+msgstr "מעבר לתיקיית האב"
+
+msgid "Partial name"
+msgstr "חיפוש אחר חלק משם הקובץ"
+
+msgid "Password"
+msgstr "סיסמה"
+
+msgid "Paste"
+msgstr "הדבקה"
+
+msgid "Path"
+msgstr "נתיב"
+
+msgid "Pause"
+msgstr "השהיה"
+
+msgid "Please select only checksum files!"
+msgstr "אנא בחר רק קובצי סכום ביקורת!"
+
+msgid "Plugin"
+msgstr "תוסף"
+
+msgid "Plugins"
+msgstr "תוספים"
+
+msgid "Preset \"{name}\" already exists. Overwrite?"
+msgstr "התבנית \"{}\" כבר קיימת. להחליף?"
+
+msgid "Preset name"
+msgstr "שם תבנית"
+
+msgid "Presets"
+msgstr "תבניות"
+
+msgid "Process comments with files and folders (descript.ion)"
+msgstr "עיבוד הערות עם קבצים/תיקיות"
+
+msgid "Program shutdown"
+msgstr "כיבוי התוכנית"
+
+msgid "Program start"
+msgstr "הפעלת התוכנית"
+
+msgid "Queue (Shift+Enter)"
+msgstr "תור (Shift+Enter)"
+
+msgid "Quick search/filter"
+msgstr "חיפוש/סינון מהיר"
+
+msgid "Re&verse Order"
+msgstr "סדר &הפוך"
+
+msgid "Read"
+msgstr "קריאה"
+
+msgid "Regular expression"
+msgstr "ביטוי רגולרי"
+
+msgid "Regular expressions"
+msgstr "ביטויים רגולריים"
+
+msgid "Reload the last Favorite Tabs loaded"
+msgstr "טעינה מחדש של הכרטיסיות המועדפות האחרונות שנטענו"
+
+msgid "Remove"
+msgstr "הסרה"
+
+msgid "Remove (Del)"
+msgstr "הסרה (Del)"
+
+msgid "Remove Stash Items"
+msgstr "הסרת פריטי Stash"
+
+msgid "Remove all inactive tabs?"
+msgstr "הסרת כל הכרטיסיות הלא פעילות?"
+
+msgid "Remove directory {}"
+msgstr "הסרת תיקייה {}"
+
+msgid "Remove selection"
+msgstr "הסרת בחירה"
+
+msgid "Rename"
+msgstr "שינוי שם"
+
+msgid "Rename (F9)"
+msgstr "שינוי שם (F9)"
+
+msgid "Rename existing"
+msgstr "שינוי שמות אוטומטי של קבצי היעד"
+
+msgid "Rename…  (Shift+F6)"
+msgstr "שינוי שם…  (Shift+F6)"
+
+msgid "Replace"
+msgstr "החלפה"
+
+msgid "Replace with"
+msgstr "החלפה ב"
+
+msgid "Require a CRC32 verification file"
+msgstr "דרישת קובץ אימות CRC32"
+
+msgid "Resave on the last Favorite Tabs loaded"
+msgstr "שמירה מחדש על הכרטיסיות המועדפות האחרונות שנטענו"
+
+msgid "Reserve space"
+msgstr "הזמנת מקום"
+
+msgid "Reset (Ctrl+R)"
+msgstr "איפוס (Ctrl+R)"
+
+msgid "Restore"
+msgstr "שחזור"
+
+msgid "Resume"
+msgstr "המשך"
+
+msgid "Retry"
+msgstr "ניסיון חוזר"
+
+msgid "Reverse copy direction"
+msgstr "היפוך כיוון ההעתקה"
+
+msgid "Right"
+msgstr "ימין"
+
+msgid "Right panel shows the left one's folder"
+msgstr "הצגת התיקייה הנוכחית של החלונית השמאלית בחלונית הימנית"
+
+msgid "Root folder"
+msgstr "מעבר לתיקיית השורש"
+
+msgid "Run &Terminal"
+msgstr "הרצת &טרמינל"
+
+msgid "Run in terminal"
+msgstr "הרצה בטרמינל"
+
+msgid "Sa&ve Selection"
+msgstr "&שמירת בחירה"
+
+msgid "Save"
+msgstr "שמירה"
+
+msgid "Save  (Ctrl+S)"
+msgstr "שמירה  (Ctrl+S)"
+
+msgid "Save Position"
+msgstr "שמירת מיקום"
+
+msgid "Save S&election to File..."
+msgstr "שמירת ב&חירה לקובץ..."
+
+msgid "Save Settings"
+msgstr "שמירת הגדרות"
+
+msgid "Save as…  (F12)"
+msgstr "שמירה בשם...  (F12)"
+
+msgid "Save checksum file(s) to:"
+msgstr "שמירת קובצי סכום הביקורת אל:"
+
+msgid "Save current tabs to a New Favorite Tabs"
+msgstr "שמירת הכרטיסיות הנוכחיות ככרטיסיות מועדפות חדשות"
+
+msgid "Save preset as"
+msgstr "שמירת תבנית בשם"
+
+msgid "Save the directory history"
+msgstr "שמירת היסטוריית תיקיות"
+
+msgid "Saved left tabs go"
+msgstr "כרטיסיות שנשמרו משמאל ישוחזרו אל"
+
+msgid "Saved right tabs go"
+msgstr "כרטיסיות שנשמרו מימין ישוחזרו אל"
+
+msgid "Search"
+msgstr "חיפוש"
+
+msgid "Search in"
+msgstr "התחלה בתיקייה"
+
+msgid "Search in archives"
+msgstr "חיפוש בארכיונים"
+
+msgid "Search:"
+msgstr "חיפוש:"
+
+msgid "Select All with the Same E&xtension"
+msgstr "בחירת כל הקבצים עם אותה &סיומת"
+
+msgid "Select a &Group..."
+msgstr "בחירת &קבוצה..."
+
+msgid "Select for copying (default direction)"
+msgstr "בחירה להעתקה (כיוון ברירת מחדל)"
+
+msgid "Select for copying -> (left to right)"
+msgstr "בחירה להעתקה -> (משמאל לימין)"
+
+msgid "Select for copying <- (right to left)"
+msgstr "בחירה להעתקה <- (מימין לשמאל)"
+
+msgid "Select for deleting -> (right)"
+msgstr "בחירה למחיקה -> (ימין)"
+
+msgid "Select for deleting <- (left)"
+msgstr "בחירה למחיקה <- (שמאל)"
+
+msgid "Select for deleting <-> (both)"
+msgstr "בחירה למחיקה <-> (שני הצדדים)"
+
+msgid "Selected: {} of {}, files: {} of {}, folders: {} of {}"
+msgstr "נבחר: {} מתוך {}, קבצים: {} מתוך {}, תיקיות: {} מתוך {}"
+
+msgid "Separator"
+msgstr "מפריד"
+
+msgid "Set all tabs to Locked"
+msgstr "הגדרת כל הכרטיסיות לנעולות"
+
+msgid "Set all tabs to Normal"
+msgstr "הגדרת כל הכרטיסיות לרגיל"
+
+msgid "Settings file"
+msgstr "קובץ הגדרות"
+
+msgid "Sho&w Occupied Space"
+msgstr "הצ&גת שטח תפוס"
+
+msgid "Show &File Properties"
+msgstr "הצגת &מאפייני קובץ"
+
+msgid "Show &Hidden/System Files"
+msgstr "הצגת קבצים &נסתרים/של המערכת"
+
+msgid "Show a confirmation window for:"
+msgstr "הצגת חלון אישור עבור:"
+
+msgid "Show a tooltip for files in the panels"
+msgstr "הצגת רמז עבור קבצים בחלונית הקבצים"
+
+msgid "Show captions"
+msgstr "הצגת כיתובים"
+
+msgid "Show file extensions"
+msgstr "הצגת סיומות קבצים"
+
+msgid "Show locked tabs with an asterisk *"
+msgstr "הצגת כרטיסיות נעולות עם כוכבית *"
+
+msgid "Show square brackets around directories"
+msgstr "הצגת סוגריים מרובעים סביב תיקיות"
+
+msgid "Show the active folder in the window title"
+msgstr "הצגת התיקייה הנוכחית בשורת הכותרת של החלון הראשי"
+
+msgid "Show the copy/move dialog after a drop"
+msgstr "הצגת חלון אישור לאחר שחרור"
+
+msgid "Show the progress of operations at first in:"
+msgstr "הצגת התקדמות הפעולות בתחילה ב:"
+
+msgid "Show the tab row also when there is only one tab"
+msgstr "הצגת כותרת הכרטיסייה גם כשיש רק כרטיסייה אחת"
+
+msgid "Show toolbar"
+msgstr "הצגת סרגל כלים"
+
+msgid "Show:"
+msgstr "הצגה:"
+
+msgid "Size"
+msgstr "גודל"
+
+msgid "Skip"
+msgstr "דלג"
+
+msgid "Skip All"
+msgstr "דלג על הכל"
+
+msgid "Skip errors of file operations without asking"
+msgstr "דילוג על שגיאות פעולות קבצים וכתיבתן לחלון היומן"
+
+msgid "Sorry, no \"Find files\" window yet..."
+msgstr "מצטערים, אין עדיין חלון ״חיפוש קבצים״..."
+
+msgid "Sort by &Attributes"
+msgstr "מיון לפי &מאפיינים"
+
+msgid "Sort by &Date"
+msgstr "מיון לפי &תאריך"
+
+msgid "Sort by &Extension"
+msgstr "מיון לפי &סיומת"
+
+msgid "Sort by &Name"
+msgstr "מיון לפי &שם"
+
+msgid "Sort by &Size"
+msgstr "מיון לפי &גודל"
+
+msgid "Sorting"
+msgstr "מיון"
+
+msgid "Sorting directories:"
+msgstr "מיון תיקיות:"
+
+msgid "Special Dirs"
+msgstr "תיקיות מיוחדות"
+
+msgid "Speed {}/s, time remaining {}"
+msgstr "מהירות {}/s, זמן נותר {}"
+
+msgid "Spl&it File..."
+msgstr "&פיצול קובץ..."
+
+msgid "Split the file to directory:"
+msgstr "פיצול הקובץ לתיקייה:"
+
+msgid "Start"
+msgstr "התחלה"
+
+msgid "Start (Enter)"
+msgstr "התחלה (Enter)"
+
+msgid "Start path"
+msgstr "נתיב התחלה"
+
+msgid "Start/shutdown"
+msgstr "הפעלה/כיבוי"
+
+msgid "Status line"
+msgstr "הצגת שורת מצב"
+
+msgid "Stop"
+msgstr "הפסקה"
+
+msgid "Stopped"
+msgstr "נעצר"
+
+msgid "Style"
+msgstr "סגנון"
+
+msgid "Subfolders"
+msgstr "חיפוש בתת-תיקיות"
+
+msgid "Submenu name"
+msgstr "שם תפריט משנה"
+
+msgid "Swap &Panels"
+msgstr "החלפת &חלוניות"
+
+msgid "Switch to &Previous Tab"
+msgstr "מעבר לכרטיסייה ה&קודמת"
+
+msgid "Switch to Nex&t Tab"
+msgstr "מעבר לכרטיסייה ה&בא"
+
+msgid "Symbolic link"
+msgstr "קישור סימבולי"
+
+msgid "Syn&chronize dirs..."
+msgstr "&סנכרון תיקיות..."
+
+msgid "Synchronize"
+msgstr "סנכרון"
+
+msgid "Synchronize directories"
+msgstr "סנכרון תיקיות"
+
+msgid "Synchronize:"
+msgstr "סנכרון:"
+
+msgid "Tab &Options"
+msgstr "אפשרויות &כרטיסייה"
+
+msgid "Tabs"
+msgstr "כרטיסיות"
+
+msgid "Target"
+msgstr "יעד"
+
+msgid "Target &= Source"
+msgstr "יעד = מקור"
+
+msgid "Terabytes"
+msgstr "טרה-בייטים"
+
+msgid "Terminal"
+msgstr "טרמינל"
+
+msgid "Test"
+msgstr "בדיקה"
+
+msgid "Test file integrity {}"
+msgstr "בדיקת תקינות קובץ {}"
+
+msgid "Text"
+msgstr "טקסט"
+
+msgid "The passwords differ. "
+msgstr "הסיסמאות שונות!"
+
+msgid "There is not enough free space. Copy it anyway?"
+msgstr "אין מספיק שטח פנוי בכונן היעד, להמשיך?"
+
+msgid "This tab ({title}) is locked! Open directory in another tab?"
+msgstr "כרטיסייה זו ({}) נעולה! לפתוח את התיקייה בכרטיסייה אחרת?"
+
+msgid "Thumbnails"
+msgstr "תמונות ממוזערות"
+
+msgid "Time"
+msgstr "שעה"
+
+msgid "To panel"
+msgstr "לחלונית"
+
+msgid "To:"
+msgstr "אל:"
+
+msgid "Toolbar"
+msgstr "סרגל כלים"
+
+msgid "Tools"
+msgstr "כלים"
+
+msgid "Tooltip"
+msgstr "רמז"
+
+msgid "Tooltips"
+msgstr "רמזים"
+
+msgid "Tree view menu"
+msgstr "תפריט תצוגת עץ"
+
+msgid "Type"
+msgstr "סוג"
+
+msgid "Unix file attributes"
+msgstr "מאפייני קבצי Unix"
+
+msgid "Unselect All with the Same Ex&tension"
+msgstr "ביטול בחירת כל הקבצים עם אותה &סיומת"
+
+msgid "Unselect a Gro&up..."
+msgstr "ביטול בחירת &קבוצה..."
+
+msgid "Up"
+msgstr "למעלה"
+
+msgid "Up (Alt+↑)"
+msgstr "למעלה (Alt+↑)"
+
+msgid "Use Double Commander special path..."
+msgstr "שימוש בנתיב מיוחד של Double Commander..."
+
+msgid "Use an external differ"
+msgstr "שימוש בתוכנית חיצונית"
+
+msgid "Use an external editor (F4)"
+msgstr "שימוש בתוכנית חיצונית"
+
+msgid "Use an external viewer (F3)"
+msgstr "שימוש בתוכנית חיצונית"
+
+msgid "Use archive name without extension as list"
+msgstr "שימוש בשם הארכיון ללא סיומת כרשימה"
+
+msgid "Use environment variable..."
+msgstr "שימוש במשתנה סביבה..."
+
+msgid "Use hotdir path"
+msgstr "שימוש בנתיב התיקייה החמה"
+
+msgid "Use relative path when possible"
+msgstr "שימוש בנתיב יחסי כשאפשר"
+
+msgid "User interface"
+msgstr "ממשק משתמש"
+
+msgid "Variable"
+msgstr "משתנה"
+
+msgid "Version"
+msgstr "גרסה"
+
+msgid "View"
+msgstr "תצוגה"
+
+msgid "View all"
+msgstr "צפייה בכל"
+
+msgid "View current search instances"
+msgstr "צפייה במופעי החיפוש הנוכחיים"
+
+msgid "View left"
+msgstr "צפייה בשמאל"
+
+msgid "View right"
+msgstr "צפייה בימין"
+
+msgid "Viewer"
+msgstr "צופה"
+
+msgid "When cannot set property"
+msgstr "כאשר לא ניתן להגדיר מאפיין"
+
+msgid "When directory exists"
+msgstr "כאשר התיקייה קיימת"
+
+msgid "When file exists"
+msgstr "כאשר קובץ קיים"
+
+msgid "Whole words"
+msgstr "רק מילים שלמות"
+
+msgid "Width"
+msgstr "רוחב"
+
+msgid "Windows file attributes"
+msgstr "מאפייני קבצי Windows"
+
+msgid "Wipe"
+msgstr "מחיקה מאובטחת"
+
+msgid "Wipe file {}"
+msgstr "מחיקה מאובטחת של קובץ {}"
+
+msgid "Wipe selected \"{}\"?"
+msgstr "למחוק בבטחה את \"{}\" שנבחר?"
+
+msgid "Wipe {} selected files/directories?"
+msgstr "למחוק בבטחה {} קבצים/תיקיות נבחרים?"
+
+msgid "With file:"
+msgstr "עם קובץ:"
+
+msgid "Write"
+msgstr "כתיבה"
+
+msgid "Yes"
+msgstr "כן"
+
+msgid "all"
+msgstr "הכל"
+
+msgid "asking"
+msgstr "ממתין לתגובת המשתמש"
+
+msgid "by content"
+msgstr "לפי תוכן"
+
+msgid "characters"
+msgstr "תווים"
+
+msgid "content"
+msgstr "תוכן זהה"
+
+msgid "days"
+msgstr "ימים"
+
+msgid "hash"
+msgstr "גיבוב זהה"
+
+msgid "hours"
+msgstr "שעות"
+
+msgid "minutes"
+msgstr "דקות"
+
+msgid "months"
+msgstr "חודשים"
+
+msgid "name"
+msgstr "שם זהה"
+
+msgid "paused"
+msgstr "מושהה"
+
+msgid "seconds"
+msgstr "שניות"
+
+msgid "size"
+msgstr "גודל זהה"
+
+msgid "weeks"
+msgstr "שבועות"
+
+msgid "years"
+msgstr "שנים"
+
+msgid "{} is read-only or hidden. Delete it?"
+msgstr "הקובץ {} מסומן כקריאה-בלבד/נסתר/מערכת. למחוק אותו?"

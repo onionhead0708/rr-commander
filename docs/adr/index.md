@@ -1,0 +1,164 @@
+# Architecture decision records
+
+One line per decision; newest last. Add a new decision as
+`adr-{6-digit seq}.md` and append it here. Never renumber; supersede instead.
+
+- [ADR-000001](adr-000001.md): Re-implement Double Commander in Rust, using upstream as the behavioural spec rather than as code to port.
+- [ADR-000002](adr-000002.md): GPUI (+ gpui-component) as the UI framework, forked; iced/libcosmic or Tauri as fallbacks.
+- [ADR-000003](adr-000003.md): One drag model: every drag, including panel→panel, is an OS drag started synchronously in the input handler.
+- [ADR-000004](adr-000004.md): Virtual files (archive/remote entries) are dragged as file promises, never as non-existent paths.
+- [ADR-000005](adr-000005.md): Every drag offers a private `application/x-dblcmdr-drag-session` MIME so dblcmdr recognises its own drags.
+- [ADR-000006](adr-000006.md): Cargo workspace layout; core and VFS crates are UI-independent and talk to the UI over channels; no blocking I/O on the UI thread.
+- [ADR-000007](adr-000007.md): Keep upstream `cm_*` command names as GPUI action names, so DC hotkeys and toolbars can be imported.
+- [ADR-000008](adr-000008.md): Support the Total Commander plugin ABI (WCX/WFX/WDX/DSX), with plugins in a separate process.
+- [ADR-000009](adr-000009.md): Licence GPL-3.0-or-later; patches to the vendored GPUI stay Apache-2.0.
+- [ADR-000010](adr-000010.md): Fork GPUI by vendoring gpui-pre 0.3.9 (+ gpui-pre-linux) through `[patch.crates-io]`, with every change recorded as a patch file.
+- [ADR-000011](adr-000011.md): New `Window::start_platform_drag` API (MIME list, lazy writer, session events) instead of GPUI's promotion-based external drag.
+- [ADR-000012](adr-000012.md): `dc-dnd` decides the drag formats and their order (session, portal, uri-list, text) and writes data on background threads.
+- [ADR-000013](adr-000013.md): File transfer portal registered off the UI thread and offered only when a startup probe found it working.
+- [ADR-000014](adr-000014.md): `text/plain` carries bare paths, deliberately unlike upstream's `file://`-prefixed plain text.
+- [ADR-000015](adr-000015.md): Automated DnD tests on headless Sway with virtual input; compositor-owned behaviour reported as XFAIL.
+- [ADR-000016](adr-000016.md): Drag icon as an RGBA image in `DragSourceRequest`, drawn in code by `dc-dnd`; Wayland icon surface, X11 icon window.
+- [ADR-000017](adr-000017.md): Extra inbound drop formats through `Window::set_platform_drop_formats`/`platform_drop_data`; `dc-dnd` resolves our own session ids.
+- [ADR-000018](adr-000018.md): X11 drag source: XDND v5 in the GPUI fork (XI2 pointer grab, async selection replies, no INCR, action list only for Ask).
+- [ADR-000019](adr-000019.md): X11 mode for the headless drag tests: Xvfb without a window manager, input through xdotool.
+- [ADR-000020](adr-000020.md): File promises are written into a per-drag staging directory when a target first asks for the file list (Wayland, X11 without XDS); removed on cancel.
+- [ADR-000021](adr-000021.md): `DragSourceRequest::self_drop_reads_file_list` lets our own windows take a drag from the session format without reading the file list.
+- [ADR-000022](adr-000022.md): XDS on X11 deferred: Thunar reads `text/uri-list` even when XDS is offered; Linux promises stay on the staging directory.
+- [ADR-000023](adr-000023.md): The core runs on plain threads: blocking `FileSource` calls, batch-iterator listings, one thread per operation with `Control` and event/question channels.
+- [ADR-000024](adr-000024.md): Local copy/move port upstream `TFileSystemOperationHelper` rules (tree first, move by rename), with listed deliberate differences.
+- [ADR-000025](adr-000025.md): Local delete (list first, reverse order, confirm read-only/hidden) and create-directory (parents; errors as the result) follow upstream.
+- [ADR-000026](adr-000026.md): `OperationManager`: free queue in parallel, numbered queues one after another, queue pause, cancel of waiting operations, one event channel.
+- [ADR-000027](adr-000027.md): Operations can be moved within and between queues and to a new queue; a numbered queue always runs its head.
+- [ADR-000028](adr-000028.md): `FileSource::watch` with upstream's event types, merged batches in `dc-core`, local watching on the `notify` crate (not recursive).
+- [ADR-000029](adr-000029.md): Copies carry owner (off by default) and extended attributes (on) as upstream; one question per entry lists what failed.
+- [ADR-000030](adr-000030.md): Trash on the `trash` crate: whole items, "delete directly?" when refused, list/restore/purge on Linux and Windows.
+- [ADR-000031](adr-000031.md): Archives: zip and tar (gz/bz2/xz/zst) read/write, 7z read-only, no RAR; extraction shares the local conflict rules; changes rewrite into a temp file.
+- [ADR-000032](adr-000032.md): Settings in our own TOML; Double Commander XML/shortcuts/colors imported read-only, with warnings for what is not supported.
+- [ADR-000033](adr-000033.md): dc-ui: the workspace dispatches `cm_*` commands; panels list on threads and keep selection by name in a pure model.
+- [ADR-000034](adr-000034.md): Commands are actions named after upstream with `params`; upstream default keymap, or DC config imported on first start.
+- [ADR-000035](adr-000035.md): Operations UI: Shift+Enter queues, questions as dialogs, local/archive transfer pairs, a progress strip.
+- [ADR-000036](adr-000036.md): No built-in viewer or editor; F3/F4 open external programs.
+- [ADR-000037](adr-000037.md): Linux desktop integration without GTK: mountinfo, icon theme, globs2, `.desktop` and `mimeapps.list` read directly.
+- [ADR-000038](adr-000038.md): Client-side decorations: gpui-component `TitleBar` (GNOME Wayland has no server-side ones); close goes through `cm_Exit`.
+- [ADR-000039](adr-000039.md): Panel DnD: own drops become operations via the session id, archive entries as promises, upstream key rules and drop dialog.
+- [ADR-000040](adr-000040.md): File clipboard via fork patch 0005 (generic MIME formats on Wayland/X11); GNOME/KDE/uri-list encoding in dc-platform; paste without dialog.
+- [ADR-000041](adr-000041.md): T10 visual pass: context/drop menus pop up at the pointer, folder rows not bold, framed progress bar.
+- [ADR-000042](adr-000042.md): Phase 0 go: continue with GPUI; macOS/Windows DnD and the remaining test rows come after all other work.
+- [ADR-000043](adr-000043.md): Phase 2 carry-over commands (histories, Ctrl+L, pack/extract/test, wipe, flat view, properties, comments); only changed mode bits applied; no Quick View.
+- [ADR-000044](adr-000044.md): Flat view gets a sortable Path column (relative folder, `sub/`); its position waits for configurable column sets.
+- [ADR-000045](adr-000045.md): Find Files: dc-vfs-local search engine (regex/encoding_rs/memchr), own non-modal window, results fed to a panel as a flat view; templates/duplicates/archives later.
+- [ADR-000046](adr-000046.md): Multi-rename: mask engine in dc-core (upstream masks, find/replace, styles, counter), batch rename operation with temporary names for swaps, own window with live preview; presets/variables/log later.
+- [ADR-000047](adr-000047.md): Directory hotlist: tree in settings.toml (imported from localconfig.xml/doublecmd.xml), Ctrl+D popup with separators, mnemonics and sub-menus, own editor window; special dirs/import-export later.
+- [ADR-000048](adr-000048.md): Big listings: appended batches merged into the sorted view at most every 250 ms instead of a full sort per batch; Esc stops a listing and keeps what was found; no external `fd`.
+- [ADR-000049](adr-000049.md): Main menu: upstream mnuMain table filtered to implemented commands, drawn by gpui-component AppMenuBar on a row under the title bar; keyboard opening and check marks later.
+- [ADR-000050](adr-000050.md): Window frames: ask for system decorations everywhere, draw our TitleBar only when the compositor refuses (GNOME Wayland); no in-window menu row on macOS.
+- [ADR-000051](adr-000051.md): Main toolbar: upstream items/defaults imported into TOML, embedded dctheme cm_* icons first, editor window (cm_ConfigToolbars); percent variables ported to dc_core::params.
+- [ADR-000052](adr-000052.md): Favorite Tabs: upstream list and options imported into a TOML tree, upstream load/keep/resave rules, popup + Favorites menu entries, own editor window; prompt refocuses after menu commands.
+- [ADR-000053](adr-000053.md): Hotlist rest: special dirs (Unix set) in Ctrl+D popup and editor path helper, FPC ExtractRelativePath port, filename-style options, .hotlist import/export/backup/restore via portal chooser with typed-path fallback; headless tests isolate D-Bus.
+- [ADR-000054](adr-000054.md): Popup sub-menus cascade beside their row with parents kept (▸ rows), menus swallow clicks; path edit opens on right mouse-up with the path selected.
+- [ADR-000055](adr-000055.md): Find Files rest: one-pass multi-encoding scan, duplicates (name/size/SHA-256/content), archive search via an ArchiveReader trait, in-place replace, search templates in TOML with upstream import, Search/Templates pages, per-field ▾ histories.
+- [ADR-000056](adr-000056.md): Multi-rename rest: [V:x] variables asked in a bar, names lists (file/clipboard/editor), presets + options in TOML with upstream import, rename log written by the batch operation, upstream window keys.
+- [ADR-000057](adr-000057.md): No built-in differ: cm_CompareContents starts a configured or detected external tool (OxideMerge/Meld/KDiff3, WinMerge on Windows) or asks to install one; cm_CompareDirectories marks by upstream rule; cm_SyncChangeDir synchronous navigation; native Sync dirs window later.
+- [ADR-000058](adr-000058.md): Column sets drive the panels: upstream function strings and parameters, sort by a column's first function, per-tab set, header menu, right-border drag saves widths, horizontal scrolling with scrollbars, flat-view Path column kept, Custom columns editor window, cm_ColumnsView and cm_CopyFileDetailsToClip.
+- [ADR-000059](adr-000059.md): Native Synchronize directories window: engine in dc_core::sync over FileSource (archives work), upstream states/actions/filters, by content for local sides, Synchronize as queued mkdir/copy/extract/pack/delete operations then compare again.
+- [ADR-000060](adr-000060.md): Own main menu row (Alt+mnemonic, F10, Left/Right, check marks built when a menu opens, Tab Options sub-menu) replacing AppMenuBar; upstream's four tab lock modes with cm_SetTabOption* / cm_SetAllTabsOption*.
+- [ADR-000061](adr-000061.md): Moves into and out of archives and archive → archive (through a temporary directory) as copy + delete exactly what was copied; Alt+F5 "Move to archive".
+- [ADR-000062](adr-000062.md): cm_SymLink / cm_HardLink two-line forms (relative path option, lexical CreateRelativePath); Ctrl+Shift drop opens the symlink form, upstream's drop menu with link entries.
+- [ADR-000063](adr-000063.md): Separate progress window per operation or queue after the imported ProgressKind, shown after 0.7 s; Cancel answers a pending question; windows never read the workspace while drawing (GPUI current-window pitfall).
+- [ADR-000064](adr-000064.md): Comments follow files on copy, move, rename and delete (ProcessComments, default off) through descript::Comments, written once per operation; Comment column filled from descript.ion.
+- [ADR-000065](adr-000065.md): MIME by content when the name says nothing: shared-mime-info magic files read directly, then text, then the execute bit; used for icons of visible rows, "Open with" (parent types too) and the properties dialog.
+- [ADR-000066](adr-000066.md): SFTP/FTP/FTPS in panels (russh, suppaftp) with cancellable waits; no file access or program start on the UI thread or GPUI's workers; passwords in memory or keyring only; exact FTP times asked before comparing.
+- [ADR-000067](adr-000067.md): Brief and thumbnails views as per-tab panel modes with upstream keys and options; previews from the image crate, ID3 covers and installed thumbnailers, kept in the shared freedesktop cache (hyprforge-thumbnails, pinned).
+- [ADR-000068](adr-000068.md): WCX plugins run in a helper process (our executable started again, one per task, JSON lines over pipes); hand-written ABI with libloading, ANSI and Unicode; callbacks answered by the app; own readers keep zip/tar/7z; reading first, then packing.
+- [ADR-000069](adr-000069.md): WCX plugins change archives on a private copy that is listed and checked before it replaces the original; moves are pack, check, delete; shared planning and transfers with our own formats through a trait.
+- [ADR-000070](adr-000070.md): WFX (file system) plugins: one lasting helper process per plugin, one call at a time, safe downloads and moves.
+- [ADR-000071](adr-000071.md): WDX (content) plugins: one lasting helper process per plugin, values fetched in the background and filled into the columns, own detect-string parser; Lua scripts later with mlua.
+- [ADR-000072](adr-000072.md): DSX (search) plugins: one helper process per search; the plugin only names files, and Find Files checks them against the whole form (can be switched off).
+- [ADR-000073](adr-000073.md): Find Files asks `plocate`/`locate` itself ("locate (built in)"), also in place of a configured `dsxlocate`, which hangs on more than 64 KiB of names.
+- [ADR-000074](adr-000074.md): Content plugins in Lua: `mlua` with Lua 5.1 built along, in the helper process of the other plugins; upstream's `SysUtils`, `LazUtf8` and `Char`, nothing of the main window; cancelled by a hook.
+- [ADR-000075](adr-000075.md): Columns and icons of WFX plugins: values and root-folder icons fetched in the background in turn with transfers, the proposed columns shown while the panel is in the plugin and saved only once changed.
+- [ADR-000076](adr-000076.md): Enter on a file in an archive, on a server or in a plugin opens a private read-only copy made in the background; archives in archives open in the panel as if in place, unchangeable; programs are never run.
+- [ADR-000077](adr-000077.md): `cm_ConfigPlugins`: one window for all kinds of plugins, working on a copy; a file is loaded in a helper before it is added; saving takes effect at once, without interrupting operations.
+- [ADR-000078](adr-000078.md): macOS test builds on GitHub Actions: started by hand only, ad-hoc signed `.app`, shaders compiled at start-up, a start-up check with a screenshot on the build machine.
+- [ADR-000079](adr-000079.md): The open tabs are kept in `tabs.toml`, written soon after a change and at the end; at the start only the visible tabs are read, and a missing folder is replaced by the nearest existing one.
+- [ADR-000080](adr-000080.md): File icons on macOS come from `NSWorkspace`; our own application icon in `assets/icon`, for the macOS app and X11 windows.
+- [ADR-000081](adr-000081.md): Thumbnails on macOS come from Quick Look; without shared-mime-info (macOS, Windows) file types come from the extension with `mime_guess`.
+- [ADR-000082](adr-000082.md): File clipboard on macOS (fork patch 0006): file lists become file URLs on the pasteboard, the cut marker a type of our own; Cmd+C/X/V in the panels.
+- [ADR-000083](adr-000083.md): Dragging out on macOS (fork patch 0007): the drag request lists the files; file URLs and `NSFilePromiseProvider`, written directly where the target wants them; the target picks copy or move.
+- [ADR-000084](adr-000084.md): The main window's size, maximised state and (not on Linux) position are kept in `tabs.toml`.
+- [ADR-000085](adr-000085.md): On macOS a small object of its own is the dragging source, not the window: with the window, Finder moved a freshly installed app instead of the first dragged file.
+- [ADR-000086](adr-000086.md): F3/F4 use the configured external viewer/editor (upstream `RunExtTool` rules), else the default application; configured terminal commands (`FormatTerminal`, `cm_RunTerm` like a toolbar program); upstream's default terminal commands and fonts import as empty.
+- [ADR-000087](adr-000087.md): The Options window (cm_Options) with Fonts (six places, points, live preview, applied at once) and Tools ▸ Viewer/Editor/Differ, Terminal.
+- [ADR-000088](adr-000088.md): Own toolbar icons (Lucide lines, coloured by kind in light themes, light grey in dark ones), a new app icon (folder outline with two lists), and a Linux .desktop file plus install script for the Dock icon.
+- [ADR-000089](adr-000089.md): The Attr column is drawn in the file-list font like every other column (no monospace override), so it shares the baseline and follows Options ▸ Fonts, as upstream.
+- [ADR-000090](adr-000090.md): Options ▸ File operations page: upstream's two groups over the existing `[file-operations]` settings; the copy dialog keeps its own options.
+- [ADR-000091](adr-000091.md): Options ▸ Mouse ▸ Drag & drop page: dialog after a drop, and (unlike upstream, which keeps it in the config file) whether a plain drop copies or moves.
+- [ADR-000092](adr-000092.md): Options ▸ Files views ▸ Brief view and Thumbnails pages; thumbnails under Files views rather than upstream's Miscellaneous.
+- [ADR-000093](adr-000093.md): Options ▸ Colors ▸ File types page: ordered list with Add/Delete/Up/Down, colours as text with a swatch, live recolouring.
+- [ADR-000094](adr-000094.md): Options pages for Custom columns, Plugins, Toolbar, Favorite tabs and Directory hotlist open the existing editor windows; the page tree follows upstream's order.
+- [ADR-000095](adr-000095.md): Options ▸ Keyboard ▸ Hot keys page: filtered command list, typed shortcuts in upstream notation, a key moves from the command that had it; works after a restart.
+- [ADR-000096](adr-000096.md): `[folder-tabs]` options (row with one tab, title limit, asterisk, where new tabs go, double click) imported from upstream's `Tabs` and edited on Options ▸ Folder tabs; defaults keep dblcmdr's look.
+- [ADR-000097](adr-000097.md): Extract dialog's "separate subfolder" is on by default and remembers the last choice (`extract-separate-folder`).
+- [ADR-000098](adr-000098.md): A drive line per panel (drive button, free space, `*` `/` `..` `~` `<`/`>`) replaces the per-drive buttons; free space read off the UI thread.
+- [ADR-000099](adr-000099.md): `cm_CompareContents` on the default toolbar; a saved bar equal to an earlier default is upgraded on load, a changed one is left alone.
+- [ADR-000100](adr-000100.md): Sorting, view and column set remembered per folder: local folders in `folders.toml` (not SQLite), archives/servers in memory for the session; default or nearest-parent inheritance (`inherit`); stored only when different from what is inherited; never in flat view; `cm_ResetFolderView`, path-bar reset button, Options ▸ Folder views.
+- [ADR-000101](adr-000101.md): Ignore list (upstream's matching rules) kept as `[ignore-list]` in the settings, imported from `ignorelist.txt`, applied by the panel model; Options ▸ Ignore list page.
+- [ADR-000102](adr-000102.md): Auto refresh options (`[auto-refresh]`): watch filter, excluded folders, hold changes while the main window is in the background; Options ▸ Auto refresh page.
+- [ADR-000103](adr-000103.md): Quick search and filter use upstream's `PrepareFilter` and options (`[quick-search]`: beginning/ending, case, items, accents, auto-hide); Options ▸ Quick search/filter; the Options tree scrolls.
+- [ADR-000104](adr-000104.md): Layout options (`[layout]`): which parts of the main window and panels are shown, short free space and a usage bar; Options ▸ Layout.
+- [ADR-000105](adr-000105.md): Miscellaneous (`[misc]`): go to the drive root or the folder last used there; folder in the window title (now off by default, as upstream).
+- [ADR-000106](adr-000106.md): What `tabs.toml` keeps (`[session]`: tabs, history, window); Options ▸ Configuration.
+- [ADR-000107](adr-000107.md): Hidden drives (`[behavior] hidden-drives`, upstream drive blacklist); Options ▸ Behaviors.
+- [ADR-000108](adr-000108.md): File tooltips (name, date, size; `[tooltips] files`); Options ▸ Tooltips.
+- [ADR-000109](adr-000109.md): External archivers (MultiArc, `multiarc.ini`) in `dc-vfs-archive::multiarc`: upstream defaults shipped, fixed/dynamic listing parsers on bytes, argv built without splitting variables, extraction via a temp dir, changes on a checked copy; own `multiarc.ini` (taken over once), after own readers and WCX; Options ▸ Archivers; passwords in ADR-000110.
+- [ADR-000110](adr-000110.md): Passwords for external archivers (asked through the plugin dialog, kept in memory for the run), encrypted 7z handed to 7-Zip or a plugin, "Encrypt" in the pack dialog (plugins with PK_CAPS_ENCRYPT, archivers with %W).
+- [ADR-000111](adr-000111.md): Find Files inside archives of WCX plugins (`dc_plugins::WcxArchiveSearch`): plugin from a resolver, text only with `PK_CAPS_SEARCHTEXT`, a helper per archive, each entry extracted to a private temp dir only when the search reads it; `ArchiveReader::for_each_with` passes the search control; the app dispatches per archive (own, WCX, external archiver) and asks nothing during a search.
+- [ADR-000112](adr-000112.md): Lua scripts as commands (`cm_ExecuteScript`): a helper process per run, `Clipbrd`/`Dialogs`/`DC` as questions to the main window, run as a cancellable operation without a progress window; commands reply once dialogs are closed and panels loaded; no `Stash`, no HTML clipboard.
+- [ADR-000113](adr-000113.md): Translations: English texts in the sources (`tr`, `trf!`), 32 small language files made from Double Commander's by `scripts/update-languages.py` and built in; system language by default, Options ▸ Language; texts upstream does not have stay English.
+- [ADR-000114](adr-000114.md): 64 smaller upstream commands (selections, tabs, one side's sorting, cursor), draggable divider and panels one above the other, own context menus, side/middle mouse buttons and Ctrl+wheel, command list (Shift+F12), macOS Command keys and volumes, unmounting.
+- [ADR-000115](adr-000115.md): Options in the copy/move dialog (F2): existing files and folders, links, attributes, free-space question and verify (reads each copy back and compares); for one operation or kept as the default.
+- [ADR-000116](adr-000116.md): Checksums (create, verify, compare with a pasted one) and splitting/combining files (Total Commander's `.001`/`.crc`), as operations that write under a temporary name first.
+- [ADR-000117](adr-000117.md): The trash as a list over the panels (`cm_OpenTrash`): put back, delete for good, empty; on macOS `~/.Trash` in the panel.
+- [ADR-000118](adr-000118.md): `[files-view]`: natural sorting, case, where directories go, date pattern, size format, brackets; Options ▸ Files views.
+- [ADR-000119](adr-000119.md): Times, owner and group as fields of the Properties dialog; untouched fields change nothing.
+- [ADR-000120](adr-000120.md): `cm_RenameOnly` edits the name in its row; F2 again selects part after part, Up/Down go on to the neighbour.
+- [ADR-000121](adr-000121.md): The user's own actions by file type (`[[file-types]]`, from `extassoc.xml`): Enter, F3, F4 and right-click entries; Options > File associations.
+- [ADR-000122](adr-000122.md): Colours of the file panels (`[panel-colors]`, light and dark; `default` is the theme's); Options > Colors > File panels.
+- [ADR-000123](adr-000123.md): `cm_SaveTabs`/`cm_LoadTabs` in Double Commander's `.tab` format; list and close the Find Files windows, search templates as a parameter.
+- [ADR-000124](adr-000124.md): Log file of what was done with files: operations report to `OpContext` (`dc_core::journal`), a thread in dc-ui writes; Options > Log.
+- [ADR-000125](adr-000125.md): Folder tree left of the panels (`cm_TreeView`, `cm_FocusTreeView`): our own list, folders read when opened, kept fresh by the panels' listings.
+- [ADR-000126](adr-000126.md): Linux packages: a `.deb` first (`scripts/make-deb.sh`), then a Flatpak; what a sandbox takes from a file manager.
+- [ADR-000127](adr-000127.md): The Flatpak starts programs outside (`dc_core::host`, `flatpak-spawn --host`) and uses the user's own settings and trash.
+- [ADR-000128](adr-000128.md): `cm_QuickView` opens the desktop's preview window (Quick Look, gnome-sushi) and follows the cursor; no WLX plugins.
+- [ADR-000129](adr-000129.md): Enter on documents that are zips inside (`.xlsx`, `.docx`, `.odt`, `.epub`…) opens their application; `cm_OpenArchive` goes into them.
+- [ADR-000130](adr-000130.md): A drive bar above each panel, the list of drives under the drive button, the hotlist under `*`; home is no drive, `//` is.
+- [ADR-000131](adr-000131.md): Light or dark: follows the system while running, or set in Options ▸ Colors ▸ File panels.
+- [ADR-000132](adr-000132.md): `cm_QuickView` shows the file under the cursor over the other panel: text by us, the rest by Quick Look on macOS or as a picture; the preview window is Ctrl+Shift+Q.
+- [ADR-000133](adr-000133.md): The text of Office files (`quick-xml`, `calamine`) for Find Files (on by default) and the preview.
+- [ADR-000134](adr-000134.md): One grey for all bars (`style::bar`), white only for files and fields, a blue path in the active panel, a thin frame around the files.
+- [ADR-000135](adr-000135.md): Correct links, reserve space, property errors and "overwrite" when extracting do what the imported settings say; `copy-permissions` waits for Windows.
+- [ADR-000136](adr-000136.md): F4 on servers and in archives edits a copy that is watched and copied back when saved; new folders and new names in archives.
+- [ADR-000137](adr-000137.md): Find Files also walks servers and file system plugins; replacing, archives, plugin conditions and links stay local.
+- [ADR-000138](adr-000138.md): "Append" and "Resume" when a file exists, locally and on servers.
+- [ADR-000139](adr-000139.md): Shift or Ctrl and a click on a header sorts by one more column, up to four.
+- [ADR-000140](adr-000140.md): The stash collects files from several folders and shows them as a fixed list in the flat view.
+- [ADR-000141](adr-000141.md): Multi-rename, permissions and times on servers.
+- [ADR-000142](adr-000142.md): Folders visited, commands, masks and search fields are kept in `history.toml`.
+- [ADR-000143](adr-000143.md): Num +/- select by attributes and by saved searches (`>name`) too.
+- [ADR-000144](adr-000144.md): SOCKS 4a/5 and HTTP proxies for servers, one address per saved server.
+- [ADR-000145](adr-000145.md): `scp://` works with shell commands over SSH, one connection per user.
+- [ADR-000146](adr-000146.md): `smb://` with the `smb2` crate; `/` lists the shares, no SMB 1.
+- [ADR-000147](adr-000147.md): An About dialog with commit and credits; version 0.8.0.
+- [ADR-000148](adr-000148.md): Windows: type check on Linux, build and tests on GitHub; remote paths keep `/`.
+- [ADR-000149](adr-000149.md): Files on Windows: drive letters, attributes, same-file check, streams, Recycle Bin.
+- [ADR-000150](adr-000150.md): The Windows shell opens files and gives icons, thumbnails and "Open with"; the clipboard as Explorer's.
+- [ADR-000151](adr-000151.md): Panel preview on Windows with the system's preview handlers, in a window of its own over the panel.
+- [ADR-000152](adr-000152.md): Dragging out on Windows: `CF_HDROP`, written after the drop for archive entries; GPUI patch 0010.
+- [ADR-000153](adr-000153.md): Explorer's own menu for files on Windows, with our entries in it.
+- [ADR-000154](adr-000154.md): Plugins and external archivers on Windows, UTF-8 as ANSI code page; tests in Wine.
+- [ADR-000155](adr-000155.md): The icon is the folder alone, big and transparent around it; on macOS a bigger folder on the tile.
+- [ADR-000156](adr-000156.md): Release packages from a tag: NSIS installer and portable zip for Windows, a draft page with everything.
+- [ADR-000157](adr-000157.md): People see "Ferris Commander"; the program, files and settings stay dblcmdr. (Superseded by 158.)
+- [ADR-000158](adr-000158.md): The name people see is "RR Commander"; the rest of ADR-000157 stays.
+- [ADR-000159](adr-000159.md): Credits name Raymond Chiu; the public repository is `rr-commander`, linked from About.

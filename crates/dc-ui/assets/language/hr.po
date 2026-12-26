@@ -1,0 +1,2265 @@
+# Made from Double Commander's translation by scripts/update-languages.py.
+# Copyright (C) its translators; GPL-2.0-or-later. Do not edit by hand.
+msgid ""
+msgstr ""
+"Language: hr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Native-Language: Hrvatski\n"
+
+msgctxt "cm_About.caption"
+msgid "&About"
+msgstr "&O programu"
+
+msgctxt "cm_AddFilenameToCmdLine.caption"
+msgid "Add file name to command line"
+msgstr "Dodaj ime datoteke u naredbenu liniju"
+
+msgctxt "cm_AddPathAndFilenameToCmdLine.caption"
+msgid "Add path and file name to command line"
+msgstr "Dodaj putanju i ime datoteke u naredbenu liniju"
+
+msgctxt "cm_AddPathToCmdLine.caption"
+msgid "Copy path to command line"
+msgstr "Kopiraj putanju u naredbenu liniju"
+
+msgctxt "cm_BriefView.caption"
+msgid "Brief view"
+msgstr "Sažeto"
+
+msgctxt "cm_BriefView.hint"
+msgid "Brief View"
+msgstr "Sažeti pregled"
+
+msgctxt "cm_CalculateSpace.caption"
+msgid "Calculate &Occupied Space"
+msgstr "Izračunaj zauzeće prostora"
+
+msgctxt "cm_ChangeDir.caption"
+msgid "Change directory"
+msgstr "Promeni mapu"
+
+msgctxt "cm_ChangeDirToHome.caption"
+msgid "Change directory to home"
+msgstr "Pređi na mapu korisnika"
+
+msgctxt "cm_ChangeDirToParent.caption"
+msgid "Change Directory To Parent"
+msgstr "Pređi u roditeljsku mapu"
+
+msgctxt "cm_ChangeDirToRoot.caption"
+msgid "Change directory to root"
+msgstr "Pređi u izvorno sistemsku mapu"
+
+msgctxt "cm_CheckSumCalc.caption"
+msgid "Calculate Check&sum..."
+msgstr "Računanje zbirne &provere..."
+
+msgctxt "cm_CheckSumVerify.caption"
+msgid "&Verify Checksum..."
+msgstr "&Provera zbroja..."
+
+msgctxt "cm_ClearLogFile.caption"
+msgid "Clear log file"
+msgstr "Očisti dnevničku datoteku"
+
+msgctxt "cm_ClearLogWindow.caption"
+msgid "Clear log window"
+msgstr "Očisti prozor dnevničke datoteke"
+
+msgctxt "cm_CloseAllTabs.caption"
+msgid "Close &All Tabs"
+msgstr "Zatvori &sve kartice"
+
+msgctxt "cm_CloseDuplicateTabs.caption"
+msgid "Close Duplicate Tabs"
+msgstr "Zatvori duple kartice"
+
+msgctxt "cm_CloseTab.caption"
+msgid "&Close Tab"
+msgstr "&Zatvori karticu"
+
+msgctxt "cm_CmdLineNext.caption"
+msgid "Next Command Line"
+msgstr "Sledeća naredbena linija"
+
+msgctxt "cm_CmdLineNext.hint"
+msgid "Set command line to next command in history"
+msgstr "Postavi sledeću naredbu iz istorije u naredbenu liniju"
+
+msgctxt "cm_CmdLinePrev.caption"
+msgid "Previous Command Line"
+msgstr "Prethodna naredbena linija"
+
+msgctxt "cm_CmdLinePrev.hint"
+msgid "Set command line to previous command in history"
+msgstr "Postavi prethodnu naredbu iz istorije u naredbenu liniju"
+
+msgctxt "cm_ColumnsView.caption"
+msgid "Full"
+msgstr "Potpuno"
+
+msgctxt "cm_ColumnsView.hint"
+msgid "Columns View"
+msgstr "Pregled u vidu stupaca"
+
+msgctxt "cm_CompareContents.caption"
+msgid "Compare by &Contents"
+msgstr "Usporedi po &sadržaju"
+
+msgctxt "cm_CompareDirectories.caption"
+msgid "Compare Directories"
+msgstr "Usporedba mapa"
+
+msgctxt "cm_CompareDirectories.hint"
+msgid "Compare Directories"
+msgstr "Usporedba mapa"
+
+msgctxt "cm_ConfigDirHotList.caption"
+msgid "Configuration of Directory Hotlist"
+msgstr "Postavke brzog spiska mapa"
+
+msgctxt "cm_ConfigFavoriteTabs.caption"
+msgid "Configuration of Favorite Tabs"
+msgstr "Uređivanje omiljenih kartica"
+
+msgctxt "cm_ConfigFolderTabs.caption"
+msgid "Configuration of folder tabs"
+msgstr "Podešavanje kartica mapa"
+
+msgctxt "cm_ConfigToolbars.caption"
+msgid "Toolbar..."
+msgstr "Alatna traka"
+
+msgctxt "cm_ContextMenu.caption"
+msgid "Show context menu"
+msgstr "Prikaži priručni izbornik"
+
+msgctxt "cm_Copy.caption"
+msgid "Copy"
+msgstr "Kopiraj"
+
+msgctxt "cm_CopyAllTabsToOpposite.caption"
+msgid "Copy all tabs to opposite side"
+msgstr "Kopirajte sve kartice u suprotni prozor"
+
+msgctxt "cm_CopyFileDetailsToClip.caption"
+msgid "Copy all shown &columns"
+msgstr "Kopiraj sve prikazane &stupce"
+
+msgctxt "cm_CopyFullNamesToClip.caption"
+msgid "Copy Filename(s) with Full &Path"
+msgstr "Kopiraj potpunu putanju sa imenima datoteka"
+
+msgctxt "cm_CopyNamesToClip.caption"
+msgid "Copy &Filename(s) to Clipboard"
+msgstr "Kopiraj imena datoteka u međuspremnik"
+
+msgctxt "cm_CopyNoAsk.caption"
+msgid "Copy files without asking for confirmation"
+msgstr "Kopiraj datoteke bez pitanja za potvrdu"
+
+msgctxt "cm_CopyPathNoSepOfFilesToClip.caption"
+msgid "Copy Full Path of selected file(s) with no ending dir separator"
+msgstr "Kopiranje cijelog puta odabranih datoteka bez završnog razdvajanja"
+
+msgctxt "cm_CopyPathOfFilesToClip.caption"
+msgid "Copy Full Path of selected file(s)"
+msgstr "Kopiranje cijelog puta odabrane datoteke"
+
+msgctxt "cm_CopySamePanel.caption"
+msgid "Copy to same panel"
+msgstr "Kopiraj u istu table"
+
+msgctxt "cm_CopyToClipboard.caption"
+msgid "&Copy"
+msgstr "&Kopiraj"
+
+msgctxt "cm_CountDirContent.caption"
+msgid "Sho&w Occupied Space"
+msgstr "&Prikaži zauzeće memorije"
+
+msgctxt "cm_CutToClipboard.caption"
+msgid "Cu&t"
+msgstr "&Iseci"
+
+msgctxt "cm_DebugShowCommandParameters.caption"
+msgid "Show Command Parameters"
+msgstr "Prikaži parametre naredbe"
+
+msgctxt "cm_Delete.caption"
+msgid "Delete"
+msgstr "Izbriši"
+
+msgctxt "cm_DirHistory.caption"
+msgid "Directory history"
+msgstr "Povijest mapa"
+
+msgctxt "cm_DirHotList.caption"
+msgid "Directory &Hotlist"
+msgstr "Brzi spisak &mapa"
+
+msgctxt "cm_DoAnyCmCommand.hint"
+msgid "Select any command and execute it"
+msgstr "Odaberite bilo koju naredbu za pokretanje"
+
+msgctxt "cm_Edit.caption"
+msgid "Edit"
+msgstr "Uredi"
+
+msgctxt "cm_EditComment.caption"
+msgid "Edit Co&mment..."
+msgstr "Uredi &napomenu..."
+
+msgctxt "cm_EditNew.caption"
+msgid "Edit new file"
+msgstr "Uredi novu datoteku"
+
+msgctxt "cm_EditPath.caption"
+msgid "Edit path field above file list"
+msgstr "Uredi polje putanje iznad spiska"
+
+msgctxt "cm_Exchange.caption"
+msgid "Swap &Panels"
+msgstr "Zamjeni table"
+
+msgctxt "cm_Exit.caption"
+msgid "E&xit"
+msgstr "&Napusti"
+
+msgctxt "cm_ExtractFiles.caption"
+msgid "&Extract Files..."
+msgstr "&Izvuci datoteke..."
+
+msgctxt "cm_FileAssoc.caption"
+msgid "Configuration of File &Associations"
+msgstr "Pridruživanje &datoteka..."
+
+msgctxt "cm_FileLinker.caption"
+msgid "Com&bine Files..."
+msgstr "&Spoji datoteke..."
+
+msgctxt "cm_FileProperties.caption"
+msgid "Show &File Properties"
+msgstr "Prikaži svojstva &datoteka"
+
+msgctxt "cm_FileSpliter.caption"
+msgid "Spl&it File..."
+msgstr "Podeli& datoteku..."
+
+msgctxt "cm_FlatView.caption"
+msgid "&Flat view"
+msgstr "&Ravan prikaz"
+
+msgctxt "cm_FocusCmdLine.caption"
+msgid "Focus command line"
+msgstr "Žiža na naredbenu liniju"
+
+msgctxt "cm_GoToFirstFile.caption"
+msgid "Place cursor on first file in list"
+msgstr "Postavi pokazivač na prvu datoteku kartice"
+
+msgctxt "cm_GoToLastFile.caption"
+msgid "Place cursor on last file in list"
+msgstr "Postavi pokazivač na posljednju datoteku kartice"
+
+msgctxt "cm_HardLink.caption"
+msgid "Create &Hard Link..."
+msgstr "Napravi &čvrstu vezu..."
+
+msgctxt "cm_HelpIndex.caption"
+msgid "&Contents"
+msgstr "&Sadržaj"
+
+msgctxt "cm_HorizontalFilePanels.caption"
+msgid "&Horizontal Panels Mode"
+msgstr "&Vodoravan prikaz tabli"
+
+msgctxt "cm_Keyboard.caption"
+msgid "&Keyboard"
+msgstr "&Tastatura"
+
+msgctxt "cm_LeftBriefView.caption"
+msgid "Brief view on left panel"
+msgstr "Sažet pogled lijeve ploče"
+
+msgctxt "cm_LeftColumnsView.caption"
+msgid "Columns view on left panel"
+msgstr "Prikaz stupaca na lijevoj ploči"
+
+msgctxt "cm_LeftEqualRight.caption"
+msgid "Left &= Right"
+msgstr "lijevo &= Desno"
+
+msgctxt "cm_LeftFlatView.caption"
+msgid "&Flat view on left panel"
+msgstr "Ravni pogled na lijevu ploču"
+
+msgctxt "cm_LeftOpenDrives.caption"
+msgid "Open left drive list"
+msgstr "Otvori spisak lijevog uređaja"
+
+msgctxt "cm_LeftReverseOrder.caption"
+msgid "Re&verse order on left panel"
+msgstr "Pr&eokrenuti redosljed na lijevoj ploči"
+
+msgctxt "cm_LeftSortByAttr.caption"
+msgid "Sort left panel by &Attributes"
+msgstr "Sortiraj lijevi prozor prema &Atributima"
+
+msgctxt "cm_LeftSortByDate.caption"
+msgid "Sort left panel by &Date"
+msgstr "Poredaj u lijevoj ploči po datumu"
+
+msgctxt "cm_LeftSortByExt.caption"
+msgid "Sort left panel by &Extension"
+msgstr "Poredaj u lijevoj ploči po tipu datoteke"
+
+msgctxt "cm_LeftSortByName.caption"
+msgid "Sort left panel by &Name"
+msgstr "Poredaj u lijevoj ploči abecedi"
+
+msgctxt "cm_LeftSortBySize.caption"
+msgid "Sort left panel by &Size"
+msgstr "Poredaj u lijevoj ploči po veličini"
+
+msgctxt "cm_LeftThumbView.caption"
+msgid "Thumbnails view on left panel"
+msgstr "Prikaz ikona na lijevoj ploči"
+
+msgctxt "cm_LoadFavoriteTabs.caption"
+msgid "Load tabs from Favorite Tabs"
+msgstr "Usnimi karticu iz omiljene kartice"
+
+msgctxt "cm_LoadSelectionFromClip.caption"
+msgid "Load Selection from Clip&board"
+msgstr "Učitaj sadržaj međuspremnika"
+
+msgctxt "cm_LoadSelectionFromFile.caption"
+msgid "&Load Selection from File..."
+msgstr "&Učitaj izbor iz datoteke..."
+
+msgctxt "cm_LoadTabs.caption"
+msgid "&Load Tabs from File"
+msgstr "&Učitaj kartice iz datoteke"
+
+msgctxt "cm_MainFontZoomIn.caption"
+msgid "Zoom In"
+msgstr "Približi"
+
+msgctxt "cm_MainFontZoomOut.caption"
+msgid "Zoom Out"
+msgstr "Udalji"
+
+msgctxt "cm_MakeDir.caption"
+msgid "Create &Directory"
+msgstr "Napravi &Mapu"
+
+msgctxt "cm_MapNetworkDrive.caption"
+msgid "Map Network Drive..."
+msgstr "Karta mrežnog pogona"
+
+msgctxt "cm_MarkCurrentExtension.caption"
+msgid "Select All with the Same E&xtension"
+msgstr "Označi sve sa istim nastavkom&"
+
+msgctxt "cm_MarkInvert.caption"
+msgid "&Invert Selection"
+msgstr "&Okreni izbor"
+
+msgctxt "cm_MarkMarkAll.caption"
+msgid "&Select All"
+msgstr "&Označi sve"
+
+msgctxt "cm_MarkMinus.caption"
+msgid "Unselect a Gro&up..."
+msgstr "Poništi izbor &skupa..."
+
+msgctxt "cm_MarkPlus.caption"
+msgid "Select a &Group..."
+msgstr "Izaberi &skup..."
+
+msgctxt "cm_MarkUnmarkAll.caption"
+msgid "&Unselect All"
+msgstr "&Odznači sve"
+
+msgctxt "cm_Minimize.caption"
+msgid "Minimize window"
+msgstr "Umanji prozor"
+
+msgctxt "cm_MultiRename.caption"
+msgid "Multi-&Rename Tool"
+msgstr "Pribor za masovno &preimenovanje"
+
+msgctxt "cm_NetworkConnect.caption"
+msgid "Network &Connect..."
+msgstr "Uspostavi mrežnu &vezu..."
+
+msgctxt "cm_NetworkDisconnect.caption"
+msgid "Network &Disconnect"
+msgstr "Prekini mrežnu &vezu"
+
+msgctxt "cm_NetworkQuickConnect.caption"
+msgid "Network &Quick Connect..."
+msgstr "&Brza mrežna veza..."
+
+msgctxt "cm_NewTab.caption"
+msgid "&New Tab"
+msgstr "&Nova kartica"
+
+msgctxt "cm_NextFavoriteTabs.caption"
+msgid "Load the Next Favorite Tabs in the list"
+msgstr "Učitaj sljedeće omiljene table na karticu"
+
+msgctxt "cm_Open.caption"
+msgid "Open"
+msgstr "Otvori"
+
+msgctxt "cm_OpenArchive.caption"
+msgid "Try open archive"
+msgstr "Pokušaj otvoriti arhivu"
+
+msgctxt "cm_OpenBar.caption"
+msgid "Open bar file"
+msgstr "Otvori datoteku sa trake"
+
+msgctxt "cm_OpenDirInNewTab.caption"
+msgid "Open &Folder in a New Tab"
+msgstr "Otvori &Mapu u novoj kartici"
+
+msgctxt "cm_OpenVirtualFileSystemList.caption"
+msgid "Open &VFS List"
+msgstr "Otvori &VFS spisak"
+
+msgctxt "cm_OperationsViewer.caption"
+msgid "Operations &Viewer"
+msgstr "Preglednik &napretka radnji"
+
+msgctxt "cm_Options.caption"
+msgid "&Options..."
+msgstr "&Mogućnosti..."
+
+msgctxt "cm_PackFiles.caption"
+msgid "&Pack Files..."
+msgstr "&Arhivirati sažimanjem datoteke..."
+
+msgctxt "cm_PanelsSplitterPerPos.caption"
+msgid "Set splitter position"
+msgstr "Podesite položaj djeljenja"
+
+msgctxt "cm_PasteFromClipboard.caption"
+msgid "&Paste"
+msgstr "&Priljepi"
+
+msgctxt "cm_PreviousFavoriteTabs.caption"
+msgid "Load the Previous Favorite Tabs in the list"
+msgstr "Učitaj sljedeće omiljene table na karticu"
+
+msgctxt "cm_PrevTab.caption"
+msgid "Switch to &Previous Tab"
+msgstr "Pređi na &prethodni list"
+
+msgctxt "cm_QuickFilter.caption"
+msgid "Quick filter"
+msgstr "Brzi propusnik"
+
+msgctxt "cm_QuickSearch.caption"
+msgid "Quick search"
+msgstr "Brza pretraga"
+
+msgctxt "cm_QuickView.caption"
+msgid "&Quick View Panel"
+msgstr "&table za brzi pregled"
+
+msgctxt "cm_Refresh.caption"
+msgid "&Refresh"
+msgstr "&Osvježi"
+
+msgctxt "cm_ReloadFavoriteTabs.caption"
+msgid "Reload the last Favorite Tabs loaded"
+msgstr "Ponovno učitajte posljednje učitane kartice "
+
+msgctxt "cm_Rename.caption"
+msgid "Move"
+msgstr "Premjesti"
+
+msgctxt "cm_RenameNoAsk.caption"
+msgid "Move/Rename files without asking for confirmation"
+msgstr "Premještanje i preimenovanje datoteke bez pitanja za potvrdu"
+
+msgctxt "cm_RenameOnly.caption"
+msgid "Rename"
+msgstr "Preimenovanje"
+
+msgctxt "cm_RenameTab.caption"
+msgid "&Rename Tab"
+msgstr "&Preimenovanje kartice"
+
+msgctxt "cm_ResaveFavoriteTabs.caption"
+msgid "Resave on the last Favorite Tabs loaded"
+msgstr "Ponovo učitaj posljednje učitane table "
+
+msgctxt "cm_RestoreSelection.caption"
+msgid "&Restore Selection"
+msgstr "&Povrati izbor"
+
+msgctxt "cm_ReverseOrder.caption"
+msgid "Re&verse Order"
+msgstr "&Obrnuti redosled"
+
+msgctxt "cm_RightBriefView.caption"
+msgid "Brief view on right panel"
+msgstr "Kratak prikaz na desnoj ploči"
+
+msgctxt "cm_RightColumnsView.caption"
+msgid "Columns view on right panel"
+msgstr "Prikaz stupaca na desnoj ploči"
+
+msgctxt "cm_RightEqualLeft.caption"
+msgid "Right &= Left"
+msgstr "Desno &= lijevo"
+
+msgctxt "cm_RightFlatView.caption"
+msgid "&Flat view on right panel"
+msgstr "Ravni prikaz na desnoj ploči"
+
+msgctxt "cm_RightOpenDrives.caption"
+msgid "Open right drive list"
+msgstr "Otvori spisak desnog uređaja"
+
+msgctxt "cm_RightReverseOrder.caption"
+msgid "Re&verse order on right panel"
+msgstr "preokrenuti prikaz na desnoj ploči"
+
+msgctxt "cm_RightSortByAttr.caption"
+msgid "Sort right panel by &Attributes"
+msgstr "Sortiraj desnu ploču prema &Atributima"
+
+msgctxt "cm_RightSortByDate.caption"
+msgid "Sort right panel by &Date"
+msgstr "Sortiraj desnu ploču prema &Datumu"
+
+msgctxt "cm_RightSortByExt.caption"
+msgid "Sort right panel by &Extension"
+msgstr "Sortiraj desnu ploču prema tipu &Datoteka"
+
+msgctxt "cm_RightSortByName.caption"
+msgid "Sort right panel by &Name"
+msgstr "Sortiraj desnu ploču prema &Nazivu datoteka "
+
+msgctxt "cm_RightSortBySize.caption"
+msgid "Sort right panel by &Size"
+msgstr "Sortiraj desnu ploču prema &veličini datoteka"
+
+msgctxt "cm_RightThumbView.caption"
+msgid "Thumbnails view on right panel"
+msgstr "Prikaz ikona na desnoj ploči"
+
+msgctxt "cm_RunTerm.caption"
+msgid "Run &Terminal"
+msgstr "Pokreni u &terminalu"
+
+msgctxt "cm_SaveFavoriteTabs.caption"
+msgid "Save current tabs to a New Favorite Tabs"
+msgstr "Spremi otvorenu karticu u novu omiljenu"
+
+msgctxt "cm_SaveSelection.caption"
+msgid "Sa&ve Selection"
+msgstr "&Kopiraj izbor"
+
+msgctxt "cm_SaveSelectionToFile.caption"
+msgid "Save S&election to File..."
+msgstr "Kopiraj &izbor u datoteku..."
+
+msgctxt "cm_SaveTabs.caption"
+msgid "&Save Tabs to File"
+msgstr "&Kopiraj kartice u datoteku"
+
+msgctxt "cm_Search.caption"
+msgid "&Search..."
+msgstr "&Traži..."
+
+msgctxt "cm_SetAllTabsOptionDirsInNewTab.caption"
+msgid "All tabs Locked with Dir Opened in New Tabs"
+msgstr "Sve kartice Zaključane s mapama otvaraju se u novim karticama"
+
+msgctxt "cm_SetAllTabsOptionNormal.caption"
+msgid "Set all tabs to Normal"
+msgstr "Postavljanje svih kartica na uobičajene vrijednosti"
+
+msgctxt "cm_SetAllTabsOptionPathLocked.caption"
+msgid "Set all tabs to Locked"
+msgstr "Onemogučavanje promjena na svim karticama"
+
+msgctxt "cm_SetAllTabsOptionPathResets.caption"
+msgid "All tabs Locked with Dir Changes Allowed"
+msgstr "Dopuštanje promjena na svim karticama"
+
+msgctxt "cm_SetFileProperties.caption"
+msgid "Change &Attributes..."
+msgstr "Promjeni &svojstva..."
+
+msgctxt "cm_SetTabOptionDirsInNewTab.caption"
+msgid "Locked with Directories Opened in New &Tabs"
+msgstr "Zaključano sa mapom otvorenom u novoj &kartici"
+
+msgctxt "cm_SetTabOptionNormal.caption"
+msgid "&Normal"
+msgstr "&Obično"
+
+msgctxt "cm_SetTabOptionPathLocked.caption"
+msgid "&Locked"
+msgstr "&Zaključano"
+
+msgctxt "cm_SetTabOptionPathResets.caption"
+msgid "Locked with &Directory Changes Allowed"
+msgstr "Zaključeno sa dozvolom izmene &mapa"
+
+msgctxt "cm_ShellExecute.caption"
+msgid "Open"
+msgstr "Otvori"
+
+msgctxt "cm_ShellExecute.hint"
+msgid "Open using system associations"
+msgstr "Otvori koristeći pridruživanje datoteka"
+
+msgctxt "cm_ShowButtonMenu.caption"
+msgid "Show button menu"
+msgstr "Prikaži izbornik gumba"
+
+msgctxt "cm_ShowCmdLineHistory.caption"
+msgid "Show command line history"
+msgstr "prikaži povijest naredbi"
+
+msgctxt "cm_ShowMainMenu.caption"
+msgid "Menu"
+msgstr "Izbornik"
+
+msgctxt "cm_ShowSysFiles.caption"
+msgid "Show &Hidden/System Files"
+msgstr "prikaži &skrivene i sistemske datoteke"
+
+msgctxt "cm_SortByAttr.caption"
+msgid "Sort by &Attributes"
+msgstr "Posloži po &svojstvima"
+
+msgctxt "cm_SortByDate.caption"
+msgid "Sort by &Date"
+msgstr "Posloži po &datumu"
+
+msgctxt "cm_SortByExt.caption"
+msgid "Sort by &Extension"
+msgstr "Posloži po &nastavku"
+
+msgctxt "cm_SortByName.caption"
+msgid "Sort by &Name"
+msgstr "Posloži po &imenu"
+
+msgctxt "cm_SortBySize.caption"
+msgid "Sort by &Size"
+msgstr "Posloži po &veličini"
+
+msgctxt "cm_SrcOpenDrives.caption"
+msgid "Open drive list"
+msgstr "Otvori listu uređaja"
+
+msgctxt "cm_SwitchIgnoreList.caption"
+msgid "Enable/disable ignore list file to not show file names"
+msgstr "Omogući/onemogući prikaz zanemarenih datoteka sa spiska"
+
+msgctxt "cm_SymLink.caption"
+msgid "Create Symbolic &Link..."
+msgstr "Napravi simboličku &vezu..."
+
+msgctxt "cm_SyncDirs.caption"
+msgid "Syn&chronize dirs..."
+msgstr "Usklađivanje mapa..."
+
+msgctxt "cm_TargetEqualSource.caption"
+msgid "Target &= Source"
+msgstr "Cilj = izvor"
+
+msgctxt "cm_TestArchive.caption"
+msgid "&Test Archive(s)"
+msgstr "&Provjeri arhivu"
+
+msgctxt "cm_ThumbnailsView.caption"
+msgid "Thumbnails"
+msgstr "Ikone"
+
+msgctxt "cm_ThumbnailsView.hint"
+msgid "Thumbnails View"
+msgstr "Pregled ikona"
+
+msgctxt "cm_ToggleFullscreenConsole.caption"
+msgid "Toggle fullscreen mode console"
+msgstr "Prebacivanje na konzolu s prikazom preko cijelog zaslona"
+
+msgctxt "cm_TransferLeft.caption"
+msgid "Transfer dir under cursor to left window"
+msgstr "Premjesti mape pod pokazivačem na levi prozor"
+
+msgctxt "cm_TransferRight.caption"
+msgid "Transfer dir under cursor to right window"
+msgstr "Premjesti mape pod pokazivačem na desni prozor"
+
+msgctxt "cm_TreeView.caption"
+msgid "&Tree View Panel"
+msgstr "Ploča za pregled grananja mapa"
+
+msgctxt "cm_UniversalSingleDirectSort.caption"
+msgid "Sort according to parameters"
+msgstr "Sortiraj prema parametrima"
+
+msgctxt "cm_UnmarkCurrentExtension.caption"
+msgid "Unselect All with the Same Ex&tension"
+msgstr "Odznači sve sa istim nastavkom&"
+
+msgctxt "cm_View.caption"
+msgid "View"
+msgstr "Pregled"
+
+msgctxt "cm_ViewHistory.caption"
+msgid "Show history of visited paths for active view"
+msgstr "Prikaži povijest posećenih putanja pod ovakvim pregledom"
+
+msgctxt "cm_ViewHistoryNext.caption"
+msgid "Go to next entry in history"
+msgstr "Idi na sljedeću stavku povijesti"
+
+msgctxt "cm_ViewHistoryPrev.caption"
+msgid "Go to previous entry in history"
+msgstr "Idi na prethodnu stavku povijesti"
+
+msgctxt "cm_ViewLogFile.caption"
+msgid "View log file"
+msgstr "Pregled dnevničke datoteke"
+
+msgctxt "cm_VisitHomePage.caption"
+msgid "&Visit Double Commander Website"
+msgstr "&Posetite Veb stranicu Double Commander-a"
+
+msgctxt "cm_Wipe.caption"
+msgid "Wipe"
+msgstr "Briši potpuno"
+
+msgctxt "cm_WorkWithDirectoryHotlist.caption"
+msgid "Work with Directory Hotlist and parameters"
+msgstr "Rad s kazalima Hotlist-a i parametrima"
+
+msgid "&About"
+msgstr "&O programu"
+
+msgid "&Close Tab"
+msgstr "&Zatvori karticu"
+
+msgid "&Commands"
+msgstr "&Naredbe"
+
+msgid "&Contents"
+msgstr "&Sadržaj"
+
+msgid "&Copy..."
+msgstr "Kopiraj..."
+
+msgid "&Delete"
+msgstr "&Izbriši"
+
+msgid "&Edit"
+msgstr "&Uredi"
+
+msgid "&Extract Files..."
+msgstr "&Izvuci datoteke..."
+
+msgid "&Files"
+msgstr "Datoteke&"
+
+msgid "&Flat view"
+msgstr "&Ravan prikaz"
+
+msgid "&Help"
+msgstr "Pomoć&"
+
+msgid "&Horizontal Panels Mode"
+msgstr "&Vodoravan prikaz tabli"
+
+msgid "&Invert Selection"
+msgstr "&Okreni izbor"
+
+msgid "&Keyboard"
+msgstr "&Tastatura"
+
+msgid "&Load Selection from File..."
+msgstr "&Učitaj izbor iz datoteke..."
+
+msgid "&Load Tabs from File"
+msgstr "&Učitaj kartice iz datoteke"
+
+msgid "&Locked"
+msgstr "&Zaključano"
+
+msgid "&Mark"
+msgstr "Oznaka&"
+
+msgid "&Move..."
+msgstr "Premjesti..."
+
+msgid "&Network"
+msgstr "Mreža"
+
+msgid "&New Tab"
+msgstr "&Nova kartica"
+
+msgid "&Normal"
+msgstr "&Obično"
+
+msgid "&Options..."
+msgstr "&Mogućnosti..."
+
+msgid "&Pack Files..."
+msgstr "&Arhivirati sažimanjem datoteke..."
+
+msgid "&Quick View Panel"
+msgstr "&table za brzi pregled"
+
+msgid "&Refresh"
+msgstr "&Osvježi"
+
+msgid "&Rename Tab"
+msgstr "&Preimenovanje kartice"
+
+msgid "&Restore Selection"
+msgstr "&Povrati izbor"
+
+msgid "&Save Tabs to File"
+msgstr "&Kopiraj kartice u datoteku"
+
+msgid "&Search..."
+msgstr "&Traži..."
+
+msgid "&Select All"
+msgstr "&Označi sve"
+
+msgid "&Show"
+msgstr "Prikaži&"
+
+msgid "&Tabs"
+msgstr "Kartice&"
+
+msgid "&Test Archive(s)"
+msgstr "&Provjeri arhivu"
+
+msgid "&Toolbar..."
+msgstr "Alatna traka..."
+
+msgid "&Tree View Panel"
+msgstr "Ploča za pregled grananja mapa"
+
+msgid "&Unselect All"
+msgstr "&Odznači sve"
+
+msgid "&Verify Checksum..."
+msgstr "&Provera zbroja..."
+
+msgid "&Visit Double Commander Website"
+msgstr "&Posetite Veb stranicu Double Commander-a"
+
+msgid "&{text}"
+msgstr "{}"
+
+msgid "A double click on a tab:"
+msgstr "Akcija koja se treba učiniti kada dvaput kliknete karticu:"
+
+msgid "Abort"
+msgstr "Prekini"
+
+msgid "About"
+msgstr "O programu"
+
+msgid "Access date/time"
+msgstr "Datum i vrijeme pristupa"
+
+msgid "Accessed"
+msgstr "Posljednji pristup"
+
+msgid "Action name"
+msgstr "Radnja"
+
+msgid "Active"
+msgstr "Radno"
+
+msgid "Add"
+msgstr "Dodaj"
+
+msgid "Add column"
+msgstr "Dodaj stupac"
+
+msgid "Add current dir"
+msgstr "Dodaj trenutno Mapa"
+
+msgid "Add path from active frame"
+msgstr "Dodajte putanju radnom okviru"
+
+msgid "Add path from inactive frame"
+msgstr "Dodajte putanju iz neradnog okvira"
+
+msgid "Add selected names"
+msgstr "Dodaj označena imena"
+
+msgid "Add selected names with full path"
+msgstr "Dodaj označena imena sa potpunim putanjama"
+
+msgid "Add separator"
+msgstr "Dodavanje razdvajača"
+
+msgid "Add sub-menu"
+msgstr "Dodaj podizbornik"
+
+msgid "Add {} selected dirs"
+msgstr "Dodaj {} označenih mapa"
+
+msgid "Align"
+msgstr "Podvuci"
+
+msgid "All"
+msgstr "Sve"
+
+msgid "All (unlimited)"
+msgstr "sve (neograničena dubina)"
+
+msgid "All tabs Locked with Dir Changes Allowed"
+msgstr "Dopuštanje promjena na svim karticama"
+
+msgid "All tabs Locked with Dir Opened in New Tabs"
+msgstr "Sve kartice Zaključane s mapama otvaraju se u novim karticama"
+
+msgid "Alphabetical order"
+msgstr "abecedni redoslijed"
+
+msgid "Alt+X Exit"
+msgstr "Alt+X Izlaz"
+
+msgid "Apply"
+msgstr "Primeni&"
+
+msgid "Archiver"
+msgstr "Arhivar"
+
+msgid "Archivers"
+msgstr "Programi za sažimanje"
+
+msgid "At the beginning"
+msgstr "Dodaj na početak"
+
+msgid "At the end"
+msgstr "dodaj na kraj"
+
+msgid "Attr"
+msgstr "Svojstvo"
+
+msgid "Attributes"
+msgstr "Svojstva"
+
+msgid "Auto configure"
+msgstr "Samo. uređivanje"
+
+msgid "Auto refresh"
+msgstr "Samoosvježavanje"
+
+msgid "Auto-rename"
+msgstr "Samostalno preimenuj izvorne datoteke"
+
+msgid "Backup"
+msgstr "Ostava"
+
+msgid "Behaviors"
+msgstr "Ponašanje"
+
+msgid "Bold"
+msgstr "Podebljan"
+
+msgid "Brief"
+msgstr "Sažeto"
+
+msgid "Brief view"
+msgstr "Sažeto"
+
+msgid "Browse and use selected path"
+msgstr "Pregledaj i koristi odabranu putanju"
+
+msgid "Buffer size for file operations (KiB):"
+msgstr "Veličina ostave za radnje nad datotekama (u KB):"
+
+msgid "Bytes"
+msgstr "Bajtova"
+
+msgid "C&onfiguration"
+msgstr "&Postavke"
+
+msgid "Calculate &Occupied Space"
+msgstr "Izračunaj zauzeće prostora"
+
+msgid "Calculate Check&sum..."
+msgstr "Računanje zbirne &provere..."
+
+msgid "Cancel"
+msgstr "Otkaži"
+
+msgid "Cancel (Esc)"
+msgstr "Otkaži (Esc)"
+
+msgid "Cannot copy or move a file onto itself: {}"
+msgstr "Ne možete umnožavati i premještati u samu datoteku „{}“!"
+
+msgid "Cannot overwrite folder {} with a file"
+msgstr "Datoteka pod imenom „{}“ već postoji."
+
+msgid "Change &Attributes..."
+msgstr "Promjeni &svojstva..."
+
+msgid "Change date/time"
+msgstr "Promjena datuma/vremena"
+
+msgid "Check free space"
+msgstr "Provjeri slobodan prostor"
+
+msgid "Choose"
+msgstr "Odabiranje"
+
+msgid "Clone"
+msgstr "Kloniranje"
+
+msgid "Close"
+msgstr "Zatvori"
+
+msgid "Close &All Tabs"
+msgstr "Zatvori &sve kartice"
+
+msgid "Close (Esc)"
+msgstr "Zatvori (Esc)"
+
+msgid "Close Duplicate Tabs"
+msgstr "Zatvori duple kartice"
+
+msgid "Colors"
+msgstr "Boje"
+
+msgid "Columns"
+msgstr "Stupci"
+
+msgid "Columns view"
+msgstr "Pregled u vidu stupaca"
+
+msgid "Com&bine Files..."
+msgstr "&Spoji datoteke..."
+
+msgid "Command"
+msgstr "Naredba"
+
+msgid "Command for just running a terminal (F9):"
+msgstr "Naredba za samo pokretanje terminala:"
+
+msgid "Command for running a command in a terminal and closing it afterwards:"
+msgstr "Naredba za pokretanje naredbe na terminalu i zatvaranje nakon tog:"
+
+msgid "Command for running a command in a terminal that stays open:"
+msgstr "Naredba za pokretanje naredbe na terminalu koji nakon tog ostaje otvoren:"
+
+msgid "Command line history"
+msgstr "Povijest naredbi&"
+
+msgid "Comment"
+msgstr "Napomena"
+
+msgid "Compare"
+msgstr "Usporedi"
+
+msgid "Compare Directories"
+msgstr "Usporedba mapa"
+
+msgid "Compare by &Contents"
+msgstr "Usporedi po &sadržaju"
+
+msgid "Compressed size"
+msgstr "Veličina skladišta"
+
+msgid "Configuration"
+msgstr "Postavke"
+
+msgid "Configuration of Directory Hotlist"
+msgstr "Postavke brzog spiska mapa"
+
+msgid "Configuration of Favorite Tabs"
+msgstr "Uređivanje omiljenih kartica"
+
+msgid "Configuration of File &Associations"
+msgstr "Pridruživanje &datoteka..."
+
+msgid "Configuration of folder tabs"
+msgstr "Podešavanje kartica mapa"
+
+msgid "Configure custom columns"
+msgstr "Podesite prilagođene stupce"
+
+msgid "Confirm overwrites"
+msgstr "Potvrdi prepisivanje"
+
+msgid "Connect"
+msgstr "Poveži se"
+
+msgid "Copy"
+msgstr "Kopiraj"
+
+msgid "Copy &Filename(s) to Clipboard"
+msgstr "Kopiraj imena datoteka u međuspremnik"
+
+msgid "Copy Filename(s) with Full &Path"
+msgstr "Kopiraj potpunu putanju sa imenima datoteka"
+
+msgid "Copy all shown &columns"
+msgstr "Kopiraj sve prikazane &stupce"
+
+msgid "Copy attributes"
+msgstr "Kopiraj svojstva"
+
+msgid "Copy date/time"
+msgstr "Kopiraj vrijeme i datum"
+
+msgid "Copy file {}"
+msgstr "Kopiraj datoteku {}"
+
+msgid "Copy ownership"
+msgstr "Kopiraj vlasništvo"
+
+msgid "Copy to clipboard"
+msgstr "Kopirati u međuspremnik"
+
+msgid "Copy {} to:"
+msgstr "Kopiraj datoteku(e):"
+
+msgid "Copy/Move/Create link/symlink"
+msgstr "Kopiraj/premjesti/napravi vezu/simboličku vezu"
+
+msgid "Copying"
+msgstr "Kopiram"
+
+msgid "Copy…"
+msgstr "Kopiraj…"
+
+msgid "Correct links"
+msgstr "Ispravi veze"
+
+msgid "Counter"
+msgstr "Brojač"
+
+msgid "Create &Directory"
+msgstr "Napravi &Mapu"
+
+msgid "Create &Hard Link..."
+msgstr "Napravi &čvrstu vezu..."
+
+msgid "Create &link..."
+msgstr "Stvaranje veze..."
+
+msgid "Create &symlink..."
+msgstr "Stvaranje simboličke veze..."
+
+msgid "Create Symbolic &Link..."
+msgstr "Napravi simboličku &vezu..."
+
+msgid "Create a log file:"
+msgstr "Napravi zapisničku datoteku:"
+
+msgid "Create directory {name}"
+msgstr "Napravi Mapa {}"
+
+msgid "Create directory {}"
+msgstr "Napravi Mapa {}"
+
+msgid "Create hard link"
+msgstr "Napravi čvrstu vezu"
+
+msgid "Create link {}"
+msgstr "Napravi vezu {}"
+
+msgid "Create new directory:"
+msgstr "Napravi novu mapu:"
+
+msgid "Create separate archives, one per selected file/dir"
+msgstr "Napravi odvojene arhive, posebno za svaku odabranu datoteku i mapu"
+
+msgid "Create separate checksum file for each file"
+msgstr "Učini posebnu datoteku zbirne provjere za svaku datoteku"
+
+msgid "Create symbolic link"
+msgstr "Napravi simboličku vezu"
+
+msgid "Create/Delete directories"
+msgstr "Napravi/Izbriši mapa"
+
+msgid "Created"
+msgstr "Napravljeno"
+
+msgid "Creation date/time"
+msgstr "Datum i vrijeme nastanka"
+
+msgid "Current folder only"
+msgstr "samo trenutnu mapu"
+
+msgid "Current operation:"
+msgstr "Trenutna radnja:"
+
+msgid "Custom columns"
+msgstr "Prilagođeni stupci"
+
+msgid "Cut"
+msgstr "Isjeci"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Date and time format:"
+msgstr "Oblik datuma i vremena:"
+
+msgid "Default"
+msgstr "Nazadane vrijednosti"
+
+msgid "Delete"
+msgstr "Izbriši"
+
+msgid "Delete  (Ctrl+D)"
+msgstr "Izbriši  (Ctrl+D)"
+
+msgid "Delete \"{}\"?"
+msgstr "Želite li izbrisati odabrani „{}“?"
+
+msgid "Delete file {}"
+msgstr "Obriši datoteku {}"
+
+msgid "Delete {} items?"
+msgstr "Želite li izbrisati {} odabranih datoteka/kazala?"
+
+msgid "Delete… (Del)"
+msgstr "Izbriši… (Del)"
+
+msgid "Deleting"
+msgstr "Brišem"
+
+msgid "Description"
+msgstr "Opis"
+
+msgid "Destination that the link will point to"
+msgstr "Odredište na koje će veza biti usmerena"
+
+msgid "Differ"
+msgstr "Program za razlike"
+
+msgid "Directory &Hotlist"
+msgstr "Brzi spisak &mapa"
+
+msgid "Directory Hotlist"
+msgstr "Brzi spisak mapa"
+
+msgid "Directory history"
+msgstr "Povijest mapa"
+
+msgid "Directory hotlist"
+msgstr "Brzi spisak mapa"
+
+msgid "Do command"
+msgstr "Naredba za izvršenje"
+
+msgid "Don't show the files and folders below"
+msgstr "Zanemari (ne prikaži) sledeće datoteke i kazala"
+
+msgid "Done: "
+msgstr "Urađeno: "
+
+msgid "Down"
+msgstr "Dolje"
+
+msgid "Down (Alt+↓)"
+msgstr "Dolje (Alt+↓)"
+
+msgid "Drag & drop"
+msgstr "Prevuci i spusti"
+
+msgid "Duplicated name auto-rename style:"
+msgstr "Naziv automatskog preimenovanja stila za kopiranje:"
+
+msgid "E&xit"
+msgstr "&Izlaz"
+
+msgid "Edit"
+msgstr "Uredi"
+
+msgid "Edit Co&mment..."
+msgstr "Uredi &napomenu..."
+
+msgid "Edit new file"
+msgstr "Uredi novu datoteku"
+
+msgid "Editor"
+msgstr "Uređivač"
+
+msgid "Enabled"
+msgstr "Omogućen"
+
+msgid "Encodings"
+msgstr "Šifriranje"
+
+msgid "Encrypt"
+msgstr "Šifriraj"
+
+msgid "Encrypt (asks for a password)"
+msgstr "Šifriraj"
+
+msgid "Error: "
+msgstr "Greška: "
+
+msgid "Exclude files"
+msgstr "Izuzmi datoteke"
+
+msgid "Execute"
+msgstr "Izvrši"
+
+msgid "Executing operations"
+msgstr "Izvršavanje radnji"
+
+msgid "Export selected…"
+msgstr "Izvezi odabrano…"
+
+msgid "Ext"
+msgstr "Nastavak"
+
+msgid "Extension"
+msgstr "Nastavak"
+
+msgid "Extensions"
+msgstr "Nastavci"
+
+msgid "External command line execution"
+msgstr "Izvršenje vanjskog naredbenog retka"
+
+msgid "Extract"
+msgstr "Izdvoji"
+
+msgid "Extract \"{}\" to:"
+msgstr "Raspakiraj datoteke:"
+
+msgid "Extract file {}"
+msgstr "Raspakiram datoteku {}"
+
+msgid "Extract without path"
+msgstr "Izdvoji bez putanje"
+
+msgid "Extract {} archives to:"
+msgstr "Raspakiraj datoteke:"
+
+msgid "F&avorites"
+msgstr "Omiljeno"
+
+msgid "F3 View"
+msgstr "F3 Pregled"
+
+msgid "F4 Edit"
+msgstr "F4 Uredi"
+
+msgid "F5 Copy"
+msgstr "F5 Kopiraj"
+
+msgid "F6 Move"
+msgstr "F6 Premjesti"
+
+msgid "F7 New folder"
+msgstr "F7 Napravi Mapu"
+
+msgid "F8 Delete"
+msgstr "F8 Izbriši"
+
+msgid "FLOAT"
+msgstr "pokretna točka"
+
+msgid "Favorite Tabs"
+msgstr "Omiljene kartice"
+
+msgid "Favorite tabs"
+msgstr "Omiljene kartice"
+
+msgid "File"
+msgstr "Datoteka"
+
+msgid "File associations"
+msgstr "Pridruživanje datoteka"
+
+msgid "File masks"
+msgstr "Maska datoteke"
+
+msgid "File not found: {}"
+msgstr "Nisam uspio pronaći datoteku „{}“."
+
+msgid "File operation log file"
+msgstr "Zapisnička datoteka radnji nad datotekama"
+
+msgid "File operations"
+msgstr "Radnje nad datotekama"
+
+msgid "File panels"
+msgstr "Ploče s datotekama"
+
+msgid "File size format:"
+msgstr "Oblik veličine datoteka:"
+
+msgid "File types"
+msgstr "Vrste datoteka"
+
+msgid "File {} exists, overwrite?"
+msgstr "Datoteka {} već postoji, Želite li ju prepisati?"
+
+msgid "Files views"
+msgstr "Pregledi datoteka"
+
+msgid "Files: {}, Dirs: {}, Size: {} ({} bytes)"
+msgstr "Datoteka: {}, mapa: {}, Veličina: {} ({} bajta)"
+
+msgid "Find"
+msgstr "Pronađi"
+
+msgid "Find files"
+msgstr "Nađi datoteke"
+
+msgid "Find text"
+msgstr "Pronađi tekst u datoteci"
+
+msgid "Flat buttons"
+msgstr "Ravna dugmad"
+
+msgid "Folder"
+msgstr "mapa"
+
+msgid "Folder tabs"
+msgstr "Kartice datoteka"
+
+msgid "Follow links"
+msgstr "Sledi veze"
+
+msgid "Fonts"
+msgstr "Oblik slova"
+
+msgid "Format parsing mode:"
+msgstr "Način rada raščlanjivanja oblika:"
+
+msgid "Formatting"
+msgstr "Oblikujem"
+
+msgid "From:"
+msgstr "Iz:"
+
+msgid "Full"
+msgstr "Potpuno"
+
+msgid "Function key buttons"
+msgstr "Prikaži dugmiće radnji"
+
+msgid "Gigabytes"
+msgstr "Gigabajta"
+
+msgid "Go to Double Commander special path..."
+msgstr "Idi na posebnu putanju Double Commander-a..."
+
+msgid "Go to environment variable..."
+msgstr "Idi na varijablu okruženja..."
+
+msgid "Group"
+msgstr "Udruženje"
+
+msgid "Hide these drives (masks, separated by ;)"
+msgstr "Crni popis uređaja"
+
+msgid "Home folder"
+msgstr "Idi u korisničku mapu"
+
+msgid "Hot keys"
+msgstr "Prečice"
+
+msgid "Hotdir name"
+msgstr "Ime brzog mapa"
+
+msgid "Hotdir path"
+msgstr "Putanja brzog mapa"
+
+msgid "ID"
+msgstr "LB"
+
+msgid "ID position"
+msgstr "Položaj LB"
+
+msgid "ID seek range"
+msgstr "Područje traženja ID-a"
+
+msgid "Icon"
+msgstr "ikona"
+
+msgid "Icon size"
+msgstr "Veličina ikona"
+
+msgid "Ignore All"
+msgstr "Zanemari sve"
+
+msgid "Ignore list"
+msgstr "Zanemari spisak"
+
+msgid "Import…"
+msgstr "Uvoz..."
+
+msgid "Include date in log filename"
+msgstr "Uključi datum u zapisničku datoteku"
+
+msgid "Info: "
+msgstr "Podaci: "
+
+msgid "Insert"
+msgstr "Umetanje"
+
+msgid "Italic"
+msgstr "Iskošeno"
+
+msgid "Keep existing tabs"
+msgstr "Zadržavanje postojećih kartica na"
+
+msgid "Keep made thumbnails in the desktop's thumbnail cache"
+msgstr "Usnimi ikone u predmemoriju"
+
+msgid "Keep the terminal open afterwards"
+msgstr "Zadrži otvoreni prozor terminala poslije izvršenja programa"
+
+msgid "Keyboard"
+msgstr "Tasteri"
+
+msgid "Kilobytes"
+msgstr "Kilobajta"
+
+msgid "Language"
+msgstr "Jezik"
+
+msgid "Layout"
+msgstr "Raspored"
+
+msgid "Left"
+msgstr "Lijevo"
+
+msgid "Left panel shows the right one's folder"
+msgstr "Prikaži trenutna mapa sa desne tablei na levu table"
+
+msgid "Limit tab title length to"
+msgstr "Ograniči dužinu naslova kartice na"
+
+msgid "Link name"
+msgstr "Ime veze"
+
+msgid "Link to"
+msgstr "Veza do"
+
+msgid "List"
+msgstr "Popis"
+
+msgid "Listing format"
+msgstr "Oblik Popisa"
+
+msgid "Load"
+msgstr "Učitaj"
+
+msgid "Load Selection from Clip&board"
+msgstr "Učitaj sadržaj međuspremnika"
+
+msgid "Load tabs from Favorite Tabs"
+msgstr "Usnimi karticu iz omiljene kartice"
+
+msgid "Locked with &Directory Changes Allowed"
+msgstr "Zaključeno sa dozvolom izmene &mapa"
+
+msgid "Locked with Directories Opened in New &Tabs"
+msgstr "Zaključano sa mapom otvorenom u novoj &kartici"
+
+msgid "Log"
+msgstr "Dnevnik"
+
+msgid "Log errors"
+msgstr "Datoteka događanja grešaka"
+
+msgid "Log information messages"
+msgstr "Unosi u datoteku događanja poruke podataka&"
+
+msgid "Log operations"
+msgstr "Upiši radnje u datoteku događanja"
+
+msgid "Log successful operations"
+msgstr "Unosi u dnevnik uspešne radnje"
+
+msgid "Main"
+msgstr "Glavni"
+
+msgid "Main font"
+msgstr "Glavni font&"
+
+msgid "Make path absolute"
+msgstr "Učini putanju apsolutnom"
+
+msgid "Make relative to Double Commander special path..."
+msgstr "Napravite u odnosu na posebnu putanju Double Commander-a..."
+
+msgid "Make relative to environment variable..."
+msgstr "Napravite u odnosu na varijablu okruženja..."
+
+msgid "Make relative to hotdir path"
+msgstr "Napravite u odnosu na hotdir putanju"
+
+msgid "Megabytes"
+msgstr "Megabajta"
+
+msgid "Menu"
+msgstr "Izbornik"
+
+msgid "Miscellaneous"
+msgstr "Razno"
+
+msgid "Missing"
+msgstr "Nedostaje"
+
+msgid "Mode"
+msgstr "Način"
+
+msgid "Modification date/time"
+msgstr "Datum i vrijeme izmene"
+
+msgid "Mouse"
+msgstr "Miš"
+
+msgid "Move"
+msgstr "Premjesti"
+
+msgid "Move \"{}\" to the trash?"
+msgstr "Želite li premjestiti odabrano „{}“ u smeće?"
+
+msgid "Move file {}"
+msgstr "Premjesti datoteku {}"
+
+msgid "Move to archive"
+msgstr "Premjesti u arhivu"
+
+msgid "Move {} items to the trash?"
+msgstr "Želite li premjestiti {} odabrane datoteke/kazala u smeće?"
+
+msgid "Move/rename {} to:"
+msgstr "premjesti datoteku(e):"
+
+msgid "Move…"
+msgstr "Premjesti…"
+
+msgid "Moving"
+msgstr "Premještam"
+
+msgid "Multi-&Rename Tool"
+msgstr "Pribor za masovno &preimenovanje"
+
+msgid "Name"
+msgstr "Ime"
+
+msgid "Name without extension"
+msgstr "Ime bez nastavka"
+
+msgid "Name, a-z"
+msgstr "Ime, a-š"
+
+msgid "Network &Connect..."
+msgstr "Uspostavi mrežnu &vezu..."
+
+msgid "Network &Disconnect"
+msgstr "Prekini mrežnu &vezu"
+
+msgid "Network &Quick Connect..."
+msgstr "&Brza mrežna veza..."
+
+msgid "New"
+msgstr "Novo"
+
+msgid "New (Ins)"
+msgstr "Novo (Ins)"
+
+msgid "New file"
+msgstr "Nova datoteka"
+
+msgid "New tab name:"
+msgstr "Novi naziv kartice:"
+
+msgid "No"
+msgstr "Ne"
+
+msgid "None"
+msgstr "Nijedan"
+
+msgid "Not containing"
+msgstr "Pronađi datoteke koje ne sadrže tekst"
+
+msgid "Number of wipe passes:"
+msgstr "Broj prolaza potpunog brisanja:"
+
+msgid "OCTAL"
+msgstr "Oktalno"
+
+msgid "OK"
+msgstr "U redu"
+
+msgid "Old name"
+msgstr "Staro ime datoteke"
+
+msgid "Open"
+msgstr "Otvori"
+
+msgid "Open &Folder in a New Tab"
+msgstr "Otvori &Mapu u novoj kartici"
+
+msgid "Open &VFS List"
+msgstr "Otvori &VFS spisak"
+
+msgid "Open new tabs next to the current tab (else at the end)"
+msgstr "Otvori novu karticu pored trenutnr kartice"
+
+msgid "Operation status"
+msgstr "Stanje radnje"
+
+msgid "Operations &Viewer"
+msgstr "Preglednik &napretka radnji"
+
+msgid "Options"
+msgstr "Mogućnosti"
+
+msgid "Options (F2)"
+msgstr "Mogućnosti (F2)"
+
+msgid "Others"
+msgstr "Drugo"
+
+msgid "Overwrite"
+msgstr "Prepiši"
+
+msgid "Overwrite All"
+msgstr "Prepiši sve"
+
+msgid "Overwrite All Larger"
+msgstr "Prepiši sve veće"
+
+msgid "Overwrite All Older"
+msgstr "Prepiši sve starije"
+
+msgid "Overwrite All Smaller"
+msgstr "Prepiši sve Manje"
+
+msgid "Overwrite existing files"
+msgstr "Prepiši postojeće datoteke"
+
+msgid "Overwrite larger"
+msgstr "Prepiši sve veće"
+
+msgid "Overwrite smaller"
+msgstr "Prepiši sve Manje"
+
+msgid "Overwrite:"
+msgstr "Prepiši:"
+
+msgid "Owner"
+msgstr "Vlasnik"
+
+msgid "Pack \"{}\" to the archive:"
+msgstr "Sažmi datoteku(e) u datoteku:"
+
+msgid "Pack to file {}"
+msgstr "Putanja do datoteke {}"
+
+msgid "Pack {} items to the archive:"
+msgstr "Sažmi datoteku(e) u datoteku:"
+
+msgid "Pack/Unpack"
+msgstr "Sažmi/izvuci"
+
+msgid "Parameters"
+msgstr "Odrednice"
+
+msgid "Parent folder"
+msgstr "Idi u roditeljsku mapu"
+
+msgid "Partial name"
+msgstr "Traži po djelu imena datoteke"
+
+msgid "Password"
+msgstr "Lozinka"
+
+msgid "Paste"
+msgstr "Priljepi"
+
+msgid "Path"
+msgstr "Putanja"
+
+msgid "Pause"
+msgstr "Stanaka&"
+
+msgid "Please select only checksum files!"
+msgstr "Molim, odaberite samo datoteke za proveru zbroja."
+
+msgid "Plugin"
+msgstr "Priključak"
+
+msgid "Plugins"
+msgstr "Priključci"
+
+msgid "Preset \"{name}\" already exists. Overwrite?"
+msgstr "Datoteka „{}“ već postoji. Da je prepišem?"
+
+msgid "Presets"
+msgstr "Obrasci"
+
+msgid "Process comments with files and folders (descript.ion)"
+msgstr "Obradi napomene sa datotekama i kazalima"
+
+msgid "Queue (Shift+Enter)"
+msgstr "Zakazano (Shift+Enter)"
+
+msgid "Quick search/filter"
+msgstr "Brza pretraga/uvjet"
+
+msgid "Re&verse Order"
+msgstr "&Obrnuti redosled"
+
+msgid "Read"
+msgstr "Čitaj"
+
+msgid "Regular expression"
+msgstr "Regularni izraz"
+
+msgid "Regular expressions"
+msgstr "Regularni izrazi"
+
+msgid "Reload the last Favorite Tabs loaded"
+msgstr "Ponovno učitajte posljednje učitane kartice"
+
+msgid "Remove"
+msgstr "Ukloni&"
+
+msgid "Remove (Del)"
+msgstr "Ukloni& (Del)"
+
+msgid "Remove all inactive tabs?"
+msgstr "Želite li ukloniti sve kartice koje se ne koriste?"
+
+msgid "Remove directory {}"
+msgstr "Ukloni Mapa {}"
+
+msgid "Rename"
+msgstr "Preimenovanje"
+
+msgid "Rename (F9)"
+msgstr "Preimenovanje (F9)"
+
+msgid "Rename…  (Shift+F6)"
+msgstr "Preimenovanje…  (Shift+F6)"
+
+msgid "Replace"
+msgstr "Zamjeni"
+
+msgid "Replace with"
+msgstr "Zamjeni sa"
+
+msgid "Require a CRC32 verification file"
+msgstr "Zahtijevajte datoteku za potvrdu CRC32"
+
+msgid "Resave on the last Favorite Tabs loaded"
+msgstr "Ponovo učitaj posljednje učitane table"
+
+msgid "Reserve space"
+msgstr "Čuvaj slobodan prostor"
+
+msgid "Reset (Ctrl+R)"
+msgstr "Vrati na podrazumijevano (Ctrl+R)"
+
+msgid "Restore"
+msgstr "Povrati"
+
+msgid "Resume"
+msgstr "Nastavi"
+
+msgid "Retry"
+msgstr "Ponovo pokušaj"
+
+msgid "Right"
+msgstr "Desno"
+
+msgid "Right panel shows the left one's folder"
+msgstr "Prikaži trenutna mapa sa leve tablei na desnu table"
+
+msgid "Root folder"
+msgstr "Idi u sistemsku mapu"
+
+msgid "Run &Terminal"
+msgstr "Pokreni u &terminalu"
+
+msgid "Run in terminal"
+msgstr "Pokreni u terminalu"
+
+msgid "Sa&ve Selection"
+msgstr "&Kopiraj izbor"
+
+msgid "Save"
+msgstr "Sačuvaj"
+
+msgid "Save  (Ctrl+S)"
+msgstr "Sačuvaj  (Ctrl+S)"
+
+msgid "Save S&election to File..."
+msgstr "Kopiraj &izbor u datoteku..."
+
+msgid "Save as…  (F12)"
+msgstr "Kopiraj kao...  (F12)"
+
+msgid "Save checksum file(s) to:"
+msgstr "Kopiraj zbirnu(e) ptovjeru(e) u:"
+
+msgid "Save current tabs to a New Favorite Tabs"
+msgstr "Spremi otvorenu karticu u novu omiljenu"
+
+msgid "Save the directory history"
+msgstr "Spremi povijest mapa"
+
+msgid "Saved left tabs go"
+msgstr "Kartice spremljene na lijevoj strani vratit će se na"
+
+msgid "Saved right tabs go"
+msgstr "Kartice spremljene na desnoj strani vratit će se na"
+
+msgid "Search"
+msgstr "Traži"
+
+msgid "Search in"
+msgstr "Počni u mapi"
+
+msgid "Search in archives"
+msgstr "Omogući pretraživanje arhivia"
+
+msgid "Search:"
+msgstr "Traži..."
+
+msgid "Select All with the Same E&xtension"
+msgstr "Označi sve sa istim nastavkom&"
+
+msgid "Select a &Group..."
+msgstr "Izaberi &skup..."
+
+msgid "Selected: {} of {}, files: {} of {}, folders: {} of {}"
+msgstr "Označeno: {} od {}, datoteka: {} od {}, mapa: {} od {}"
+
+msgid "Set all tabs to Locked"
+msgstr "Onemogučavanje promjena na svim karticama"
+
+msgid "Set all tabs to Normal"
+msgstr "Postavljanje svih kartica na uobičajene vrijednosti"
+
+msgid "Settings file"
+msgstr "Konfiguracijska datoteka"
+
+msgid "Sho&w Occupied Space"
+msgstr "&Prikaži zauzeće memorije"
+
+msgid "Show &File Properties"
+msgstr "Prikaži svojstva &datoteka"
+
+msgid "Show &Hidden/System Files"
+msgstr "prikaži &skrivene i sistemske datoteke"
+
+msgid "Show a confirmation window for:"
+msgstr "Prikaži prozor potvrde za:"
+
+msgid "Show a tooltip for files in the panels"
+msgstr "Prikaži napomenu"
+
+msgid "Show file extensions"
+msgstr "Prikaži tip datoteka"
+
+msgid "Show locked tabs with an asterisk *"
+msgstr "Prikaži zaključane kartice sa znakom *"
+
+msgid "Show square brackets around directories"
+msgstr "prikaži uglaste zagrade oko mapa"
+
+msgid "Show the copy/move dialog after a drop"
+msgstr "Prikaži prozorčić potvrde poslije otpuštanja"
+
+msgid "Show the progress of operations at first in:"
+msgstr "Prikaži početni napredak radnji u:"
+
+msgid "Show the tab row also when there is only one tab"
+msgstr "Prikaži i zaglavlje kartice kada se prikažie samo jedna kartica"
+
+msgid "Show:"
+msgstr "Prikaži:"
+
+msgid "Size"
+msgstr "Veličina"
+
+msgid "Skip"
+msgstr "Preskoči"
+
+msgid "Skip All"
+msgstr "Preskoči sve"
+
+msgid "Skip errors of file operations without asking"
+msgstr "Zanemari greške radnji nad datotekama i upiši ih u datoteku događanja"
+
+msgid "Sort by &Attributes"
+msgstr "Posloži po &svojstvima"
+
+msgid "Sort by &Date"
+msgstr "Posloži po &datumu"
+
+msgid "Sort by &Extension"
+msgstr "Posloži po &nastavku"
+
+msgid "Sort by &Name"
+msgstr "Posloži po &imenu"
+
+msgid "Sort by &Size"
+msgstr "Posloži po &veličini"
+
+msgid "Sorting"
+msgstr "Slaganje"
+
+msgid "Sorting directories:"
+msgstr "Raspored mapa:"
+
+msgid "Special Dirs"
+msgstr "Posebna mapa"
+
+msgid "Speed {}/s, time remaining {}"
+msgstr "Brzina {}/s, preostalo vrijeme {}"
+
+msgid "Spl&it File..."
+msgstr "Podeli& datoteku..."
+
+msgid "Start"
+msgstr "Početak"
+
+msgid "Start (Enter)"
+msgstr "Početak (Enter)"
+
+msgid "Start path"
+msgstr "Početna putanja"
+
+msgid "Start/shutdown"
+msgstr "Pokretanje/Zaustavljanje programa"
+
+msgid "Status line"
+msgstr "prikaži traku stanja&"
+
+msgid "Sticky"
+msgstr "Ljepljivo"
+
+msgid "Stopped"
+msgstr "Zaustavljeno"
+
+msgid "Subfolders"
+msgstr "traži u podmapi"
+
+msgid "Submenu name"
+msgstr "Ime podizbornika"
+
+msgid "Swap &Panels"
+msgstr "Zamjeni table"
+
+msgid "Switch to &Previous Tab"
+msgstr "Pređi na &prethodni list"
+
+msgid "Symbolic link"
+msgstr "Simbolička veza"
+
+msgid "Syn&chronize dirs..."
+msgstr "Usklađivanje mapa..."
+
+msgid "Synchronize"
+msgstr "Uskladi"
+
+msgid "Synchronize directories"
+msgstr "Usklađivanje mapa"
+
+msgid "Synchronize:"
+msgstr "Uskladi:"
+
+msgid "Tab &Options"
+msgstr "&Podešavanje kartice"
+
+msgid "Tabs"
+msgstr "Kartice&"
+
+msgid "Target &= Source"
+msgstr "Cilj = izvor"
+
+msgid "Terabytes"
+msgstr "Terabajta"
+
+msgid "Test file integrity {}"
+msgstr "Provjeri ispravnost datoteke {}"
+
+msgid "Text"
+msgstr "Tekst"
+
+msgid "The passwords differ. "
+msgstr "Lozinke se razlikuju!"
+
+msgid "There is not enough free space. Copy it anyway?"
+msgstr "Nema dovoljno mesta u odredištu. Želite li nastaviti?"
+
+msgid "This tab ({title}) is locked! Open directory in another tab?"
+msgstr "Ova je kartica ({}) zaključana! Otvoriti mapu na drugoj kartici?"
+
+msgid "Thumbnails"
+msgstr "Ikone"
+
+msgid "Time"
+msgstr "Vrijeme"
+
+msgid "To panel"
+msgstr "Na ploču"
+
+msgid "To:"
+msgstr "Ka:"
+
+msgid "Toolbar"
+msgstr "Traka alata"
+
+msgid "Tools"
+msgstr "Alatke"
+
+msgid "Tooltip"
+msgstr "Napomena"
+
+msgid "Tooltips"
+msgstr "Napomene"
+
+msgid "Type"
+msgstr "Vrsta"
+
+msgid "Unselect All with the Same Ex&tension"
+msgstr "Odznači sve sa istim nastavkom&"
+
+msgid "Unselect a Gro&up..."
+msgstr "Poništi izbor &skupa..."
+
+msgid "Up"
+msgstr "Gore"
+
+msgid "Up (Alt+↑)"
+msgstr "Gore (Alt+↑)"
+
+msgid "Use Double Commander special path..."
+msgstr "Koristi posebnu putanju Double Commander-a..."
+
+msgid "Use an external differ"
+msgstr "Koristi vanjski program"
+
+msgid "Use an external editor (F4)"
+msgstr "Koristi vanjski program"
+
+msgid "Use an external viewer (F3)"
+msgstr "Koristi vanjski program"
+
+msgid "Use environment variable..."
+msgstr "Koristi varijablu okruženja..."
+
+msgid "User interface"
+msgstr "Korisničko sučelje"
+
+msgid "Version"
+msgstr "Izdanje"
+
+msgid "View"
+msgstr "Pregled"
+
+msgid "View all"
+msgstr "Pregledaj sve"
+
+msgid "View left"
+msgstr "Pogled lijeve strane"
+
+msgid "View right"
+msgstr "Pogled desne strane"
+
+msgid "Viewer"
+msgstr "Preglednik"
+
+msgid "When cannot set property"
+msgstr "Kada se ne mogu postaviti osobine"
+
+msgid "When directory exists"
+msgstr "Kada Mapa postoji"
+
+msgid "When file exists"
+msgstr "Kada datoteka postoji"
+
+msgid "Whole words"
+msgstr "Samo cijele riječi"
+
+msgid "Width"
+msgstr "Širina"
+
+msgid "Wipe"
+msgstr "Briši potpuno"
+
+msgid "Wipe file {}"
+msgstr "Izbriši potpuno datoteku {}"
+
+msgid "Wipe selected \"{}\"?"
+msgstr "Želite li potpuno izbrisati odabrano „{}“?"
+
+msgid "Wipe {} selected files/directories?"
+msgstr "Želite li potpuno izbrisati {} označenih datoteka/kazala?"
+
+msgid "With file:"
+msgstr "Datotekom:"
+
+msgid "Write"
+msgstr "Piši"
+
+msgid "Yes"
+msgstr "Da"
+
+msgid "all"
+msgstr "Sve"
+
+msgid "asking"
+msgstr "Čekam na odziv korisnika"
+
+msgid "by content"
+msgstr "po sadržaju"
+
+msgid "characters"
+msgstr "znak"
+
+msgid "days"
+msgstr "Dan(i)"
+
+msgid "hours"
+msgstr "Sat(i)"
+
+msgid "minutes"
+msgstr "Minut(i)"
+
+msgid "months"
+msgstr "Mesec(i)"
+
+msgid "paused"
+msgstr "Stanka"
+
+msgid "seconds"
+msgstr "Sekunda (e)"
+
+msgid "weeks"
+msgstr "Nedjelja(e)"
+
+msgid "years"
+msgstr "Godina(e)"

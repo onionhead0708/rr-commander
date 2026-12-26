@@ -1,0 +1,2618 @@
+# Made from Double Commander's translation by scripts/update-languages.py.
+# Copyright (C) its translators; GPL-2.0-or-later. Do not edit by hand.
+msgid ""
+msgstr ""
+"Language: de\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Native-Language: Deutsch\n"
+
+msgctxt "cm_About.caption"
+msgid "&About"
+msgstr "&Über"
+
+msgctxt "cm_ActivateTabByIndex.caption"
+msgid "Activate Tab By Index"
+msgstr "Tab per Index aktivieren"
+
+msgctxt "cm_AddFilenameToCmdLine.caption"
+msgid "Add file name to command line"
+msgstr "Dateiname in die Befehlszeile einfügen"
+
+msgctxt "cm_AddNewSearch.caption"
+msgid "New search instance..."
+msgstr "Neues Suchfenster …"
+
+msgctxt "cm_AddPathAndFilenameToCmdLine.caption"
+msgid "Add path and file name to command line"
+msgstr "Pfad und Dateiname in die Befehlszeile einfügen"
+
+msgctxt "cm_AddPathToCmdLine.caption"
+msgid "Copy path to command line"
+msgstr "&Pfad in die Befehlszeile kopieren"
+
+msgctxt "cm_AddPlugin.caption"
+msgid "Add Plugin"
+msgstr "Plugin hinzufügen"
+
+msgctxt "cm_Benchmark.caption"
+msgid "&Benchmark"
+msgstr "Benchmark"
+
+msgctxt "cm_BriefView.caption"
+msgid "Brief view"
+msgstr "Kompakte Ansicht"
+
+msgctxt "cm_BriefView.hint"
+msgid "Brief View"
+msgstr "Kompakte Ansicht"
+
+msgctxt "cm_CalculateSpace.caption"
+msgid "Calculate &Occupied Space"
+msgstr "Belegten &Speicherplatz berechnen"
+
+msgctxt "cm_ChangeDir.caption"
+msgid "Change directory"
+msgstr "Verzeichnis wechseln"
+
+msgctxt "cm_ChangeDirToHome.caption"
+msgid "Change directory to home"
+msgstr "Zum Benutzerverzeichnis wechseln"
+
+msgctxt "cm_ChangeDirToParent.caption"
+msgid "Change Directory To Parent"
+msgstr "In das übergeordnete Verzeichnis wechseln"
+
+msgctxt "cm_ChangeDirToRoot.caption"
+msgid "Change directory to root"
+msgstr "Zum Stammverzeichnis wechseln"
+
+msgctxt "cm_CheckSumCalc.caption"
+msgid "Calculate Check&sum..."
+msgstr "Prüf&summe berechnen …"
+
+msgctxt "cm_CheckSumVerify.caption"
+msgid "&Verify Checksum..."
+msgstr "Prüfsumme verifizieren …"
+
+msgctxt "cm_ClearLogFile.caption"
+msgid "Clear log file"
+msgstr "Logdatei löschen"
+
+msgctxt "cm_ClearLogWindow.caption"
+msgid "Clear log window"
+msgstr "Logfenster löschen"
+
+msgctxt "cm_CloseAllTabs.caption"
+msgid "Close &All Tabs"
+msgstr "&Alle Tabs schließen"
+
+msgctxt "cm_CloseDuplicateTabs.caption"
+msgid "Close Duplicate Tabs"
+msgstr "Doppelte Tabs schließen"
+
+msgctxt "cm_CloseTab.caption"
+msgid "&Close Tab"
+msgstr "Tab &schließen"
+
+msgctxt "cm_CmdLineNext.caption"
+msgid "Next Command Line"
+msgstr "Nächste Befehlszeile"
+
+msgctxt "cm_CmdLineNext.hint"
+msgid "Set command line to next command in history"
+msgstr "Nächsten Befehl aus Verlauf in der Befehlszeile einstellen"
+
+msgctxt "cm_CmdLinePrev.caption"
+msgid "Previous Command Line"
+msgstr "Vorige Befehlszeile"
+
+msgctxt "cm_CmdLinePrev.hint"
+msgid "Set command line to previous command in history"
+msgstr "Vorigen Befehl aus Verlauf in der Befehlszeile einstellen"
+
+msgctxt "cm_ColumnsView.caption"
+msgid "Full"
+msgstr "Ausführlich"
+
+msgctxt "cm_ColumnsView.hint"
+msgid "Columns View"
+msgstr "Spaltenansicht"
+
+msgctxt "cm_CompareContents.caption"
+msgid "Compare by &Contents"
+msgstr "Vergleiche nach &Inhalt"
+
+msgctxt "cm_CompareDirectories.caption"
+msgid "Compare Directories"
+msgstr "Verzeichnisse vergleichen"
+
+msgctxt "cm_CompareDirectories.hint"
+msgid "Compare Directories"
+msgstr "Verzeichnisse vergleichen"
+
+msgctxt "cm_ConfigArchivers.caption"
+msgid "Configuration of Archivers"
+msgstr "Konfiguration der Packer"
+
+msgctxt "cm_ConfigDirHotList.caption"
+msgid "Configuration of Directory Hotlist"
+msgstr "Konfiguration der ☆-Verzeichnisliste"
+
+msgctxt "cm_ConfigFavoriteTabs.caption"
+msgid "Configuration of Favorite Tabs"
+msgstr "Konfiguration der ☆-Tabs"
+
+msgctxt "cm_ConfigFolderTabs.caption"
+msgid "Configuration of folder tabs"
+msgstr "Konfiguration der Tabs"
+
+msgctxt "cm_ConfigHotKeys.caption"
+msgid "Configuration of hot keys"
+msgstr "Konfiguration der Tastaturkürzel"
+
+msgctxt "cm_ConfigPlugins.caption"
+msgid "Configuration of Plugins"
+msgstr "Konfiguration der Plugins"
+
+msgctxt "cm_ConfigSavePos.caption"
+msgid "Save Position"
+msgstr "Position und Größe von DC merken"
+
+msgctxt "cm_ConfigSaveSettings.caption"
+msgid "Save Settings"
+msgstr "Einstellungen speichern"
+
+msgctxt "cm_ConfigSearches.caption"
+msgid "Configuration of searches"
+msgstr "Konfiguration der Suchen"
+
+msgctxt "cm_ConfigToolbars.caption"
+msgid "Toolbar..."
+msgstr "Symbolleiste …"
+
+msgctxt "cm_ConfigTooltips.caption"
+msgid "Configuration of tooltips"
+msgstr "Konfiguration der Tooltips"
+
+msgctxt "cm_ConfigTreeViewMenus.caption"
+msgid "Configuration of Tree View Menu"
+msgstr "Konfiguration Baumansicht-Menü"
+
+msgctxt "cm_ConfigTreeViewMenusColors.caption"
+msgid "Configuration of Tree View Menu Colors"
+msgstr "Konfiguration der Baumansicht-Farben"
+
+msgctxt "cm_ContextMenu.caption"
+msgid "Show context menu"
+msgstr "Kontextmenü anzeigen"
+
+msgctxt "cm_Copy.caption"
+msgid "Copy"
+msgstr "Kopieren"
+
+msgctxt "cm_CopyAllTabsToOpposite.caption"
+msgid "Copy all tabs to opposite side"
+msgstr "Alle Tabs auf die gegenüberliegende Seite kopieren"
+
+msgctxt "cm_CopyFileDetailsToClip.caption"
+msgid "Copy all shown &columns"
+msgstr "Alle markierten Daten in die Zwischenablage kopieren"
+
+msgctxt "cm_CopyFullNamesToClip.caption"
+msgid "Copy Filename(s) with Full &Path"
+msgstr "Dateinamen mit komplettem &Pfad kopieren"
+
+msgctxt "cm_CopyNamesToClip.caption"
+msgid "Copy &Filename(s) to Clipboard"
+msgstr "Datei&namen in die Zwischenablage kopieren"
+
+msgctxt "cm_CopyNetNamesToClip.caption"
+msgid "Copy names with UNC path"
+msgstr "Namen mit UNC-Pfad kopieren"
+
+msgctxt "cm_CopyNoAsk.caption"
+msgid "Copy files without asking for confirmation"
+msgstr "Datei(en) ohne Nachfrage kopieren"
+
+msgctxt "cm_CopyPathNoSepOfFilesToClip.caption"
+msgid "Copy Full Path of selected file(s) with no ending dir separator"
+msgstr "Den kompletten Pfad der ausgewählten Datei(en) ohne Verzeichnis-Trennzeichen am Ende kopieren"
+
+msgctxt "cm_CopyPathOfFilesToClip.caption"
+msgid "Copy Full Path of selected file(s)"
+msgstr "Den kompletten Pfad der ausgewählten Datei(en) kopieren"
+
+msgctxt "cm_CopySamePanel.caption"
+msgid "Copy to same panel"
+msgstr "Ins gleiche Dateifenster kopieren"
+
+msgctxt "cm_CopyToClipboard.caption"
+msgid "&Copy"
+msgstr "&Kopieren"
+
+msgctxt "cm_CountDirContent.caption"
+msgid "Sho&w Occupied Space"
+msgstr "&Belegten Speicherplatz anzeigen"
+
+msgctxt "cm_CutToClipboard.caption"
+msgid "Cu&t"
+msgstr "A&usschneiden"
+
+msgctxt "cm_DebugShowCommandParameters.caption"
+msgid "Show Command Parameters"
+msgstr "Befehlsparameter anzeigen"
+
+msgctxt "cm_Delete.caption"
+msgid "Delete"
+msgstr "Löschen"
+
+msgctxt "cm_DeleteSearches.caption"
+msgid "For all searches, cancel, close and free memory"
+msgstr "Alle Suchen abbrechen, beenden und Speicher freigeben"
+
+msgctxt "cm_DirHistory.caption"
+msgid "Directory history"
+msgstr "Verzeichnisverlauf"
+
+msgctxt "cm_DirHotList.caption"
+msgid "Directory &Hotlist"
+msgstr "☆-Verzeichnisliste"
+
+msgctxt "cm_DoAnyCmCommand.caption"
+msgid "Execute &internal command..."
+msgstr "Internen Befehl ausführen …"
+
+msgctxt "cm_DoAnyCmCommand.hint"
+msgid "Select any command and execute it"
+msgstr "Einen Befehl wählen und ausführen"
+
+msgctxt "cm_Edit.caption"
+msgid "Edit"
+msgstr "Bearbeiten"
+
+msgctxt "cm_EditComment.caption"
+msgid "Edit Co&mment..."
+msgstr "Beschreibung bearbeiten (descript.ion)"
+
+msgctxt "cm_EditNew.caption"
+msgid "Edit new file"
+msgstr "Datei erstellen und bearbeiten"
+
+msgctxt "cm_EditPath.caption"
+msgid "Edit path field above file list"
+msgstr "Pfadzeile über der Dateiliste bearbeiten"
+
+msgctxt "cm_Exchange.caption"
+msgid "Swap &Panels"
+msgstr "Dateifenster tauschen"
+
+msgctxt "cm_ExecuteScript.caption"
+msgid "Execute Script"
+msgstr "Script ausführen"
+
+msgctxt "cm_Exit.caption"
+msgid "E&xit"
+msgstr "&Beenden"
+
+msgctxt "cm_ExtractFiles.caption"
+msgid "&Extract Files..."
+msgstr "Dateien entpacken …"
+
+msgctxt "cm_FileAssoc.caption"
+msgid "Configuration of File &Associations"
+msgstr "Konfiguration der Dateityp-Zuordnungen"
+
+msgctxt "cm_FileLinker.caption"
+msgid "Com&bine Files..."
+msgstr "Dateien zusammenfügen …"
+
+msgctxt "cm_FileProperties.caption"
+msgid "Show &File Properties"
+msgstr "Dateiei&genschaften anzeigen"
+
+msgctxt "cm_FileSpliter.caption"
+msgid "Spl&it File..."
+msgstr "Datei aufteilen …"
+
+msgctxt "cm_FlatView.caption"
+msgid "&Flat view"
+msgstr "\"&Flache\" Darstellung  (ESC zum Abbrechen)"
+
+msgctxt "cm_FlatViewSel.caption"
+msgid "&Flat view, only selected"
+msgstr "\"Flache\" Darstellung, nur Markierte"
+
+msgctxt "cm_FocusCmdLine.caption"
+msgid "Focus command line"
+msgstr "Fokus auf die Befehlsze&ile"
+
+msgctxt "cm_FocusSwap.caption"
+msgid "Swap focus"
+msgstr "Aktives Fenster tauschen"
+
+msgctxt "cm_FocusSwap.hint"
+msgid "Switch between left and right file list"
+msgstr "Zwischen linker und rechter Dateiliste wechseln"
+
+msgctxt "cm_FocusTreeView.caption"
+msgid "Focus on tree view"
+msgstr "Zur Baumansicht wechseln"
+
+msgctxt "cm_FocusTreeView.hint"
+msgid "Switch between current file list and tree view (if enabled)"
+msgstr "Zwischen aktueller Dateiliste und Baumansicht (falls aktiviert) wechseln"
+
+msgctxt "cm_GoToFirstEntry.caption"
+msgid "Place cursor on first folder or file"
+msgstr "Cursor auf erstes Verzeichnis oder Datei setzen"
+
+msgctxt "cm_GoToFirstFile.caption"
+msgid "Place cursor on first file in list"
+msgstr "Cursor auf die erste Datei in der Liste setzen"
+
+msgctxt "cm_GoToLastEntry.caption"
+msgid "Place cursor on last folder or file"
+msgstr "Cursor auf letztes Verzeichnis oder Datei setzen"
+
+msgctxt "cm_GoToLastFile.caption"
+msgid "Place cursor on last file in list"
+msgstr "Cursor auf die letzte Datei in der Liste setzen"
+
+msgctxt "cm_GoToNextEntry.caption"
+msgid "Place cursor on next folder or file"
+msgstr "Cursor auf nächstes Verzeichnis oder Datei setzen"
+
+msgctxt "cm_GoToPrevEntry.caption"
+msgid "Place cursor on previous folder or file"
+msgstr "Cursor auf voriges Verzeichnis oder Datei setzen"
+
+msgctxt "cm_HardLink.caption"
+msgid "Create &Hard Link..."
+msgstr "&Hardlink erstellen …"
+
+msgctxt "cm_HelpIndex.caption"
+msgid "&Contents"
+msgstr "Hilfe &Index"
+
+msgctxt "cm_HorizontalFilePanels.caption"
+msgid "&Horizontal Panels Mode"
+msgstr "&Horizontal getrennte Dateifenster"
+
+msgctxt "cm_Keyboard.caption"
+msgid "&Keyboard"
+msgstr "&Tastaturkürzel Index"
+
+msgctxt "cm_LeftBriefView.caption"
+msgid "Brief view on left panel"
+msgstr "Kompakte Ansicht im linken Dateifenster"
+
+msgctxt "cm_LeftColumnsView.caption"
+msgid "Columns view on left panel"
+msgstr "Spaltenansicht im linken Dateifenster"
+
+msgctxt "cm_LeftEqualRight.caption"
+msgid "Left &= Right"
+msgstr "Links wie Rechts"
+
+msgctxt "cm_LeftFlatView.caption"
+msgid "&Flat view on left panel"
+msgstr "\"&Flache\" Darstellung im linken Dateifenster"
+
+msgctxt "cm_LeftOpenDrives.caption"
+msgid "Open left drive list"
+msgstr "&Linke Laufwerksliste öffnen"
+
+msgctxt "cm_LeftReverseOrder.caption"
+msgid "Re&verse order on left panel"
+msgstr "Reihenfolge im linken Dateifenster umkehren"
+
+msgctxt "cm_LeftSortByAttr.caption"
+msgid "Sort left panel by &Attributes"
+msgstr "Linkes Dateifenster nach &Attributen sortieren"
+
+msgctxt "cm_LeftSortByDate.caption"
+msgid "Sort left panel by &Date"
+msgstr "Linkes Dateifenster nach &Datum sortieren"
+
+msgctxt "cm_LeftSortByExt.caption"
+msgid "Sort left panel by &Extension"
+msgstr "Linkes Dateifenster nach &Dateierweiterung sortieren"
+
+msgctxt "cm_LeftSortByName.caption"
+msgid "Sort left panel by &Name"
+msgstr "Linkes Dateifenster nach &Namen sortieren"
+
+msgctxt "cm_LeftSortBySize.caption"
+msgid "Sort left panel by &Size"
+msgstr "Linkes Dateifenster nach &Größe sortieren"
+
+msgctxt "cm_LeftThumbView.caption"
+msgid "Thumbnails view on left panel"
+msgstr "Vorschaubilder im linken Dateifenster"
+
+msgctxt "cm_LoadFavoriteTabs.caption"
+msgid "Load tabs from Favorite Tabs"
+msgstr "Tabs von ☆-Tabs laden"
+
+msgctxt "cm_LoadList.caption"
+msgid "Load List"
+msgstr "Liste laden"
+
+msgctxt "cm_LoadList.hint"
+msgid "Load list of files/folders from the specified text file"
+msgstr "Liste von Dateien/Verzeichnissen von der angegebenen Text-Datei laden"
+
+msgctxt "cm_LoadSelectionFromClip.caption"
+msgid "Load Selection from Clip&board"
+msgstr "Auswahl aus der &Zwischenablage laden"
+
+msgctxt "cm_LoadSelectionFromFile.caption"
+msgid "&Load Selection from File..."
+msgstr "Auswah&l aus Datei laden …"
+
+msgctxt "cm_LoadTabs.caption"
+msgid "&Load Tabs from File"
+msgstr "&Lade Tabs aus Datei"
+
+msgctxt "cm_MainFontZoomIn.caption"
+msgid "Zoom In"
+msgstr "Vergrößern"
+
+msgctxt "cm_MainFontZoomOut.caption"
+msgid "Zoom Out"
+msgstr "Verkleinern"
+
+msgctxt "cm_MakeDir.caption"
+msgid "Create &Directory"
+msgstr "&Verzeichnis erstellen"
+
+msgctxt "cm_MapNetworkDrive.caption"
+msgid "Map Network Drive..."
+msgstr "Netzwerklaufwerk mappen …"
+
+msgctxt "cm_MarkCurrentExtension.caption"
+msgid "Select All with the Same E&xtension"
+msgstr "Alle mit gleicher &Erweiterung wählen"
+
+msgctxt "cm_MarkCurrentName.caption"
+msgid "Select all files with same name"
+msgstr "Alle Dateien mit gleichem Namen wählen"
+
+msgctxt "cm_MarkCurrentNameExt.caption"
+msgid "Select all files with same name and extension"
+msgstr "Alle Dateien mit gleichem Namen und Erweiterung wählen"
+
+msgctxt "cm_MarkCurrentPath.caption"
+msgid "Select all in same path"
+msgstr "Alle im gleichen Pfad wählen"
+
+msgctxt "cm_MarkInvert.caption"
+msgid "&Invert Selection"
+msgstr "Auswahl um&kehren"
+
+msgctxt "cm_MarkMarkAll.caption"
+msgid "&Select All"
+msgstr "Alle wählen"
+
+msgctxt "cm_MarkMinus.caption"
+msgid "Unselect a Gro&up..."
+msgstr "Gru&ppe abwählen …"
+
+msgctxt "cm_MarkPlus.caption"
+msgid "Select a &Group..."
+msgstr "&Gruppe wählen …"
+
+msgctxt "cm_MarkUnmarkAll.caption"
+msgid "&Unselect All"
+msgstr "Alle a&bwählen"
+
+msgctxt "cm_Minimize.caption"
+msgid "Minimize window"
+msgstr "Fenster minimieren"
+
+msgctxt "cm_MoveTabLeft.caption"
+msgid "Move current tab to the left"
+msgstr "Aktuellen Tab nach links bewegen"
+
+msgctxt "cm_MoveTabRight.caption"
+msgid "Move current tab to the right"
+msgstr "Aktuellen Tab nach rechts bewegen"
+
+msgctxt "cm_MultiRename.caption"
+msgid "Multi-&Rename Tool"
+msgstr "Meh&rfaches umbenennen"
+
+msgctxt "cm_NetworkConnect.caption"
+msgid "Network &Connect..."
+msgstr "Net&zwerk verbinden …"
+
+msgctxt "cm_NetworkDisconnect.caption"
+msgid "Network &Disconnect"
+msgstr "Netzwerk &trennen"
+
+msgctxt "cm_NetworkQuickConnect.caption"
+msgid "Network &Quick Connect..."
+msgstr "Netzwerk schnell &verbinden …"
+
+msgctxt "cm_NewTab.caption"
+msgid "&New Tab"
+msgstr "Ne&uer Tab"
+
+msgctxt "cm_NextFavoriteTabs.caption"
+msgid "Load the Next Favorite Tabs in the list"
+msgstr "Nächsten ☆-Tab aus der Liste laden"
+
+msgctxt "cm_NextTab.caption"
+msgid "Switch to Nex&t Tab"
+msgstr "Zum n&ächsten Tab wechseln"
+
+msgctxt "cm_Open.caption"
+msgid "Open"
+msgstr "Öffnen"
+
+msgctxt "cm_OpenArchive.caption"
+msgid "Try open archive"
+msgstr "Öffnen des Archivs versuchen"
+
+msgctxt "cm_OpenBar.caption"
+msgid "Open bar file"
+msgstr "Leisten-Datei öffnen"
+
+msgctxt "cm_OpenDirInNewTab.caption"
+msgid "Open &Folder in a New Tab"
+msgstr "Verzeichnis in neue&m Tab öffnen"
+
+msgctxt "cm_OpenDriveByIndex.caption"
+msgid "Open Drive by Index"
+msgstr "Laufwerk/Medium per Index öffnen"
+
+msgctxt "cm_OpenVirtualFileSystemList.caption"
+msgid "Open &VFS List"
+msgstr "&VFS-Liste öffnen"
+
+msgctxt "cm_OperationsViewer.caption"
+msgid "Operations &Viewer"
+msgstr "Vorgänge in Warteschlange"
+
+msgctxt "cm_Options.caption"
+msgid "&Options..."
+msgstr "&Optionen …"
+
+msgctxt "cm_PackFiles.caption"
+msgid "&Pack Files..."
+msgstr "Dateien packen …"
+
+msgctxt "cm_PanelsSplitterPerPos.caption"
+msgid "Set splitter position"
+msgstr "Position des Fensterteilers festlegen"
+
+msgctxt "cm_PasteFromClipboard.caption"
+msgid "&Paste"
+msgstr "Einf&ügen"
+
+msgctxt "cm_PreviousFavoriteTabs.caption"
+msgid "Load the Previous Favorite Tabs in the list"
+msgstr "Vorigen ☆-Tab aus der Liste laden"
+
+msgctxt "cm_PrevTab.caption"
+msgid "Switch to &Previous Tab"
+msgstr "Zum v&origen Tab wechseln"
+
+msgctxt "cm_QuickFilter.caption"
+msgid "Quick filter"
+msgstr "Schneller Filter"
+
+msgctxt "cm_QuickSearch.caption"
+msgid "Quick search"
+msgstr "Schnelle Suche"
+
+msgctxt "cm_QuickView.caption"
+msgid "&Quick View Panel"
+msgstr "S&chnellansicht"
+
+msgctxt "cm_Refresh.caption"
+msgid "&Refresh"
+msgstr "A&ktualisieren"
+
+msgctxt "cm_ReloadFavoriteTabs.caption"
+msgid "Reload the last Favorite Tabs loaded"
+msgstr "Zuletzt geladenen ☆-Tab erneut laden"
+
+msgctxt "cm_Rename.caption"
+msgid "Move"
+msgstr "Verschieben"
+
+msgctxt "cm_RenameNoAsk.caption"
+msgid "Move/Rename files without asking for confirmation"
+msgstr "Verschieben/Umbenennen von Datei(en) ohne Nachfrage"
+
+msgctxt "cm_RenameOnly.caption"
+msgid "Rename"
+msgstr "Umbenennen"
+
+msgctxt "cm_RenameTab.caption"
+msgid "&Rename Tab"
+msgstr "&Tab umbenennen"
+
+msgctxt "cm_ResaveFavoriteTabs.caption"
+msgid "Resave on the last Favorite Tabs loaded"
+msgstr "Erneut in zuletzt geladenem ☆-Tab speichern"
+
+msgctxt "cm_RestoreSelection.caption"
+msgid "&Restore Selection"
+msgstr "Auswahl w&iederherstellen"
+
+msgctxt "cm_ReverseOrder.caption"
+msgid "Re&verse Order"
+msgstr "&Umgekehrt anordnen"
+
+msgctxt "cm_RightBriefView.caption"
+msgid "Brief view on right panel"
+msgstr "Kompakte Ansicht im rechten Dateifenster"
+
+msgctxt "cm_RightColumnsView.caption"
+msgid "Columns view on right panel"
+msgstr "Spaltenansicht im rechten Dateifenster"
+
+msgctxt "cm_RightEqualLeft.caption"
+msgid "Right &= Left"
+msgstr "Rechts wie Links"
+
+msgctxt "cm_RightFlatView.caption"
+msgid "&Flat view on right panel"
+msgstr "\"&Flache\" Darstellung im rechten Dateifenster"
+
+msgctxt "cm_RightOpenDrives.caption"
+msgid "Open right drive list"
+msgstr "Rechte Laufwerksliste öffnen"
+
+msgctxt "cm_RightReverseOrder.caption"
+msgid "Re&verse order on right panel"
+msgstr "Reihenfolge im rechten Dateifenster umkehren"
+
+msgctxt "cm_RightSortByAttr.caption"
+msgid "Sort right panel by &Attributes"
+msgstr "Rechtes Dateifenster nach &Attributen sortieren"
+
+msgctxt "cm_RightSortByDate.caption"
+msgid "Sort right panel by &Date"
+msgstr "Rechtes Dateifenster nach &Datum sortieren"
+
+msgctxt "cm_RightSortByExt.caption"
+msgid "Sort right panel by &Extension"
+msgstr "Rechtes Dateifenster nach &Dateierweiterung sortieren"
+
+msgctxt "cm_RightSortByName.caption"
+msgid "Sort right panel by &Name"
+msgstr "Rechtes Dateifenster nach &Namen sortieren"
+
+msgctxt "cm_RightSortBySize.caption"
+msgid "Sort right panel by &Size"
+msgstr "Rechtes Dateifenster nach &Größe sortieren"
+
+msgctxt "cm_RightThumbView.caption"
+msgid "Thumbnails view on right panel"
+msgstr "Vorschaubilder im rechten Dateifenster"
+
+msgctxt "cm_RunTerm.caption"
+msgid "Run &Terminal"
+msgstr "Terminalemulation öffnen"
+
+msgctxt "cm_SaveFavoriteTabs.caption"
+msgid "Save current tabs to a New Favorite Tabs"
+msgstr "Aktuelle Tabs als neuen ☆-Tab speichern"
+
+msgctxt "cm_SaveFileDetailsToFile.caption"
+msgid "Save all shown columns to file"
+msgstr "Alle dargestellten Spalten in einer Datei speichern"
+
+msgctxt "cm_SaveSelection.caption"
+msgid "Sa&ve Selection"
+msgstr "Auswahl speiche&rn"
+
+msgctxt "cm_SaveSelectionToFile.caption"
+msgid "Save S&election to File..."
+msgstr "Auswa&hl in Datei speichern …"
+
+msgctxt "cm_SaveTabs.caption"
+msgid "&Save Tabs to File"
+msgstr "Tabs in Datei &speichern"
+
+msgctxt "cm_Search.caption"
+msgid "&Search..."
+msgstr "&Suchen …"
+
+msgctxt "cm_SetAllTabsOptionDirsInNewTab.caption"
+msgid "All tabs Locked with Dir Opened in New Tabs"
+msgstr "Alle Tabs gesperrt, Verzeichniswechsel öffnet neuen Tab"
+
+msgctxt "cm_SetAllTabsOptionNormal.caption"
+msgid "Set all tabs to Normal"
+msgstr "Alle Tabs normal (entsperrt)"
+
+msgctxt "cm_SetAllTabsOptionPathLocked.caption"
+msgid "Set all tabs to Locked"
+msgstr "Alle Tabs gesperrt, kein Verzeichniswechsel möglich"
+
+msgctxt "cm_SetAllTabsOptionPathResets.caption"
+msgid "All tabs Locked with Dir Changes Allowed"
+msgstr "Alle Tabs gesperrt, Verzeichniswechsel möglich"
+
+msgctxt "cm_SetFileProperties.caption"
+msgid "Change &Attributes..."
+msgstr "Dateieigensch&aften ändern …"
+
+msgctxt "cm_SetTabOptionDirsInNewTab.caption"
+msgid "Locked with Directories Opened in New &Tabs"
+msgstr "Gesperrt, Verzeichniswechsel öffnet neuen Tab"
+
+msgctxt "cm_SetTabOptionNormal.caption"
+msgid "&Normal"
+msgstr "&Normal (entsperrt)"
+
+msgctxt "cm_SetTabOptionPathLocked.caption"
+msgid "&Locked"
+msgstr "&Gesperrt, kein Verzeichniswechsel möglich"
+
+msgctxt "cm_SetTabOptionPathResets.caption"
+msgid "Locked with &Directory Changes Allowed"
+msgstr "Gesperrt, &Verzeichniswechsel möglich"
+
+msgctxt "cm_ShellExecute.caption"
+msgid "Open"
+msgstr "Öffnen"
+
+msgctxt "cm_ShellExecute.hint"
+msgid "Open using system associations"
+msgstr "Öffnen mit Dateityp-Zuordnung des Systems"
+
+msgctxt "cm_ShowButtonMenu.caption"
+msgid "Show button menu"
+msgstr "Werkzeugleiste anzeigen"
+
+msgctxt "cm_ShowCmdLineHistory.caption"
+msgid "Show command line history"
+msgstr "Befehlszeilenverlauf anzeigen"
+
+msgctxt "cm_ShowMainMenu.caption"
+msgid "Menu"
+msgstr "Menü"
+
+msgctxt "cm_ShowSysFiles.caption"
+msgid "Show &Hidden/System Files"
+msgstr "Versteckte und Systemdateien anzeigen"
+
+msgctxt "cm_ShowTabsList.caption"
+msgid "Show Tabs List"
+msgstr "Tabs-Liste anzeigen"
+
+msgctxt "cm_ShowTabsList.hint"
+msgid "Show list of all open tabs"
+msgstr "Liste aller offenen Tabs anzeigen"
+
+msgctxt "cm_SortByAttr.caption"
+msgid "Sort by &Attributes"
+msgstr "Nach &Attributen sortieren"
+
+msgctxt "cm_SortByDate.caption"
+msgid "Sort by &Date"
+msgstr "Nach &Datum sortieren"
+
+msgctxt "cm_SortByExt.caption"
+msgid "Sort by &Extension"
+msgstr "Nach &Erweiterung sortieren"
+
+msgctxt "cm_SortByName.caption"
+msgid "Sort by &Name"
+msgstr "Nach &Name sortieren"
+
+msgctxt "cm_SortBySize.caption"
+msgid "Sort by &Size"
+msgstr "Nach &Größe sortieren"
+
+msgctxt "cm_SrcOpenDrives.caption"
+msgid "Open drive list"
+msgstr "Laufwerksliste öffnen"
+
+msgctxt "cm_SwitchIgnoreList.caption"
+msgid "Enable/disable ignore list file to not show file names"
+msgstr "\"Dateinamen nicht anzeigen\"-Liste ein-/ausschalten"
+
+msgctxt "cm_SymLink.caption"
+msgid "Create Symbolic &Link..."
+msgstr "Symlink erstellen …"
+
+msgctxt "cm_SyncChangeDir.caption"
+msgid "Synchronous navigation"
+msgstr "Synchrone Navigation"
+
+msgctxt "cm_SyncChangeDir.hint"
+msgid "Synchronous directory changing in both panels"
+msgstr "Verzeichniswechsel synchron in beiden Dateifenstern"
+
+msgctxt "cm_SyncDirs.caption"
+msgid "Syn&chronize dirs..."
+msgstr "Verzeichnisse synchronisieren …"
+
+msgctxt "cm_TargetEqualSource.caption"
+msgid "Target &= Source"
+msgstr "Ziel = &Quelle"
+
+msgctxt "cm_TestArchive.caption"
+msgid "&Test Archive(s)"
+msgstr "Archiv(e) &testen"
+
+msgctxt "cm_ThumbnailsView.caption"
+msgid "Thumbnails"
+msgstr "Vorschaubilder"
+
+msgctxt "cm_ThumbnailsView.hint"
+msgid "Thumbnails View"
+msgstr "Vorschaubilder Ansicht"
+
+msgctxt "cm_ToggleFullscreenConsole.caption"
+msgid "Toggle fullscreen mode console"
+msgstr "Vollbild-Modus der Befehlszeile ein- und ausschalten"
+
+msgctxt "cm_TransferLeft.caption"
+msgid "Transfer dir under cursor to left window"
+msgstr "Markiertes Verzeichnis in das linke Fenster bewegen"
+
+msgctxt "cm_TransferRight.caption"
+msgid "Transfer dir under cursor to right window"
+msgstr "&Markiertes Verzeichnis in das rechte Fenster bewegen"
+
+msgctxt "cm_TreeView.caption"
+msgid "&Tree View Panel"
+msgstr "Verzeichnisbaum-Feld"
+
+msgctxt "cm_UniversalSingleDirectSort.caption"
+msgid "Sort according to parameters"
+msgstr "Anhand von Parametern sortieren"
+
+msgctxt "cm_UnmarkCurrentExtension.caption"
+msgid "Unselect All with the Same Ex&tension"
+msgstr "Alle mit gleicher Erweiterung abwählen"
+
+msgctxt "cm_UnmarkCurrentName.caption"
+msgid "Unselect all files with same name"
+msgstr "Alle Dateien mit gleichem Namen abwählen"
+
+msgctxt "cm_UnmarkCurrentNameExt.caption"
+msgid "Unselect all files with same name and extension"
+msgstr "Alle Dateien mit gleichem Namen und Erweiterung abwählen"
+
+msgctxt "cm_UnmarkCurrentPath.caption"
+msgid "Unselect all in same path"
+msgstr "Alle im gleichen Pfad abwählen"
+
+msgctxt "cm_View.caption"
+msgid "View"
+msgstr "Betrachten"
+
+msgctxt "cm_ViewHistory.caption"
+msgid "Show history of visited paths for active view"
+msgstr "Den Verlauf der besuchten Pfade des aktiven Dateifensters zeigen"
+
+msgctxt "cm_ViewHistoryNext.caption"
+msgid "Go to next entry in history"
+msgstr "Zum nächsten Eintrag in der Verlaufsliste gehen"
+
+msgctxt "cm_ViewHistoryPrev.caption"
+msgid "Go to previous entry in history"
+msgstr "Zum vorigen Eintrag in der Verlaufsliste gehen"
+
+msgctxt "cm_ViewLogFile.caption"
+msgid "View log file"
+msgstr "Logdatei anzeigen"
+
+msgctxt "cm_ViewSearches.caption"
+msgid "View current search instances"
+msgstr "Aktuelle Suchfenster anzeigen"
+
+msgctxt "cm_VisitHomePage.caption"
+msgid "&Visit Double Commander Website"
+msgstr "&Homepage von Double Commander öffnen"
+
+msgctxt "cm_Wipe.caption"
+msgid "Wipe"
+msgstr "Gründlich löschen  (nur HDD)"
+
+msgctxt "cm_WorkWithDirectoryHotlist.caption"
+msgid "Work with Directory Hotlist and parameters"
+msgstr "Mit ☆-Verzeichnisliste und Parametern arbeiten"
+
+msgid "&About"
+msgstr "&Über"
+
+msgid "&Close Tab"
+msgstr "Tab &schließen"
+
+msgid "&Commands"
+msgstr "&Befehle"
+
+msgid "&Contents"
+msgstr "Hilfe &Index"
+
+msgid "&Copy..."
+msgstr "Kopieren..."
+
+msgid "&Delete"
+msgstr "L&öschen"
+
+msgid "&Edit"
+msgstr "Bea&rbeiten"
+
+msgid "&Extract Files..."
+msgstr "Dateien entpacken …"
+
+msgid "&Files"
+msgstr "&Dateien"
+
+msgid "&Flat view"
+msgstr "\"&Flache\" Darstellung  (ESC zum Abbrechen)"
+
+msgid "&Help"
+msgstr "&Hilfe"
+
+msgid "&Horizontal Panels Mode"
+msgstr "&Horizontal getrennte Dateifenster"
+
+msgid "&Invert Selection"
+msgstr "Auswahl um&kehren"
+
+msgid "&Keyboard"
+msgstr "&Tastaturkürzel Index"
+
+msgid "&Load Selection from File..."
+msgstr "Auswah&l aus Datei laden …"
+
+msgid "&Load Tabs from File"
+msgstr "&Lade Tabs aus Datei"
+
+msgid "&Locked"
+msgstr "&Gesperrt, kein Verzeichniswechsel möglich"
+
+msgid "&Mark"
+msgstr "&Markieren"
+
+msgid "&Move..."
+msgstr "Verschieben..."
+
+msgid "&Network"
+msgstr "&Netzwerk"
+
+msgid "&New Tab"
+msgstr "Ne&uer Tab"
+
+msgid "&Normal"
+msgstr "&Normal (entsperrt)"
+
+msgid "&Options..."
+msgstr "&Optionen …"
+
+msgid "&Pack Files..."
+msgstr "Dateien packen …"
+
+msgid "&Quick View Panel"
+msgstr "S&chnellansicht"
+
+msgid "&Refresh"
+msgstr "A&ktualisieren"
+
+msgid "&Rename Tab"
+msgstr "&Tab umbenennen"
+
+msgid "&Restore Selection"
+msgstr "Auswahl w&iederherstellen"
+
+msgid "&Save Tabs to File"
+msgstr "Tabs in Datei &speichern"
+
+msgid "&Search..."
+msgstr "&Suchen …"
+
+msgid "&Select All"
+msgstr "Alle wählen"
+
+msgid "&Show"
+msgstr "&Ansicht"
+
+msgid "&Test Archive(s)"
+msgstr "Archiv(e) &testen"
+
+msgid "&Toolbar..."
+msgstr "Symbolleiste …"
+
+msgid "&Tree View Panel"
+msgstr "Verzeichnisbaum-Feld"
+
+msgid "&Unselect All"
+msgstr "Alle a&bwählen"
+
+msgid "&Verify Checksum..."
+msgstr "Prüfsumme verifizieren …"
+
+msgid "&Visit Double Commander Website"
+msgstr "&Homepage von Double Commander öffnen"
+
+msgid "&{text}"
+msgstr "{}"
+
+msgid "A double click on a tab:"
+msgstr "Doppelklick auf einen Tab bewirkt:"
+
+msgid "Abort"
+msgstr "Abbrechen"
+
+msgid "About"
+msgstr "Über"
+
+msgid "Access date/time"
+msgstr "Datum/Zeit des letzten Zugriffs"
+
+msgid "Accessed"
+msgstr "Letzter Zugriff"
+
+msgid "Action name"
+msgstr "Name der Aktion"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Add"
+msgstr "Hinzufügen"
+
+msgid "Add column"
+msgstr "Spalte hinzufügen"
+
+msgid "Add current dir"
+msgstr "Aktuelles Verzeichnis hinzufügen"
+
+msgid "Add path from active frame"
+msgstr "Pfad aus dem aktiven Dateifenster hinzufügen"
+
+msgid "Add path from inactive frame"
+msgstr "Pfad aus dem inaktiven Dateifenster hinzufügen"
+
+msgid "Add selected names"
+msgstr "Gewählte Namen hinzufügen"
+
+msgid "Add selected names with full path"
+msgstr "Gewählte Namen mit komplettem Pfad hinzufügen"
+
+msgid "Add separator"
+msgstr "Trennzeichen hinzufügen"
+
+msgid "Add sub-menu"
+msgstr "Untermenü hinzufügen"
+
+msgid "Add {} selected dirs"
+msgstr "{} markierte Verzeichnisse hinzufügen"
+
+msgid "Algorithm"
+msgstr "Algorithmus"
+
+msgid "Align"
+msgstr "Ausrichten"
+
+msgid "All"
+msgstr "Alle"
+
+msgid "All (unlimited)"
+msgstr "alle (unbegrenzte Tiefe)"
+
+msgid "All tabs Locked with Dir Changes Allowed"
+msgstr "Alle Tabs gesperrt, Verzeichniswechsel möglich"
+
+msgid "All tabs Locked with Dir Opened in New Tabs"
+msgstr "Alle Tabs gesperrt, Verzeichniswechsel öffnet neuen Tab"
+
+msgid "Alphabetical order"
+msgstr "Alphabetisch sortiert"
+
+msgid "Also in the extension"
+msgstr "Auch die Dateierweiterungen ersetzen"
+
+msgid "Alt+X Exit"
+msgstr "Alt+X Beenden"
+
+msgid "Append"
+msgstr "Anhängen"
+
+msgid "Apply"
+msgstr "Anwenden"
+
+msgid "Archiver"
+msgstr "Archivierer"
+
+msgid "Archivers"
+msgstr "Packer"
+
+msgid "At the beginning"
+msgstr "Am Anfang hinzufügen"
+
+msgid "At the end"
+msgstr "Am Ende hinzufügen"
+
+msgid "Attributes"
+msgstr "Attribute"
+
+msgid "Auto configure"
+msgstr "Auto-Konfiguration"
+
+msgid "Auto refresh"
+msgstr "Automatische Aktualisierung"
+
+msgid "Auto-rename"
+msgstr "Quelldateien automatisch umbenennen"
+
+msgid "BYTE"
+msgstr "Byte"
+
+msgid "Behaviors"
+msgstr "Verhalten"
+
+msgid "Bold"
+msgstr "Fett"
+
+msgid "Brief"
+msgstr "Kompakt"
+
+msgid "Brief view"
+msgstr "Kompakte Ansicht"
+
+msgid "Browse and use selected path"
+msgstr "Durchsuche und verwende den gewählten Pfad"
+
+msgid "Buffer size for file operations (KiB):"
+msgstr "Puffergröße für Dateioperationen (in KB):"
+
+msgid "Bytes"
+msgstr "Byte"
+
+msgid "C&onfiguration"
+msgstr "K&onfigurieren"
+
+msgid "Calculate &Occupied Space"
+msgstr "Belegten &Speicherplatz berechnen"
+
+msgid "Calculate Check&sum..."
+msgstr "Prüf&summe berechnen …"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Cancel (Esc)"
+msgstr "Abbrechen (Esc)"
+
+msgid "Cannot copy or move a file onto itself: {}"
+msgstr "Die Datei »{}« kann nicht in sich selbst kopiert/verschoben werden!"
+
+msgid "Cannot copy the special file {}"
+msgstr "Kann die spezielle Datei {} nicht kopieren"
+
+msgid "Cannot overwrite folder {} with a file"
+msgstr "Ein Verzeichnis mit Namen »{}« besteht bereits."
+
+msgid "Case sensitive"
+msgstr "Groß-/Kleinschreibung beachten"
+
+msgid "Center"
+msgstr "Zentrieren"
+
+msgid "Change &Attributes..."
+msgstr "Dateieigensch&aften ändern …"
+
+msgid "Change date/time"
+msgstr "Datum/Zeit ändern"
+
+msgid "Check free space"
+msgstr "Speicherplatz prüfen"
+
+msgid "Choose"
+msgstr "Auswählen"
+
+msgid "Clone"
+msgstr "Klonen"
+
+msgid "Close"
+msgstr "Schließen"
+
+msgid "Close &All Tabs"
+msgstr "&Alle Tabs schließen"
+
+msgid "Close (Esc)"
+msgstr "Schließen (Esc)"
+
+msgid "Close Duplicate Tabs"
+msgstr "Doppelte Tabs schließen"
+
+msgid "Colors"
+msgstr "Farben"
+
+msgid "Columns"
+msgstr "Spalten"
+
+msgid "Columns view"
+msgstr "Spaltenansicht"
+
+msgid "Com&bine Files..."
+msgstr "Dateien zusammenfügen …"
+
+msgid "Command"
+msgstr "Befehl"
+
+msgid "Command for just running a terminal (F9):"
+msgstr "Befehl, um die Terminalemulation zu öffnen:"
+
+msgid "Command for running a command in a terminal and closing it afterwards:"
+msgstr "Befehl, um einen Befehl in der Terminalemulation auszuführen und danach zu beenden:"
+
+msgid "Command for running a command in a terminal that stays open:"
+msgstr "Befehl, um einen Befehl in der Terminalemulation auszuführen und dann offen zu bleiben:"
+
+msgid "Command line"
+msgstr "Befehlszeile"
+
+msgid "Command line history"
+msgstr "Verlauf der Befehlszeile"
+
+msgid "Commands"
+msgstr "Befehle"
+
+msgid "Comment"
+msgstr "Kommentar/Beschreibung"
+
+msgid "Commit"
+msgstr "Übertragen"
+
+msgid "Compare"
+msgstr "Vergleichen"
+
+msgid "Compare Directories"
+msgstr "Verzeichnisse vergleichen"
+
+msgid "Compare by &Contents"
+msgstr "Vergleiche nach &Inhalt"
+
+msgid "Comparing…"
+msgstr "Vergleichen …"
+
+msgid "Compressed size"
+msgstr "Komprimierte Größe"
+
+msgid "Configuration"
+msgstr "Einstellungen"
+
+msgid "Configuration of &Plugins"
+msgstr "Konfiguration der Plugins"
+
+msgid "Configuration of Archivers"
+msgstr "Konfiguration der Packer"
+
+msgid "Configuration of Directory Hotlist"
+msgstr "Konfiguration der ☆-Verzeichnisliste"
+
+msgid "Configuration of Favorite Tabs"
+msgstr "Konfiguration der ☆-Tabs"
+
+msgid "Configuration of File &Associations"
+msgstr "Konfiguration der Dateityp-Zuordnungen"
+
+msgid "Configuration of folder tabs"
+msgstr "Konfiguration der Tabs"
+
+msgid "Configure custom columns"
+msgstr "Konfiguriere benutzerdefinierte Spalten"
+
+msgid "Confirm overwrites"
+msgstr "Überschreiben bestätigen"
+
+msgid "Connect"
+msgstr "Verbinden"
+
+msgid "Copy"
+msgstr "Kopieren"
+
+msgid "Copy &Filename(s) to Clipboard"
+msgstr "Datei&namen in die Zwischenablage kopieren"
+
+msgid "Copy Filename(s) with Full &Path"
+msgstr "Dateinamen mit komplettem &Pfad kopieren"
+
+msgid "Copy all shown &columns"
+msgstr "Alle markierten Daten in die Zwischenablage kopieren"
+
+msgid "Copy attributes"
+msgstr "Attribute kopieren"
+
+msgid "Copy date/time"
+msgstr "Datum/Zeit kopieren"
+
+msgid "Copy file {}"
+msgstr "Datei {} kopieren"
+
+msgid "Copy ownership"
+msgstr "Besitzer kopieren"
+
+msgid "Copy to clipboard"
+msgstr "In die Zwischenablage kopieren"
+
+msgid "Copy {} to:"
+msgstr "Datei(en) kopieren:"
+
+msgid "Copy/Move/Create link/symlink"
+msgstr "Kopieren/Verschieben/Erstellen von Link/Symlink"
+
+msgid "Copying"
+msgstr "Kopieren"
+
+msgid "Copy…"
+msgstr "Kopieren…"
+
+msgid "Correct links"
+msgstr "Links korrigieren"
+
+msgid "Counter"
+msgstr "Zähler"
+
+msgid "Create &Directory"
+msgstr "&Verzeichnis erstellen"
+
+msgid "Create &Hard Link..."
+msgstr "&Hardlink erstellen …"
+
+msgid "Create &link..."
+msgstr "Hardlink erstellen …"
+
+msgid "Create &symlink..."
+msgstr "Symlink erstellen …"
+
+msgid "Create Symbolic &Link..."
+msgstr "Symlink erstellen …"
+
+msgid "Create a log file:"
+msgstr "Erstelle Logdatei:"
+
+msgid "Create directory {name}"
+msgstr "Verzeichnis {} erstellen"
+
+msgid "Create directory {}"
+msgstr "Verzeichnis {} erstellen"
+
+msgid "Create hard link"
+msgstr "Erstelle Hardlink"
+
+msgid "Create link {}"
+msgstr "Link {} erstellen"
+
+msgid "Create new directory:"
+msgstr "Neues Verzeichnis erstellen:"
+
+msgid "Create separate archives, one per selected file/dir"
+msgstr "Für jede(s) gewählte Datei/Verzeichnis ein separates Archiv erstellen"
+
+msgid "Create separate checksum file for each directory"
+msgstr "Einzelne Prüfsumme für jedes Verzeichnis erstellen"
+
+msgid "Create separate checksum file for each file"
+msgstr "Einzelne Prüfsumme für jede Datei erstellen"
+
+msgid "Create symbolic link"
+msgstr "Symlink erstellen"
+
+msgid "Create/Delete directories"
+msgstr "Erstellen/Löschen von Verzeichnissen"
+
+msgid "Created"
+msgstr "Erstellt"
+
+msgid "Creation date/time"
+msgstr "Datum/Zeit der Erstellung"
+
+msgid "Current folder only"
+msgstr "nur das aktuelle Verzeichnis"
+
+msgid "Current operation:"
+msgstr "Aktueller Vorgang:"
+
+msgid "Custom columns"
+msgstr "Benutzerdefinierte Spalten"
+
+msgid "Cut"
+msgstr "Ausschneiden"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Date and time format:"
+msgstr "Datums- und Zeitformat:"
+
+msgid "Default"
+msgstr "Standard"
+
+msgid "Delete"
+msgstr "Löschen"
+
+msgid "Delete  (Ctrl+D)"
+msgstr "Löschen  (Ctrl+D)"
+
+msgid "Delete \"{}\"?"
+msgstr "⚠  »{}« endgültig löschen?"
+
+msgid "Delete file {}"
+msgstr "Datei {} löschen"
+
+msgid "Delete preset \"{name}\"?"
+msgstr "Sicher, dass Sie Voreinstellung »{}« löschen wollen?"
+
+msgid "Delete {} items?"
+msgstr "⚠  Diese {} Dateien/Verzeichnisse endgültig löschen?"
+
+msgid "Deleted"
+msgstr "Entfernt"
+
+msgid "Delete… (Del)"
+msgstr "Löschen… (Del)"
+
+msgid "Deleting"
+msgstr "Löschen"
+
+msgid "Description"
+msgstr "Beschreibung"
+
+msgid "Destination that the link will point to"
+msgstr "Bestehendes Ziel (auf das der Hardlink zeigt)"
+
+msgid "Differ"
+msgstr "Vergleichsprogramm"
+
+msgid "Directory &Hotlist"
+msgstr "☆-Verzeichnisliste"
+
+msgid "Directory Hotlist"
+msgstr "☆-Verzeichnisliste"
+
+msgid "Directory history"
+msgstr "Verzeichnisverlauf"
+
+msgid "Directory hotlist"
+msgstr "☆-Verzeichnisliste"
+
+msgid "Disable all"
+msgstr "Alle deaktivieren"
+
+msgid "Do command"
+msgstr "Befehl ausführen"
+
+msgid "Do you want to test selected archives?"
+msgstr "Die ausgewählten Archive testen?"
+
+msgid "Do you want to verify selected checksums?"
+msgstr "Möchten Sie die ausgewählten Prüfsummen verifizieren?"
+
+msgid "Don't show the files and folders below"
+msgstr "Die folgenden Dateien und Verzeichnisse ignorieren (nicht zeigen)"
+
+msgid "Done: "
+msgstr "Fertig: "
+
+msgid "Down"
+msgstr "Abwärts"
+
+msgid "Down (Alt+↓)"
+msgstr "Abwärts (Alt+↓)"
+
+msgid "Drag & drop"
+msgstr "Ziehen und ablegen (Drag and Drop)"
+
+msgid "Duplicated name auto-rename style:"
+msgstr "Doppelte Dateinamen automatisch so erweitern:"
+
+msgid "E&xit"
+msgstr "&Beenden"
+
+msgid "Edit"
+msgstr "Bearbeiten"
+
+msgid "Edit Co&mment..."
+msgstr "Beschreibung bearbeiten (descript.ion)..."
+
+msgid "Edit names…  (F4)"
+msgstr "Namen bearbeiten …  (F4)"
+
+msgid "Edit new file"
+msgstr "Datei erstellen und bearbeiten"
+
+msgid "Editor"
+msgstr "Texteditor"
+
+msgid "Enable all"
+msgstr "Alle aktivieren"
+
+msgid "Enabled"
+msgstr "Aktiviert"
+
+msgid "Encodings"
+msgstr "Kodierung"
+
+msgid "Encrypt"
+msgstr "Verschlüsseln"
+
+msgid "Encrypt (asks for a password)"
+msgstr "Verschlüsseln"
+
+msgid "Error: "
+msgstr "Fehler: "
+
+msgid "Exclude files"
+msgstr "Dateien ausschließen"
+
+msgid "Execute"
+msgstr "Ausführen"
+
+msgid "Execute &internal command..."
+msgstr "Internen Befehl ausführen …"
+
+msgid "Executing operations"
+msgstr "Operationen ausführen"
+
+msgid "Export selected…"
+msgstr "Gewählte exportieren…"
+
+msgid "Ext"
+msgstr "Erw"
+
+msgid "Extension"
+msgstr "Erweiterung"
+
+msgid "Extensions"
+msgstr "Erweiterungen"
+
+msgid "External command line execution"
+msgstr "Externe Ausführung einer Befehlszeile"
+
+msgid "Extract"
+msgstr "Entpacken"
+
+msgid "Extract \"{}\" to:"
+msgstr "Dateien entpacken:"
+
+msgid "Extract file {}"
+msgstr "Datei {} entpacken"
+
+msgid "Extract without path"
+msgstr "Ohne Pfad entpacken"
+
+msgid "Extract {} archives to:"
+msgstr "Dateien entpacken:"
+
+msgid "F&avorites"
+msgstr "☆-&Tabs"
+
+msgid "F3 View"
+msgstr "F3 Betrachten"
+
+msgid "F4 Edit"
+msgstr "F4 Bearbeiten"
+
+msgid "F5 Copy"
+msgstr "F5 Kopieren"
+
+msgid "F6 Move"
+msgstr "F6 Verschieben"
+
+msgid "F7 New folder"
+msgstr "F7 Verzeichnis erstellen"
+
+msgid "F8 Delete"
+msgstr "F8 Löschen"
+
+msgid "FLOAT"
+msgstr "Gleitkomma"
+
+msgid "Favorite Tabs"
+msgstr "☆-Tabs"
+
+msgid "Favorite tabs"
+msgstr "☆-Tabs"
+
+msgid "Feed to panel"
+msgstr "In Listbox einfügen"
+
+msgid "File"
+msgstr "Datei"
+
+msgid "File associations"
+msgstr "Dateityp-Zuordnungen"
+
+msgid "File masks"
+msgstr "Dateimaske"
+
+msgid "File not found: {}"
+msgstr "Datei »{}« nicht gefunden."
+
+msgid "File operation log file"
+msgstr "Dateioperation Logdatei"
+
+msgid "File operations"
+msgstr "Dateioperationen"
+
+msgid "File panels"
+msgstr "Dateifenster"
+
+msgid "File size format:"
+msgstr "Format der Dateigröße:"
+
+msgid "File system"
+msgstr "Dateisystem"
+
+msgid "File system plugins"
+msgstr "Dateisystem-Plugins"
+
+msgid "File types"
+msgstr "Dateitypen"
+
+msgid "File {} exists, overwrite?"
+msgstr "Datei {} existiert bereits. Überschreiben?"
+
+msgid "Files views"
+msgstr "Dateiansicht"
+
+msgid "Files: {}, Dirs: {}, Size: {} ({} bytes)"
+msgstr "Dateien: {}, Verzeichnisse: {}, Größe: {} ({} Byte)"
+
+msgid "Find"
+msgstr "Suchen"
+
+msgid "Find files"
+msgstr "Dateien suchen"
+
+msgid "Find text"
+msgstr "Text suchen"
+
+msgid "First match only"
+msgstr "Nur einmal pro Datei ersetzen"
+
+msgid "Flat buttons"
+msgstr "Flache Tastflächen"
+
+msgid "Folder"
+msgstr "Verzeichnis"
+
+msgid "Folder tabs"
+msgstr "Tabs"
+
+msgid "Folder {} exists. Merge into it?"
+msgstr "Verzeichnis {} besteht bereits, zusammenfügen?"
+
+msgid "Follow links"
+msgstr "Links folgen"
+
+msgid "Fonts"
+msgstr "Schriftarten"
+
+msgid "Format parsing mode:"
+msgstr "Archivierungsanalyse-Modus:"
+
+msgid "Formatting"
+msgstr "Formatierung"
+
+msgid "From:"
+msgstr "Von:"
+
+msgid "Full"
+msgstr "Ausführlich"
+
+msgid "Function key buttons"
+msgstr "[F-Tasten] anzeigen (unten)"
+
+msgid "GUID"
+msgstr "GUID (UUID)"
+
+msgid "Gigabytes"
+msgstr "Gigabyte"
+
+msgid "Go to Double Commander special path..."
+msgstr "Zu speziellem Double Commander Pfad gehen …"
+
+msgid "Go to environment variable..."
+msgstr "Zu Umgebungsvariable gehen …"
+
+msgid "Go to file"
+msgstr "Zu Datei gehen"
+
+msgid "Group"
+msgstr "Gruppe"
+
+msgid "Hide these drives (masks, separated by ;)"
+msgstr "Schwarze Liste für Laufwerke"
+
+msgid "Home folder"
+msgstr "Zum Benutzerverzeichnis wechseln"
+
+msgid "Hot keys"
+msgstr "Tastaturkürzel"
+
+msgid "Hotdir name"
+msgstr "Name von dem ☆-Verzeichnis"
+
+msgid "Hotdir path"
+msgstr "Pfad von dem ☆-Verzeichnis"
+
+msgid "ID position"
+msgstr "ID Position"
+
+msgid "ID seek range"
+msgstr "ID Such-Bereich"
+
+msgid "Icon size"
+msgstr "Größe der Icons"
+
+msgid "Ignore"
+msgstr "Ignorieren"
+
+msgid "Ignore All"
+msgstr "Alle ignorieren"
+
+msgid "Ignore list"
+msgstr "Schwarze Liste"
+
+msgid "Import…"
+msgstr "Importieren …"
+
+msgid "Include date in log filename"
+msgstr "Datum im Namen der Logdatei"
+
+msgid "Insert"
+msgstr "Einfügen"
+
+msgid "Italic"
+msgstr "Kursiv"
+
+msgid "Keep existing tabs"
+msgstr "Bestehende Tabs erhalten"
+
+msgid "Keep made thumbnails in the desktop's thumbnail cache"
+msgstr "Speichern von Vorschaubildern im Cache"
+
+msgid "Keep the terminal open afterwards"
+msgstr "Terminalemulation offen lassen, wenn der Vorgang abgeschlossen ist"
+
+msgid "Keyboard"
+msgstr "Tastatur"
+
+msgid "Kilobytes"
+msgstr "Kilobyte"
+
+msgid "Language"
+msgstr "Sprache"
+
+msgid "Launch external"
+msgstr "Extern starten"
+
+msgid "Left"
+msgstr "Links"
+
+msgid "Left panel shows the right one's folder"
+msgstr "Aktuelles Verzeichnis der rechten Seite auch auf der linken Seite anzeigen"
+
+msgid "Limit tab title length to"
+msgstr "Länge der Tab-Titelzeile begrenzen auf"
+
+msgid "Link name"
+msgstr "Hardlink-Name"
+
+msgid "Link to"
+msgstr "Verlinken mit"
+
+msgid "List"
+msgstr "Liste"
+
+msgid "List of \"Find files\" windows"
+msgstr "Liste der 'Dateisuche'-Fenster"
+
+msgid "Listing format"
+msgstr "Auflistungsformat"
+
+msgid "Load"
+msgstr "Laden"
+
+msgid "Load Selection from Clip&board"
+msgstr "Auswahl aus der &Zwischenablage laden"
+
+msgid "Load names from clipboard"
+msgstr "Namen laden aus der Zwischenablage"
+
+msgid "Load names from file…  (F3)"
+msgstr "Namen laden von Datei …  (F3)"
+
+msgid "Load tabs from Favorite Tabs"
+msgstr "Tabs von ☆-Tabs laden"
+
+msgid "Locked with &Directory Changes Allowed"
+msgstr "Gesperrt, &Verzeichniswechsel möglich"
+
+msgid "Locked with Directories Opened in New &Tabs"
+msgstr "Gesperrt, Verzeichniswechsel öffnet neuen Tab"
+
+msgid "Log errors"
+msgstr "Fehler aufzeichnen"
+
+msgid "Log information messages"
+msgstr "Informationsmeldungen aufzeichnen"
+
+msgid "Log operations"
+msgstr "Folgende Vorgänge aufzeichnen"
+
+msgid "Log result"
+msgstr "Log"
+
+msgid "Log successful operations"
+msgstr "Erfolgreich abgeschlossene Vorgänge aufzeichnen"
+
+msgid "Main"
+msgstr "Haupt-Fenster"
+
+msgid "Main font"
+msgstr "Hauptschriftart"
+
+msgid "Make path absolute"
+msgstr "Pfad absolut machen"
+
+msgid "Make relative to Double Commander special path..."
+msgstr "Relativ zu speziellem Double Commander Pfad machen …"
+
+msgid "Make relative to environment variable..."
+msgstr "Relativ zur Umgebungsvariable machen …"
+
+msgid "Make relative to hotdir path"
+msgstr "Relativ zum ☆-Verzeichnis-Pfad machen"
+
+msgid "Media type"
+msgstr "Medienart"
+
+msgid "Megabytes"
+msgstr "Megabyte"
+
+msgid "Menu"
+msgstr "Menü"
+
+msgid "Merge"
+msgstr "Zusammenfügen"
+
+msgid "Merge All"
+msgstr "Alle zusammenfügen"
+
+msgid "Miscellaneous"
+msgstr "Verschiedenes"
+
+msgid "Missing"
+msgstr "Fehlend"
+
+msgid "Mode"
+msgstr "Modus"
+
+msgid "Modification date/time"
+msgstr "Datum/Zeit der letzten Änderung"
+
+msgid "Modified"
+msgstr "Geändert"
+
+msgid "Mouse"
+msgstr "Maus"
+
+msgid "Move"
+msgstr "Verschieben"
+
+msgid "Move \"{}\" to the trash?"
+msgstr "»{}« in den Papierkorb verschieben?"
+
+msgid "Move file {}"
+msgstr "Datei {} verschieben"
+
+msgid "Move to archive"
+msgstr "In Archiv verschieben"
+
+msgid "Move {} items to the trash?"
+msgstr "Diese {} Dateien/Verzeichnisse in den Papierkorb verschieben?"
+
+msgid "Move/rename {} to:"
+msgstr "Datei(en) verschieben:"
+
+msgid "Move…"
+msgstr "Verschieben…"
+
+msgid "Moving"
+msgstr "Verschieben"
+
+msgid "Multi-&Rename Tool"
+msgstr "Meh&rfaches umbenennen"
+
+msgid "Name without extension"
+msgstr "Name ohne Erweiterung"
+
+msgid "Name, a-z"
+msgstr "Name, a bis z"
+
+msgid "Network &Connect..."
+msgstr "Net&zwerk verbinden …"
+
+msgid "Network &Disconnect"
+msgstr "Netzwerk &trennen"
+
+msgid "Network &Quick Connect..."
+msgstr "Netzwerk schnell &verbinden …"
+
+msgid "New"
+msgstr "Neu"
+
+msgid "New (Ins)"
+msgstr "Neu (Ins)"
+
+msgid "New file"
+msgstr "Neue Datei"
+
+msgid "New name"
+msgstr "Neuer Name"
+
+msgid "New name:"
+msgstr "Neuer Name:"
+
+msgid "New preset name"
+msgstr "Neuen Namen für die Voreinstellung eingeben"
+
+msgid "New search instance..."
+msgstr "Neues Suchfenster …"
+
+msgid "New tab name:"
+msgstr "Neuer Name für Tab:"
+
+msgid "No"
+msgstr "Nein"
+
+msgid "None"
+msgstr "Nichts"
+
+msgid "Not containing"
+msgstr "Suche Dateien die NICHT den Text enthalten"
+
+msgid "Number of wipe passes:"
+msgstr "Überschreibvorgänge beim gründlich Löschen (keine SSD, MMC, USB-Sticks!):"
+
+msgid "OCTAL"
+msgstr "Oktal"
+
+msgid "Octal"
+msgstr "Oktal"
+
+msgid "Old name"
+msgstr "Alter Dateiname"
+
+msgid "Open"
+msgstr "Öffnen"
+
+msgid "Open &Folder in a New Tab"
+msgstr "Verzeichnis in neue&m Tab öffnen"
+
+msgid "Open &VFS List"
+msgstr "&VFS-Liste öffnen"
+
+msgid "Open new tabs next to the current tab (else at the end)"
+msgstr "Neuen Tab neben aktuellem Tab einfügen"
+
+msgid "Operation status"
+msgstr "Status der Vorgänge"
+
+msgid "Operations &Viewer"
+msgstr "Vorgänge in Warteschlange"
+
+msgid "Options"
+msgstr "Optionen"
+
+msgid "Options (F2)"
+msgstr "Optionen (F2)"
+
+msgid "Others"
+msgstr "Andere"
+
+msgid "Overwrite"
+msgstr "Überschreiben"
+
+msgid "Overwrite All"
+msgstr "Alle überschreiben"
+
+msgid "Overwrite All Larger"
+msgstr "Alle größeren überschreiben"
+
+msgid "Overwrite All Older"
+msgstr "Alle älteren überschreiben"
+
+msgid "Overwrite All Smaller"
+msgstr "Alle kleineren überschreiben"
+
+msgid "Overwrite existing files"
+msgstr "Vorhandene Dateien überschreiben"
+
+msgid "Overwrite larger"
+msgstr "Alle größeren überschreiben"
+
+msgid "Overwrite smaller"
+msgstr "Alle kleineren überschreiben"
+
+msgid "Overwrite:"
+msgstr "Überschreiben:"
+
+msgid "Owner"
+msgstr "Besitzer"
+
+msgid "Pack \"{}\" to the archive:"
+msgstr "Packe Datei(en) in Archiv:"
+
+msgid "Pack to file {}"
+msgstr "In Datei {} packen"
+
+msgid "Pack {} items to the archive:"
+msgstr "Packe Datei(en) in Archiv:"
+
+msgid "Pack/Unpack"
+msgstr "Packen/Entpacken"
+
+msgid "Parameters"
+msgstr "Parameter"
+
+msgid "Parent folder"
+msgstr "Zum übergeordneten Verzeichnis wechseln"
+
+msgid "Partial name"
+msgstr "Suche nach Teil des Dateinamens"
+
+msgid "Password"
+msgstr "Passwort"
+
+msgid "Paste"
+msgstr "Einfügen"
+
+msgid "Path"
+msgstr "Pfad"
+
+msgid "Please select only checksum files!"
+msgstr "Bitte nur Prüfsummen-Dateien auswählen!"
+
+msgid "Preset \"{name}\" already exists. Overwrite?"
+msgstr "Voreinstellung »{}« besteht bereits. Überschreiben?"
+
+msgid "Preset name"
+msgstr "Name der Voreinstellung"
+
+msgid "Presets"
+msgstr "Vorgaben"
+
+msgid "Process comments with files and folders (descript.ion)"
+msgstr "Beschreibungen von Dateien/Verzeichnissen mitbearbeiten"
+
+msgid "Program shutdown"
+msgstr "Programm herunterfahren"
+
+msgid "Program start"
+msgstr "Programm starten"
+
+msgid "Queue (Shift+Enter)"
+msgstr "Warteschlange (Shift+Enter)"
+
+msgid "Quick search/filter"
+msgstr "Schnelle Suche/Filter"
+
+msgid "Re&verse Order"
+msgstr "&Umgekehrt anordnen"
+
+msgid "Read"
+msgstr "Lesen"
+
+msgid "Regular expression"
+msgstr "Reguläre Ausdrücke"
+
+msgid "Regular expressions"
+msgstr "Reguläre Ausdrücke"
+
+msgid "Reload the last Favorite Tabs loaded"
+msgstr "Zuletzt geladenen ☆-Tab erneut laden"
+
+msgid "Remove"
+msgstr "Entfernen"
+
+msgid "Remove (Del)"
+msgstr "Entfernen (Del)"
+
+msgid "Remove all inactive tabs?"
+msgstr "Alle inaktiven Tabs entfernen?"
+
+msgid "Remove directory {}"
+msgstr "Verzeichnis {} entfernen"
+
+msgid "Remove selection"
+msgstr "Auswahl entfernen"
+
+msgid "Rename"
+msgstr "Umbenennen"
+
+msgid "Rename (F9)"
+msgstr "Umbenennen (F9)"
+
+msgid "Rename existing"
+msgstr "Zieldateien automatisch umbenennen"
+
+msgid "Rename…  (Shift+F6)"
+msgstr "Umbenennen…  (Shift+F6)"
+
+msgid "Replace"
+msgstr "Ersetzen"
+
+msgid "Replace with"
+msgstr "Ersetzen mit"
+
+msgid "Require a CRC32 verification file"
+msgstr "Benötigt eine CRC32-Datei zum Verifizieren"
+
+msgid "Resave on the last Favorite Tabs loaded"
+msgstr "Erneut in zuletzt geladenem ☆-Tab speichern"
+
+msgid "Reserve space"
+msgstr "Speicherplatz reservieren"
+
+msgid "Reset (Ctrl+R)"
+msgstr "Zurücksetzen (Ctrl+R)"
+
+msgid "Restore"
+msgstr "Wiederherstellen"
+
+msgid "Resume"
+msgstr "Fortsetzen"
+
+msgid "Retry"
+msgstr "Wiederholen"
+
+msgid "Reverse copy direction"
+msgstr "Kopierrichtung umkehren"
+
+msgid "Right"
+msgstr "Rechts"
+
+msgid "Right panel shows the left one's folder"
+msgstr "Aktuelles Verzeichnis der linken Seite auch auf der rechten Seite anzeigen"
+
+msgid "Root folder"
+msgstr "Zum Stammverzeichnis wechseln"
+
+msgid "Run &Terminal"
+msgstr "Terminalemulation öffnen"
+
+msgid "Run in terminal"
+msgstr "In der Terminalemulation ausführen"
+
+msgid "Sa&ve Selection"
+msgstr "Auswahl speiche&rn"
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "Save  (Ctrl+S)"
+msgstr "Speichern  (Ctrl+S)"
+
+msgid "Save Position"
+msgstr "Position und Größe von DC merken"
+
+msgid "Save S&election to File..."
+msgstr "Auswa&hl in Datei speichern …"
+
+msgid "Save Settings"
+msgstr "Einstellungen speichern"
+
+msgid "Save as…  (F12)"
+msgstr "Speichern unter …  (F12)"
+
+msgid "Save checksum file(s) to:"
+msgstr "Prüfsummen-Datei(en) speichern unter:"
+
+msgid "Save current tabs to a New Favorite Tabs"
+msgstr "Aktuelle Tabs als neuen ☆-Tab speichern"
+
+msgid "Save preset as"
+msgstr "Voreinstellung speichern unter"
+
+msgid "Save the directory history"
+msgstr "Verzeichnisverlauf speichern"
+
+msgid "Saved left tabs go"
+msgstr "Links gespeicherte Tabs werden wiederhergestellt"
+
+msgid "Saved right tabs go"
+msgstr "Rechts gespeicherte Tabs werden wiederhergestellt"
+
+msgid "Search"
+msgstr "Suchen"
+
+msgid "Search in"
+msgstr "In Verzeichnis starten"
+
+msgid "Search in archives"
+msgstr "In Archiv(en) suchen"
+
+msgid "Search:"
+msgstr "Suchen:"
+
+msgid "Select All with the Same E&xtension"
+msgstr "Alle mit gleicher &Erweiterung wählen"
+
+msgid "Select a &Group..."
+msgstr "&Gruppe wählen …"
+
+msgid "Select for copying (default direction)"
+msgstr "Zum Kopieren auswählen (Standardrichtung)"
+
+msgid "Select for copying -> (left to right)"
+msgstr "Zum Kopieren auswählen -> (von links nach rechts)"
+
+msgid "Select for copying <- (right to left)"
+msgstr "Zum Kopieren auswählen <- (von rechts nach links)"
+
+msgid "Select for deleting -> (right)"
+msgstr "Zum Löschen auswählen -> (rechts)"
+
+msgid "Select for deleting <- (left)"
+msgstr "Zum Löschen auswählen <- (links)"
+
+msgid "Select for deleting <-> (both)"
+msgstr "Zum Löschen auswählen <-> (beide Seiten)"
+
+msgid "Selected: {} of {}, files: {} of {}, folders: {} of {}"
+msgstr "Ausgewählt: {} von {}, Dateien: {} von {}, Verzeichnisse: {} von {}"
+
+msgid "Separator"
+msgstr "Trennzeichen"
+
+msgid "Set all tabs to Locked"
+msgstr "Alle Tabs gesperrt, kein Verzeichniswechsel möglich"
+
+msgid "Set all tabs to Normal"
+msgstr "Alle Tabs normal (entsperrt)"
+
+msgid "Settings file"
+msgstr "Konfigurationsdatei"
+
+msgid "Sho&w Occupied Space"
+msgstr "&Belegten Speicherplatz anzeigen"
+
+msgid "Show &File Properties"
+msgstr "Dateiei&genschaften anzeigen"
+
+msgid "Show &Hidden/System Files"
+msgstr "Versteckte und Systemdateien anzeigen"
+
+msgid "Show a confirmation window for:"
+msgstr "Bestätigungsdialog zeigen für:"
+
+msgid "Show a tooltip for files in the panels"
+msgstr "Tooltips für Dateien im Dateifenster anzeigen (erscheinen nach kurzem verharren des Mauszeigers)"
+
+msgid "Show captions"
+msgstr "Bezeichnung anzeigen"
+
+msgid "Show file extensions"
+msgstr "Dateierweiterungen anzeigen"
+
+msgid "Show locked tabs with an asterisk *"
+msgstr "Alle gesperrten Tabs mit einem * (Stern) markieren"
+
+msgid "Show square brackets around directories"
+msgstr "Eckige Klammern um Verzeichnisse anzeigen"
+
+msgid "Show the active folder in the window title"
+msgstr "Aktuelles Verzeichnis in der Titelleiste anzeigen"
+
+msgid "Show the copy/move dialog after a drop"
+msgstr "Bestätigungsdialog nach dem Ziehen und Ablegen von Dateien anzeigen"
+
+msgid "Show the progress of operations at first in:"
+msgstr "Operationsfortschritt anzeigen in:"
+
+msgid "Show the tab row also when there is only one tab"
+msgstr "Tab-Titel auch zeigen, wenn nur ein Tab vorhanden ist"
+
+msgid "Show toolbar"
+msgstr "Symbolleiste anzeigen"
+
+msgid "Show:"
+msgstr "Zeige:"
+
+msgid "Size"
+msgstr "Größe"
+
+msgid "Skip"
+msgstr "Überspringen"
+
+msgid "Skip All"
+msgstr "Alle überspringen"
+
+msgid "Skip errors of file operations without asking"
+msgstr "Fehler bei Dateioperationen ignorieren und sie im Logfenster anzeigen"
+
+msgid "Sorry, no \"Find files\" window yet..."
+msgstr "Leider noch keine 'Dateisuche'-Fenster …"
+
+msgid "Sort by &Attributes"
+msgstr "Nach &Attributen sortieren"
+
+msgid "Sort by &Date"
+msgstr "Nach &Datum sortieren"
+
+msgid "Sort by &Extension"
+msgstr "Nach &Erweiterung sortieren"
+
+msgid "Sort by &Name"
+msgstr "Nach &Name sortieren"
+
+msgid "Sort by &Size"
+msgstr "Nach &Größe sortieren"
+
+msgid "Sorting"
+msgstr "Sortierung"
+
+msgid "Sorting directories:"
+msgstr "Sortierung von Verzeichnissen:"
+
+msgid "Special Dirs"
+msgstr "Sonderverzeichnisse"
+
+msgid "Speed {}/s, time remaining {}"
+msgstr "Geschwindigkeit {}/s, verbleibende Zeit {}"
+
+msgid "Spl&it File..."
+msgstr "Datei aufteilen …"
+
+msgid "Split the file to directory:"
+msgstr "Datei aufteilen in Verzeichnis:"
+
+msgid "Start path"
+msgstr "Startpfad"
+
+msgid "Start/shutdown"
+msgstr "Start/Herunterfahren"
+
+msgid "Status line"
+msgstr "Statuszeile anzeigen  ->  Ausgewählt: # von #, …"
+
+msgid "Stop"
+msgstr "Anhalten"
+
+msgid "Stopped"
+msgstr "Angehalten"
+
+msgid "Style"
+msgstr "Stil"
+
+msgid "Subfolders"
+msgstr "Unterverzeichnisse durchsuchen"
+
+msgid "Submenu name"
+msgstr "Name des Untermenüs"
+
+msgid "Swap &Panels"
+msgstr "Dateifenster tauschen"
+
+msgid "Switch to &Previous Tab"
+msgstr "Zum v&origen Tab wechseln"
+
+msgid "Switch to Nex&t Tab"
+msgstr "Zum n&ächsten Tab wechseln"
+
+msgid "Symbolic link"
+msgstr "Symbolischer Link"
+
+msgid "Syn&chronize dirs..."
+msgstr "Verzeichnisse synchronisieren …"
+
+msgid "Synchronize"
+msgstr "Synchronisiere"
+
+msgid "Synchronize directories"
+msgstr "Synchronisiere Verzeichnisse"
+
+msgid "Synchronize:"
+msgstr "Synchronisiere:"
+
+msgid "Tab &Options"
+msgstr "Tab-&Optionen"
+
+msgid "Target"
+msgstr "Ziel"
+
+msgid "Target &= Source"
+msgstr "Ziel = Quelle"
+
+msgid "Terabytes"
+msgstr "Terabyte"
+
+msgid "Test file integrity {}"
+msgstr "Datei {} Integrität testen"
+
+msgid "The passwords differ. "
+msgstr "Die Passwort-Eingaben stimmen nicht überein!"
+
+msgid "There is not enough free space. Copy it anyway?"
+msgstr "Nicht genügend Speicherplatz auf dem Ziellaufwerk/Medium. Trotzdem fortfahren?"
+
+msgid "This tab ({title}) is locked! Open directory in another tab?"
+msgstr "Dieser Tab ({}) ist gesperrt! Verzeichnis in anderem Tab öffnen?"
+
+msgid "Thumbnails"
+msgstr "Vorschaubilder"
+
+msgid "Time"
+msgstr "Zeit"
+
+msgid "To panel"
+msgstr "In Dateifenster"
+
+msgid "To:"
+msgstr "Nach:"
+
+msgid "Toolbar"
+msgstr "Symbolleisten"
+
+msgid "Tree view menu"
+msgstr "Baumansicht-Menü"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Unix file attributes"
+msgstr "Unix Dateiattribute"
+
+msgid "Unselect All with the Same Ex&tension"
+msgstr "Alle mit gleicher Erweiterung abwählen"
+
+msgid "Unselect a Gro&up..."
+msgstr "Gru&ppe abwählen …"
+
+msgid "Up"
+msgstr "Aufwärts"
+
+msgid "Up (Alt+↑)"
+msgstr "Aufwärts (Alt+↑)"
+
+msgid "Use Double Commander special path..."
+msgstr "Speziellen Double Commander-Pfad verwenden …"
+
+msgid "Use an external differ"
+msgstr "Externes Programm benutzen"
+
+msgid "Use an external editor (F4)"
+msgstr "Externes Programm benutzen"
+
+msgid "Use an external viewer (F3)"
+msgstr "Externes Programm benutzen"
+
+msgid "Use archive name without extension as list"
+msgstr "Archivname ohne Erweiterung als Liste verwenden"
+
+msgid "Use environment variable..."
+msgstr "Umgebungsvariable verwenden …"
+
+msgid "Use hotdir path"
+msgstr "☆-Verzeichnis-Pfad verwenden"
+
+msgid "Use relative path when possible"
+msgstr "Relative Pfade verwenden, wenn möglich"
+
+msgid "User interface"
+msgstr "Benutzerschnittstelle"
+
+msgid "View"
+msgstr "Betrachten"
+
+msgid "View all"
+msgstr "Alle anzeigen"
+
+msgid "View current search instances"
+msgstr "Aktuelle Suchfenster anzeigen"
+
+msgid "View left"
+msgstr "Ansicht links"
+
+msgid "View right"
+msgstr "Ansicht rechts"
+
+msgid "Viewer"
+msgstr "Schnellansicht"
+
+msgid "When cannot set property"
+msgstr "Wenn Eigenschaften nicht eingestellt werden können"
+
+msgid "When directory exists"
+msgstr "Wenn das Verzeichnis vorhanden ist"
+
+msgid "When file exists"
+msgstr "Wenn die Datei vorhanden ist"
+
+msgid "Whole words"
+msgstr "Nur ganze Worte"
+
+msgid "Width"
+msgstr "Breite"
+
+msgid "Windows file attributes"
+msgstr "Windows Dateiattribute"
+
+msgid "Wipe"
+msgstr "Gründlich löschen  (nur HDD)"
+
+msgid "Wipe file {}"
+msgstr "Datei {} gründlich löschen"
+
+msgid "Wipe selected \"{}\"?"
+msgstr "⚠  »{}« gründlich löschen?"
+
+msgid "Wipe {} selected files/directories?"
+msgstr "⚠  Diese {} Dateien/Verzeichnisse gründlich löschen?"
+
+msgid "With file:"
+msgstr "Mit Datei:"
+
+msgid "Write"
+msgstr "Schreiben"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "all"
+msgstr "Alle"
+
+msgid "asking"
+msgstr "Auf Benutzerantwort warten"
+
+msgid "by content"
+msgstr "nach Inhalt"
+
+msgid "characters"
+msgstr "Zeichen"
+
+msgid "content"
+msgstr "gleicher Inhalt"
+
+msgid "days"
+msgstr "Tag(e)"
+
+msgid "hash"
+msgstr "gleiche Prüfsumme"
+
+msgid "hours"
+msgstr "Stunde(n)"
+
+msgid "minutes"
+msgstr "Minute(n)"
+
+msgid "months"
+msgstr "Monat(e)"
+
+msgid "name"
+msgstr "gleicher Name"
+
+msgid "paused"
+msgstr "Pausiert"
+
+msgid "seconds"
+msgstr "Sekunde(n)"
+
+msgid "size"
+msgstr "gleiche Größe"
+
+msgid "weeks"
+msgstr "Woche(n)"
+
+msgid "years"
+msgstr "Jahr(e)"
+
+msgid "{} is read-only or hidden. Delete it?"
+msgstr "»{}«\nDie Datei ist als schreibgeschützt/versteckt/System markiert.\n⚠  Soll sie wirklich gelöscht werden?"

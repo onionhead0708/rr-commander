@@ -1,0 +1,2660 @@
+# Made from Double Commander's translation by scripts/update-languages.py.
+# Copyright (C) its translators; GPL-2.0-or-later. Do not edit by hand.
+msgid ""
+msgstr ""
+"Language: nl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Native-Language: Nederlands\n"
+
+msgctxt "cm_About.caption"
+msgid "&About"
+msgstr "Over"
+
+msgctxt "cm_ActivateTabByIndex.caption"
+msgid "Activate Tab By Index"
+msgstr "Activeer tab per index"
+
+msgctxt "cm_AddFilenameToCmdLine.caption"
+msgid "Add file name to command line"
+msgstr "Voeg bestandsnaam toe aan opdrachtregel"
+
+msgctxt "cm_AddNewSearch.caption"
+msgid "New search instance..."
+msgstr "Nieuwe zoekinstantie..."
+
+msgctxt "cm_AddPathAndFilenameToCmdLine.caption"
+msgid "Add path and file name to command line"
+msgstr "Voeg pad en bestandsnaam toe aan opdrachtregel"
+
+msgctxt "cm_AddPathToCmdLine.caption"
+msgid "Copy path to command line"
+msgstr "Kopieer pad naar opdrachtregel"
+
+msgctxt "cm_AddPlugin.caption"
+msgid "Add Plugin"
+msgstr "Invoegsel toevoegen"
+
+msgctxt "cm_Benchmark.caption"
+msgid "&Benchmark"
+msgstr "Prestatievergelijking"
+
+msgctxt "cm_BriefView.caption"
+msgid "Brief view"
+msgstr "Korte weergave"
+
+msgctxt "cm_BriefView.hint"
+msgid "Brief View"
+msgstr "Korte weergave"
+
+msgctxt "cm_CalculateSpace.caption"
+msgid "Calculate &Occupied Space"
+msgstr "Bereken in gebruik zijnde ruimte"
+
+msgctxt "cm_ChangeDir.caption"
+msgid "Change directory"
+msgstr "Wijzig map"
+
+msgctxt "cm_ChangeDirToHome.caption"
+msgid "Change directory to home"
+msgstr "Wijzig map naar uw persoonlijke map"
+
+msgctxt "cm_ChangeDirToParent.caption"
+msgid "Change Directory To Parent"
+msgstr "Wijzig map naar bovenliggende map"
+
+msgctxt "cm_ChangeDirToRoot.caption"
+msgid "Change directory to root"
+msgstr "Wijzig map naar root"
+
+msgctxt "cm_CheckSumCalc.caption"
+msgid "Calculate Check&sum..."
+msgstr "Bereken checksum..."
+
+msgctxt "cm_CheckSumVerify.caption"
+msgid "&Verify Checksum..."
+msgstr "Verifieer checksum..."
+
+msgctxt "cm_ClearLogFile.caption"
+msgid "Clear log file"
+msgstr "Maak logboekbestand leeg"
+
+msgctxt "cm_ClearLogWindow.caption"
+msgid "Clear log window"
+msgstr "Maak logboekvenster leeg"
+
+msgctxt "cm_CloseAllTabs.caption"
+msgid "Close &All Tabs"
+msgstr "Sluit alle tabbladen"
+
+msgctxt "cm_CloseDuplicateTabs.caption"
+msgid "Close Duplicate Tabs"
+msgstr "Sluit dubbele tabbladen"
+
+msgctxt "cm_CloseTab.caption"
+msgid "&Close Tab"
+msgstr "&Sluit tabblad"
+
+msgctxt "cm_CmdLineNext.caption"
+msgid "Next Command Line"
+msgstr "Volgende opdrachtregel"
+
+msgctxt "cm_CmdLineNext.hint"
+msgid "Set command line to next command in history"
+msgstr "Stel opdrachtregel in op de volgende opdracht in de geschiedenis"
+
+msgctxt "cm_CmdLinePrev.caption"
+msgid "Previous Command Line"
+msgstr "Vorige opdrachtregel"
+
+msgctxt "cm_CmdLinePrev.hint"
+msgid "Set command line to previous command in history"
+msgstr "Stel opdrachtregel in op de vorige opdracht in de geschiedenis"
+
+msgctxt "cm_ColumnsView.caption"
+msgid "Full"
+msgstr "Volledig"
+
+msgctxt "cm_ColumnsView.hint"
+msgid "Columns View"
+msgstr "Kolommenoverzicht"
+
+msgctxt "cm_CompareContents.caption"
+msgid "Compare by &Contents"
+msgstr "Vergelijk op inhoud"
+
+msgctxt "cm_CompareDirectories.caption"
+msgid "Compare Directories"
+msgstr "Vergelijk mappen"
+
+msgctxt "cm_CompareDirectories.hint"
+msgid "Compare Directories"
+msgstr "Vergelijk mappen"
+
+msgctxt "cm_ConfigArchivers.caption"
+msgid "Configuration of Archivers"
+msgstr "Instellingen van archiveringsprogramma's"
+
+msgctxt "cm_ConfigDirHotList.caption"
+msgid "Configuration of Directory Hotlist"
+msgstr "Instellingen van lijst met mapfavorieten"
+
+msgctxt "cm_ConfigFavoriteTabs.caption"
+msgid "Configuration of Favorite Tabs"
+msgstr "Instelling van favoriete tabbladen"
+
+msgctxt "cm_ConfigFolderTabs.caption"
+msgid "Configuration of folder tabs"
+msgstr "Instellingen van maptabbladen"
+
+msgctxt "cm_ConfigHotKeys.caption"
+msgid "Configuration of hot keys"
+msgstr "Instellingen van sneltoetsen"
+
+msgctxt "cm_ConfigPlugins.caption"
+msgid "Configuration of Plugins"
+msgstr "Instellingen van invoegtoepassingen"
+
+msgctxt "cm_ConfigSavePos.caption"
+msgid "Save Position"
+msgstr "Positie opslaan"
+
+msgctxt "cm_ConfigSaveSettings.caption"
+msgid "Save Settings"
+msgstr "Sla instellingen op"
+
+msgctxt "cm_ConfigSearches.caption"
+msgid "Configuration of searches"
+msgstr "Instellingen van zoekopdrachten"
+
+msgctxt "cm_ConfigToolbars.caption"
+msgid "Toolbar..."
+msgstr "Werkbalk..."
+
+msgctxt "cm_ConfigTooltips.caption"
+msgid "Configuration of tooltips"
+msgstr "Instellingen van zweeftips"
+
+msgctxt "cm_ConfigTreeViewMenus.caption"
+msgid "Configuration of Tree View Menu"
+msgstr "Instellingen van boomstructuurmenu"
+
+msgctxt "cm_ConfigTreeViewMenusColors.caption"
+msgid "Configuration of Tree View Menu Colors"
+msgstr "Instellingen van kleuren van boomstructuurmenu"
+
+msgctxt "cm_ContextMenu.caption"
+msgid "Show context menu"
+msgstr "Toon contextmenu"
+
+msgctxt "cm_Copy.caption"
+msgid "Copy"
+msgstr "Kopiëren"
+
+msgctxt "cm_CopyAllTabsToOpposite.caption"
+msgid "Copy all tabs to opposite side"
+msgstr "Kopieer alle tabbladen naar de andere kant"
+
+msgctxt "cm_CopyFileDetailsToClip.caption"
+msgid "Copy all shown &columns"
+msgstr "Kopieer alle getoonde kolommen"
+
+msgctxt "cm_CopyFullNamesToClip.caption"
+msgid "Copy Filename(s) with Full &Path"
+msgstr "Kopieer bestandna(a)m(en) met volledig pad"
+
+msgctxt "cm_CopyNamesToClip.caption"
+msgid "Copy &Filename(s) to Clipboard"
+msgstr "Kopieer bestandna(a)m(en) naar klembord"
+
+msgctxt "cm_CopyNetNamesToClip.caption"
+msgid "Copy names with UNC path"
+msgstr "Kopieer namen met UNC-pad"
+
+msgctxt "cm_CopyNoAsk.caption"
+msgid "Copy files without asking for confirmation"
+msgstr "Kopieer bestanden zonder om bevestiging te vragen"
+
+msgctxt "cm_CopyPathNoSepOfFilesToClip.caption"
+msgid "Copy Full Path of selected file(s) with no ending dir separator"
+msgstr "Kopieer volledige pad van gekozen bestand(en) zonder afsluitende dir separator"
+
+msgctxt "cm_CopyPathOfFilesToClip.caption"
+msgid "Copy Full Path of selected file(s)"
+msgstr "Kopieer volledig pad van gekozen bestand(en)"
+
+msgctxt "cm_CopySamePanel.caption"
+msgid "Copy to same panel"
+msgstr "Kopieer naar zelfde paneel"
+
+msgctxt "cm_CopyToClipboard.caption"
+msgid "&Copy"
+msgstr "Kopiëren"
+
+msgctxt "cm_CountDirContent.caption"
+msgid "Sho&w Occupied Space"
+msgstr "Toon in gebruik zijnde ruimte"
+
+msgctxt "cm_CutToClipboard.caption"
+msgid "Cu&t"
+msgstr "Knippen"
+
+msgctxt "cm_DebugShowCommandParameters.caption"
+msgid "Show Command Parameters"
+msgstr "Toon parameters voor opdrachtregel"
+
+msgctxt "cm_Delete.caption"
+msgid "Delete"
+msgstr "Verwijderen"
+
+msgctxt "cm_DeleteSearches.caption"
+msgid "For all searches, cancel, close and free memory"
+msgstr "Voor alle zoektochten: breek af, sluit en verwijder uit geheugen"
+
+msgctxt "cm_DirHistory.caption"
+msgid "Directory history"
+msgstr "Mapgeschiedenis"
+
+msgctxt "cm_DirHotList.caption"
+msgid "Directory &Hotlist"
+msgstr "Favorietenlijst voor mappen"
+
+msgctxt "cm_DoAnyCmCommand.caption"
+msgid "Execute &internal command..."
+msgstr "Interne opdracht uitvoeren..."
+
+msgctxt "cm_DoAnyCmCommand.hint"
+msgid "Select any command and execute it"
+msgstr "Kies een opdracht en voer die uit"
+
+msgctxt "cm_Edit.caption"
+msgid "Edit"
+msgstr "Bewerken"
+
+msgctxt "cm_EditComment.caption"
+msgid "Edit Co&mment..."
+msgstr "Bewerk commentaar..."
+
+msgctxt "cm_EditNew.caption"
+msgid "Edit new file"
+msgstr "Bewerk nieuw bestand"
+
+msgctxt "cm_EditPath.caption"
+msgid "Edit path field above file list"
+msgstr "Bewerk padveld boven bestandenlijst"
+
+msgctxt "cm_Exchange.caption"
+msgid "Swap &Panels"
+msgstr "Wissel panelen om"
+
+msgctxt "cm_ExecuteScript.caption"
+msgid "Execute Script"
+msgstr "Script uitvoeren"
+
+msgctxt "cm_Exit.caption"
+msgid "E&xit"
+msgstr "Af&sluiten"
+
+msgctxt "cm_ExtractFiles.caption"
+msgid "&Extract Files..."
+msgstr "Bestanden uitpakken..."
+
+msgctxt "cm_FileAssoc.caption"
+msgid "Configuration of File &Associations"
+msgstr "Instelling van bestandassociaties"
+
+msgctxt "cm_FileLinker.caption"
+msgid "Com&bine Files..."
+msgstr "Combineer bestanden..."
+
+msgctxt "cm_FileProperties.caption"
+msgid "Show &File Properties"
+msgstr "Toon bestandeigenschappen"
+
+msgctxt "cm_FileSpliter.caption"
+msgid "Spl&it File..."
+msgstr "Splits bestand..."
+
+msgctxt "cm_FlatView.caption"
+msgid "&Flat view"
+msgstr "&Vlakke weergave"
+
+msgctxt "cm_FlatViewSel.caption"
+msgid "&Flat view, only selected"
+msgstr "&Vlakke weergave, alleen gekozen"
+
+msgctxt "cm_FocusCmdLine.caption"
+msgid "Focus command line"
+msgstr "Stel scherp op opdrachtregel"
+
+msgctxt "cm_FocusSwap.caption"
+msgid "Swap focus"
+msgstr "Scherpstelling omwisselen"
+
+msgctxt "cm_FocusSwap.hint"
+msgid "Switch between left and right file list"
+msgstr "Schakel tussen linker- en rechterbestandenlijst"
+
+msgctxt "cm_FocusTreeView.caption"
+msgid "Focus on tree view"
+msgstr "Scherpstellen op boomstructuurweergave"
+
+msgctxt "cm_FocusTreeView.hint"
+msgid "Switch between current file list and tree view (if enabled)"
+msgstr "Schakel tussen huidige bestandenlijst en boomstructuurweergave (indien ingeschakeld)"
+
+msgctxt "cm_GoToFirstEntry.caption"
+msgid "Place cursor on first folder or file"
+msgstr "Plaats muispijl op eerste map of bestand"
+
+msgctxt "cm_GoToFirstFile.caption"
+msgid "Place cursor on first file in list"
+msgstr "Plaats aanwijzer op eerste bestand in lijst"
+
+msgctxt "cm_GoToLastEntry.caption"
+msgid "Place cursor on last folder or file"
+msgstr "Plaats muispijl op laatste map of bestand"
+
+msgctxt "cm_GoToLastFile.caption"
+msgid "Place cursor on last file in list"
+msgstr "Plaats aanwijzer op laatste bestand in lijst"
+
+msgctxt "cm_GoToNextEntry.caption"
+msgid "Place cursor on next folder or file"
+msgstr "Plaats de cursor op de volgende map of bestand"
+
+msgctxt "cm_GoToPrevEntry.caption"
+msgid "Place cursor on previous folder or file"
+msgstr "Plaats de cursor op de vorige map of bestand"
+
+msgctxt "cm_HardLink.caption"
+msgid "Create &Hard Link..."
+msgstr "Maak harde koppeling..."
+
+msgctxt "cm_HelpIndex.caption"
+msgid "&Contents"
+msgstr "&Inhoud"
+
+msgctxt "cm_HorizontalFilePanels.caption"
+msgid "&Horizontal Panels Mode"
+msgstr "&Horizontale paneelmodus"
+
+msgctxt "cm_Keyboard.caption"
+msgid "&Keyboard"
+msgstr "&Toetsenbord"
+
+msgctxt "cm_LeftBriefView.caption"
+msgid "Brief view on left panel"
+msgstr "Korte weergave op linkerpaneel"
+
+msgctxt "cm_LeftColumnsView.caption"
+msgid "Columns view on left panel"
+msgstr "Kolomweergave op linkerpaneel"
+
+msgctxt "cm_LeftEqualRight.caption"
+msgid "Left &= Right"
+msgstr "Links &= Rechts"
+
+msgctxt "cm_LeftFlatView.caption"
+msgid "&Flat view on left panel"
+msgstr "Platte weergave op linkerpaneel"
+
+msgctxt "cm_LeftOpenDrives.caption"
+msgid "Open left drive list"
+msgstr "Open schijvenlijst links"
+
+msgctxt "cm_LeftReverseOrder.caption"
+msgid "Re&verse order on left panel"
+msgstr "Draai volgorde op linkerpaneel om"
+
+msgctxt "cm_LeftSortByAttr.caption"
+msgid "Sort left panel by &Attributes"
+msgstr "Rangschik linkerpaneel op attributen"
+
+msgctxt "cm_LeftSortByDate.caption"
+msgid "Sort left panel by &Date"
+msgstr "Rangschik linkerpaneel op datum"
+
+msgctxt "cm_LeftSortByExt.caption"
+msgid "Sort left panel by &Extension"
+msgstr "Rangschik linkerpaneel op achtervoegsel"
+
+msgctxt "cm_LeftSortByName.caption"
+msgid "Sort left panel by &Name"
+msgstr "Rangschik linkerpaneel op naam"
+
+msgctxt "cm_LeftSortBySize.caption"
+msgid "Sort left panel by &Size"
+msgstr "Rangschik linkerpaneel op grootte"
+
+msgctxt "cm_LeftThumbView.caption"
+msgid "Thumbnails view on left panel"
+msgstr "Miniatuurweergave op linkerpaneel"
+
+msgctxt "cm_LoadFavoriteTabs.caption"
+msgid "Load tabs from Favorite Tabs"
+msgstr "Laad tabbladen van favoriete tabbladen"
+
+msgctxt "cm_LoadList.caption"
+msgid "Load List"
+msgstr "Lijst laden"
+
+msgctxt "cm_LoadList.hint"
+msgid "Load list of files/folders from the specified text file"
+msgstr "Laad lijst van bestanden/mappen vanuit het opgegeven tekstbestand"
+
+msgctxt "cm_LoadSelectionFromClip.caption"
+msgid "Load Selection from Clip&board"
+msgstr "Laad selectie van klembord"
+
+msgctxt "cm_LoadSelectionFromFile.caption"
+msgid "&Load Selection from File..."
+msgstr "&Laad selectie vanuit bestand..."
+
+msgctxt "cm_LoadTabs.caption"
+msgid "&Load Tabs from File"
+msgstr "&Laad tabbladen vanuit bestand"
+
+msgctxt "cm_MainFontZoomIn.caption"
+msgid "Zoom In"
+msgstr "Vergroten"
+
+msgctxt "cm_MainFontZoomOut.caption"
+msgid "Zoom Out"
+msgstr "Verkleinen"
+
+msgctxt "cm_MakeDir.caption"
+msgid "Create &Directory"
+msgstr "Maak map"
+
+msgctxt "cm_MapNetworkDrive.caption"
+msgid "Map Network Drive..."
+msgstr "Netwerkschijf koppelen..."
+
+msgctxt "cm_MarkCurrentExtension.caption"
+msgid "Select All with the Same E&xtension"
+msgstr "Kies alles met hetzelfde achtervoegsel"
+
+msgctxt "cm_MarkCurrentName.caption"
+msgid "Select all files with same name"
+msgstr "Kies alle bestanden met dezelfde naam"
+
+msgctxt "cm_MarkCurrentNameExt.caption"
+msgid "Select all files with same name and extension"
+msgstr "Kies alle bestanden met zelfde naam en achtervoegsel"
+
+msgctxt "cm_MarkCurrentPath.caption"
+msgid "Select all in same path"
+msgstr "Kies alles in hetzelfde pad"
+
+msgctxt "cm_MarkInvert.caption"
+msgid "&Invert Selection"
+msgstr "Draai selectie om"
+
+msgctxt "cm_MarkMarkAll.caption"
+msgid "&Select All"
+msgstr "&Selecteer alles"
+
+msgctxt "cm_MarkMinus.caption"
+msgid "Unselect a Gro&up..."
+msgstr "Deselecteer een groep..."
+
+msgctxt "cm_MarkPlus.caption"
+msgid "Select a &Group..."
+msgstr "Selecteer een groep..."
+
+msgctxt "cm_MarkUnmarkAll.caption"
+msgid "&Unselect All"
+msgstr "Deselecteer alles"
+
+msgctxt "cm_Minimize.caption"
+msgid "Minimize window"
+msgstr "Minimaliseer venster"
+
+msgctxt "cm_MoveTabLeft.caption"
+msgid "Move current tab to the left"
+msgstr "Verplaats huidige tabblad naar links"
+
+msgctxt "cm_MoveTabRight.caption"
+msgid "Move current tab to the right"
+msgstr "Verplaats huidige tabblad naar rechts"
+
+msgctxt "cm_MultiRename.caption"
+msgid "Multi-&Rename Tool"
+msgstr "Gereedschap voor meervoudig hernoemen"
+
+msgctxt "cm_NetworkConnect.caption"
+msgid "Network &Connect..."
+msgstr "Netwerk &verbinden..."
+
+msgctxt "cm_NetworkDisconnect.caption"
+msgid "Network &Disconnect"
+msgstr "Netwerk verbreken"
+
+msgctxt "cm_NetworkQuickConnect.caption"
+msgid "Network &Quick Connect..."
+msgstr "Netwerk snel verbinden..."
+
+msgctxt "cm_NewTab.caption"
+msgid "&New Tab"
+msgstr "&Nieuw tabblad"
+
+msgctxt "cm_NextFavoriteTabs.caption"
+msgid "Load the Next Favorite Tabs in the list"
+msgstr "Laad de volgende favoriete tabbladen in de lijst"
+
+msgctxt "cm_NextTab.caption"
+msgid "Switch to Nex&t Tab"
+msgstr "Spring naar volgende tabblad"
+
+msgctxt "cm_Open.caption"
+msgid "Open"
+msgstr "Openen"
+
+msgctxt "cm_OpenArchive.caption"
+msgid "Try open archive"
+msgstr "Probeer archiefbestand te openen"
+
+msgctxt "cm_OpenBar.caption"
+msgid "Open bar file"
+msgstr "Open balkbestand"
+
+msgctxt "cm_OpenDirInNewTab.caption"
+msgid "Open &Folder in a New Tab"
+msgstr "Open map in een nieuw tabblad"
+
+msgctxt "cm_OpenDriveByIndex.caption"
+msgid "Open Drive by Index"
+msgstr "Schijf openen per index"
+
+msgctxt "cm_OpenVirtualFileSystemList.caption"
+msgid "Open &VFS List"
+msgstr "Open VFS-lijst"
+
+msgctxt "cm_OperationsViewer.caption"
+msgid "Operations &Viewer"
+msgstr "Bewerkingenkijker"
+
+msgctxt "cm_Options.caption"
+msgid "&Options..."
+msgstr "&Opties..."
+
+msgctxt "cm_PackFiles.caption"
+msgid "&Pack Files..."
+msgstr "Bestanden &inpakken..."
+
+msgctxt "cm_PanelsSplitterPerPos.caption"
+msgid "Set splitter position"
+msgstr "Stel splitserpositie in"
+
+msgctxt "cm_PasteFromClipboard.caption"
+msgid "&Paste"
+msgstr "&Plakken"
+
+msgctxt "cm_PreviousFavoriteTabs.caption"
+msgid "Load the Previous Favorite Tabs in the list"
+msgstr "Laad de vorige favoriete tabbladen in de lijst"
+
+msgctxt "cm_PrevTab.caption"
+msgid "Switch to &Previous Tab"
+msgstr "Schakel naar vorige tabblad"
+
+msgctxt "cm_QuickFilter.caption"
+msgid "Quick filter"
+msgstr "Snelfilter"
+
+msgctxt "cm_QuickSearch.caption"
+msgid "Quick search"
+msgstr "Snel zoeken"
+
+msgctxt "cm_QuickView.caption"
+msgid "&Quick View Panel"
+msgstr "&Snel overzicht-paneel"
+
+msgctxt "cm_Refresh.caption"
+msgid "&Refresh"
+msgstr "&Verversen"
+
+msgctxt "cm_ReloadFavoriteTabs.caption"
+msgid "Reload the last Favorite Tabs loaded"
+msgstr "Herlaad de laatst geladen favoriete tabbladen"
+
+msgctxt "cm_Rename.caption"
+msgid "Move"
+msgstr "Verplaatsen"
+
+msgctxt "cm_RenameNoAsk.caption"
+msgid "Move/Rename files without asking for confirmation"
+msgstr "Verplaats/hernoem bestanden zonder te vragen om bevestiging"
+
+msgctxt "cm_RenameOnly.caption"
+msgid "Rename"
+msgstr "Hernoemen"
+
+msgctxt "cm_RenameTab.caption"
+msgid "&Rename Tab"
+msgstr "&Hernoemen-tabblad"
+
+msgctxt "cm_ResaveFavoriteTabs.caption"
+msgid "Resave on the last Favorite Tabs loaded"
+msgstr "Sla opnieuw op, op de laatst geladen favoriete tabbladen"
+
+msgctxt "cm_RestoreSelection.caption"
+msgid "&Restore Selection"
+msgstr "&Herstel selectie"
+
+msgctxt "cm_ReverseOrder.caption"
+msgid "Re&verse Order"
+msgstr "Keer volgorde om"
+
+msgctxt "cm_RightBriefView.caption"
+msgid "Brief view on right panel"
+msgstr "Korte weergave op rechterpaneel"
+
+msgctxt "cm_RightColumnsView.caption"
+msgid "Columns view on right panel"
+msgstr "Kolomweergave op rechterpaneel"
+
+msgctxt "cm_RightEqualLeft.caption"
+msgid "Right &= Left"
+msgstr "Rechts &= Links"
+
+msgctxt "cm_RightFlatView.caption"
+msgid "&Flat view on right panel"
+msgstr "Platte weergave op rechterpaneel"
+
+msgctxt "cm_RightOpenDrives.caption"
+msgid "Open right drive list"
+msgstr "Open rechter-schijvenlijst"
+
+msgctxt "cm_RightReverseOrder.caption"
+msgid "Re&verse order on right panel"
+msgstr "Draai volgorde op rechterpaneel om"
+
+msgctxt "cm_RightSortByAttr.caption"
+msgid "Sort right panel by &Attributes"
+msgstr "Rangschik rechterpaneel op attributen"
+
+msgctxt "cm_RightSortByDate.caption"
+msgid "Sort right panel by &Date"
+msgstr "Rangschik rechterpaneel op datum"
+
+msgctxt "cm_RightSortByExt.caption"
+msgid "Sort right panel by &Extension"
+msgstr "Rangschik rechterpaneel op achtervoegsel"
+
+msgctxt "cm_RightSortByName.caption"
+msgid "Sort right panel by &Name"
+msgstr "Rangschik rechterpaneel op naam"
+
+msgctxt "cm_RightSortBySize.caption"
+msgid "Sort right panel by &Size"
+msgstr "Rangschik rechterpaneel op grootte"
+
+msgctxt "cm_RightThumbView.caption"
+msgid "Thumbnails view on right panel"
+msgstr "Miniaturenweergave op rechterpaneel"
+
+msgctxt "cm_RunTerm.caption"
+msgid "Run &Terminal"
+msgstr "Start terminalvenster"
+
+msgctxt "cm_SaveFavoriteTabs.caption"
+msgid "Save current tabs to a New Favorite Tabs"
+msgstr "Sla huidige tabbladen op naar nieuwe favoriete tabbladen"
+
+msgctxt "cm_SaveFileDetailsToFile.caption"
+msgid "Save all shown columns to file"
+msgstr "Sla alle getoonde kolommen op in bestand"
+
+msgctxt "cm_SaveSelection.caption"
+msgid "Sa&ve Selection"
+msgstr "Sla selectie op"
+
+msgctxt "cm_SaveSelectionToFile.caption"
+msgid "Save S&election to File..."
+msgstr "Sla selectie op in bestand..."
+
+msgctxt "cm_SaveTabs.caption"
+msgid "&Save Tabs to File"
+msgstr "&Sla tabbladen op in bestand"
+
+msgctxt "cm_Search.caption"
+msgid "&Search..."
+msgstr "&Zoeken..."
+
+msgctxt "cm_SetAllTabsOptionDirsInNewTab.caption"
+msgid "All tabs Locked with Dir Opened in New Tabs"
+msgstr "Alle tabbladen vergrendeld met map geopend in nieuwe tabbladen"
+
+msgctxt "cm_SetAllTabsOptionNormal.caption"
+msgid "Set all tabs to Normal"
+msgstr "Zet alle tabbladen terug op normaal"
+
+msgctxt "cm_SetAllTabsOptionPathLocked.caption"
+msgid "Set all tabs to Locked"
+msgstr "Zet alle tabbladen op vergrendeld"
+
+msgctxt "cm_SetAllTabsOptionPathResets.caption"
+msgid "All tabs Locked with Dir Changes Allowed"
+msgstr "Alle tabbladen vergrendeld met mapwijzigingen toegestaan"
+
+msgctxt "cm_SetFileProperties.caption"
+msgid "Change &Attributes..."
+msgstr "Wijzig attributen..."
+
+msgctxt "cm_SetSortMode.caption"
+msgid "Set Sort Mode"
+msgstr "Rangschikmodus instellen"
+
+msgctxt "cm_SetTabOptionDirsInNewTab.caption"
+msgid "Locked with Directories Opened in New &Tabs"
+msgstr "Vergrendeld met mappen geopend in nieuwe tabbladen"
+
+msgctxt "cm_SetTabOptionNormal.caption"
+msgid "&Normal"
+msgstr "&Normaal"
+
+msgctxt "cm_SetTabOptionPathLocked.caption"
+msgid "&Locked"
+msgstr "&Vergrendeld"
+
+msgctxt "cm_SetTabOptionPathResets.caption"
+msgid "Locked with &Directory Changes Allowed"
+msgstr "Vergrendeld, maar mapwijzigingen zijn toegestaan"
+
+msgctxt "cm_ShellExecute.caption"
+msgid "Open"
+msgstr "Openen"
+
+msgctxt "cm_ShellExecute.hint"
+msgid "Open using system associations"
+msgstr "Openen met gebruik van systeemassociaties"
+
+msgctxt "cm_ShowButtonMenu.caption"
+msgid "Show button menu"
+msgstr "Toon knoppenmenu"
+
+msgctxt "cm_ShowCmdLineHistory.caption"
+msgid "Show command line history"
+msgstr "Toon opdrachtregelgeschiedenis"
+
+msgctxt "cm_ShowSysFiles.caption"
+msgid "Show &Hidden/System Files"
+msgstr "Toon verborgen-/systeembestanden"
+
+msgctxt "cm_ShowTabsList.caption"
+msgid "Show Tabs List"
+msgstr "Tabbladenlijst tonen"
+
+msgctxt "cm_ShowTabsList.hint"
+msgid "Show list of all open tabs"
+msgstr "Lijst tonen van alle geopende tabbladen"
+
+msgctxt "cm_SortByAttr.caption"
+msgid "Sort by &Attributes"
+msgstr "Rangschik op attributen"
+
+msgctxt "cm_SortByDate.caption"
+msgid "Sort by &Date"
+msgstr "Sorteer op datum"
+
+msgctxt "cm_SortByExt.caption"
+msgid "Sort by &Extension"
+msgstr "Sorteer op achtervoegsel"
+
+msgctxt "cm_SortByName.caption"
+msgid "Sort by &Name"
+msgstr "Sorteer op naam"
+
+msgctxt "cm_SortBySize.caption"
+msgid "Sort by &Size"
+msgstr "Sorteer op grootte"
+
+msgctxt "cm_SrcOpenDrives.caption"
+msgid "Open drive list"
+msgstr "Open schijvenlijst"
+
+msgctxt "cm_SwitchIgnoreList.caption"
+msgid "Enable/disable ignore list file to not show file names"
+msgstr "In-/uitschakelen negeer-lijstbestand (om geen bestandnamen te tonen)"
+
+msgctxt "cm_SymLink.caption"
+msgid "Create Symbolic &Link..."
+msgstr "Maak symbolische koppeling..."
+
+msgctxt "cm_SyncChangeDir.caption"
+msgid "Synchronous navigation"
+msgstr "Synchrone navigatie"
+
+msgctxt "cm_SyncChangeDir.hint"
+msgid "Synchronous directory changing in both panels"
+msgstr "Synchrone mapverandering in beide panelen"
+
+msgctxt "cm_SyncDirs.caption"
+msgid "Syn&chronize dirs..."
+msgstr "Synchroniseer mappen..."
+
+msgctxt "cm_TargetEqualSource.caption"
+msgid "Target &= Source"
+msgstr "Doel is bron"
+
+msgctxt "cm_TestArchive.caption"
+msgid "&Test Archive(s)"
+msgstr "Archiefbestand(en) beproeven"
+
+msgctxt "cm_ThumbnailsView.caption"
+msgid "Thumbnails"
+msgstr "Miniaturen"
+
+msgctxt "cm_ThumbnailsView.hint"
+msgid "Thumbnails View"
+msgstr "Miniaturenoverzicht"
+
+msgctxt "cm_ToggleFullscreenConsole.caption"
+msgid "Toggle fullscreen mode console"
+msgstr "Schakel de schermvullende modus om voor het terminalvenster"
+
+msgctxt "cm_TransferLeft.caption"
+msgid "Transfer dir under cursor to left window"
+msgstr "Verplaats map onder aanwijzer naar linkervenster"
+
+msgctxt "cm_TransferRight.caption"
+msgid "Transfer dir under cursor to right window"
+msgstr "Verplaats map onder aanwijzer naar rechtervenster"
+
+msgctxt "cm_TreeView.caption"
+msgid "&Tree View Panel"
+msgstr "Boomstructuurpaneel"
+
+msgctxt "cm_UniversalSingleDirectSort.caption"
+msgid "Sort according to parameters"
+msgstr "Rangschik op parameters"
+
+msgctxt "cm_UnmarkCurrentExtension.caption"
+msgid "Unselect All with the Same Ex&tension"
+msgstr "Deselecteer alles met hetzelfde achtervoegsel"
+
+msgctxt "cm_UnmarkCurrentName.caption"
+msgid "Unselect all files with same name"
+msgstr "Deselecteer alle bestanden met dezelfde naam"
+
+msgctxt "cm_UnmarkCurrentNameExt.caption"
+msgid "Unselect all files with same name and extension"
+msgstr "Deselecteer alle bestanden met zelfde naam en achtervoegsel"
+
+msgctxt "cm_UnmarkCurrentPath.caption"
+msgid "Unselect all in same path"
+msgstr "Deselecteer alles in hetzelfde pad"
+
+msgctxt "cm_View.caption"
+msgid "View"
+msgstr "Tonen"
+
+msgctxt "cm_ViewHistory.caption"
+msgid "Show history of visited paths for active view"
+msgstr "Toon geschiedenis van bezochte paden voor actief beeld"
+
+msgctxt "cm_ViewHistoryNext.caption"
+msgid "Go to next entry in history"
+msgstr "Ga naar volgend element in geschiedenis"
+
+msgctxt "cm_ViewHistoryPrev.caption"
+msgid "Go to previous entry in history"
+msgstr "Ga naar vorig element in geschiedenis"
+
+msgctxt "cm_ViewLogFile.caption"
+msgid "View log file"
+msgstr "Toon logboekbestand"
+
+msgctxt "cm_ViewSearches.caption"
+msgid "View current search instances"
+msgstr "Toon de huidige zoektochten"
+
+msgctxt "cm_VisitHomePage.caption"
+msgid "&Visit Double Commander Website"
+msgstr "&Bezoek de website van Double Commander"
+
+msgctxt "cm_Wipe.caption"
+msgid "Wipe"
+msgstr "Wissen"
+
+msgctxt "cm_WorkWithDirectoryHotlist.caption"
+msgid "Work with Directory Hotlist and parameters"
+msgstr "Werk met een lijst van favoriete mappen en parameters"
+
+msgid "&About"
+msgstr "Over"
+
+msgid "&Close Tab"
+msgstr "&Sluit tabblad"
+
+msgid "&Commands"
+msgstr "&Opdrachten"
+
+msgid "&Contents"
+msgstr "&Inhoud"
+
+msgid "&Copy..."
+msgstr "Kopiëren..."
+
+msgid "&Delete"
+msgstr "Ver&wijderen"
+
+msgid "&Edit"
+msgstr "&Bewerken"
+
+msgid "&Extract Files..."
+msgstr "Bestanden uitpakken..."
+
+msgid "&Files"
+msgstr "&Bestanden"
+
+msgid "&Flat view"
+msgstr "&Vlakke weergave"
+
+msgid "&Help"
+msgstr "&Hulp"
+
+msgid "&Horizontal Panels Mode"
+msgstr "&Horizontale paneelmodus"
+
+msgid "&Invert Selection"
+msgstr "Draai selectie om"
+
+msgid "&Keyboard"
+msgstr "&Toetsenbord"
+
+msgid "&Load Selection from File..."
+msgstr "&Laad selectie vanuit bestand..."
+
+msgid "&Load Tabs from File"
+msgstr "&Laad tabbladen vanuit bestand"
+
+msgid "&Locked"
+msgstr "&Vergrendeld"
+
+msgid "&Mark"
+msgstr "&Markeren"
+
+msgid "&Move..."
+msgstr "Verplaatsen..."
+
+msgid "&Network"
+msgstr "Netwerk"
+
+msgid "&New Tab"
+msgstr "&Nieuw tabblad"
+
+msgid "&Normal"
+msgstr "&Normaal"
+
+msgid "&Options..."
+msgstr "&Opties..."
+
+msgid "&Pack Files..."
+msgstr "Bestanden &inpakken..."
+
+msgid "&Quick View Panel"
+msgstr "&Snel overzicht-paneel"
+
+msgid "&Refresh"
+msgstr "&Verversen"
+
+msgid "&Rename Tab"
+msgstr "&Hernoemen-tabblad"
+
+msgid "&Restore Selection"
+msgstr "&Herstel selectie"
+
+msgid "&Save Tabs to File"
+msgstr "&Sla tabbladen op in bestand"
+
+msgid "&Search..."
+msgstr "&Zoeken..."
+
+msgid "&Select All"
+msgstr "&Selecteer alles"
+
+msgid "&Show"
+msgstr "&Tonen"
+
+msgid "&Tabs"
+msgstr "&Tabbladen"
+
+msgid "&Test Archive(s)"
+msgstr "Archiefbestand(en) beproeven"
+
+msgid "&Toolbar..."
+msgstr "Werkbalk..."
+
+msgid "&Tree View Panel"
+msgstr "Boomstructuurpaneel"
+
+msgid "&Unselect All"
+msgstr "Deselecteer alles"
+
+msgid "&Verify Checksum..."
+msgstr "Verifieer checksum..."
+
+msgid "&Visit Double Commander Website"
+msgstr "&Bezoek de website van Double Commander"
+
+msgid "&{text}"
+msgstr "{}"
+
+msgid "A double click on a tab:"
+msgstr "Actie om te doen bij het dubbelklikken op een tabblad:"
+
+msgid "Abort"
+msgstr "Afbreken"
+
+msgid "About"
+msgstr "Over"
+
+msgid "Access date/time"
+msgstr "Toegang datum/tijd"
+
+msgid "Accessed"
+msgstr "Laatst benaderd"
+
+msgid "Action name"
+msgstr "Actienaam"
+
+msgid "Active"
+msgstr "Actief"
+
+msgid "Add"
+msgstr "Toevoegen"
+
+msgid "Add column"
+msgstr "Voeg kolom toe"
+
+msgid "Add current dir"
+msgstr "Voeg huidige map toe"
+
+msgid "Add path from active frame"
+msgstr "Voeg pad van actieve omlijsting toe"
+
+msgid "Add path from inactive frame"
+msgstr "Voeg pad van actieve omlijsting toe"
+
+msgid "Add selected names"
+msgstr "Voeg geselecteerde namen toe"
+
+msgid "Add selected names with full path"
+msgstr "Voeg geselecteerde namen toe met volledig pad"
+
+msgid "Add separator"
+msgstr "Voeg scheidingsteken toe"
+
+msgid "Add sub-menu"
+msgstr "Voeg een submenu toe"
+
+msgid "Add {} selected dirs"
+msgstr "Voeg {} geselecteerde mappen toe"
+
+msgid "Algorithm"
+msgstr "Algorithme"
+
+msgid "Align"
+msgstr "Uitlijnen"
+
+msgid "All"
+msgstr "Alles"
+
+msgid "All (unlimited)"
+msgstr "alles (onbeperkte diepte)"
+
+msgid "All tabs Locked with Dir Changes Allowed"
+msgstr "Alle tabbladen vergrendeld met mapwijzigingen toegestaan"
+
+msgid "All tabs Locked with Dir Opened in New Tabs"
+msgstr "Alle tabbladen vergrendeld met map geopend in nieuwe tabbladen"
+
+msgid "Alphabetical order"
+msgstr "Alfabetisch rangschikken"
+
+msgid "Also in the extension"
+msgstr "Vervang tevens in bestandsachtervoegsels"
+
+msgid "Alt+X Exit"
+msgstr "Alt+X Afsluiten"
+
+msgid "Append"
+msgstr "Toevoegen"
+
+msgid "Apply"
+msgstr "Toepassen"
+
+msgid "Archiver"
+msgstr "Archiveringsprogramma"
+
+msgid "Archivers"
+msgstr "Archiveringsprogramma's"
+
+msgid "At the beginning"
+msgstr "Voeg toe bij begin"
+
+msgid "At the end"
+msgstr "Voeg toe aan einde"
+
+msgid "Attributes"
+msgstr "Attributen"
+
+msgid "Auto configure"
+msgstr "Automatisch instellen"
+
+msgid "Auto refresh"
+msgstr "Auto-ververs"
+
+msgid "Auto-rename"
+msgstr "Auto-hernoem bronbestanden"
+
+msgid "BYTE"
+msgstr "Byte"
+
+msgid "Backup"
+msgstr "Reservekopie"
+
+msgid "Behaviors"
+msgstr "Gedrag"
+
+msgid "Bold"
+msgstr "Vet"
+
+msgid "Brief"
+msgstr "Kort"
+
+msgid "Brief view"
+msgstr "Korte weergave"
+
+msgid "Browse and use selected path"
+msgstr "Verken en gebruik geselecteerde pad"
+
+msgid "Buffer size for file operations (KiB):"
+msgstr "Buffergrootte voor bestandbewerkingen (in KB):"
+
+msgid "C&onfiguration"
+msgstr "&Instellingen"
+
+msgid "Calculate &Occupied Space"
+msgstr "Bereken in gebruik zijnde ruimte"
+
+msgid "Calculate Check&sum..."
+msgstr "Bereken checksum..."
+
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgid "Cancel (Esc)"
+msgstr "Annuleren (Esc)"
+
+msgid "Cannot copy or move a file onto itself: {}"
+msgstr "U kunt bestand '{}' niet kopiëren of verplaatsen naar zichzelf."
+
+msgid "Cannot copy the special file {}"
+msgstr "Kan speciaal bestand {} niet kopiëren"
+
+msgid "Cannot overwrite folder {} with a file"
+msgstr "Er is al een map genaamd '{}'."
+
+msgid "Case sensitive"
+msgstr "Hoofdlettergevoelig"
+
+msgid "Center"
+msgstr "Centreren"
+
+msgid "Change &Attributes..."
+msgstr "Wijzig attributen..."
+
+msgid "Change date/time"
+msgstr "Verander datum/tijd"
+
+msgid "Check free space"
+msgstr "Controleer vrije ruimte"
+
+msgid "Choose"
+msgstr "Kiezen"
+
+msgid "Clone"
+msgstr "Klonen"
+
+msgid "Close"
+msgstr "Sluiten"
+
+msgid "Close &All Tabs"
+msgstr "Sluit alle tabbladen"
+
+msgid "Close (Esc)"
+msgstr "Sluiten (Esc)"
+
+msgid "Close Duplicate Tabs"
+msgstr "Sluit dubbele tabbladen"
+
+msgid "Colors"
+msgstr "Kleuren"
+
+msgid "Columns"
+msgstr "Kolommen"
+
+msgid "Columns view"
+msgstr "Kolommenoverzicht"
+
+msgid "Com&bine Files..."
+msgstr "Combineer bestanden..."
+
+msgid "Command"
+msgstr "Opdracht"
+
+msgid "Command for just running a terminal (F9):"
+msgstr "Opdracht voor alleen draaien van terminalvenster:"
+
+msgid "Command for running a command in a terminal and closing it afterwards:"
+msgstr "Opdracht voor uitvoeren van een opdracht in de terminal en daarna sluiten:"
+
+msgid "Command for running a command in a terminal that stays open:"
+msgstr "Opdracht voor uitvoeren van een opdracht in de terminal en blijf geopend:"
+
+msgid "Command line"
+msgstr "Opdrachtregel"
+
+msgid "Command line history"
+msgstr "Opdrachtregelgeschiedenis"
+
+msgid "Commands"
+msgstr "Opdrachten"
+
+msgid "Comment"
+msgstr "Commentaar"
+
+msgid "Commit"
+msgstr "Invoeren"
+
+msgid "Compare"
+msgstr "Vergelijken"
+
+msgid "Compare Directories"
+msgstr "Vergelijk mappen"
+
+msgid "Compare by &Contents"
+msgstr "Vergelijk op inhoud"
+
+msgid "Comparing…"
+msgstr "Bezig met vergelijken..."
+
+msgid "Compressed size"
+msgstr "Gecomprimeerde grootte"
+
+msgid "Configuration"
+msgstr "Instellingen"
+
+msgid "Configuration of &Plugins"
+msgstr "Instellingen van invoegtoepassingen"
+
+msgid "Configuration of Archivers"
+msgstr "Instellingen van archiveringsprogramma's"
+
+msgid "Configuration of Directory Hotlist"
+msgstr "Instellingen van lijst met mapfavorieten"
+
+msgid "Configuration of Favorite Tabs"
+msgstr "Instelling van favoriete tabbladen"
+
+msgid "Configuration of File &Associations"
+msgstr "Instelling van bestandassociaties"
+
+msgid "Configuration of folder tabs"
+msgstr "Instellingen van maptabbladen"
+
+msgid "Configure custom columns"
+msgstr "Configureer aangepaste kolommen"
+
+msgid "Confirm overwrites"
+msgstr "Bevestig overschrijven"
+
+msgid "Connect"
+msgstr "Verbinden"
+
+msgid "Copy"
+msgstr "Kopiëren"
+
+msgid "Copy &Filename(s) to Clipboard"
+msgstr "Kopieer bestandna(a)m(en) naar klembord"
+
+msgid "Copy Filename(s) with Full &Path"
+msgstr "Kopieer bestandna(a)m(en) met volledig pad"
+
+msgid "Copy all shown &columns"
+msgstr "Kopieer alle getoonde kolommen"
+
+msgid "Copy attributes"
+msgstr "Kopieer attributen"
+
+msgid "Copy date/time"
+msgstr "Kopieer datum/tijd"
+
+msgid "Copy file {}"
+msgstr "Kopieer bestand {}"
+
+msgid "Copy ownership"
+msgstr "Kopieer eigendom"
+
+msgid "Copy to clipboard"
+msgstr "Kopieer naar klembord"
+
+msgid "Copy {} to:"
+msgstr "Kopieer bestand(en):"
+
+msgid "Copy/Move/Create link/symlink"
+msgstr "Kopieer/Verplaats/Maak koppeling/symbolische koppeling"
+
+msgid "Copying"
+msgstr "Kopiëren"
+
+msgid "Copy…"
+msgstr "Kopiëren…"
+
+msgid "Correct links"
+msgstr "Corrigeer koppelingen"
+
+msgid "Counter"
+msgstr "Teller"
+
+msgid "Create &Directory"
+msgstr "Maak map"
+
+msgid "Create &Hard Link..."
+msgstr "Maak harde koppeling..."
+
+msgid "Create &link..."
+msgstr "Maak koppeling..."
+
+msgid "Create &symlink..."
+msgstr "Maak symbolische koppeling..."
+
+msgid "Create Symbolic &Link..."
+msgstr "Maak symbolische koppeling..."
+
+msgid "Create a log file:"
+msgstr "Maak een logboekbestand:"
+
+msgid "Create directory {name}"
+msgstr "Maak map {}"
+
+msgid "Create directory {}"
+msgstr "Maak map {}"
+
+msgid "Create hard link"
+msgstr "Maak harde koppeling"
+
+msgid "Create link {}"
+msgstr "Maak koppeling {}"
+
+msgid "Create new directory:"
+msgstr "Maak nieuwe map:"
+
+msgid "Create separate archives, one per selected file/dir"
+msgstr "Maak aparte archiefbestanden, één per geselecteerd bestand/map"
+
+msgid "Create separate checksum file for each directory"
+msgstr "Maak apart controlesombestand voor elke map"
+
+msgid "Create separate checksum file for each file"
+msgstr "Maak aparte checksum aan voor elk bestand"
+
+msgid "Create symbolic link"
+msgstr "Maak symbolische koppeling"
+
+msgid "Create/Delete directories"
+msgstr "Maak/verwijder mappen"
+
+msgid "Created"
+msgstr "Gemaakt"
+
+msgid "Creation date/time"
+msgstr "Aanmaak datum/tijd"
+
+msgid "Current folder only"
+msgstr "alleen huidige map"
+
+msgid "Current operation:"
+msgstr "Huidige bewerking:"
+
+msgid "Custom columns"
+msgstr "Aangepaste kolommen"
+
+msgid "Cut"
+msgstr "Knippen"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Date and time format:"
+msgstr "Opmaak van datum en tijd:"
+
+msgid "Default"
+msgstr "Standaard"
+
+msgid "Delete"
+msgstr "Verwijderen"
+
+msgid "Delete  (Ctrl+D)"
+msgstr "Verwijderen  (Ctrl+D)"
+
+msgid "Delete \"{}\"?"
+msgstr "Verwijder geselecteerde '{}'?"
+
+msgid "Delete file {}"
+msgstr "Verwijder bestand {}"
+
+msgid "Delete preset \"{name}\"?"
+msgstr "Weet u zeker dat u de voorinstelling \"{}\" wilt verwijderen?"
+
+msgid "Delete {} items?"
+msgstr "Verwijder {} geselecteerde bestanden/mappen?"
+
+msgid "Deleted"
+msgstr "Verwijderd"
+
+msgid "Delete… (Del)"
+msgstr "Verwijderen… (Del)"
+
+msgid "Deleting"
+msgstr "Verwijderen"
+
+msgid "Description"
+msgstr "Beschrijving"
+
+msgid "Destination that the link will point to"
+msgstr "Bestemming waar de koppeling naar zal verwijzen"
+
+msgid "Differ"
+msgstr "Verschil"
+
+msgid "Directory &Hotlist"
+msgstr "Favorietenlijst voor mappen"
+
+msgid "Directory Hotlist"
+msgstr "Lijst met favoriete mappen"
+
+msgid "Directory history"
+msgstr "Mapgeschiedenis"
+
+msgid "Directory hotlist"
+msgstr "Lijst met favoriete mappen"
+
+msgid "Disable all"
+msgstr "Alles uitschakelen"
+
+msgid "Do command"
+msgstr "Doe opdracht"
+
+msgid "Do you want to test selected archives?"
+msgstr "Wilt u het gekozen archiefbestand uitproberen?"
+
+msgid "Do you want to verify selected checksums?"
+msgstr "Wilt u de gekozen checksums verifiëren?"
+
+msgid "Don't show the files and folders below"
+msgstr "Negeer (toon niet) de volgende bestanden en mappen"
+
+msgid "Done: "
+msgstr "Klaar: "
+
+msgid "Down"
+msgstr "Omlaag"
+
+msgid "Down (Alt+↓)"
+msgstr "Omlaag (Alt+↓)"
+
+msgid "Drag & drop"
+msgstr "Slepen en neerzetten"
+
+msgid "Drives"
+msgstr "Stations"
+
+msgid "Duplicated name auto-rename style:"
+msgstr "Gedupliceerde naam in 'automatisch hernoemen'-stijl:"
+
+msgid "E&xit"
+msgstr "Af&sluiten"
+
+msgid "Edit"
+msgstr "Bewerken"
+
+msgid "Edit Co&mment..."
+msgstr "Bewerk commentaar..."
+
+msgid "Edit names…  (F4)"
+msgstr "Bewerk namen...  (F4)"
+
+msgid "Edit new file"
+msgstr "Bewerk nieuw bestand"
+
+msgid "Editor"
+msgstr "Bewerker"
+
+msgid "Enable all"
+msgstr "Alles inschakelen"
+
+msgid "Enabled"
+msgstr "Ingeschakeld"
+
+msgid "Encodings"
+msgstr "Codering"
+
+msgid "Encrypt"
+msgstr "Versleutelen"
+
+msgid "Encrypt (asks for a password)"
+msgstr "Versleutelen"
+
+msgid "Error: "
+msgstr "Fout: "
+
+msgid "Exclude files"
+msgstr "Sluit bestanden uit"
+
+msgid "Execute"
+msgstr "Uitvoeren"
+
+msgid "Execute &internal command..."
+msgstr "Interne opdracht uitvoeren..."
+
+msgid "Executing operations"
+msgstr "Uitvoeren van bewerkingen"
+
+msgid "Export selected…"
+msgstr "Exporteer geselecteerde…"
+
+msgid "Extension"
+msgstr "Achtervoegsel"
+
+msgid "Extensions"
+msgstr "Achtervoegsels"
+
+msgid "External command line execution"
+msgstr "Externe uitvoering van opdrachtregel"
+
+msgid "Extract"
+msgstr "Uitpakken"
+
+msgid "Extract \"{}\" to:"
+msgstr "Bestanden uitpakken:"
+
+msgid "Extract file {}"
+msgstr "Uitpakken bestand {}"
+
+msgid "Extract without path"
+msgstr "Uitpakken zonder pad"
+
+msgid "Extract {} archives to:"
+msgstr "Bestanden uitpakken:"
+
+msgid "F&avorites"
+msgstr "Favorieten"
+
+msgid "F3 View"
+msgstr "F3 Tonen"
+
+msgid "F4 Edit"
+msgstr "F4 Bewerken"
+
+msgid "F5 Copy"
+msgstr "F5 Kopiëren"
+
+msgid "F6 Move"
+msgstr "F6 Verplaatsen"
+
+msgid "F7 New folder"
+msgstr "F7 Maak map"
+
+msgid "F8 Delete"
+msgstr "F8 Verwijderen"
+
+msgid "F9 Terminal"
+msgstr "F9 Terminalvenster"
+
+msgid "FLOAT"
+msgstr "drijvend"
+
+msgid "Favorite Tabs"
+msgstr "Favoriete tabbladen"
+
+msgid "Favorite tabs"
+msgstr "Favoriete tabbladen"
+
+msgid "Feed to panel"
+msgstr "Voeg toe aan lijstvenster"
+
+msgid "File"
+msgstr "Bestand"
+
+msgid "File associations"
+msgstr "Bestandassociaties"
+
+msgid "File masks"
+msgstr "Bestandmasker"
+
+msgid "File not found: {}"
+msgstr "Bestand '{}' niet gevonden."
+
+msgid "File operation log file"
+msgstr "Logboekbestand voor bestandbewerking"
+
+msgid "File operations"
+msgstr "Bestandbewerkingen"
+
+msgid "File panels"
+msgstr "Bestandpanelen"
+
+msgid "File size format:"
+msgstr "Opmaak van bestandgrootte:"
+
+msgid "File system"
+msgstr "Bestandssysteem"
+
+msgid "File system plugins"
+msgstr "Invoegsels voor bestandssysteem"
+
+msgid "File types"
+msgstr "Bestandtypes"
+
+msgid "File {} exists, overwrite?"
+msgstr "Bestand {} bestaat reeds, overschrijven?"
+
+msgid "Files views"
+msgstr "Bestandweergaven"
+
+msgid "Files: {}, Dirs: {}, Size: {} ({} bytes)"
+msgstr "Bestanden: {}, Mappen: {}, Grootte: {} ({}, bytes)"
+
+msgid "Find"
+msgstr "Zoeken"
+
+msgid "Find files"
+msgstr "Zoek bestanden"
+
+msgid "Find text"
+msgstr "Zoek tekst in bestand"
+
+msgid "First match only"
+msgstr "Vervang slechts éénmaal per bestand"
+
+msgid "Flat buttons"
+msgstr "Platte knoppen"
+
+msgid "Folder"
+msgstr "Map"
+
+msgid "Folder tabs"
+msgstr "Maptabbladen"
+
+msgid "Folder {} exists. Merge into it?"
+msgstr "Map {} bestaat al, overschrijven?"
+
+msgid "Follow links"
+msgstr "Volg koppelingen"
+
+msgid "Fonts"
+msgstr "Lettertypes"
+
+msgid "Format parsing mode:"
+msgstr "Soortbepalingsmodus:"
+
+msgid "Formatting"
+msgstr "Formatteren"
+
+msgid "From:"
+msgstr "Van:"
+
+msgid "Full"
+msgstr "Volledig"
+
+msgid "Function key buttons"
+msgstr "Toon functietoetsknoppen"
+
+msgid "Go to Double Commander special path..."
+msgstr "Ga naar speciaal pad van Double Commander..."
+
+msgid "Go to environment variable..."
+msgstr "Ga naar omgevingsvariabele..."
+
+msgid "Go to file"
+msgstr "Ga naar bestand"
+
+msgid "Group"
+msgstr "Groep"
+
+msgid "Hide these drives (masks, separated by ;)"
+msgstr "Zwarte lijst voor schijven"
+
+msgid "Home folder"
+msgstr "Ga naar persoonlijke map"
+
+msgid "Hot keys"
+msgstr "Sneltoetsen"
+
+msgid "Hotdir name"
+msgstr "Naam van favoriete map"
+
+msgid "Hotdir path"
+msgstr "Pad van favoriete map"
+
+msgid "ID position"
+msgstr "ID-positie"
+
+msgid "ID seek range"
+msgstr "ID-zoekbereik"
+
+msgid "Icon"
+msgstr "Pictogram"
+
+msgid "Icon size"
+msgstr "Pictogramgrootte"
+
+msgid "Ignore"
+msgstr "Negeren"
+
+msgid "Ignore All"
+msgstr "Negeer alles"
+
+msgid "Ignore list"
+msgstr "Negeerlijst"
+
+msgid "Import…"
+msgstr "Importeren..."
+
+msgid "Include date in log filename"
+msgstr "Neem datum op in naam van logboekbestand"
+
+msgid "Insert"
+msgstr "Invoegen"
+
+msgid "Italic"
+msgstr "Schuin"
+
+msgid "Keep existing tabs"
+msgstr "Te behouden bestaande tabbladen"
+
+msgid "Keep made thumbnails in the desktop's thumbnail cache"
+msgstr "Sla miniaturen op in tijdelijke opslag"
+
+msgid "Keep the terminal open afterwards"
+msgstr "Houd terminalvenster open na uitvoering programma"
+
+msgid "Keyboard"
+msgstr "Sleutels"
+
+msgid "Language"
+msgstr "Taal"
+
+msgid "Launch external"
+msgstr "Start extern"
+
+msgid "Layout"
+msgstr "Vormgeving"
+
+msgid "Left"
+msgstr "Links"
+
+msgid "Left panel shows the right one's folder"
+msgstr "Toon huidige map van rechterpaneel in linkerpaneel"
+
+msgid "Limit tab title length to"
+msgstr "Beperk de titellengte van een tabblad tot"
+
+msgid "Link name"
+msgstr "Naam van koppeling"
+
+msgid "Link to"
+msgstr "Koppel naar"
+
+msgid "List"
+msgstr "Lijst"
+
+msgid "List of \"Find files\" windows"
+msgstr "Lijst van vensters voor zoeken van bestanden"
+
+msgid "Listing format"
+msgstr "Lijstopmaak"
+
+msgid "Load"
+msgstr "Laden"
+
+msgid "Load Selection from Clip&board"
+msgstr "Laad selectie van klembord"
+
+msgid "Load names from clipboard"
+msgstr "Namen laden vanaf klembord"
+
+msgid "Load names from file…  (F3)"
+msgstr "Laad namen vanuit bestand...  (F3)"
+
+msgid "Load tabs from Favorite Tabs"
+msgstr "Laad tabbladen van favoriete tabbladen"
+
+msgid "Locked with &Directory Changes Allowed"
+msgstr "Vergrendeld, maar mapwijzigingen zijn toegestaan"
+
+msgid "Locked with Directories Opened in New &Tabs"
+msgstr "Vergrendeld met mappen geopend in nieuwe tabbladen"
+
+msgid "Log"
+msgstr "Logboek"
+
+msgid "Log errors"
+msgstr "Leg fouten vast in logboek"
+
+msgid "Log information messages"
+msgstr "Leg informatieve berichten vast in logboek"
+
+msgid "Log operations"
+msgstr "Bewerkingen vastleggen in logboek"
+
+msgid "Log result"
+msgstr "Log resultaat"
+
+msgid "Log successful operations"
+msgstr "Leg gelukte bewerkingen vast in logboek"
+
+msgid "Main"
+msgstr "Hoofd"
+
+msgid "Main font"
+msgstr "Standaardlettertype"
+
+msgid "Make path absolute"
+msgstr "Maak pad absoluut"
+
+msgid "Make relative to Double Commander special path..."
+msgstr "Maak relatief naar speciaal pad van Double Commander..."
+
+msgid "Make relative to environment variable..."
+msgstr "Maak relatief naar omgevingsvariabele..."
+
+msgid "Make relative to hotdir path"
+msgstr "Maak relatief t.o.v. pad van favoriete mappen"
+
+msgid "Media type"
+msgstr "Mediatype"
+
+msgid "Merge"
+msgstr "Kopieer in"
+
+msgid "Merge All"
+msgstr "Alles samenvoegen"
+
+msgid "Miscellaneous"
+msgstr "Diversen"
+
+msgid "Missing"
+msgstr "Onbrekend"
+
+msgid "Mode"
+msgstr "Modus"
+
+msgid "Modification date/time"
+msgstr "Wijziging datum/tijd"
+
+msgid "Modified"
+msgstr "Aangepast"
+
+msgid "Mouse"
+msgstr "Muis"
+
+msgid "Move"
+msgstr "Verplaatsen"
+
+msgid "Move \"{}\" to the trash?"
+msgstr "Verwijder geselecteerde '{}' naar prullenbak?"
+
+msgid "Move file {}"
+msgstr "Verplaats bestand {}"
+
+msgid "Move to archive"
+msgstr "Verplaatsen naar archiefbestand"
+
+msgid "Move {} items to the trash?"
+msgstr "Verwijder {} geselecteerde bestanden/mappen naar prullenbak?"
+
+msgid "Move/rename {} to:"
+msgstr "Verplaats bestand(en):"
+
+msgid "Move…"
+msgstr "Verplaatsen…"
+
+msgid "Moving"
+msgstr "Verplaatsen"
+
+msgid "Multi-&Rename Tool"
+msgstr "Gereedschap voor meervoudig hernoemen"
+
+msgid "Name"
+msgstr "Naam"
+
+msgid "Name without extension"
+msgstr "Naam zonder achtervoegsel"
+
+msgid "Name, a-z"
+msgstr "Naam, a-z"
+
+msgid "Network &Connect..."
+msgstr "Netwerk &verbinden..."
+
+msgid "Network &Disconnect"
+msgstr "Netwerk verbreken"
+
+msgid "Network &Quick Connect..."
+msgstr "Netwerk snel verbinden..."
+
+msgid "New"
+msgstr "Nieuw"
+
+msgid "New (Ins)"
+msgstr "Nieuw (Ins)"
+
+msgid "New file"
+msgstr "Nieuw bestand"
+
+msgid "New name"
+msgstr "Nieuwe naam"
+
+msgid "New name:"
+msgstr "Nieuwe naam:"
+
+msgid "New preset name"
+msgstr "Voer een nieuwe voorinstellingsnaam in"
+
+msgid "New search instance..."
+msgstr "Nieuwe zoekinstantie..."
+
+msgid "New tab name:"
+msgstr "Nieuwe tabbladnaam:"
+
+msgid "No"
+msgstr "Nee"
+
+msgid "None"
+msgstr "Geen"
+
+msgid "Not containing"
+msgstr "Vind bestanden die NIET de tekst bevatten"
+
+msgid "Number of wipe passes:"
+msgstr "Aantal wissingen:"
+
+msgid "OCTAL"
+msgstr "Octaal"
+
+msgid "OK"
+msgstr "Oké"
+
+msgid "Octal"
+msgstr "Octaal"
+
+msgid "Old name"
+msgstr "Oude bestandsnaam"
+
+msgid "Open"
+msgstr "Openen"
+
+msgid "Open &Folder in a New Tab"
+msgstr "Open map in een nieuw tabblad"
+
+msgid "Open &VFS List"
+msgstr "Open VFS-lijst"
+
+msgid "Open new tabs next to the current tab (else at the end)"
+msgstr "Open nieuwe tabbladen in de buurt van huidige tabblad"
+
+msgid "Operation status"
+msgstr "Bewerkingsstatus"
+
+msgid "Operations &Viewer"
+msgstr "Bewerkingenkijker"
+
+msgid "Options"
+msgstr "Opties"
+
+msgid "Options (F2)"
+msgstr "Opties (F2)"
+
+msgid "Others"
+msgstr "Overig"
+
+msgid "Overwrite"
+msgstr "Overschrijven"
+
+msgid "Overwrite All"
+msgstr "Overschrijf alles"
+
+msgid "Overwrite All Larger"
+msgstr "Overschrijf alle grotere"
+
+msgid "Overwrite All Older"
+msgstr "Overschrijf alle oudere"
+
+msgid "Overwrite All Smaller"
+msgstr "Overschrijf alle kleinere"
+
+msgid "Overwrite existing files"
+msgstr "Overschrijf bestaande bestanden"
+
+msgid "Overwrite larger"
+msgstr "Overschrijf alle grotere"
+
+msgid "Overwrite smaller"
+msgstr "Overschrijf alle kleinere"
+
+msgid "Overwrite:"
+msgstr "Overschrijven:"
+
+msgid "Owner"
+msgstr "Eigenaar"
+
+msgid "Pack \"{}\" to the archive:"
+msgstr "Inpakken bestand(en) naar bestand:"
+
+msgid "Pack to file {}"
+msgstr "Inpakken naar bestand {}"
+
+msgid "Pack {} items to the archive:"
+msgstr "Inpakken bestand(en) naar bestand:"
+
+msgid "Pack/Unpack"
+msgstr "Inpakken/uitpakken"
+
+msgid "Parent folder"
+msgstr "Ga naar bovenliggende map"
+
+msgid "Partial name"
+msgstr "Zoek naar deel van bestandsnaam"
+
+msgid "Password"
+msgstr "Wachtwoord"
+
+msgid "Paste"
+msgstr "Plakken"
+
+msgid "Path"
+msgstr "Pad"
+
+msgid "Pause"
+msgstr "Pauzeren"
+
+msgid "Please select only checksum files!"
+msgstr "Kies a.u.b. alleen controlesombestanden."
+
+msgid "Plugin"
+msgstr "Invoegsel"
+
+msgid "Plugins"
+msgstr "Invoegsels"
+
+msgid "Preset \"{name}\" already exists. Overwrite?"
+msgstr "Voorinstelling '{}' bestaat reeds. Overschrijven?"
+
+msgid "Preset name"
+msgstr "Naam van voorinstelling"
+
+msgid "Presets"
+msgstr "Voorinstellingen"
+
+msgid "Process comments with files and folders (descript.ion)"
+msgstr "Verwerk commentaren met bestanden/mappen"
+
+msgid "Program shutdown"
+msgstr "Afsluiten van programma"
+
+msgid "Program start"
+msgstr "Starten van programma"
+
+msgid "Queue (Shift+Enter)"
+msgstr "Wachtrij (Shift+Enter)"
+
+msgid "Quick search/filter"
+msgstr "Snelzoeken/filter"
+
+msgid "Re&verse Order"
+msgstr "Keer volgorde om"
+
+msgid "Read"
+msgstr "Lezen"
+
+msgid "Regular expression"
+msgstr "Reguliere uitdrukking"
+
+msgid "Regular expressions"
+msgstr "Reguliere uitdrukkingen"
+
+msgid "Reload the last Favorite Tabs loaded"
+msgstr "Herlaad de laatst geladen favoriete tabbladen"
+
+msgid "Remove"
+msgstr "Verwijderen"
+
+msgid "Remove (Del)"
+msgstr "Verwijderen (Del)"
+
+msgid "Remove all inactive tabs?"
+msgstr "Alle niet-actieve tabbladen verwijderen?"
+
+msgid "Remove directory {}"
+msgstr "Verwijder map {}"
+
+msgid "Remove selection"
+msgstr "Selectie verwijderen"
+
+msgid "Rename"
+msgstr "Hernoemen"
+
+msgid "Rename (F9)"
+msgstr "Hernoemen (F9)"
+
+msgid "Rename existing"
+msgstr "Automatisch doelbestanden hernoemen"
+
+msgid "Rename…  (Shift+F6)"
+msgstr "Hernoemen…  (Shift+F6)"
+
+msgid "Replace"
+msgstr "Vervangen"
+
+msgid "Replace with"
+msgstr "Vervang door"
+
+msgid "Require a CRC32 verification file"
+msgstr "Vereis een CRC32-verificatiebestand"
+
+msgid "Resave on the last Favorite Tabs loaded"
+msgstr "Sla opnieuw op, op de laatst geladen favoriete tabbladen"
+
+msgid "Reserve space"
+msgstr "Reserveer ruimte"
+
+msgid "Reset (Ctrl+R)"
+msgstr "Terugzetten op standaard (Ctrl+R)"
+
+msgid "Restore"
+msgstr "Herstellen"
+
+msgid "Resume"
+msgstr "Hervatten"
+
+msgid "Retry"
+msgstr "Opnieuw"
+
+msgid "Reverse copy direction"
+msgstr "Draai kopieerrichting om"
+
+msgid "Right"
+msgstr "Rechts"
+
+msgid "Right panel shows the left one's folder"
+msgstr "Toon huidige map van linkerpaneel in rechterpaneel"
+
+msgid "Root folder"
+msgstr "Ga naar rootmap"
+
+msgid "Run &Terminal"
+msgstr "Start terminalvenster"
+
+msgid "Run in terminal"
+msgstr "Voer uit in terminalvenster"
+
+msgid "Sa&ve Selection"
+msgstr "Sla selectie op"
+
+msgid "Save"
+msgstr "Opslaan"
+
+msgid "Save  (Ctrl+S)"
+msgstr "Opslaan  (Ctrl+S)"
+
+msgid "Save Position"
+msgstr "Positie opslaan"
+
+msgid "Save S&election to File..."
+msgstr "Sla selectie op in bestand..."
+
+msgid "Save Settings"
+msgstr "Sla instellingen op"
+
+msgid "Save as…  (F12)"
+msgstr "Opslaan als...  (F12)"
+
+msgid "Save checksum file(s) to:"
+msgstr "Sla checksumbestand(en) op in:"
+
+msgid "Save current tabs to a New Favorite Tabs"
+msgstr "Sla huidige tabbladen op naar nieuwe favoriete tabbladen"
+
+msgid "Save preset as"
+msgstr "Voorinstelling opslaan als"
+
+msgid "Save the directory history"
+msgstr "Sla mapgeschiedenis op"
+
+msgid "Saved left tabs go"
+msgstr "Links opgeslagen tabbladen zullen worden hersteld naar"
+
+msgid "Saved right tabs go"
+msgstr "Rechts opgeslagen tabbladen zullen worden hersteld naar"
+
+msgid "Search"
+msgstr "Zoeken"
+
+msgid "Search in"
+msgstr "Begin in map"
+
+msgid "Search in archives"
+msgstr "Zoek in archiefbestanden"
+
+msgid "Search:"
+msgstr "Zoeken:"
+
+msgid "Select All with the Same E&xtension"
+msgstr "Kies alles met hetzelfde achtervoegsel"
+
+msgid "Select a &Group..."
+msgstr "Selecteer een groep..."
+
+msgid "Select for copying (default direction)"
+msgstr "Selecteer voor kopiëren (standaardrichting)"
+
+msgid "Select for copying -> (left to right)"
+msgstr "Selecteer voor kopiëren -> (links naar rechts)"
+
+msgid "Select for copying <- (right to left)"
+msgstr "Selecteer voor kopiëren <- (rechts naar links)"
+
+msgid "Select for deleting -> (right)"
+msgstr "Selecteer voor verwijderen -> (rechts)"
+
+msgid "Select for deleting <- (left)"
+msgstr "Selecteer voor verwijderen <- (links)"
+
+msgid "Select for deleting <-> (both)"
+msgstr "Selecteer voor verwijderen <-> (beide)"
+
+msgid "Selected: {} of {}, files: {} of {}, folders: {} of {}"
+msgstr "Geselecteerd: {} van {}, bestanden: {} van {}, mappen: {} van {}"
+
+msgid "Separator"
+msgstr "Scheidingsteken"
+
+msgid "Set all tabs to Locked"
+msgstr "Zet alle tabbladen op vergrendeld"
+
+msgid "Set all tabs to Normal"
+msgstr "Zet alle tabbladen terug op normaal"
+
+msgid "Settings file"
+msgstr "Instellingenbestand"
+
+msgid "Sho&w Occupied Space"
+msgstr "Toon in gebruik zijnde ruimte"
+
+msgid "Show &File Properties"
+msgstr "Toon bestandeigenschappen"
+
+msgid "Show &Hidden/System Files"
+msgstr "Toon verborgen-/systeembestanden"
+
+msgid "Show a confirmation window for:"
+msgstr "Toon bevestigingsvenster voor:"
+
+msgid "Show a tooltip for files in the panels"
+msgstr "Toon zweeftip voor bestanden in het bestandenpaneel"
+
+msgid "Show captions"
+msgstr "Toon bijschriften"
+
+msgid "Show file extensions"
+msgstr "Toon bestandachtervoegsels"
+
+msgid "Show locked tabs with an asterisk *"
+msgstr "Toon beveiligde tabbladen met een sterretje *"
+
+msgid "Show square brackets around directories"
+msgstr "Toon vierkante haakjes rond mappen"
+
+msgid "Show the active folder in the window title"
+msgstr "Toon huidige map in de titelbalk van het hoofdvenster"
+
+msgid "Show the copy/move dialog after a drop"
+msgstr "Toon bevestigingsvenster na verslepen"
+
+msgid "Show the progress of operations at first in:"
+msgstr "Toon voortgang van bewerkingen in het begin in:"
+
+msgid "Show the tab row also when there is only one tab"
+msgstr "Toon kop van tabblad ook als er slechts één tabblad is"
+
+msgid "Show toolbar"
+msgstr "Toon werkbalk"
+
+msgid "Show:"
+msgstr "Toon:"
+
+msgid "Size"
+msgstr "Grootte"
+
+msgid "Skip"
+msgstr "Overslaan"
+
+msgid "Skip All"
+msgstr "Alles overslaan"
+
+msgid "Skip errors of file operations without asking"
+msgstr "Sla fouten bij bestandbewerkingen over en schrijf deze in het logboekvenster"
+
+msgid "Sorry, no \"Find files\" window yet..."
+msgstr "Helaas, nog geen venster voor 'Bestanden zoeken'..."
+
+msgid "Sort by &Attributes"
+msgstr "Rangschik op attributen"
+
+msgid "Sort by &Date"
+msgstr "Sorteer op datum"
+
+msgid "Sort by &Extension"
+msgstr "Sorteer op achtervoegsel"
+
+msgid "Sort by &Name"
+msgstr "Sorteer op naam"
+
+msgid "Sort by &Size"
+msgstr "Sorteer op grootte"
+
+msgid "Sorting"
+msgstr "Rangschikken"
+
+msgid "Sorting directories:"
+msgstr "Rangschikken van mappen:"
+
+msgid "Special Dirs"
+msgstr "Speciale mappen"
+
+msgid "Speed {}/s, time remaining {}"
+msgstr "Snelheid {}/s, tijd te gaan {}"
+
+msgid "Spl&it File..."
+msgstr "Splits bestand..."
+
+msgid "Split the file to directory:"
+msgstr "Splits het bestand naar map:"
+
+msgid "Start"
+msgstr "Beginnen"
+
+msgid "Start (Enter)"
+msgstr "Beginnen (Enter)"
+
+msgid "Start path"
+msgstr "Beginpad"
+
+msgid "Start/shutdown"
+msgstr "Starten/afsluiten"
+
+msgid "Status line"
+msgstr "Toon statusbalk"
+
+msgid "Sticky"
+msgstr "Klevend"
+
+msgid "Stop"
+msgstr "Stoppen"
+
+msgid "Stopped"
+msgstr "Gestopt"
+
+msgid "Style"
+msgstr "Stijl"
+
+msgid "Subfolders"
+msgstr "Doorzoek submappen"
+
+msgid "Submenu name"
+msgstr "Submenunaam"
+
+msgid "Swap &Panels"
+msgstr "Wissel panelen om"
+
+msgid "Switch to &Previous Tab"
+msgstr "Schakel naar vorige tabblad"
+
+msgid "Switch to Nex&t Tab"
+msgstr "Spring naar volgende tabblad"
+
+msgid "Symbolic link"
+msgstr "Symbolische koppeling"
+
+msgid "Syn&chronize dirs..."
+msgstr "Synchroniseer mappen..."
+
+msgid "Synchronize"
+msgstr "Synchroniseren"
+
+msgid "Synchronize directories"
+msgstr "Synchroniseer mappen"
+
+msgid "Synchronize:"
+msgstr "Synchroniseren:"
+
+msgid "Tab &Options"
+msgstr "Opties voor tabbladen"
+
+msgid "Tabs"
+msgstr "Tabbladen"
+
+msgid "Target"
+msgstr "Doel"
+
+msgid "Target &= Source"
+msgstr "Doel is bron"
+
+msgid "Terminal"
+msgstr "Terminalvenster"
+
+msgid "Test"
+msgstr "Uitproberen"
+
+msgid "Test file integrity {}"
+msgstr "Beproef bestandsintegriteit {}"
+
+msgid "Text"
+msgstr "Tekst"
+
+msgid "The passwords differ. "
+msgstr "Wachtwoorden zijn verschillend."
+
+msgid "There is not enough free space. Copy it anyway?"
+msgstr "Niet genoeg vrije ruimte op doelschijf, doorgaan?"
+
+msgid "This tab ({title}) is locked! Open directory in another tab?"
+msgstr "Dit tabblad ({}) is vergrendeld. Map openen in ander tabblad?"
+
+msgid "Thumbnails"
+msgstr "Miniaturen"
+
+msgid "Time"
+msgstr "Tijd"
+
+msgid "To panel"
+msgstr "Naar paneel"
+
+msgid "To:"
+msgstr "Naar:"
+
+msgid "Toolbar"
+msgstr "Werkbalk"
+
+msgid "Tools"
+msgstr "Gereedschappen"
+
+msgid "Tooltip"
+msgstr "Knopinfo"
+
+msgid "Tree view menu"
+msgstr "Boomstructuurmenu"
+
+msgid "Type"
+msgstr "Soort"
+
+msgid "Unix file attributes"
+msgstr "Unix-bestandattributen"
+
+msgid "Unselect All with the Same Ex&tension"
+msgstr "Deselecteer alles met hetzelfde achtervoegsel"
+
+msgid "Unselect a Gro&up..."
+msgstr "Deselecteer een groep..."
+
+msgid "Up"
+msgstr "Omhoog"
+
+msgid "Up (Alt+↑)"
+msgstr "Omhoog (Alt+↑)"
+
+msgid "Use Double Commander special path..."
+msgstr "Gebruik speciaal pad van Double Commander..."
+
+msgid "Use an external differ"
+msgstr "Gebruik extern programma"
+
+msgid "Use an external editor (F4)"
+msgstr "Gebruik extern programma"
+
+msgid "Use an external viewer (F3)"
+msgstr "Gebruik extern programma"
+
+msgid "Use archive name without extension as list"
+msgstr "Gebruik archiefnaam zonder achtervoegsel als lijst"
+
+msgid "Use environment variable..."
+msgstr "Gebruik omgevingsvariabele..."
+
+msgid "Use hotdir path"
+msgstr "Gebruik pad van favoriete mappen"
+
+msgid "Use relative path when possible"
+msgstr "Gebruik relatief pad wanneer mogelijk"
+
+msgid "User interface"
+msgstr "Gebruikersschil"
+
+msgid "Variable"
+msgstr "Variabele"
+
+msgid "Version"
+msgstr "Versie"
+
+msgid "View"
+msgstr "Tonen"
+
+msgid "View all"
+msgstr "Toon alles"
+
+msgid "View current search instances"
+msgstr "Toon de huidige zoektochten"
+
+msgid "View left"
+msgstr "Toon links"
+
+msgid "View right"
+msgstr "Toon rechts"
+
+msgid "Viewer"
+msgstr "Kijker"
+
+msgid "When cannot set property"
+msgstr "Wanneer eigenschap niet ingesteld kan worden"
+
+msgid "When directory exists"
+msgstr "Als map bestaat"
+
+msgid "When file exists"
+msgstr "Als bestand bestaat"
+
+msgid "Whole words"
+msgstr "Alleen hele woorden"
+
+msgid "Width"
+msgstr "Breedte"
+
+msgid "Windows file attributes"
+msgstr "Windows-bestandattributen"
+
+msgid "Wipe"
+msgstr "Wissen"
+
+msgid "Wipe file {}"
+msgstr "Wis bestand {}"
+
+msgid "Wipe selected \"{}\"?"
+msgstr "Wis geselecteerde '{}'?"
+
+msgid "Wipe {} selected files/directories?"
+msgstr "Wis {} geselecteerde bestanden/mappen?"
+
+msgid "With file:"
+msgstr "Met bestand:"
+
+msgid "Write"
+msgstr "Schrijven"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "all"
+msgstr "Alles"
+
+msgid "asking"
+msgstr "Wachtend op reactie van gebruiker"
+
+msgid "by content"
+msgstr "op inhoud"
+
+msgid "characters"
+msgstr "tekens"
+
+msgid "content"
+msgstr "dezelfde inhoud"
+
+msgid "days"
+msgstr "Dag(en)"
+
+msgid "hash"
+msgstr "dezelfde hash"
+
+msgid "hours"
+msgstr "U(u)r(en)"
+
+msgid "minutes"
+msgstr "Minu(u)t(en)"
+
+msgid "months"
+msgstr "Maand(en)"
+
+msgid "name"
+msgstr "zelfde naam"
+
+msgid "paused"
+msgstr "Gepauzeerd"
+
+msgid "seconds"
+msgstr "Seconde(n)"
+
+msgid "size"
+msgstr "zelfde maat"
+
+msgid "weeks"
+msgstr "We(e)k(en)"
+
+msgid "years"
+msgstr "Ja(a)r(en)"
+
+msgid "{} is read-only or hidden. Delete it?"
+msgstr "Bestand {} is gemarkeerd als alleen-lezen/verborgen/systeem. Verwijderen?"

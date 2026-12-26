@@ -1,0 +1,573 @@
+--- a/gpui-pre/src/platform_drag.rs
++++ b/gpui-pre/src/platform_drag.rs
+@@ -44,7 +44,8 @@
+ /// [`DragSourceEvent::Cancelled`] is the last event of a session.
+ #[derive(Clone, Debug, PartialEq, Eq)]
+ pub enum DragSourceEvent {
+-    /// The target under the pointer accepts this MIME type (`None`: it accepts nothing).
++    /// The target under the pointer accepts this MIME type (`None`: it accepts
++    /// nothing). Like [`DragSourceEvent::ActionChanged`], reported only when it changes.
+     TargetAccepted(Option<String>),
+     /// The action that would be performed if the drop happened now.
+     ActionChanged(Option<DragAction>),
+@@ -68,6 +69,57 @@
+ /// Callback that receives [`DragSourceEvent`]s.
+ pub type DragEventHandler = Box<dyn FnMut(DragSourceEvent) + 'static>;
+ 
++/// An image shown under the pointer for the duration of a drag.
++///
++/// One image pixel is shown per logical pixel of the window the drag starts in.
++#[derive(Clone, PartialEq, Eq)]
++pub struct DragIcon {
++    /// Width in pixels.
++    pub width: u32,
++    /// Height in pixels.
++    pub height: u32,
++    /// Straight (not premultiplied) RGBA, 8 bits per channel, row-major,
++    /// `width * height * 4` bytes.
++    pub rgba: Vec<u8>,
++    /// The pixel of the image that sits under the pointer hotspot.
++    pub hotspot: (i32, i32),
++}
++
++impl DragIcon {
++    /// Whether `rgba` has the size `width` and `height` call for.
++    pub fn is_valid(&self) -> bool {
++        self.width > 0
++            && self.height > 0
++            && self.rgba.len() as u64 == u64::from(self.width) * u64::from(self.height) * 4
++    }
++
++    /// The pixels as premultiplied 32-bit ARGB in native byte order
++    /// (Wayland `wl_shm` ARGB8888 and X11 depth-32 TrueColor images).
++    pub fn to_premultiplied_argb(&self) -> Vec<u8> {
++        let mut out = Vec::with_capacity(self.rgba.len());
++        for pixel in self.rgba.chunks_exact(4) {
++            let alpha = u32::from(pixel[3]);
++            let premultiply = |channel: u8| (u32::from(channel) * alpha + 127) / 255;
++            let argb = (alpha << 24)
++                | (premultiply(pixel[0]) << 16)
++                | (premultiply(pixel[1]) << 8)
++                | premultiply(pixel[2]);
++            out.extend_from_slice(&argb.to_ne_bytes());
++        }
++        out
++    }
++}
++
++impl std::fmt::Debug for DragIcon {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        f.debug_struct("DragIcon")
++            .field("width", &self.width)
++            .field("height", &self.height)
++            .field("hotspot", &self.hotspot)
++            .finish_non_exhaustive()
++    }
++}
++
+ /// A request to start an outbound OS drag.
+ pub struct DragSourceRequest {
+     /// The offered MIME types, most preferred first.
+@@ -78,6 +130,9 @@
+     pub write_data: DragDataWriter,
+     /// Receives session events.
+     pub on_event: DragEventHandler,
++    /// The image shown under the pointer, if any. Without one the platform
++    /// shows only the drag cursor.
++    pub icon: Option<DragIcon>,
+ }
+ 
+ impl std::fmt::Debug for DragSourceRequest {
+@@ -85,6 +140,7 @@
+         f.debug_struct("DragSourceRequest")
+             .field("mime_types", &self.mime_types)
+             .field("actions", &self.actions)
++            .field("icon", &self.icon)
+             .finish_non_exhaustive()
+     }
+ }
+@@ -115,3 +171,43 @@
+ }
+ 
+ impl std::error::Error for StartDragError {}
++
++/// Data of an inbound platform drag in formats beyond the file list.
++///
++/// A window declares the extra MIME types it wants with
++/// [`crate::Window::set_platform_drop_formats`]. When a platform drag enters
++/// the window and offers some of them, the platform reads them together with
++/// the file list, before the drag is reported as entered. Use
++/// [`crate::Window::platform_drop_data`] while the drag is over the window,
++/// including from the drop handler, to get them.
++#[derive(Clone, Debug, Default, PartialEq, Eq)]
++pub struct PlatformDropData {
++    formats: Vec<(String, Vec<u8>)>,
++}
++
++impl PlatformDropData {
++    /// Records the bytes read for `mime_type`, replacing earlier data for it.
++    pub fn insert(&mut self, mime_type: impl Into<String>, data: Vec<u8>) {
++        let mime_type = mime_type.into();
++        self.formats.retain(|(existing, _)| *existing != mime_type);
++        self.formats.push((mime_type, data));
++    }
++
++    /// The bytes read for `mime_type`, if the drag offered it.
++    pub fn get(&self, mime_type: &str) -> Option<&[u8]> {
++        self.formats
++            .iter()
++            .find(|(existing, _)| existing == mime_type)
++            .map(|(_, data)| data.as_slice())
++    }
++
++    /// Whether no extra format was read.
++    pub fn is_empty(&self) -> bool {
++        self.formats.is_empty()
++    }
++
++    /// The MIME types that were read.
++    pub fn mime_types(&self) -> impl Iterator<Item = &str> {
++        self.formats.iter().map(|(mime_type, _)| mime_type.as_str())
++    }
++}
+--- a/gpui-pre/src/platform.rs
++++ b/gpui-pre/src/platform.rs
+@@ -1336,6 +1336,13 @@
+     ) -> Result<(), crate::StartDragError> {
+         Err(crate::StartDragError::Unsupported)
+     }
++    /// Sets the extra MIME types to read from inbound platform drags. See
++    /// [`crate::Window::set_platform_drop_formats`].
++    fn set_platform_drop_formats(&self, _mime_types: Vec<String>) {}
++    /// The extra formats of the platform drag over this window, if any.
++    fn platform_drop_data(&self) -> Option<crate::PlatformDropData> {
++        None
++    }
+     fn start_window_resize(&self, _edge: ResizeEdge) {}
+     fn set_exclusive_zone(&self, _zone: Pixels) {}
+     #[cfg(all(target_os = "linux", feature = "wayland"))]
+--- a/gpui-pre/src/window.rs
++++ b/gpui-pre/src/window.rs
+@@ -3027,6 +3027,26 @@
+         self.platform_window.start_platform_drag(request)
+     }
+ 
++    /// Declares MIME types, beyond the file list, that this window wants to
++    /// read from inbound platform drags (for example an application's private
++    /// format that identifies its own drags). Replaces the previous list.
++    ///
++    /// Platforms without support ignore the call.
++    pub fn set_platform_drop_formats(&mut self, mime_types: Vec<String>) {
++        self.platform_window.set_platform_drop_formats(mime_types)
++    }
++
++    /// The extra formats (see [`Window::set_platform_drop_formats`]) of the
++    /// platform drag currently over this window. Available from the moment
++    /// the drag enters until it leaves or its drop has been dispatched, so
++    /// drop handlers can use it. `None` when no platform drag is over the
++    /// window or it offered none of the formats.
++    pub fn platform_drop_data(&self) -> Option<crate::PlatformDropData> {
++        self.platform_window
++            .platform_drop_data()
++            .filter(|data| !data.is_empty())
++    }
++
+     /// When using client side decorations, set this to the width of the invisible decorations (Wayland and X11)
+     pub fn set_client_inset(&mut self, inset: Pixels) {
+         self.client_inset = Some(inset);
+--- a/gpui-pre-linux/src/linux/wayland/client.rs
++++ b/gpui-pre-linux/src/linux/wayland/client.rs
+@@ -2910,11 +2910,17 @@
+                     });
+                     let fd = pipe.read;
+                     drop(pipe.write);
++                    let extra_fds = platform_drag::receive_drop_formats(
++                        &state.data_offers,
++                        &data_offer,
++                        &drag_window.platform_drop_formats(),
++                    );
+ 
+                     let read_task = state.common.borrow().background_executor.spawn(async {
+                         let buffer = read_fd_with_timeout(fd, PIPE_READ_TIMEOUT)?;
+                         let text = String::from_utf8(buffer)?;
+-                        anyhow::Ok(text)
++                        let extra = platform_drag::read_drop_formats(extra_fds);
++                        anyhow::Ok((text, extra))
+                     });
+ 
+                     let this = this.clone();
+@@ -2924,8 +2930,8 @@
+                         .foreground_executor
+                         .clone()
+                         .spawn(async move {
+-                            let file_list = match read_task.await {
+-                                Ok(list) => list,
++                            let (file_list, extra) = match read_task.await {
++                                Ok(read) => read,
+                                 Err(err) => {
+                                     log::error!("error reading drag and drop pipe: {err:?}");
+                                     return;
+@@ -2965,6 +2971,7 @@
+ 
+                             drop(state);
+                             if let Some((drag_window, input)) = input {
++                                drag_window.set_platform_drop_data(Some(extra));
+                                 drag_window.handle_input(input);
+                             }
+                         })
+@@ -2987,13 +2994,16 @@
+                 drop(state);
+                 if let Some((drag_window, input)) = input {
+                     drag_window.handle_input(input);
++                    drag_window.set_platform_drop_data(None);
+                 }
+             }
+             wl_data_device::Event::Drop => {
+                 let input = state.drag.handle_drop();
+                 drop(state);
+                 if let Some((drag_window, input)) = input {
++                    // Drop handlers run inside `handle_input` and may read the data.
+                     drag_window.handle_input(input);
++                    drag_window.set_platform_drop_data(None);
+                 }
+             }
+             _ => {}
+--- a/gpui-pre-linux/src/linux/wayland/clipboard.rs
++++ b/gpui-pre-linux/src/linux/wayland/clipboard.rs
+@@ -72,6 +72,11 @@
+         self.mime_types.push(mime_type)
+     }
+ 
++    /// The offered MIME types (dblcmdr fork: inbound drag formats).
++    pub fn mime_types(&self) -> &[String] {
++        &self.mime_types
++    }
++
+     fn has_mime_type(&self, mime_type: &str) -> bool {
+         self.mime_types.iter().any(|t| t == mime_type)
+     }
+--- a/gpui-pre-linux/src/linux/wayland/platform_drag.rs
++++ b/gpui-pre-linux/src/linux/wayland/platform_drag.rs
+@@ -9,21 +9,38 @@
+ //! - `set_actions` must be called before `start_drag`.
+ //! - The session ends with exactly one of `dnd_finished` or `cancelled`; the
+ //!   source is destroyed afterwards.
++//! - The drag icon is a plain `wl_surface` with an shm buffer. Its offset from
++//!   the pointer hotspot is set by `attach(x, y)` before `wl_surface` v5 and by
++//!   `wl_surface.offset` from v5 on (where a non-zero `attach` offset is a
++//!   protocol error).
++//!
++//! The inbound side lives here too: reading the extra formats a window asked
++//! for with `Window::set_platform_drop_formats`.
++
++use std::{
++    ffi::CStr,
++    fs::File,
++    io::Write as _,
++    os::fd::{AsFd as _, AsRawFd as _, FromRawFd as _, OwnedFd},
++};
+ 
+-use std::{fs::File, os::fd::AsRawFd as _, os::fd::OwnedFd};
+-
++use filedescriptor::{FileDescriptor, Pipe};
+ use gpui::{
+-    DragAction, DragActions, DragDataWriter, DragEventHandler, DragSourceEvent, DragSourceRequest,
+-    FileDropEvent, PlatformInput, StartDragError,
++    DragAction, DragActions, DragDataWriter, DragEventHandler, DragIcon, DragSourceEvent,
++    DragSourceRequest, FileDropEvent, PlatformDropData, PlatformInput, StartDragError,
+ };
+ use wayland_backend::protocol::WEnum;
+ use wayland_client::Proxy as _;
+ use wayland_client::protocol::{
+-    wl_data_device_manager::DndAction, wl_data_source::WlDataSource, wl_surface::WlSurface,
++    wl_buffer::WlBuffer, wl_data_device_manager::DndAction, wl_data_offer::WlDataOffer,
++    wl_data_source::WlDataSource, wl_shm, wl_shm_pool::WlShmPool, wl_surface::WlSurface,
+ };
+ 
+-use super::{DataSourceKind, SerialKind, WaylandClientStatePtr, get_window};
+-use crate::linux::wayland::window::WaylandWindowStatePtr;
++use super::{DataSourceKind, Globals, SerialKind, WaylandClientStatePtr, get_window};
++use crate::linux::{
++    PIPE_READ_TIMEOUT, read_fd_with_timeout, wayland::clipboard::DataOffer,
++    wayland::window::WaylandWindowStatePtr,
++};
+ 
+ pub(crate) struct PlatformDrag {
+     source: WlDataSource,
+@@ -32,6 +49,123 @@
+     on_event: DragEventHandler,
+     /// The last action announced by the compositor (`wl_data_source.action`).
+     last_action: Option<DragAction>,
++    /// The last accepted MIME type reported. GTK targets repeat `accept` on
++    /// every motion; only changes are reported.
++    last_target: Option<Option<String>>,
++    icon: Option<IconSurface>,
++}
++
++impl PlatformDrag {
++    fn destroy(self) {
++        self.source.destroy();
++        if let Some(icon) = self.icon {
++            icon.destroy();
++        }
++    }
++}
++
++/// The surface the compositor moves with the pointer during the drag.
++struct IconSurface {
++    surface: WlSurface,
++    buffer: WlBuffer,
++    pool: WlShmPool,
++}
++
++impl IconSurface {
++    fn new(globals: &Globals, icon: &DragIcon) -> std::io::Result<Self> {
++        let pixels = icon.to_premultiplied_argb();
++        let size = i32::try_from(pixels.len())
++            .map_err(|_| std::io::Error::other("drag icon too large"))?;
++        let (width, height) = (icon.width as i32, icon.height as i32);
++        let mut file = memfd(c"gpui-drag-icon")?;
++        file.write_all(&pixels)?;
++
++        let qh = &globals.qh;
++        let pool = globals.shm.create_pool(file.as_fd(), size, qh, ());
++        let buffer = pool.create_buffer(
++            0,
++            width,
++            height,
++            width * 4,
++            wl_shm::Format::Argb8888,
++            qh,
++            (),
++        );
++        let surface = globals.compositor.create_surface(qh, ());
++        let (dx, dy) = (-icon.hotspot.0, -icon.hotspot.1);
++        if surface.version() >= 5 {
++            surface.attach(Some(&buffer), 0, 0);
++            surface.offset(dx, dy);
++        } else {
++            surface.attach(Some(&buffer), dx, dy);
++        }
++        surface.damage_buffer(0, 0, width, height);
++        surface.commit();
++        Ok(Self {
++            surface,
++            buffer,
++            pool,
++        })
++    }
++
++    fn destroy(self) {
++        self.surface.destroy();
++        self.buffer.destroy();
++        self.pool.destroy();
++    }
++}
++
++/// An anonymous shared-memory file for an shm pool.
++fn memfd(name: &CStr) -> std::io::Result<File> {
++    // SAFETY: `name` is a valid NUL-terminated string; the returned descriptor
++    // is checked and then owned by the `File`.
++    unsafe {
++        let fd = libc::memfd_create(name.as_ptr(), libc::MFD_CLOEXEC);
++        if fd < 0 {
++            return Err(std::io::Error::last_os_error());
++        }
++        Ok(File::from_raw_fd(fd))
++    }
++}
++
++/// Asks the drag offer for the extra formats `wanted` that it offers, and
++/// returns the read ends of the pipes. Called on drag enter.
++pub(super) fn receive_drop_formats(
++    data_offers: &[DataOffer<WlDataOffer>],
++    offer: &WlDataOffer,
++    wanted: &[String],
++) -> Vec<(String, FileDescriptor)> {
++    if wanted.is_empty() {
++        return Vec::new();
++    }
++    let Some(offered) = data_offers
++        .iter()
++        .find(|known| known.inner.id() == offer.id())
++        .map(|known| known.mime_types())
++    else {
++        return Vec::new();
++    };
++    wanted
++        .iter()
++        .filter(|mime_type| offered.contains(mime_type))
++        .filter_map(|mime_type| {
++            let pipe = Pipe::new().ok()?;
++            offer.receive(mime_type.clone(), pipe.write.as_fd());
++            Some((mime_type.clone(), pipe.read))
++        })
++        .collect()
++}
++
++/// Reads the pipes from [`receive_drop_formats`]. Blocks: run it off the main thread.
++pub(super) fn read_drop_formats(fds: Vec<(String, FileDescriptor)>) -> PlatformDropData {
++    let mut data = PlatformDropData::default();
++    for (mime_type, fd) in fds {
++        match read_fd_with_timeout(fd, PIPE_READ_TIMEOUT) {
++            Ok(bytes) => data.insert(mime_type, bytes),
++            Err(err) => log::warn!("drag and drop: cannot read {mime_type}: {err:?}"),
++        }
++    }
++    data
+ }
+ 
+ impl WaylandClientStatePtr {
+@@ -62,8 +196,23 @@
+             source.offer(mime_type.clone());
+         }
+         source.set_actions(to_dnd_actions(request.actions));
+-        // TODO(dblcmdr): drag icon surface.
+-        data_device.start_drag(Some(&source), surface, None, serial);
++        let icon = request
++            .icon
++            .as_ref()
++            .filter(|icon| icon.is_valid())
++            .and_then(|icon| match IconSurface::new(&state.globals, icon) {
++                Ok(icon) => Some(icon),
++                Err(err) => {
++                    log::warn!("platform drag: no drag icon: {err}");
++                    None
++                }
++            });
++        data_device.start_drag(
++            Some(&source),
++            surface,
++            icon.as_ref().map(|icon| &icon.surface),
++            serial,
++        );
+         log::debug!(
+             "platform drag started: serial={serial}, mime_types={:?}",
+             request.mime_types
+@@ -75,11 +224,17 @@
+             write_data: request.write_data,
+             on_event: request.on_event,
+             last_action: None,
++            last_target: None,
++            icon,
+         });
+         drop(state);
+-        if let Some(mut previous) = previous {
++        if let Some(previous) = previous {
++            let mut on_event = previous.on_event;
+             previous.source.destroy();
+-            (previous.on_event)(DragSourceEvent::Cancelled);
++            if let Some(icon) = previous.icon {
++                icon.destroy();
++            }
++            on_event(DragSourceEvent::Cancelled);
+         }
+         Ok(())
+     }
+@@ -115,14 +270,22 @@
+ 
+     let mut ended = false;
+     match event {
+-        Event::Target { mime_type } => (drag.on_event)(DragSourceEvent::TargetAccepted(mime_type)),
++        Event::Target { mime_type } => {
++            if drag.last_target.as_ref() != Some(&mime_type) {
++                drag.last_target = Some(mime_type.clone());
++                (drag.on_event)(DragSourceEvent::TargetAccepted(mime_type));
++            }
++        }
+         Event::Send { mime_type, fd } => match into_blocking_file(fd) {
+             Ok(file) => (drag.write_data)(&mime_type, file),
+             Err(err) => log::error!("platform drag: cannot prepare fd for {mime_type}: {err}"),
+         },
+         Event::Action { dnd_action } => {
+-            drag.last_action = from_dnd_action(dnd_action);
+-            (drag.on_event)(DragSourceEvent::ActionChanged(drag.last_action))
++            let action = from_dnd_action(dnd_action);
++            if action != drag.last_action {
++                drag.last_action = action;
++                (drag.on_event)(DragSourceEvent::ActionChanged(action));
++            }
+         }
+         Event::DndDropPerformed => (drag.on_event)(DragSourceEvent::Dropped),
+         Event::DndFinished => {
+@@ -138,11 +301,11 @@
+     }
+ 
+     if ended {
+-        drag.source.destroy();
++        let window = drag.window.clone();
++        drag.destroy();
+         // The compositor held the pointer grab, so the window never saw the
+         // button release. Reset GPUI's drag/pointer state.
+-        drag.window
+-            .handle_input(PlatformInput::FileDrop(FileDropEvent::Ended));
++        window.handle_input(PlatformInput::FileDrop(FileDropEvent::Ended));
+         return;
+     }
+     let mut state = client.borrow_mut();
+@@ -151,8 +314,9 @@
+     } else {
+         // A callback started a new drag; this one is over.
+         drop(state);
+-        drag.source.destroy();
+-        (drag.on_event)(DragSourceEvent::Cancelled);
++        let mut on_event = std::mem::replace(&mut drag.on_event, Box::new(|_| {}));
++        drag.destroy();
++        on_event(DragSourceEvent::Cancelled);
+     }
+ }
+ 
+--- a/gpui-pre-linux/src/linux/wayland/window.rs
++++ b/gpui-pre-linux/src/linux/wayland/window.rs
+@@ -140,6 +140,10 @@
+     window_controls: WindowControls,
+     client_inset: Option<Pixels>,
+     accesskit_adapter: Option<accesskit_unix::Adapter>,
++    /// dblcmdr fork: extra MIME types to read from inbound drags.
++    platform_drop_formats: Vec<String>,
++    /// dblcmdr fork: those formats, read from the drag over this window.
++    platform_drop_data: Option<gpui::PlatformDropData>,
+ }
+ 
+ pub enum WaylandSurfaceState {
+@@ -640,6 +644,8 @@
+             window_controls: WindowControls::default(),
+             client_inset: None,
+             accesskit_adapter: None,
++            platform_drop_formats: Vec::new(),
++            platform_drop_data: None,
+         })
+     }
+ 
+@@ -888,6 +894,16 @@
+ }
+ 
+ impl WaylandWindowStatePtr {
++    /// Extra MIME types to read from inbound drags (dblcmdr fork).
++    pub fn platform_drop_formats(&self) -> Vec<String> {
++        self.state.borrow().platform_drop_formats.clone()
++    }
++
++    /// Sets or clears the extra formats of the inbound drag (dblcmdr fork).
++    pub fn set_platform_drop_data(&self, data: Option<gpui::PlatformDropData>) {
++        self.state.borrow_mut().platform_drop_data = data;
++    }
++
+     pub fn handle(&self) -> AnyWindowHandle {
+         self.state.borrow().handle
+     }
+@@ -2110,6 +2126,14 @@
+         client.start_platform_drag(&surface, request)
+     }
+ 
++    fn set_platform_drop_formats(&self, mime_types: Vec<String>) {
++        self.borrow_mut().platform_drop_formats = mime_types;
++    }
++
++    fn platform_drop_data(&self) -> Option<gpui::PlatformDropData> {
++        self.borrow().platform_drop_data.clone()
++    }
++
+     fn start_window_resize(&self, edge: gpui::ResizeEdge) {
+         let state = self.borrow();
+         if let Some(toplevel) = state.surface_state.toplevel() {

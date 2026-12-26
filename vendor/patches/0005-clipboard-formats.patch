@@ -1,0 +1,273 @@
+--- a/gpui-pre/src/app.rs
++++ b/gpui-pre/src/app.rs
+@@ -1751,6 +1751,20 @@
+         self.platform.write_to_clipboard(item)
+     }
+ 
++    /// Puts data in several formats on the clipboard at once: MIME types
++    /// with their bytes, most preferred first. Used for formats GPUI has no
++    /// type for, such as file lists (`text/uri-list`,
++    /// `x-special/gnome-copied-files`). Ignored where unsupported.
++    pub fn write_clipboard_formats(&self, formats: Vec<(String, Vec<u8>)>) {
++        self.platform.write_clipboard_formats(formats)
++    }
++
++    /// Reads the first of `mime_types` that the clipboard offers, with its
++    /// bytes. `None` when it offers none of them or where unsupported.
++    pub fn read_clipboard_format(&self, mime_types: &[String]) -> Option<(String, Vec<u8>)> {
++        self.platform.read_clipboard_format(mime_types)
++    }
++
+     /// Reads data from the primary selection buffer.
+     /// Only available on Linux.
+     #[cfg(any(target_os = "linux", target_os = "freebsd"))]
+--- a/gpui-pre/src/platform.rs
++++ b/gpui-pre/src/platform.rs
+@@ -573,6 +573,17 @@
+     fn read_from_clipboard(&self) -> Option<ClipboardItem>;
+     fn write_to_clipboard(&self, item: ClipboardItem);
+ 
++    /// Puts data in several formats on the clipboard at once, each a MIME
++    /// type with its bytes, most preferred first (for example a file list as
++    /// `text/uri-list` plus `text/plain`). Platforms without support ignore
++    /// it.
++    fn write_clipboard_formats(&self, _formats: Vec<(String, Vec<u8>)>) {}
++
++    /// Reads the first of `mime_types` the clipboard offers, with its bytes.
++    fn read_clipboard_format(&self, _mime_types: &[String]) -> Option<(String, Vec<u8>)> {
++        None
++    }
++
+     /// Reads the clipboard, resolving once its contents are available.
+     ///
+     /// Most platforms read synchronously and return a ready task. Platforms
+--- a/gpui-pre-linux/src/linux/display_connection.rs
++++ b/gpui-pre-linux/src/linux/display_connection.rs
+@@ -190,6 +190,14 @@
+         dispatch!(self, connection => connection.read_from_clipboard(), headless => None)
+     }
+ 
++    pub(crate) fn write_clipboard_formats(&self, formats: Vec<(String, Vec<u8>)>) {
++        dispatch!(self, connection => connection.write_clipboard_formats(formats), headless => ())
++    }
++
++    pub(crate) fn read_clipboard_format(&self, mime_types: &[String]) -> Option<(String, Vec<u8>)> {
++        dispatch!(self, connection => connection.read_clipboard_format(mime_types), headless => None)
++    }
++
+     #[cfg(any(feature = "wayland", feature = "x11"))]
+     pub(crate) fn window_identifier(
+         &self,
+--- a/gpui-pre-linux/src/linux/platform.rs
++++ b/gpui-pre-linux/src/linux/platform.rs
+@@ -1119,6 +1119,14 @@
+         self.connection.borrow().read_from_clipboard()
+     }
+ 
++    fn write_clipboard_formats(&self, formats: Vec<(String, Vec<u8>)>) {
++        self.connection.borrow().write_clipboard_formats(formats)
++    }
++
++    fn read_clipboard_format(&self, mime_types: &[String]) -> Option<(String, Vec<u8>)> {
++        self.connection.borrow().read_clipboard_format(mime_types)
++    }
++
+     fn add_recent_document(&self, _path: &Path) {}
+ }
+ 
+--- a/gpui-pre-linux/src/linux/wayland/client.rs
++++ b/gpui-pre-linux/src/linux/wayland/client.rs
+@@ -1494,6 +1494,34 @@
+         self.0.borrow_mut().clipboard.read()
+     }
+ 
++    pub(crate) fn write_clipboard_formats(&self, formats: Vec<(String, Vec<u8>)>) {
++        let mut state = self.0.borrow_mut();
++        let (Some(data_device_manager), Some(data_device)) = (
++            state.globals.data_device_manager.clone(),
++            state.data_device.clone(),
++        ) else {
++            return;
++        };
++        let Some(serial) = state.serial_tracker.selection_serial() else {
++            log::warn!(
++                "Skipping Wayland clipboard ownership request because no keyboard or pointer press serial has been received"
++            );
++            return;
++        };
++        let data_source =
++            data_device_manager.create_data_source(&state.globals.qh, DataSourceKind::Clipboard);
++        for (mime_type, _) in &formats {
++            data_source.offer(mime_type.clone());
++        }
++        data_source.offer(state.clipboard.self_mime());
++        state.clipboard.set_formats(formats);
++        data_device.set_selection(Some(&data_source), serial.as_raw());
++    }
++
++    pub(crate) fn read_clipboard_format(&self, mime_types: &[String]) -> Option<(String, Vec<u8>)> {
++        self.0.borrow_mut().clipboard.read_format(mime_types)
++    }
++
+     pub(crate) fn active_window(&self) -> Option<AnyWindowHandle> {
+         self.0
+             .borrow_mut()
+--- a/gpui-pre-linux/src/linux/wayland/clipboard.rs
++++ b/gpui-pre-linux/src/linux/wayland/clipboard.rs
+@@ -28,6 +28,8 @@
+ 
+     // Internal clipboard
+     contents: Option<ClipboardItem>,
++    /// Raw formats from `set_formats` (MIME type, bytes), served as offered.
++    formats: Vec<(String, Vec<u8>)>,
+     primary_contents: Option<ClipboardItem>,
+ 
+     // External clipboard
+@@ -148,6 +150,7 @@
+             self_mime: format!("pid/{}", std::process::id()),
+ 
+             contents: None,
++            formats: Vec::new(),
+             primary_contents: None,
+ 
+             cached_read: None,
+@@ -159,6 +162,33 @@
+ 
+     pub fn set(&mut self, item: ClipboardItem) {
+         self.contents = Some(item);
++        self.formats.clear();
++    }
++
++    /// Raw formats; their text form (if any) also answers `read`.
++    pub fn set_formats(&mut self, formats: Vec<(String, Vec<u8>)>) {
++        self.contents = formats
++            .iter()
++            .find(|(mime_type, _)| TEXT_MIME_TYPES.contains(&mime_type.as_str()))
++            .and_then(|(_, bytes)| String::from_utf8(bytes.clone()).ok())
++            .map(ClipboardItem::new_string);
++        self.formats = formats;
++    }
++
++    /// The first of `mime_types` the current offer has, with its bytes.
++    pub fn read_format(&mut self, mime_types: &[String]) -> Option<(String, Vec<u8>)> {
++        let offer = self.current_offer.as_ref()?;
++        if offer.has_mime_type(&self.self_mime) {
++            return mime_types.iter().find_map(|wanted| {
++                self.formats
++                    .iter()
++                    .find(|(mime_type, _)| mime_type == wanted)
++                    .cloned()
++            });
++        }
++        let mime_type = mime_types.iter().find(|m| offer.has_mime_type(m))?;
++        let bytes = offer.read_bytes(&self.connection, mime_type)?;
++        Some((mime_type.clone(), bytes))
+     }
+ 
+     pub fn set_primary(&mut self, item: ClipboardItem) {
+@@ -179,7 +209,11 @@
+         self.self_mime.clone()
+     }
+ 
+-    pub fn send(&self, _mime_type: String, fd: OwnedFd) {
++    pub fn send(&self, mime_type: String, fd: OwnedFd) {
++        if let Some((_, bytes)) = self.formats.iter().find(|(m, _)| *m == mime_type) {
++            self.send_bytes(fd, bytes.clone());
++            return;
++        }
+         if let Some(text) = self.contents.as_ref().and_then(|contents| contents.text()) {
+             self.send_bytes(fd, text.as_bytes().to_owned());
+         }
+--- a/gpui-pre-linux/src/linux/x11/client.rs
++++ b/gpui-pre-linux/src/linux/x11/client.rs
+@@ -1956,6 +1956,31 @@
+         state.clipboard_item.replace(item);
+     }
+ 
++    pub(crate) fn write_clipboard_formats(&self, formats: Vec<(String, Vec<u8>)>) {
++        let mut state = self.0.borrow_mut();
++        // Text formats also answer `read_from_clipboard` while we own it.
++        let text = formats
++            .iter()
++            .find(|(mime_type, _)| mime_type.starts_with("text/plain"))
++            .and_then(|(_, bytes)| String::from_utf8(bytes.clone()).ok());
++        state
++            .clipboard
++            .set_formats(formats, clipboard::ClipboardKind::Clipboard, clipboard::WaitConfig::None)
++            .context("X11: Failed to write to clipboard (formats)")
++            .log_with_level(log::Level::Debug);
++        state.clipboard_item = text.map(gpui::ClipboardItem::new_string);
++    }
++
++    pub(crate) fn read_clipboard_format(&self, mime_types: &[String]) -> Option<(String, Vec<u8>)> {
++        let state = self.0.borrow_mut();
++        state
++            .clipboard
++            .get_format(mime_types, clipboard::ClipboardKind::Clipboard)
++            .context("X11: Failed to read from clipboard (formats)")
++            .log_with_level(log::Level::Debug)
++            .flatten()
++    }
++
+     pub(crate) fn read_from_primary(&self) -> Option<gpui::ClipboardItem> {
+         let state = self.0.borrow_mut();
+         state
+--- a/gpui-pre-linux/src/linux/x11/clipboard.rs
++++ b/gpui-pre-linux/src/linux/x11/clipboard.rs
+@@ -1023,6 +1023,56 @@
+         self.inner.write(data, selection, wait)
+     }
+ 
++    fn mime_atom(&self, mime_type: &str) -> Result<Atom> {
++        Ok(self
++            .inner
++            .server
++            .conn
++            .intern_atom(false, mime_type.as_bytes())
++            .map_err(into_unknown)?
++            .reply()
++            .map_err(into_unknown)?
++            .atom)
++    }
++
++    /// Owns the selection with data in several formats (MIME type, bytes).
++    pub(crate) fn set_formats(
++        &self,
++        formats: Vec<(String, Vec<u8>)>,
++        selection: ClipboardKind,
++        wait: WaitConfig,
++    ) -> Result<()> {
++        let mut data = Vec::with_capacity(formats.len());
++        for (mime_type, bytes) in formats {
++            data.push(ClipboardData {
++                format: self.mime_atom(&mime_type)?,
++                bytes,
++            });
++        }
++        self.inner.write(data, selection, wait)
++    }
++
++    /// The first of `mime_types` the selection owner provides.
++    pub(crate) fn get_format(
++        &self,
++        mime_types: &[String],
++        selection: ClipboardKind,
++    ) -> Result<Option<(String, Vec<u8>)>> {
++        let mut atoms = Vec::with_capacity(mime_types.len());
++        for mime_type in mime_types {
++            atoms.push((self.mime_atom(mime_type)?, mime_type));
++        }
++        let formats: Vec<Atom> = atoms.iter().map(|(atom, _)| *atom).collect();
++        match self.inner.read(&formats, selection) {
++            Ok(data) => Ok(atoms
++                .into_iter()
++                .find(|(atom, _)| *atom == data.format)
++                .map(|(_, mime_type)| (mime_type.clone(), data.bytes))),
++            Err(Error::ContentNotAvailable) => Ok(None),
++            Err(err) => Err(err),
++        }
++    }
++
+     pub(crate) fn get_any(&self, selection: ClipboardKind) -> Result<ClipboardItem> {
+         let image_entries = ImageFormat::iter()
+             .map(|format| (self.image_format_atom(format), format))

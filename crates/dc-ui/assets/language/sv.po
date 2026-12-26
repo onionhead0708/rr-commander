@@ -1,0 +1,2695 @@
+# Made from Double Commander's translation by scripts/update-languages.py.
+# Copyright (C) its translators; GPL-2.0-or-later. Do not edit by hand.
+msgid ""
+msgstr ""
+"Language: sv\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Native-Language: Svenska\n"
+
+msgctxt "cm_About.caption"
+msgid "&About"
+msgstr "&Om"
+
+msgctxt "cm_ActivateTabByIndex.caption"
+msgid "Activate Tab By Index"
+msgstr "Aktivera flik efter index"
+
+msgctxt "cm_AddFilenameToCmdLine.caption"
+msgid "Add file name to command line"
+msgstr "Lägg till filnamn på kommandoraden"
+
+msgctxt "cm_AddNewSearch.caption"
+msgid "New search instance..."
+msgstr "Ny sökinstans..."
+
+msgctxt "cm_AddPathAndFilenameToCmdLine.caption"
+msgid "Add path and file name to command line"
+msgstr "Lägg till sökväg och filnamn på kommandoraden"
+
+msgctxt "cm_AddPathToCmdLine.caption"
+msgid "Copy path to command line"
+msgstr "Kopiera sökväg till kommandoraden"
+
+msgctxt "cm_AddPlugin.caption"
+msgid "Add Plugin"
+msgstr "Lägg till insticksmodul"
+
+msgctxt "cm_AddToStash.caption"
+msgid "Add to Stash"
+msgstr "Lägg till i stash"
+
+msgctxt "cm_Benchmark.caption"
+msgid "&Benchmark"
+msgstr "&Prestandatest"
+
+msgctxt "cm_BriefView.caption"
+msgid "Brief view"
+msgstr "Kompakt vy"
+
+msgctxt "cm_BriefView.hint"
+msgid "Brief View"
+msgstr "Kompakt vy"
+
+msgctxt "cm_CalculateSpace.caption"
+msgid "Calculate &Occupied Space"
+msgstr "Beräkna &upptaget utrymme"
+
+msgctxt "cm_CallPlatformFunctions.caption"
+msgid "Call platform functions"
+msgstr "Anropa plattformsfunktioner"
+
+msgctxt "cm_CallPlatformFunctions.hint"
+msgid "Call platform functions (the function to be called is specified by the parameter 'func')"
+msgstr "Anropa plattformsfunktioner (funktionen som ska anropas anges med parametern 'func')"
+
+msgctxt "cm_ChangeDir.caption"
+msgid "Change directory"
+msgstr "Byt katalog"
+
+msgctxt "cm_ChangeDirToHome.caption"
+msgid "Change directory to home"
+msgstr "Byt till hemkatalogen"
+
+msgctxt "cm_ChangeDirToParent.caption"
+msgid "Change Directory To Parent"
+msgstr "Byt till överordnad katalog"
+
+msgctxt "cm_ChangeDirToRoot.caption"
+msgid "Change directory to root"
+msgstr "Byt till rotkatalogen"
+
+msgctxt "cm_CheckSumCalc.caption"
+msgid "Calculate Check&sum..."
+msgstr "Beräkna &kontrollsumma..."
+
+msgctxt "cm_CheckSumVerify.caption"
+msgid "&Verify Checksum..."
+msgstr "&Verifiera kontrollsumma..."
+
+msgctxt "cm_ClearLogFile.caption"
+msgid "Clear log file"
+msgstr "Rensa loggfil"
+
+msgctxt "cm_ClearLogWindow.caption"
+msgid "Clear log window"
+msgstr "Rensa loggfönster"
+
+msgctxt "cm_CloseAllTabs.caption"
+msgid "Close &All Tabs"
+msgstr "Stäng &alla flikar"
+
+msgctxt "cm_CloseDuplicateTabs.caption"
+msgid "Close Duplicate Tabs"
+msgstr "Stäng dubblettflikar"
+
+msgctxt "cm_CloseTab.caption"
+msgid "&Close Tab"
+msgstr "&Stäng flik"
+
+msgctxt "cm_CmdLineNext.caption"
+msgid "Next Command Line"
+msgstr "Nästa kommandorad"
+
+msgctxt "cm_CmdLineNext.hint"
+msgid "Set command line to next command in history"
+msgstr "Ställ in kommandoraden till nästa kommando i historiken"
+
+msgctxt "cm_CmdLinePrev.caption"
+msgid "Previous Command Line"
+msgstr "Föregående kommandorad"
+
+msgctxt "cm_CmdLinePrev.hint"
+msgid "Set command line to previous command in history"
+msgstr "Ställ in kommandoraden till föregående kommando i historiken"
+
+msgctxt "cm_ColumnsView.caption"
+msgid "Full"
+msgstr "Detaljerad"
+
+msgctxt "cm_ColumnsView.hint"
+msgid "Columns View"
+msgstr "Kolumnvy"
+
+msgctxt "cm_CompareContents.caption"
+msgid "Compare by &Contents"
+msgstr "Jämför efter &innehåll"
+
+msgctxt "cm_CompareDirectories.caption"
+msgid "Compare Directories"
+msgstr "Jämför kataloger"
+
+msgctxt "cm_CompareDirectories.hint"
+msgid "Compare Directories"
+msgstr "Jämför kataloger"
+
+msgctxt "cm_ConfigArchivers.caption"
+msgid "Configuration of Archivers"
+msgstr "Konfiguration av arkiverare"
+
+msgctxt "cm_ConfigDirHotList.caption"
+msgid "Configuration of Directory Hotlist"
+msgstr "Konfiguration av katalogfavoriter"
+
+msgctxt "cm_ConfigFavoriteTabs.caption"
+msgid "Configuration of Favorite Tabs"
+msgstr "Konfiguration av favoritflikar"
+
+msgctxt "cm_ConfigFolderTabs.caption"
+msgid "Configuration of folder tabs"
+msgstr "Konfiguration av mappflikar"
+
+msgctxt "cm_ConfigHotKeys.caption"
+msgid "Configuration of hot keys"
+msgstr "Konfiguration av kortkommandon"
+
+msgctxt "cm_ConfigPlugins.caption"
+msgid "Configuration of Plugins"
+msgstr "Konfiguration av insticksmoduler"
+
+msgctxt "cm_ConfigSavePos.caption"
+msgid "Save Position"
+msgstr "Spara position"
+
+msgctxt "cm_ConfigSaveSettings.caption"
+msgid "Save Settings"
+msgstr "Spara inställningar"
+
+msgctxt "cm_ConfigSearches.caption"
+msgid "Configuration of searches"
+msgstr "Konfiguration av sökningar"
+
+msgctxt "cm_ConfigToolbars.caption"
+msgid "Toolbar..."
+msgstr "Verktygsfält..."
+
+msgctxt "cm_ConfigTooltips.caption"
+msgid "Configuration of tooltips"
+msgstr "Konfiguration av verktygstips"
+
+msgctxt "cm_ConfigTreeViewMenus.caption"
+msgid "Configuration of Tree View Menu"
+msgstr "Konfiguration av trädvyns meny"
+
+msgctxt "cm_ConfigTreeViewMenusColors.caption"
+msgid "Configuration of Tree View Menu Colors"
+msgstr "Konfiguration av färger för trädvyns meny"
+
+msgctxt "cm_ContextMenu.caption"
+msgid "Show context menu"
+msgstr "Visa snabbmeny"
+
+msgctxt "cm_Copy.caption"
+msgid "Copy"
+msgstr "Kopiera"
+
+msgctxt "cm_CopyAllTabsToOpposite.caption"
+msgid "Copy all tabs to opposite side"
+msgstr "Kopiera alla flikar till motsatt sida"
+
+msgctxt "cm_CopyFileDetailsToClip.caption"
+msgid "Copy all shown &columns"
+msgstr "Kopiera alla visade &kolumner"
+
+msgctxt "cm_CopyFullNamesToClip.caption"
+msgid "Copy Filename(s) with Full &Path"
+msgstr "Kopiera filnamn med fullständig &sökväg"
+
+msgctxt "cm_CopyNamesToClip.caption"
+msgid "Copy &Filename(s) to Clipboard"
+msgstr "Kopiera &filnamn till urklipp"
+
+msgctxt "cm_CopyNetNamesToClip.caption"
+msgid "Copy names with UNC path"
+msgstr "Kopiera namn med UNC-sökväg"
+
+msgctxt "cm_CopyNoAsk.caption"
+msgid "Copy files without asking for confirmation"
+msgstr "Kopiera filer utan att fråga efter bekräftelse"
+
+msgctxt "cm_CopyPathNoSepOfFilesToClip.caption"
+msgid "Copy Full Path of selected file(s) with no ending dir separator"
+msgstr "Kopiera fullständig sökväg för markerad(e) fil(er) utan avslutande katalogavgränsare"
+
+msgctxt "cm_CopyPathOfFilesToClip.caption"
+msgid "Copy Full Path of selected file(s)"
+msgstr "Kopiera fullständig sökväg för markerad(e) fil(er)"
+
+msgctxt "cm_CopySamePanel.caption"
+msgid "Copy to same panel"
+msgstr "Kopiera till samma panel"
+
+msgctxt "cm_CopyToClipboard.caption"
+msgid "&Copy"
+msgstr "&Kopiera"
+
+msgctxt "cm_CountDirContent.caption"
+msgid "Sho&w Occupied Space"
+msgstr "Visa &upptaget utrymme"
+
+msgctxt "cm_CutToClipboard.caption"
+msgid "Cu&t"
+msgstr "Klipp &ut"
+
+msgctxt "cm_DebugShowCommandParameters.caption"
+msgid "Show Command Parameters"
+msgstr "Visa kommandoparametrar"
+
+msgctxt "cm_Delete.caption"
+msgid "Delete"
+msgstr "Ta bort"
+
+msgctxt "cm_DeleteSearches.caption"
+msgid "For all searches, cancel, close and free memory"
+msgstr "För alla sökningar: avbryt, stäng och frigör minne"
+
+msgctxt "cm_DirHistory.caption"
+msgid "Directory history"
+msgstr "Kataloghistorik"
+
+msgctxt "cm_DirHotList.caption"
+msgid "Directory &Hotlist"
+msgstr "Katalog&favoriter"
+
+msgctxt "cm_DoAnyCmCommand.caption"
+msgid "Execute &internal command..."
+msgstr "Kör &internt kommando..."
+
+msgctxt "cm_DoAnyCmCommand.hint"
+msgid "Select any command and execute it"
+msgstr "Välj ett kommando och kör det"
+
+msgctxt "cm_Edit.caption"
+msgid "Edit"
+msgstr "Redigera"
+
+msgctxt "cm_EditComment.caption"
+msgid "Edit Co&mment..."
+msgstr "Redigera ko&mmentar..."
+
+msgctxt "cm_EditNew.caption"
+msgid "Edit new file"
+msgstr "Redigera ny fil"
+
+msgctxt "cm_EditPath.caption"
+msgid "Edit path field above file list"
+msgstr "Redigera sökvägsfältet ovanför fillistan"
+
+msgctxt "cm_EmptyStash.caption"
+msgid "Empty Stash"
+msgstr "Töm stash"
+
+msgctxt "cm_Exchange.caption"
+msgid "Swap &Panels"
+msgstr "Byt &paneler"
+
+msgctxt "cm_ExecuteScript.caption"
+msgid "Execute Script"
+msgstr "Kör skript"
+
+msgctxt "cm_Exit.caption"
+msgid "E&xit"
+msgstr "A&vsluta"
+
+msgctxt "cm_ExtractFiles.caption"
+msgid "&Extract Files..."
+msgstr "&Packa upp filer..."
+
+msgctxt "cm_FileAssoc.caption"
+msgid "Configuration of File &Associations"
+msgstr "Konfiguration av &filassociationer"
+
+msgctxt "cm_FileLinker.caption"
+msgid "Com&bine Files..."
+msgstr "Sa&mmanfoga filer..."
+
+msgctxt "cm_FileProperties.caption"
+msgid "Show &File Properties"
+msgstr "Visa &filegenskaper"
+
+msgctxt "cm_FileSpliter.caption"
+msgid "Spl&it File..."
+msgstr "D&ela fil..."
+
+msgctxt "cm_FlatView.caption"
+msgid "&Flat view"
+msgstr "&Platt vy"
+
+msgctxt "cm_FlatViewSel.caption"
+msgid "&Flat view, only selected"
+msgstr "&Platt vy, endast markerade"
+
+msgctxt "cm_FocusCmdLine.caption"
+msgid "Focus command line"
+msgstr "Fokusera kommandoraden"
+
+msgctxt "cm_FocusSwap.caption"
+msgid "Swap focus"
+msgstr "Byt fokus"
+
+msgctxt "cm_FocusSwap.hint"
+msgid "Switch between left and right file list"
+msgstr "Växla mellan vänster och höger fillista"
+
+msgctxt "cm_FocusTreeView.caption"
+msgid "Focus on tree view"
+msgstr "Fokusera trädvyn"
+
+msgctxt "cm_FocusTreeView.hint"
+msgid "Switch between current file list and tree view (if enabled)"
+msgstr "Växla mellan aktuell fillista och trädvy (om aktiverad)"
+
+msgctxt "cm_GoToFirstEntry.caption"
+msgid "Place cursor on first folder or file"
+msgstr "Placera markören på första mappen eller filen"
+
+msgctxt "cm_GoToFirstFile.caption"
+msgid "Place cursor on first file in list"
+msgstr "Placera markören på första filen i listan"
+
+msgctxt "cm_GoToLastEntry.caption"
+msgid "Place cursor on last folder or file"
+msgstr "Placera markören på sista mappen eller filen"
+
+msgctxt "cm_GoToLastFile.caption"
+msgid "Place cursor on last file in list"
+msgstr "Placera markören på sista filen i listan"
+
+msgctxt "cm_GoToNextEntry.caption"
+msgid "Place cursor on next folder or file"
+msgstr "Placera markören på nästa mapp eller fil"
+
+msgctxt "cm_GoToPrevEntry.caption"
+msgid "Place cursor on previous folder or file"
+msgstr "Placera markören på föregående mapp eller fil"
+
+msgctxt "cm_HardLink.caption"
+msgid "Create &Hard Link..."
+msgstr "Skapa &hård länk..."
+
+msgctxt "cm_HelpIndex.caption"
+msgid "&Contents"
+msgstr "&Innehåll"
+
+msgctxt "cm_HorizontalFilePanels.caption"
+msgid "&Horizontal Panels Mode"
+msgstr "&Horisontellt panelläge"
+
+msgctxt "cm_Keyboard.caption"
+msgid "&Keyboard"
+msgstr "&Tangentbord"
+
+msgctxt "cm_LeftBriefView.caption"
+msgid "Brief view on left panel"
+msgstr "Kompakt vy i vänster panel"
+
+msgctxt "cm_LeftColumnsView.caption"
+msgid "Columns view on left panel"
+msgstr "Kolumnvy i vänster panel"
+
+msgctxt "cm_LeftEqualRight.caption"
+msgid "Left &= Right"
+msgstr "Vänster &= höger"
+
+msgctxt "cm_LeftFlatView.caption"
+msgid "&Flat view on left panel"
+msgstr "&Platt vy i vänster panel"
+
+msgctxt "cm_LeftOpenDrives.caption"
+msgid "Open left drive list"
+msgstr "Öppna vänster enhetslista"
+
+msgctxt "cm_LeftReverseOrder.caption"
+msgid "Re&verse order on left panel"
+msgstr "Om&vänd ordning i vänster panel"
+
+msgctxt "cm_LeftSortByAttr.caption"
+msgid "Sort left panel by &Attributes"
+msgstr "Sortera vänster panel efter &attribut"
+
+msgctxt "cm_LeftSortByDate.caption"
+msgid "Sort left panel by &Date"
+msgstr "Sortera vänster panel efter &datum"
+
+msgctxt "cm_LeftSortByExt.caption"
+msgid "Sort left panel by &Extension"
+msgstr "Sortera vänster panel efter &filändelse"
+
+msgctxt "cm_LeftSortByName.caption"
+msgid "Sort left panel by &Name"
+msgstr "Sortera vänster panel efter &namn"
+
+msgctxt "cm_LeftSortBySize.caption"
+msgid "Sort left panel by &Size"
+msgstr "Sortera vänster panel efter &storlek"
+
+msgctxt "cm_LeftThumbView.caption"
+msgid "Thumbnails view on left panel"
+msgstr "Miniatyrvy i vänster panel"
+
+msgctxt "cm_LoadFavoriteTabs.caption"
+msgid "Load tabs from Favorite Tabs"
+msgstr "Läs in flikar från favoritflikar"
+
+msgctxt "cm_LoadList.caption"
+msgid "Load List"
+msgstr "Läs in lista"
+
+msgctxt "cm_LoadList.hint"
+msgid "Load list of files/folders from the specified text file"
+msgstr "Läs in lista med filer/mappar från angiven textfil"
+
+msgctxt "cm_LoadSelectionFromClip.caption"
+msgid "Load Selection from Clip&board"
+msgstr "Läs in markering från &urklipp"
+
+msgctxt "cm_LoadSelectionFromFile.caption"
+msgid "&Load Selection from File..."
+msgstr "&Läs in markering från fil..."
+
+msgctxt "cm_LoadTabs.caption"
+msgid "&Load Tabs from File"
+msgstr "&Läs in flikar från fil"
+
+msgctxt "cm_MainFontZoomIn.caption"
+msgid "Zoom In"
+msgstr "Zooma in"
+
+msgctxt "cm_MainFontZoomOut.caption"
+msgid "Zoom Out"
+msgstr "Zooma ut"
+
+msgctxt "cm_MakeDir.caption"
+msgid "Create &Directory"
+msgstr "Skapa &katalog"
+
+msgctxt "cm_MapNetworkDrive.caption"
+msgid "Map Network Drive..."
+msgstr "Anslut nätverksenhet..."
+
+msgctxt "cm_MarkCurrentExtension.caption"
+msgid "Select All with the Same E&xtension"
+msgstr "Markera alla med samma filä&ndelse"
+
+msgctxt "cm_MarkCurrentName.caption"
+msgid "Select all files with same name"
+msgstr "Markera alla filer med samma namn"
+
+msgctxt "cm_MarkCurrentNameExt.caption"
+msgid "Select all files with same name and extension"
+msgstr "Markera alla filer med samma namn och filändelse"
+
+msgctxt "cm_MarkCurrentPath.caption"
+msgid "Select all in same path"
+msgstr "Markera alla i samma sökväg"
+
+msgctxt "cm_MarkInvert.caption"
+msgid "&Invert Selection"
+msgstr "&Invertera markering"
+
+msgctxt "cm_MarkMarkAll.caption"
+msgid "&Select All"
+msgstr "Markera &allt"
+
+msgctxt "cm_MarkMinus.caption"
+msgid "Unselect a Gro&up..."
+msgstr "Avmarkera en gr&upp..."
+
+msgctxt "cm_MarkPlus.caption"
+msgid "Select a &Group..."
+msgstr "Markera en &grupp..."
+
+msgctxt "cm_MarkUnmarkAll.caption"
+msgid "&Unselect All"
+msgstr "&Avmarkera allt"
+
+msgctxt "cm_Minimize.caption"
+msgid "Minimize window"
+msgstr "Minimera fönstret"
+
+msgctxt "cm_MoveTabLeft.caption"
+msgid "Move current tab to the left"
+msgstr "Flytta aktuell flik åt vänster"
+
+msgctxt "cm_MoveTabRight.caption"
+msgid "Move current tab to the right"
+msgstr "Flytta aktuell flik åt höger"
+
+msgctxt "cm_MultiRename.caption"
+msgid "Multi-&Rename Tool"
+msgstr "Verktyg för mass&omdöpning"
+
+msgctxt "cm_NetworkConnect.caption"
+msgid "Network &Connect..."
+msgstr "&Anslut nätverksenhet..."
+
+msgctxt "cm_NetworkDisconnect.caption"
+msgid "Network &Disconnect"
+msgstr "&Koppla från nätverksenhet"
+
+msgctxt "cm_NetworkQuickConnect.caption"
+msgid "Network &Quick Connect..."
+msgstr "&Snabbanslut nätverk..."
+
+msgctxt "cm_NewTab.caption"
+msgid "&New Tab"
+msgstr "&Ny flik"
+
+msgctxt "cm_NextFavoriteTabs.caption"
+msgid "Load the Next Favorite Tabs in the list"
+msgstr "Läs in nästa favoritflik i listan"
+
+msgctxt "cm_NextTab.caption"
+msgid "Switch to Nex&t Tab"
+msgstr "Växla till &nästa flik"
+
+msgctxt "cm_Open.caption"
+msgid "Open"
+msgstr "Öppna"
+
+msgctxt "cm_OpenArchive.caption"
+msgid "Try open archive"
+msgstr "Försök öppna arkiv"
+
+msgctxt "cm_OpenBar.caption"
+msgid "Open bar file"
+msgstr "Öppna knappfältsfil"
+
+msgctxt "cm_OpenDirInNewTab.caption"
+msgid "Open &Folder in a New Tab"
+msgstr "Öppna &mapp i ny flik"
+
+msgctxt "cm_OpenDriveByIndex.caption"
+msgid "Open Drive by Index"
+msgstr "Öppna enhet efter index"
+
+msgctxt "cm_OpenVirtualFileSystemList.caption"
+msgid "Open &VFS List"
+msgstr "Öppna &VFS-lista"
+
+msgctxt "cm_OperationsViewer.caption"
+msgid "Operations &Viewer"
+msgstr "&Åtgärdsvisare"
+
+msgctxt "cm_Options.caption"
+msgid "&Options..."
+msgstr "&Alternativ..."
+
+msgctxt "cm_PackFiles.caption"
+msgid "&Pack Files..."
+msgstr "&Packa filer..."
+
+msgctxt "cm_PanelsSplitterPerPos.caption"
+msgid "Set splitter position"
+msgstr "Ställ in delningslistens position"
+
+msgctxt "cm_PasteFromClipboard.caption"
+msgid "&Paste"
+msgstr "&Klistra in"
+
+msgctxt "cm_PreviousFavoriteTabs.caption"
+msgid "Load the Previous Favorite Tabs in the list"
+msgstr "Läs in föregående favoritflik i listan"
+
+msgctxt "cm_PrevTab.caption"
+msgid "Switch to &Previous Tab"
+msgstr "Växla till &föregående flik"
+
+msgctxt "cm_QuickFilter.caption"
+msgid "Quick filter"
+msgstr "Snabbfilter"
+
+msgctxt "cm_QuickSearch.caption"
+msgid "Quick search"
+msgstr "Snabbsökning"
+
+msgctxt "cm_QuickView.caption"
+msgid "&Quick View Panel"
+msgstr "&Snabbvisningspanel"
+
+msgctxt "cm_Refresh.caption"
+msgid "&Refresh"
+msgstr "&Uppdatera"
+
+msgctxt "cm_ReloadFavoriteTabs.caption"
+msgid "Reload the last Favorite Tabs loaded"
+msgstr "Läs om de senast inlästa favoritflikarna"
+
+msgctxt "cm_RemoveFromStash.caption"
+msgid "Remove Stash Items"
+msgstr "Ta bort objekt från stash"
+
+msgctxt "cm_Rename.caption"
+msgid "Move"
+msgstr "Flytta"
+
+msgctxt "cm_RenameNoAsk.caption"
+msgid "Move/Rename files without asking for confirmation"
+msgstr "Flytta/byt namn på filer utan att fråga efter bekräftelse"
+
+msgctxt "cm_RenameOnly.caption"
+msgid "Rename"
+msgstr "Byt namn"
+
+msgctxt "cm_RenameTab.caption"
+msgid "&Rename Tab"
+msgstr "&Byt namn på flik"
+
+msgctxt "cm_ResaveFavoriteTabs.caption"
+msgid "Resave on the last Favorite Tabs loaded"
+msgstr "Spara om de senast inlästa favoritflikarna"
+
+msgctxt "cm_RestoreSelection.caption"
+msgid "&Restore Selection"
+msgstr "&Återställ markering"
+
+msgctxt "cm_ReverseOrder.caption"
+msgid "Re&verse Order"
+msgstr "Om&vänd ordning"
+
+msgctxt "cm_RightBriefView.caption"
+msgid "Brief view on right panel"
+msgstr "Kompakt vy i höger panel"
+
+msgctxt "cm_RightColumnsView.caption"
+msgid "Columns view on right panel"
+msgstr "Kolumnvy i höger panel"
+
+msgctxt "cm_RightEqualLeft.caption"
+msgid "Right &= Left"
+msgstr "Höger &= vänster"
+
+msgctxt "cm_RightFlatView.caption"
+msgid "&Flat view on right panel"
+msgstr "&Platt vy i höger panel"
+
+msgctxt "cm_RightOpenDrives.caption"
+msgid "Open right drive list"
+msgstr "Öppna höger enhetslista"
+
+msgctxt "cm_RightReverseOrder.caption"
+msgid "Re&verse order on right panel"
+msgstr "Om&vänd ordning i höger panel"
+
+msgctxt "cm_RightSortByAttr.caption"
+msgid "Sort right panel by &Attributes"
+msgstr "Sortera höger panel efter &attribut"
+
+msgctxt "cm_RightSortByDate.caption"
+msgid "Sort right panel by &Date"
+msgstr "Sortera höger panel efter &datum"
+
+msgctxt "cm_RightSortByExt.caption"
+msgid "Sort right panel by &Extension"
+msgstr "Sortera höger panel efter &filändelse"
+
+msgctxt "cm_RightSortByName.caption"
+msgid "Sort right panel by &Name"
+msgstr "Sortera höger panel efter &namn"
+
+msgctxt "cm_RightSortBySize.caption"
+msgid "Sort right panel by &Size"
+msgstr "Sortera höger panel efter &storlek"
+
+msgctxt "cm_RightThumbView.caption"
+msgid "Thumbnails view on right panel"
+msgstr "Miniatyrvy i höger panel"
+
+msgctxt "cm_RunTerm.caption"
+msgid "Run &Terminal"
+msgstr "Kör &terminal"
+
+msgctxt "cm_SaveFavoriteTabs.caption"
+msgid "Save current tabs to a New Favorite Tabs"
+msgstr "Spara aktuella flikar som nya favoritflikar"
+
+msgctxt "cm_SaveFileDetailsToFile.caption"
+msgid "Save all shown columns to file"
+msgstr "Spara alla visade kolumner till fil"
+
+msgctxt "cm_SaveSelection.caption"
+msgid "Sa&ve Selection"
+msgstr "S&para markering"
+
+msgctxt "cm_SaveSelectionToFile.caption"
+msgid "Save S&election to File..."
+msgstr "Spara m&arkering till fil..."
+
+msgctxt "cm_SaveTabs.caption"
+msgid "&Save Tabs to File"
+msgstr "&Spara flikar till fil"
+
+msgctxt "cm_Search.caption"
+msgid "&Search..."
+msgstr "&Sök..."
+
+msgctxt "cm_SetAllTabsOptionDirsInNewTab.caption"
+msgid "All tabs Locked with Dir Opened in New Tabs"
+msgstr "Alla flikar låsta med kataloger öppnade i nya flikar"
+
+msgctxt "cm_SetAllTabsOptionNormal.caption"
+msgid "Set all tabs to Normal"
+msgstr "Ställ in alla flikar som normala"
+
+msgctxt "cm_SetAllTabsOptionPathLocked.caption"
+msgid "Set all tabs to Locked"
+msgstr "Lås alla flikar"
+
+msgctxt "cm_SetAllTabsOptionPathResets.caption"
+msgid "All tabs Locked with Dir Changes Allowed"
+msgstr "Alla flikar låsta med tillåtna katalogbyten"
+
+msgctxt "cm_SetFileProperties.caption"
+msgid "Change &Attributes..."
+msgstr "Ändra &attribut..."
+
+msgctxt "cm_SetSortMode.caption"
+msgid "Set Sort Mode"
+msgstr "Ställ in sorteringsläge"
+
+msgctxt "cm_SetTabOptionDirsInNewTab.caption"
+msgid "Locked with Directories Opened in New &Tabs"
+msgstr "Låst med kataloger öppnade i nya &flikar"
+
+msgctxt "cm_SetTabOptionPathLocked.caption"
+msgid "&Locked"
+msgstr "&Låst"
+
+msgctxt "cm_SetTabOptionPathResets.caption"
+msgid "Locked with &Directory Changes Allowed"
+msgstr "Låst med &tillåtna katalogbyten"
+
+msgctxt "cm_ShellExecute.caption"
+msgid "Open"
+msgstr "Öppna"
+
+msgctxt "cm_ShellExecute.hint"
+msgid "Open using system associations"
+msgstr "Öppna med systemets filassociationer"
+
+msgctxt "cm_ShowButtonMenu.caption"
+msgid "Show button menu"
+msgstr "Visa knappmeny"
+
+msgctxt "cm_ShowCmdLineHistory.caption"
+msgid "Show command line history"
+msgstr "Visa kommandoradshistorik"
+
+msgctxt "cm_ShowMainMenu.caption"
+msgid "Menu"
+msgstr "Meny"
+
+msgctxt "cm_ShowSysFiles.caption"
+msgid "Show &Hidden/System Files"
+msgstr "Visa &dolda/systemfiler"
+
+msgctxt "cm_ShowTabsList.caption"
+msgid "Show Tabs List"
+msgstr "Visa fliklista"
+
+msgctxt "cm_ShowTabsList.hint"
+msgid "Show list of all open tabs"
+msgstr "Visa lista över alla öppna flikar"
+
+msgctxt "cm_SortByAttr.caption"
+msgid "Sort by &Attributes"
+msgstr "Sortera efter &attribut"
+
+msgctxt "cm_SortByDate.caption"
+msgid "Sort by &Date"
+msgstr "Sortera efter &datum"
+
+msgctxt "cm_SortByExt.caption"
+msgid "Sort by &Extension"
+msgstr "Sortera efter &filändelse"
+
+msgctxt "cm_SortByName.caption"
+msgid "Sort by &Name"
+msgstr "Sortera efter &namn"
+
+msgctxt "cm_SortBySize.caption"
+msgid "Sort by &Size"
+msgstr "Sortera efter &storlek"
+
+msgctxt "cm_SrcOpenDrives.caption"
+msgid "Open drive list"
+msgstr "Öppna enhetslista"
+
+msgctxt "cm_SwitchIgnoreList.caption"
+msgid "Enable/disable ignore list file to not show file names"
+msgstr "Aktivera/inaktivera ignoreringslista för filnamn som inte ska visas"
+
+msgctxt "cm_SymLink.caption"
+msgid "Create Symbolic &Link..."
+msgstr "Skapa &symbolisk länk..."
+
+msgctxt "cm_SyncChangeDir.caption"
+msgid "Synchronous navigation"
+msgstr "Synkroniserad navigering"
+
+msgctxt "cm_SyncChangeDir.hint"
+msgid "Synchronous directory changing in both panels"
+msgstr "Synkroniserat katalogbyte i båda panelerna"
+
+msgctxt "cm_SyncDirs.caption"
+msgid "Syn&chronize dirs..."
+msgstr "Syn&kronisera kataloger..."
+
+msgctxt "cm_TargetEqualSource.caption"
+msgid "Target &= Source"
+msgstr "Mål &= källa"
+
+msgctxt "cm_TestArchive.caption"
+msgid "&Test Archive(s)"
+msgstr "&Testa arkiv"
+
+msgctxt "cm_ThumbnailsView.caption"
+msgid "Thumbnails"
+msgstr "Miniatyrer"
+
+msgctxt "cm_ThumbnailsView.hint"
+msgid "Thumbnails View"
+msgstr "Miniatyrvy"
+
+msgctxt "cm_ToggleFullscreenConsole.caption"
+msgid "Toggle fullscreen mode console"
+msgstr "Växla helskärmsläge för konsolen"
+
+msgctxt "cm_TransferLeft.caption"
+msgid "Transfer dir under cursor to left window"
+msgstr "Överför katalogen under markören till vänster panel"
+
+msgctxt "cm_TransferRight.caption"
+msgid "Transfer dir under cursor to right window"
+msgstr "Överför katalogen under markören till höger panel"
+
+msgctxt "cm_TreeView.caption"
+msgid "&Tree View Panel"
+msgstr "&Trädvypanel"
+
+msgctxt "cm_UniversalSingleDirectSort.caption"
+msgid "Sort according to parameters"
+msgstr "Sortera enligt parametrar"
+
+msgctxt "cm_UnmarkCurrentExtension.caption"
+msgid "Unselect All with the Same Ex&tension"
+msgstr "Avmarkera alla med samma filä&ndelse"
+
+msgctxt "cm_UnmarkCurrentName.caption"
+msgid "Unselect all files with same name"
+msgstr "Avmarkera alla filer med samma namn"
+
+msgctxt "cm_UnmarkCurrentNameExt.caption"
+msgid "Unselect all files with same name and extension"
+msgstr "Avmarkera alla filer med samma namn och filändelse"
+
+msgctxt "cm_UnmarkCurrentPath.caption"
+msgid "Unselect all in same path"
+msgstr "Avmarkera alla i samma sökväg"
+
+msgctxt "cm_View.caption"
+msgid "View"
+msgstr "Visa"
+
+msgctxt "cm_ViewHistory.caption"
+msgid "Show history of visited paths for active view"
+msgstr "Visa historik över besökta sökvägar för aktiv vy"
+
+msgctxt "cm_ViewHistoryNext.caption"
+msgid "Go to next entry in history"
+msgstr "Gå till nästa post i historiken"
+
+msgctxt "cm_ViewHistoryPrev.caption"
+msgid "Go to previous entry in history"
+msgstr "Gå till föregående post i historiken"
+
+msgctxt "cm_ViewLogFile.caption"
+msgid "View log file"
+msgstr "Visa loggfil"
+
+msgctxt "cm_ViewSearches.caption"
+msgid "View current search instances"
+msgstr "Visa aktuella sökinstanser"
+
+msgctxt "cm_VisitHomePage.caption"
+msgid "&Visit Double Commander Website"
+msgstr "&Besök Double Commanders webbplats"
+
+msgctxt "cm_Wipe.caption"
+msgid "Wipe"
+msgstr "Säker radering"
+
+msgctxt "cm_WorkWithDirectoryHotlist.caption"
+msgid "Work with Directory Hotlist and parameters"
+msgstr "Arbeta med katalogfavoriter och parametrar"
+
+msgid "&About"
+msgstr "&Om"
+
+msgid "&Close Tab"
+msgstr "&Stäng flik"
+
+msgid "&Commands"
+msgstr "&Kommandon"
+
+msgid "&Contents"
+msgstr "&Innehåll"
+
+msgid "&Copy..."
+msgstr "Kopiera..."
+
+msgid "&Delete"
+msgstr "&Ta bort"
+
+msgid "&Edit"
+msgstr "&Redigera"
+
+msgid "&Extract Files..."
+msgstr "&Packa upp filer..."
+
+msgid "&Files"
+msgstr "&Filer"
+
+msgid "&Flat view"
+msgstr "&Platt vy"
+
+msgid "&Help"
+msgstr "&Hjälp"
+
+msgid "&Horizontal Panels Mode"
+msgstr "&Horisontellt panelläge"
+
+msgid "&Invert Selection"
+msgstr "&Invertera markering"
+
+msgid "&Keyboard"
+msgstr "&Tangentbord"
+
+msgid "&Load Selection from File..."
+msgstr "&Läs in markering från fil..."
+
+msgid "&Load Tabs from File"
+msgstr "&Läs in flikar från fil"
+
+msgid "&Locked"
+msgstr "&Låst"
+
+msgid "&Mark"
+msgstr "&Markera"
+
+msgid "&Move..."
+msgstr "Flytta..."
+
+msgid "&Network"
+msgstr "&Nätverk"
+
+msgid "&New Tab"
+msgstr "&Ny flik"
+
+msgid "&Options..."
+msgstr "&Alternativ..."
+
+msgid "&Pack Files..."
+msgstr "&Packa filer..."
+
+msgid "&Quick View Panel"
+msgstr "&Snabbvisningspanel"
+
+msgid "&Refresh"
+msgstr "&Uppdatera"
+
+msgid "&Rename Tab"
+msgstr "&Byt namn på flik"
+
+msgid "&Restore Selection"
+msgstr "&Återställ markering"
+
+msgid "&Save Tabs to File"
+msgstr "&Spara flikar till fil"
+
+msgid "&Search..."
+msgstr "&Sök..."
+
+msgid "&Select All"
+msgstr "Markera &allt"
+
+msgid "&Show"
+msgstr "&Visa"
+
+msgid "&Tabs"
+msgstr "&Flikar"
+
+msgid "&Test Archive(s)"
+msgstr "&Testa arkiv"
+
+msgid "&Toolbar..."
+msgstr "Verktygsfält..."
+
+msgid "&Tree View Panel"
+msgstr "&Trädvypanel"
+
+msgid "&Unselect All"
+msgstr "&Avmarkera allt"
+
+msgid "&Verify Checksum..."
+msgstr "&Verifiera kontrollsumma..."
+
+msgid "&Visit Double Commander Website"
+msgstr "&Besök Double Commanders webbplats"
+
+msgid "&{text}"
+msgstr "{}"
+
+msgid "A double click on a tab:"
+msgstr "Åtgärd vid dubbelklick på en flik:"
+
+msgid "Abort"
+msgstr "Avbryt"
+
+msgid "About"
+msgstr "Om"
+
+msgid "Access date/time"
+msgstr "Åtkomstdatum/-tid"
+
+msgid "Accessed"
+msgstr "Åtkommen"
+
+msgid "Action name"
+msgstr "Åtgärdsnamn"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Add"
+msgstr "Lägg till"
+
+msgid "Add column"
+msgstr "Lägg till kolumn"
+
+msgid "Add current dir"
+msgstr "Lägg till aktuell katalog"
+
+msgid "Add path from active frame"
+msgstr "Lägg till sökväg från den aktiva panelen"
+
+msgid "Add path from inactive frame"
+msgstr "Lägg till sökväg från den inaktiva panelen"
+
+msgid "Add selected names"
+msgstr "Lägg till markerade namn"
+
+msgid "Add selected names with full path"
+msgstr "Lägg till markerade namn med fullständig sökväg"
+
+msgid "Add separator"
+msgstr "Lägg till avgränsare"
+
+msgid "Add sub-menu"
+msgstr "Lägg till undermeny"
+
+msgid "Add to Stash"
+msgstr "Lägg till i stash"
+
+msgid "Add {} selected dirs"
+msgstr "Lägg till {} markerade kataloger"
+
+msgid "Algorithm"
+msgstr "Algoritm"
+
+msgid "Align"
+msgstr "Justering"
+
+msgid "All"
+msgstr "Alla"
+
+msgid "All (unlimited)"
+msgstr "alla (obegränsat djup)"
+
+msgid "All tabs Locked with Dir Changes Allowed"
+msgstr "Alla flikar låsta med tillåtna katalogbyten"
+
+msgid "All tabs Locked with Dir Opened in New Tabs"
+msgstr "Alla flikar låsta med kataloger öppnade i nya flikar"
+
+msgid "Alphabetical order"
+msgstr "Sortera alfabetiskt"
+
+msgid "Also in the extension"
+msgstr "Ersätt även i filändelser"
+
+msgid "Alt+X Exit"
+msgstr "Alt+X Avsluta"
+
+msgid "Append"
+msgstr "Lägg till"
+
+msgid "Apply"
+msgstr "Verkställ"
+
+msgid "Archiver"
+msgstr "Arkiverare"
+
+msgid "Archivers"
+msgstr "Arkiveringsprogram"
+
+msgid "At the beginning"
+msgstr "Lägg till i början"
+
+msgid "At the end"
+msgstr "Lägg till i slutet"
+
+msgid "Attributes"
+msgstr "Attribut"
+
+msgid "Auto configure"
+msgstr "Automatisk konfiguration"
+
+msgid "Auto refresh"
+msgstr "Automatisk uppdatering"
+
+msgid "Auto-rename"
+msgstr "Byt automatiskt namn på källfiler"
+
+msgid "BYTE"
+msgstr "Byte"
+
+msgid "Backup"
+msgstr "Säkerhetskopiera"
+
+msgid "Behaviors"
+msgstr "Beteenden"
+
+msgid "Bold"
+msgstr "Fet"
+
+msgid "Brief"
+msgstr "Kompakt"
+
+msgid "Brief view"
+msgstr "Kompakt vy"
+
+msgid "Browse and use selected path"
+msgstr "Bläddra och använd vald sökväg"
+
+msgid "Buffer size for file operations (KiB):"
+msgstr "Buffertstorlek för filåtgärder (i kB):"
+
+msgid "Bytes"
+msgstr "Byte"
+
+msgid "C&onfiguration"
+msgstr "&Inställningar"
+
+msgid "Calculate &Occupied Space"
+msgstr "Beräkna &upptaget utrymme"
+
+msgid "Calculate Check&sum..."
+msgstr "Beräkna &kontrollsumma..."
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "Cancel (Esc)"
+msgstr "Avbryt (Esc)"
+
+msgid "Cannot copy or move a file onto itself: {}"
+msgstr "Du kan inte kopiera/flytta filen ”{}” till sig själv!"
+
+msgid "Cannot copy the special file {}"
+msgstr "Kan inte kopiera specialfilen {}"
+
+msgid "Cannot overwrite folder {} with a file"
+msgstr "Det finns redan en katalog med namnet ”{}”."
+
+msgid "Case sensitive"
+msgstr "Skiftlägeskänslig"
+
+msgid "Center"
+msgstr "Centrera"
+
+msgid "Change &Attributes..."
+msgstr "Ändra &attribut..."
+
+msgid "Change date/time"
+msgstr "Ändringsdatum/-tid"
+
+msgid "Check free space"
+msgstr "Kontrollera ledigt utrymme"
+
+msgid "Choose"
+msgstr "Välj"
+
+msgid "Clone"
+msgstr "Klona"
+
+msgid "Close"
+msgstr "Stäng"
+
+msgid "Close &All Tabs"
+msgstr "Stäng &alla flikar"
+
+msgid "Close (Esc)"
+msgstr "Stäng (Esc)"
+
+msgid "Close Duplicate Tabs"
+msgstr "Stäng dubblettflikar"
+
+msgid "Colors"
+msgstr "Färger"
+
+msgid "Columns"
+msgstr "Kolumner"
+
+msgid "Columns view"
+msgstr "Kolumnvy"
+
+msgid "Com&bine Files..."
+msgstr "Sa&mmanfoga filer..."
+
+msgid "Command"
+msgstr "Kommando"
+
+msgid "Command for just running a terminal (F9):"
+msgstr "Kommando för att bara starta terminalen:"
+
+msgid "Command for running a command in a terminal and closing it afterwards:"
+msgstr "Kommando för att köra ett kommando i terminalen och sedan stänga:"
+
+msgid "Command for running a command in a terminal that stays open:"
+msgstr "Kommando för att köra ett kommando i terminalen och hålla den öppen:"
+
+msgid "Command line"
+msgstr "Kommandorad"
+
+msgid "Command line history"
+msgstr "Kommandoradshistorik"
+
+msgid "Commands"
+msgstr "Kommandon"
+
+msgid "Comment"
+msgstr "Kommentar"
+
+msgid "Compare"
+msgstr "Jämför"
+
+msgid "Compare Directories"
+msgstr "Jämför kataloger"
+
+msgid "Compare by &Contents"
+msgstr "Jämför efter &innehåll"
+
+msgid "Comparing…"
+msgstr "Jämför..."
+
+msgid "Compressed size"
+msgstr "Komprimerad storlek"
+
+msgid "Configuration"
+msgstr "Inställningar"
+
+msgid "Configuration of &Plugins"
+msgstr "Konfiguration av insticksmoduler"
+
+msgid "Configuration of Archivers"
+msgstr "Konfiguration av arkiverare"
+
+msgid "Configuration of Directory Hotlist"
+msgstr "Konfiguration av katalogfavoriter"
+
+msgid "Configuration of Favorite Tabs"
+msgstr "Konfiguration av favoritflikar"
+
+msgid "Configuration of File &Associations"
+msgstr "Konfiguration av &filassociationer"
+
+msgid "Configuration of folder tabs"
+msgstr "Konfiguration av mappflikar"
+
+msgid "Configure custom columns"
+msgstr "Konfigurera anpassade kolumner"
+
+msgid "Confirm overwrites"
+msgstr "Bekräfta överskrivningar"
+
+msgid "Connect"
+msgstr "Anslut"
+
+msgid "Copy"
+msgstr "Kopiera"
+
+msgid "Copy &Filename(s) to Clipboard"
+msgstr "Kopiera &filnamn till urklipp"
+
+msgid "Copy Filename(s) with Full &Path"
+msgstr "Kopiera filnamn med fullständig &sökväg"
+
+msgid "Copy all shown &columns"
+msgstr "Kopiera alla visade &kolumner"
+
+msgid "Copy attributes"
+msgstr "Kopiera attribut"
+
+msgid "Copy date/time"
+msgstr "Kopiera datum/tid"
+
+msgid "Copy file {}"
+msgstr "Kopiera fil {}"
+
+msgid "Copy ownership"
+msgstr "Kopiera ägarskap"
+
+msgid "Copy to clipboard"
+msgstr "Kopiera till urklipp"
+
+msgid "Copy {} to:"
+msgstr "Kopiera fil(er):"
+
+msgid "Copy/Move/Create link/symlink"
+msgstr "Kopiera/flytta/skapa länk/symbolisk länk"
+
+msgid "Copying"
+msgstr "Kopierar"
+
+msgid "Copy…"
+msgstr "Kopiera…"
+
+msgid "Correct links"
+msgstr "Korrigera länkar"
+
+msgid "Counter"
+msgstr "Räknare"
+
+msgid "Create &Directory"
+msgstr "Skapa &katalog"
+
+msgid "Create &Hard Link..."
+msgstr "Skapa &hård länk..."
+
+msgid "Create &link..."
+msgstr "Skapa länk..."
+
+msgid "Create &symlink..."
+msgstr "Skapa symbolisk länk..."
+
+msgid "Create Symbolic &Link..."
+msgstr "Skapa &symbolisk länk..."
+
+msgid "Create a log file:"
+msgstr "Skapa en loggfil:"
+
+msgid "Create directory {name}"
+msgstr "Skapa katalog {}"
+
+msgid "Create directory {}"
+msgstr "Skapa katalog {}"
+
+msgid "Create hard link"
+msgstr "Skapa hård länk"
+
+msgid "Create link {}"
+msgstr "Skapa länk {}"
+
+msgid "Create new directory:"
+msgstr "Skapa ny katalog:"
+
+msgid "Create separate archives, one per selected file/dir"
+msgstr "Skapa separata arkiv, ett per markerad fil/katalog"
+
+msgid "Create separate checksum file for each directory"
+msgstr "Skapa separat kontrollsummefil för varje katalog"
+
+msgid "Create separate checksum file for each file"
+msgstr "Skapa separat kontrollsummefil för varje fil"
+
+msgid "Create symbolic link"
+msgstr "Skapa symbolisk länk"
+
+msgid "Create/Delete directories"
+msgstr "Skapa/ta bort kataloger"
+
+msgid "Created"
+msgstr "Skapad"
+
+msgid "Creation date/time"
+msgstr "Skapelsedatum/-tid"
+
+msgid "Current folder only"
+msgstr "endast aktuell katalog"
+
+msgid "Current operation:"
+msgstr "Aktuell åtgärd:"
+
+msgid "Custom columns"
+msgstr "Anpassade kolumner"
+
+msgid "Cut"
+msgstr "Klipp ut"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Date and time format:"
+msgstr "Datum- och tidsformat:"
+
+msgid "Default"
+msgstr "Standard"
+
+msgid "Delete"
+msgstr "Ta bort"
+
+msgid "Delete  (Ctrl+D)"
+msgstr "Ta bort  (Ctrl+D)"
+
+msgid "Delete \"{}\"?"
+msgstr "Ta bort markerade ”{}”?"
+
+msgid "Delete file {}"
+msgstr "Ta bort fil {}"
+
+msgid "Delete preset \"{name}\"?"
+msgstr "Är du säker på att du vill ta bort förinställningen ”{}”?"
+
+msgid "Delete {} items?"
+msgstr "Ta bort {} markerade filer/kataloger?"
+
+msgid "Deleted"
+msgstr "Borttagen"
+
+msgid "Delete… (Del)"
+msgstr "Ta bort… (Del)"
+
+msgid "Deleting"
+msgstr "Tar bort"
+
+msgid "Description"
+msgstr "Beskrivning"
+
+msgid "Destination that the link will point to"
+msgstr "Mål som länken ska peka på"
+
+msgid "Differ"
+msgstr "Jämförare"
+
+msgid "Directory &Hotlist"
+msgstr "Katalog&favoriter"
+
+msgid "Directory Hotlist"
+msgstr "Katalogfavoriter"
+
+msgid "Directory history"
+msgstr "Kataloghistorik"
+
+msgid "Directory hotlist"
+msgstr "Katalogfavoriter"
+
+msgid "Disable all"
+msgstr "Inaktivera alla"
+
+msgid "Do command"
+msgstr "Kör kommando"
+
+msgid "Do you want to test selected archives?"
+msgstr "Vill du testa de valda arkiven?"
+
+msgid "Do you want to verify selected checksums?"
+msgstr "Vill du verifiera de valda kontrollsummorna?"
+
+msgid "Don't show the files and folders below"
+msgstr "Ignorera (visa inte) följande filer och mappar"
+
+msgid "Done: "
+msgstr "Klart: "
+
+msgid "Down"
+msgstr "Ned"
+
+msgid "Down (Alt+↓)"
+msgstr "Ned (Alt+↓)"
+
+msgid "Drag & drop"
+msgstr "Dra och släpp"
+
+msgid "Drives"
+msgstr "Enheter"
+
+msgid "Duplicated name auto-rename style:"
+msgstr "Stil för automatisk namnändring av dubbletter:"
+
+msgid "E&xit"
+msgstr "A&vsluta"
+
+msgid "Edit"
+msgstr "Redigera"
+
+msgid "Edit Co&mment..."
+msgstr "Redigera ko&mmentar..."
+
+msgid "Edit names…  (F4)"
+msgstr "Redigera namn...  (F4)"
+
+msgid "Edit new file"
+msgstr "Redigera ny fil"
+
+msgid "Editor"
+msgstr "Redigerare"
+
+msgid "Empty Stash"
+msgstr "Töm stash"
+
+msgid "Enable all"
+msgstr "Aktivera alla"
+
+msgid "Enabled"
+msgstr "Aktiverad"
+
+msgid "Encodings"
+msgstr "Kodning"
+
+msgid "Encrypt"
+msgstr "Kryptera"
+
+msgid "Encrypt (asks for a password)"
+msgstr "Kryptera"
+
+msgid "Error: "
+msgstr "Fel: "
+
+msgid "Exclude files"
+msgstr "Uteslut filer"
+
+msgid "Execute"
+msgstr "Kör"
+
+msgid "Execute &internal command..."
+msgstr "Kör &internt kommando..."
+
+msgid "Executing operations"
+msgstr "Köra åtgärder"
+
+msgid "Export selected…"
+msgstr "Exportera markerade…"
+
+msgid "Ext"
+msgstr "Änd"
+
+msgid "Extension"
+msgstr "Filändelse"
+
+msgid "Extensions"
+msgstr "Filändelser"
+
+msgid "External command line execution"
+msgstr "Körning av extern kommandorad"
+
+msgid "Extract"
+msgstr "Packa upp"
+
+msgid "Extract \"{}\" to:"
+msgstr "Packa upp filer:"
+
+msgid "Extract file {}"
+msgstr "Packa upp fil {}"
+
+msgid "Extract without path"
+msgstr "Packa upp utan sökväg"
+
+msgid "Extract {} archives to:"
+msgstr "Packa upp filer:"
+
+msgid "F&avorites"
+msgstr "F&avoriter"
+
+msgid "F3 View"
+msgstr "F3 Visa"
+
+msgid "F4 Edit"
+msgstr "F4 Redigera"
+
+msgid "F5 Copy"
+msgstr "F5 Kopiera"
+
+msgid "F6 Move"
+msgstr "F6 Flytta"
+
+msgid "F7 New folder"
+msgstr "F7 Skapa katalog"
+
+msgid "F8 Delete"
+msgstr "F8 Ta bort"
+
+msgid "FLOAT"
+msgstr "dynamisk"
+
+msgid "Favorite Tabs"
+msgstr "Favoritflikar"
+
+msgid "Favorite tabs"
+msgstr "Favoritflikar"
+
+msgid "Feed to panel"
+msgstr "Skicka till listan"
+
+msgid "File"
+msgstr "Fil"
+
+msgid "File associations"
+msgstr "Filassociationer"
+
+msgid "File masks"
+msgstr "Filmask"
+
+msgid "File not found: {}"
+msgstr "Filen ”{}” hittades inte."
+
+msgid "File operation log file"
+msgstr "Loggfil för filåtgärder"
+
+msgid "File operations"
+msgstr "Filåtgärder"
+
+msgid "File panels"
+msgstr "Filpaneler"
+
+msgid "File size format:"
+msgstr "Format för filstorlek:"
+
+msgid "File system"
+msgstr "Filsystem"
+
+msgid "File system plugins"
+msgstr "Filsysteminsticksmoduler"
+
+msgid "File types"
+msgstr "Filtyper"
+
+msgid "File {} exists, overwrite?"
+msgstr "Filen {} finns redan. Skriva över?"
+
+msgid "Files views"
+msgstr "Filvyer"
+
+msgid "Files: {}, Dirs: {}, Size: {} ({} bytes)"
+msgstr "Filer: {}, kataloger: {}, storlek: {} ({} byte)"
+
+msgid "Find"
+msgstr "Sök"
+
+msgid "Find files"
+msgstr "Sök filer"
+
+msgid "Find text"
+msgstr "Sök text i fil"
+
+msgid "First match only"
+msgstr "Ersätt endast en gång per fil"
+
+msgid "Flat buttons"
+msgstr "Platta knappar"
+
+msgid "Folder"
+msgstr "Katalog"
+
+msgid "Folder tabs"
+msgstr "Mappflikar"
+
+msgid "Folder {} exists. Merge into it?"
+msgstr "Mappen {} finns redan. Slå samman?"
+
+msgid "Follow links"
+msgstr "Följ länkar"
+
+msgid "Fonts"
+msgstr "Teckensnitt"
+
+msgid "Format parsing mode:"
+msgstr "Läge för formatparsning:"
+
+msgid "Formatting"
+msgstr "Formatering"
+
+msgid "From:"
+msgstr "Från:"
+
+msgid "Full"
+msgstr "Detaljerad"
+
+msgid "Function key buttons"
+msgstr "Visa knappar för funktionstangenter"
+
+msgid "Gigabytes"
+msgstr "Gigabyte"
+
+msgid "Go to Double Commander special path..."
+msgstr "Gå till särskild Double Commander-sökväg..."
+
+msgid "Go to environment variable..."
+msgstr "Gå till miljövariabel..."
+
+msgid "Go to file"
+msgstr "Gå till fil"
+
+msgid "Group"
+msgstr "Grupp"
+
+msgid "Hide these drives (masks, separated by ;)"
+msgstr "Svartlista över enheter"
+
+msgid "Home folder"
+msgstr "Gå till hemkatalogen"
+
+msgid "Hot keys"
+msgstr "Kortkommandon"
+
+msgid "Hotdir name"
+msgstr "Katalogfavoritens namn"
+
+msgid "Hotdir path"
+msgstr "Katalogfavoritens sökväg"
+
+msgid "ID position"
+msgstr "ID-position"
+
+msgid "ID seek range"
+msgstr "ID-sökintervall"
+
+msgid "Icon"
+msgstr "Ikon"
+
+msgid "Icon size"
+msgstr "Ikonstorlek"
+
+msgid "Ignore"
+msgstr "Ignorera"
+
+msgid "Ignore All"
+msgstr "Ignorera alla"
+
+msgid "Ignore list"
+msgstr "Ignoreringslista"
+
+msgid "Import…"
+msgstr "Importera..."
+
+msgid "Include date in log filename"
+msgstr "Inkludera datum i loggfilens namn"
+
+msgid "Insert"
+msgstr "Infoga"
+
+msgid "Italic"
+msgstr "Kursiv"
+
+msgid "KB"
+msgstr "kB"
+
+msgid "Keep existing tabs"
+msgstr "Befintliga flikar att behålla"
+
+msgid "Keep made thumbnails in the desktop's thumbnail cache"
+msgstr "Spara miniatyrer i cache"
+
+msgid "Keep the terminal open afterwards"
+msgstr "Håll terminalfönstret öppet efter att programmet körts"
+
+msgid "Keyboard"
+msgstr "Tangenter"
+
+msgid "Kilobytes"
+msgstr "Kilobyte"
+
+msgid "Language"
+msgstr "Språk"
+
+msgid "Launch external"
+msgstr "Starta externt"
+
+msgid "Left"
+msgstr "Vänster"
+
+msgid "Left panel shows the right one's folder"
+msgstr "Visa aktuell katalog i höger panel i vänster panel"
+
+msgid "Limit tab title length to"
+msgstr "Begränsa flikrubrikens längd till"
+
+msgid "Link name"
+msgstr "Länknamn"
+
+msgid "Link to"
+msgstr "Länk till"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "List of \"Find files\" windows"
+msgstr "Lista över fönster för ”Sök filer”"
+
+msgid "Listing format"
+msgstr "Listningsformat"
+
+msgid "Load"
+msgstr "Läs in"
+
+msgid "Load Selection from Clip&board"
+msgstr "Läs in markering från &urklipp"
+
+msgid "Load names from clipboard"
+msgstr "Läs in namn från urklipp"
+
+msgid "Load names from file…  (F3)"
+msgstr "Läs in namn från fil...  (F3)"
+
+msgid "Load tabs from Favorite Tabs"
+msgstr "Läs in flikar från favoritflikar"
+
+msgid "Locked with &Directory Changes Allowed"
+msgstr "Låst med &tillåtna katalogbyten"
+
+msgid "Locked with Directories Opened in New &Tabs"
+msgstr "Låst med kataloger öppnade i nya &flikar"
+
+msgid "Log"
+msgstr "Logg"
+
+msgid "Log errors"
+msgstr "Logga fel"
+
+msgid "Log information messages"
+msgstr "Logga informationsmeddelanden"
+
+msgid "Log operations"
+msgstr "Logga åtgärder"
+
+msgid "Log result"
+msgstr "Logga resultat"
+
+msgid "Log successful operations"
+msgstr "Logga lyckade åtgärder"
+
+msgid "Main"
+msgstr "Huvudfönster"
+
+msgid "Main font"
+msgstr "Huvudteckensnitt"
+
+msgid "Make path absolute"
+msgstr "Gör sökvägen absolut"
+
+msgid "Make relative to Double Commander special path..."
+msgstr "Gör relativ till särskild Double Commander-sökväg..."
+
+msgid "Make relative to environment variable..."
+msgstr "Gör relativ till miljövariabel..."
+
+msgid "Make relative to hotdir path"
+msgstr "Gör relativ till sökvägen för katalogfavoriten"
+
+msgid "Media type"
+msgstr "Medietyp"
+
+msgid "Megabytes"
+msgstr "Megabyte"
+
+msgid "Menu"
+msgstr "Meny"
+
+msgid "Merge"
+msgstr "Slå samman"
+
+msgid "Merge All"
+msgstr "Slå samman alla"
+
+msgid "Miscellaneous"
+msgstr "Övrigt"
+
+msgid "Missing"
+msgstr "Saknas"
+
+msgid "Mode"
+msgstr "Läge"
+
+msgid "Modification date/time"
+msgstr "Ändringsdatum/-tid"
+
+msgid "Modified"
+msgstr "Ändrad"
+
+msgid "Mouse"
+msgstr "Mus"
+
+msgid "Move"
+msgstr "Flytta"
+
+msgid "Move \"{}\" to the trash?"
+msgstr "Flytta markerade ”{}” till papperskorgen?"
+
+msgid "Move file {}"
+msgstr "Flytta fil {}"
+
+msgid "Move to archive"
+msgstr "Flytta till arkiv"
+
+msgid "Move {} items to the trash?"
+msgstr "Flytta {} markerade filer/kataloger till papperskorgen?"
+
+msgid "Move/rename {} to:"
+msgstr "Flytta fil(er):"
+
+msgid "Move…"
+msgstr "Flytta…"
+
+msgid "Moving"
+msgstr "Flyttar"
+
+msgid "Multi-&Rename Tool"
+msgstr "Verktyg för mass&omdöpning"
+
+msgid "Name"
+msgstr "Namn"
+
+msgid "Name without extension"
+msgstr "Namn utan filändelse"
+
+msgid "Name, a-z"
+msgstr "Namn, a–ö"
+
+msgid "Network &Connect..."
+msgstr "&Anslut nätverksenhet..."
+
+msgid "Network &Disconnect"
+msgstr "&Koppla från nätverksenhet"
+
+msgid "Network &Quick Connect..."
+msgstr "&Snabbanslut nätverk..."
+
+msgid "New"
+msgstr "Ny"
+
+msgid "New (Ins)"
+msgstr "Ny (Ins)"
+
+msgid "New file"
+msgstr "Ny fil"
+
+msgid "New name"
+msgstr "Nytt namn"
+
+msgid "New name:"
+msgstr "Nytt namn:"
+
+msgid "New preset name"
+msgstr "Ange nytt namn på förinställningen"
+
+msgid "New search instance..."
+msgstr "Ny sökinstans..."
+
+msgid "New tab name:"
+msgstr "Nytt fliknamn:"
+
+msgid "No"
+msgstr "Nej"
+
+msgid "None"
+msgstr "Ingen"
+
+msgid "Not containing"
+msgstr "Sök filer som INTE innehåller texten"
+
+msgid "Number of wipe passes:"
+msgstr "Antal överskrivningspass vid säker radering:"
+
+msgid "OCTAL"
+msgstr "Oktalt"
+
+msgid "Octal"
+msgstr "Oktalt"
+
+msgid "Old name"
+msgstr "Gammalt filnamn"
+
+msgid "Open"
+msgstr "Öppna"
+
+msgid "Open &Folder in a New Tab"
+msgstr "Öppna &mapp i ny flik"
+
+msgid "Open &VFS List"
+msgstr "Öppna &VFS-lista"
+
+msgid "Open Stash"
+msgstr "Öppna stash"
+
+msgid "Open new tabs next to the current tab (else at the end)"
+msgstr "Öppna nya flikar nära aktuell flik"
+
+msgid "Operation status"
+msgstr "Åtgärdsstatus"
+
+msgid "Operations &Viewer"
+msgstr "&Åtgärdsvisare"
+
+msgid "Options"
+msgstr "Alternativ"
+
+msgid "Options (F2)"
+msgstr "Alternativ (F2)"
+
+msgid "Others"
+msgstr "Övriga"
+
+msgid "Overwrite"
+msgstr "Skriv över"
+
+msgid "Overwrite All"
+msgstr "Skriv över alla"
+
+msgid "Overwrite All Larger"
+msgstr "Skriv över alla större"
+
+msgid "Overwrite All Older"
+msgstr "Skriv över alla äldre"
+
+msgid "Overwrite All Smaller"
+msgstr "Skriv över alla mindre"
+
+msgid "Overwrite existing files"
+msgstr "Skriv över befintliga filer"
+
+msgid "Overwrite larger"
+msgstr "Skriv över alla större"
+
+msgid "Overwrite smaller"
+msgstr "Skriv över alla mindre"
+
+msgid "Overwrite:"
+msgstr "Skriv över:"
+
+msgid "Owner"
+msgstr "Ägare"
+
+msgid "Pack \"{}\" to the archive:"
+msgstr "Packa fil(er) till filen:"
+
+msgid "Pack to file {}"
+msgstr "Packa till fil {}"
+
+msgid "Pack {} items to the archive:"
+msgstr "Packa fil(er) till filen:"
+
+msgid "Pack/Unpack"
+msgstr "Packa/packa upp"
+
+msgid "Parameters"
+msgstr "Parametrar"
+
+msgid "Parent folder"
+msgstr "Gå till överordnad katalog"
+
+msgid "Partial name"
+msgstr "Sök efter en del av filnamnet"
+
+msgid "Password"
+msgstr "Lösenord"
+
+msgid "Paste"
+msgstr "Klistra in"
+
+msgid "Path"
+msgstr "Sökväg"
+
+msgid "Pause"
+msgstr "Pausa"
+
+msgid "Please select only checksum files!"
+msgstr "Välj endast kontrollsummefiler!"
+
+msgid "Plugin"
+msgstr "Insticksmodul"
+
+msgid "Plugins"
+msgstr "Insticksmoduler"
+
+msgid "Preset \"{name}\" already exists. Overwrite?"
+msgstr "Förinställningen ”{}” finns redan. Skriva över?"
+
+msgid "Preset name"
+msgstr "Förinställningens namn"
+
+msgid "Presets"
+msgstr "Förinställningar"
+
+msgid "Process comments with files and folders (descript.ion)"
+msgstr "Hantera kommentarer tillsammans med filer/mappar"
+
+msgid "Program shutdown"
+msgstr "Programavslut"
+
+msgid "Program start"
+msgstr "Programstart"
+
+msgid "Queue (Shift+Enter)"
+msgstr "Kö (Shift+Enter)"
+
+msgid "Quick search/filter"
+msgstr "Snabbsökning/-filtrering"
+
+msgid "Re&verse Order"
+msgstr "Om&vänd ordning"
+
+msgid "Read"
+msgstr "Läs"
+
+msgid "Regular expression"
+msgstr "Reguljärt uttryck"
+
+msgid "Regular expressions"
+msgstr "Reguljära uttryck"
+
+msgid "Reload the last Favorite Tabs loaded"
+msgstr "Läs om de senast inlästa favoritflikarna"
+
+msgid "Remove"
+msgstr "Ta bort"
+
+msgid "Remove (Del)"
+msgstr "Ta bort (Del)"
+
+msgid "Remove Stash Items"
+msgstr "Ta bort objekt från stash"
+
+msgid "Remove all inactive tabs?"
+msgstr "Ta bort alla inaktiva flikar?"
+
+msgid "Remove directory {}"
+msgstr "Ta bort katalog {}"
+
+msgid "Remove selection"
+msgstr "Ta bort markering"
+
+msgid "Rename"
+msgstr "Byt namn"
+
+msgid "Rename (F9)"
+msgstr "Byt namn (F9)"
+
+msgid "Rename existing"
+msgstr "Byt automatiskt namn på målfiler"
+
+msgid "Rename…  (Shift+F6)"
+msgstr "Byt namn…  (Shift+F6)"
+
+msgid "Replace"
+msgstr "Ersätt"
+
+msgid "Replace with"
+msgstr "Ersätt med"
+
+msgid "Require a CRC32 verification file"
+msgstr "Kräv en CRC32-verifieringsfil"
+
+msgid "Resave on the last Favorite Tabs loaded"
+msgstr "Spara om de senast inlästa favoritflikarna"
+
+msgid "Reserve space"
+msgstr "Reservera utrymme"
+
+msgid "Reset (Ctrl+R)"
+msgstr "Återställ (Ctrl+R)"
+
+msgid "Restore"
+msgstr "Återställ"
+
+msgid "Resume"
+msgstr "Återuppta"
+
+msgid "Retry"
+msgstr "Försök igen"
+
+msgid "Reverse copy direction"
+msgstr "Vänd kopieringsriktning"
+
+msgid "Right"
+msgstr "Höger"
+
+msgid "Right panel shows the left one's folder"
+msgstr "Visa aktuell katalog i vänster panel i höger panel"
+
+msgid "Root folder"
+msgstr "Gå till rotkatalogen"
+
+msgid "Run &Terminal"
+msgstr "Kör &terminal"
+
+msgid "Run in terminal"
+msgstr "Kör i terminal"
+
+msgid "Sa&ve Selection"
+msgstr "S&para markering"
+
+msgid "Save"
+msgstr "Spara"
+
+msgid "Save  (Ctrl+S)"
+msgstr "Spara  (Ctrl+S)"
+
+msgid "Save Position"
+msgstr "Spara position"
+
+msgid "Save S&election to File..."
+msgstr "Spara m&arkering till fil..."
+
+msgid "Save Settings"
+msgstr "Spara inställningar"
+
+msgid "Save as…  (F12)"
+msgstr "Spara som...  (F12)"
+
+msgid "Save checksum file(s) to:"
+msgstr "Spara kontrollsummefil(er) i:"
+
+msgid "Save current tabs to a New Favorite Tabs"
+msgstr "Spara aktuella flikar som nya favoritflikar"
+
+msgid "Save preset as"
+msgstr "Spara förinställning som"
+
+msgid "Save the directory history"
+msgstr "Spara kataloghistorik"
+
+msgid "Saved left tabs go"
+msgstr "Flikar som sparats till vänster återställs till"
+
+msgid "Saved right tabs go"
+msgstr "Flikar som sparats till höger återställs till"
+
+msgid "Search"
+msgstr "Sök"
+
+msgid "Search in"
+msgstr "Starta i katalog"
+
+msgid "Search in archives"
+msgstr "Sök i arkiv"
+
+msgid "Search:"
+msgstr "Sök:"
+
+msgid "Select All with the Same E&xtension"
+msgstr "Markera alla med samma filä&ndelse"
+
+msgid "Select a &Group..."
+msgstr "Markera en &grupp..."
+
+msgid "Select for copying (default direction)"
+msgstr "Markera för kopiering (standardriktning)"
+
+msgid "Select for copying -> (left to right)"
+msgstr "Markera för kopiering -> (vänster till höger)"
+
+msgid "Select for copying <- (right to left)"
+msgstr "Markera för kopiering <- (höger till vänster)"
+
+msgid "Select for deleting -> (right)"
+msgstr "Markera för borttagning -> (höger)"
+
+msgid "Select for deleting <- (left)"
+msgstr "Markera för borttagning <- (vänster)"
+
+msgid "Select for deleting <-> (both)"
+msgstr "Markera för borttagning <-> (båda)"
+
+msgid "Selected: {} of {}, files: {} of {}, folders: {} of {}"
+msgstr "Valt: {} av {}, filer: {} av {}, mappar: {} av {}"
+
+msgid "Separator"
+msgstr "Avgränsare"
+
+msgid "Set all tabs to Locked"
+msgstr "Lås alla flikar"
+
+msgid "Set all tabs to Normal"
+msgstr "Ställ in alla flikar som normala"
+
+msgid "Settings file"
+msgstr "Konfigurationsfil"
+
+msgid "Sho&w Occupied Space"
+msgstr "Visa &upptaget utrymme"
+
+msgid "Show &File Properties"
+msgstr "Visa &filegenskaper"
+
+msgid "Show &Hidden/System Files"
+msgstr "Visa &dolda/systemfiler"
+
+msgid "Show a confirmation window for:"
+msgstr "Visa bekräftelsefönster för:"
+
+msgid "Show a tooltip for files in the panels"
+msgstr "Visa verktygstips för filer i filpanelen"
+
+msgid "Show captions"
+msgstr "Visa texter"
+
+msgid "Show file extensions"
+msgstr "Visa filändelser"
+
+msgid "Show locked tabs with an asterisk *"
+msgstr "Visa låsta flikar med en asterisk *"
+
+msgid "Show square brackets around directories"
+msgstr "Visa hakparenteser runt kataloger"
+
+msgid "Show the active folder in the window title"
+msgstr "Visa aktuell katalog i huvudfönstrets namnlist"
+
+msgid "Show the copy/move dialog after a drop"
+msgstr "Visa bekräftelsedialog efter släpp"
+
+msgid "Show the progress of operations at first in:"
+msgstr "Visa åtgärdsförlopp inledningsvis i:"
+
+msgid "Show the tab row also when there is only one tab"
+msgstr "Visa flikhuvud även när det bara finns en flik"
+
+msgid "Show toolbar"
+msgstr "Visa verktygsfält"
+
+msgid "Show:"
+msgstr "Visa:"
+
+msgid "Size"
+msgstr "Storlek"
+
+msgid "Skip"
+msgstr "Hoppa över"
+
+msgid "Skip All"
+msgstr "Hoppa över alla"
+
+msgid "Skip errors of file operations without asking"
+msgstr "Hoppa över fel vid filåtgärder och skriv dem i loggfönstret"
+
+msgid "Sorry, no \"Find files\" window yet..."
+msgstr "Tyvärr, det finns inget fönster för ”Sök filer” ännu..."
+
+msgid "Sort by &Attributes"
+msgstr "Sortera efter &attribut"
+
+msgid "Sort by &Date"
+msgstr "Sortera efter &datum"
+
+msgid "Sort by &Extension"
+msgstr "Sortera efter &filändelse"
+
+msgid "Sort by &Name"
+msgstr "Sortera efter &namn"
+
+msgid "Sort by &Size"
+msgstr "Sortera efter &storlek"
+
+msgid "Sorting"
+msgstr "Sortering"
+
+msgid "Sorting directories:"
+msgstr "Sortering av kataloger:"
+
+msgid "Special Dirs"
+msgstr "Specialkataloger"
+
+msgid "Speed {}/s, time remaining {}"
+msgstr "Hastighet {}/s, återstående tid {}"
+
+msgid "Spl&it File..."
+msgstr "D&ela fil..."
+
+msgid "Split the file to directory:"
+msgstr "Dela filen till katalogen:"
+
+msgid "Start"
+msgstr "Starta"
+
+msgid "Start (Enter)"
+msgstr "Starta (Enter)"
+
+msgid "Start path"
+msgstr "Startsökväg"
+
+msgid "Start/shutdown"
+msgstr "Start/avslut"
+
+msgid "Status line"
+msgstr "Visa statusfält"
+
+msgid "Stop"
+msgstr "Stoppa"
+
+msgid "Stopped"
+msgstr "Stoppad"
+
+msgid "Style"
+msgstr "Stil"
+
+msgid "Subfolders"
+msgstr "Sök i underkataloger"
+
+msgid "Submenu name"
+msgstr "Undermenynamn"
+
+msgid "Swap &Panels"
+msgstr "Byt &paneler"
+
+msgid "Switch to &Previous Tab"
+msgstr "Växla till &föregående flik"
+
+msgid "Switch to Nex&t Tab"
+msgstr "Växla till &nästa flik"
+
+msgid "Symbolic link"
+msgstr "Symbolisk länk"
+
+msgid "Syn&chronize dirs..."
+msgstr "Syn&kronisera kataloger..."
+
+msgid "Synchronize"
+msgstr "Synkronisera"
+
+msgid "Synchronize directories"
+msgstr "Synkronisera kataloger"
+
+msgid "Synchronize:"
+msgstr "Synkronisera:"
+
+msgid "Tab &Options"
+msgstr "Flik&alternativ"
+
+msgid "Tabs"
+msgstr "Flikar"
+
+msgid "Target"
+msgstr "Mål"
+
+msgid "Target &= Source"
+msgstr "Mål = källa"
+
+msgid "Terabytes"
+msgstr "Terabyte"
+
+msgid "Test"
+msgstr "Testa"
+
+msgid "Test file integrity {}"
+msgstr "Testa filintegritet {}"
+
+msgid "The passwords differ. "
+msgstr "Lösenorden är olika!"
+
+msgid "There is not enough free space. Copy it anyway?"
+msgstr "Det finns inte tillräckligt med ledigt utrymme på målenheten. Fortsätta?"
+
+msgid "This tab ({title}) is locked! Open directory in another tab?"
+msgstr "Den här fliken ({}) är låst! Öppna katalogen i en annan flik?"
+
+msgid "Thumbnails"
+msgstr "Miniatyrer"
+
+msgid "Time"
+msgstr "Tid"
+
+msgid "To panel"
+msgstr "Till panel"
+
+msgid "To:"
+msgstr "Till:"
+
+msgid "Toolbar"
+msgstr "Verktygsfält"
+
+msgid "Tools"
+msgstr "Verktyg"
+
+msgid "Tooltip"
+msgstr "Verktygstips"
+
+msgid "Tooltips"
+msgstr "Verktygstips"
+
+msgid "Tree view menu"
+msgstr "Trädvymeny"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Unix file attributes"
+msgstr "Unix-filattribut"
+
+msgid "Unselect All with the Same Ex&tension"
+msgstr "Avmarkera alla med samma filä&ndelse"
+
+msgid "Unselect a Gro&up..."
+msgstr "Avmarkera en gr&upp..."
+
+msgid "Up"
+msgstr "Upp"
+
+msgid "Up (Alt+↑)"
+msgstr "Upp (Alt+↑)"
+
+msgid "Use Double Commander special path..."
+msgstr "Använd särskild Double Commander-sökväg..."
+
+msgid "Use an external differ"
+msgstr "Använd externt program"
+
+msgid "Use an external editor (F4)"
+msgstr "Använd externt program"
+
+msgid "Use an external viewer (F3)"
+msgstr "Använd externt program"
+
+msgid "Use archive name without extension as list"
+msgstr "Använd arkivnamn utan filändelse som lista"
+
+msgid "Use environment variable..."
+msgstr "Använd miljövariabel..."
+
+msgid "Use hotdir path"
+msgstr "Använd sökvägen för katalogfavoriten"
+
+msgid "Use relative path when possible"
+msgstr "Använd relativ sökväg när det är möjligt"
+
+msgid "User interface"
+msgstr "Användargränssnitt"
+
+msgid "Variable"
+msgstr "Variabel"
+
+msgid "View"
+msgstr "Visa"
+
+msgid "View all"
+msgstr "Visa alla"
+
+msgid "View current search instances"
+msgstr "Visa aktuella sökinstanser"
+
+msgid "View left"
+msgstr "Visa vänster"
+
+msgid "View right"
+msgstr "Visa höger"
+
+msgid "Viewer"
+msgstr "Visare"
+
+msgid "When cannot set property"
+msgstr "När en egenskap inte kan ställas in"
+
+msgid "When directory exists"
+msgstr "När katalogen redan finns"
+
+msgid "When file exists"
+msgstr "När filen redan finns"
+
+msgid "Whole words"
+msgstr "Endast hela ord"
+
+msgid "Width"
+msgstr "Bredd"
+
+msgid "Windows file attributes"
+msgstr "Windows-filattribut"
+
+msgid "Wipe"
+msgstr "Säker radering"
+
+msgid "Wipe file {}"
+msgstr "Säker radering av fil {}"
+
+msgid "Wipe selected \"{}\"?"
+msgstr "Säkerhetsradera det valda objektet ”{}”?"
+
+msgid "Wipe {} selected files/directories?"
+msgstr "Säkerhetsradera {} valda filer/kataloger?"
+
+msgid "With file:"
+msgstr "Med fil:"
+
+msgid "Write"
+msgstr "Skriv"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "all"
+msgstr "Alla"
+
+msgid "asking"
+msgstr "Väntar på användarsvar"
+
+msgid "by content"
+msgstr "efter innehåll"
+
+msgid "characters"
+msgstr "tecken"
+
+msgid "content"
+msgstr "samma innehåll"
+
+msgid "days"
+msgstr "Dag(ar)"
+
+msgid "hash"
+msgstr "samma hash"
+
+msgid "hours"
+msgstr "Timme/timmar"
+
+msgid "minutes"
+msgstr "Minut(er)"
+
+msgid "months"
+msgstr "Månad(er)"
+
+msgid "name"
+msgstr "samma namn"
+
+msgid "paused"
+msgstr "Pausad"
+
+msgid "seconds"
+msgstr "Sekund(er)"
+
+msgid "size"
+msgstr "samma storlek"
+
+msgid "weeks"
+msgstr "Vecka/veckor"
+
+msgid "years"
+msgstr "År"
+
+msgid "{} is read-only or hidden. Delete it?"
+msgstr "Filen {} är markerad som skrivskyddad/dold/systemfil. Ta bort den?"

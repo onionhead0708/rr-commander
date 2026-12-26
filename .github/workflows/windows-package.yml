@@ -1,0 +1,151 @@
+# The Windows installer and portable zip (ADR-000156), tried on the build
+# machine. Called by release.yml, by hand, or by a push to the branch
+# `windows` whose last commit says "[package-windows]".
+name: Windows package
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+    branches: [windows]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: never
+  CARGO_INCREMENTAL: "0"
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  windows:
+    if: github.event_name != 'push' || github.ref_type == 'tag' || contains(github.event.head_commit.message, '[package-windows]')
+    runs-on: windows-2025
+    timeout-minutes: 60
+    steps:
+      # The scripts must keep their line ends.
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v7
+
+      - name: Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustc -vV
+          mkdir -p check
+
+      - name: NSIS
+        run: |
+          choco install nsis --version 3.10.0 --yes --no-progress
+          "/c/Program Files (x86)/NSIS/makensis.exe" -VERSION
+
+      - name: Restore the cache
+        id: cache
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            target/x86_64-pc-windows-msvc/release
+            target/release
+          key: windows-package-${{ hashFiles('Cargo.lock') }}-${{ github.run_id }}
+          restore-keys: |
+            windows-package-${{ hashFiles('Cargo.lock') }}-
+            windows-package-
+
+      - name: Build and pack
+        run: scripts/make-windows-package.sh dist
+
+      - name: Save the cache
+        if: always() && steps.cache.outcome == 'success'
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            target/x86_64-pc-windows-msvc/release
+            target/release
+          key: ${{ steps.cache.outputs.cache-primary-key }}
+
+      # Before the checks: what they find is easier to look into with it.
+      - name: Upload the packages
+        uses: actions/upload-artifact@v7
+        with:
+          name: packages-windows
+          path: dist/dblcmdr-*
+          if-no-files-found: error
+          retention-days: 5
+
+      - name: Try the packages
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $script:bad = 0
+          function Check($what, $good) { if ($good) { "ok    $what" } else { "FAIL  $what"; $script:bad++ } }
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          try { Set-DisplayResolution -Width 1600 -Height 900 -Force } catch { "$_" }
+          function Shot($name) {
+            $area = [System.Windows.Forms.SystemInformation]::VirtualScreen
+            $picture = New-Object System.Drawing.Bitmap $area.Width, $area.Height
+            [System.Drawing.Graphics]::FromImage($picture).CopyFromScreen($area.Location, [System.Drawing.Point]::Empty, $area.Size)
+            $picture.Save("$PWD\check\$name.png")
+          }
+          function Try-Program($exe, $name) {
+            $app = Start-Process $exe -PassThru -ArgumentList "C:\", "C:\Windows"
+            Start-Sleep 12
+            Shot $name
+            Check "$name runs" (-not $app.HasExited)
+            if (-not $app.HasExited) {
+              $app.CloseMainWindow() | Out-Null
+              if (-not $app.WaitForExit(10000)) { Check "$name closes" $false; $app.Kill() }
+            }
+          }
+
+          # What a fresh Windows does not have must not be needed.
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
+          $dumpbin = Get-ChildItem "$vs\VC\Tools\MSVC\*\bin\Hostx64\x64\dumpbin.exe" | Select-Object -Last 1
+          $needs = & $dumpbin /dependents target\x86_64-pc-windows-msvc\release\dblcmdr.exe | Select-String "\.dll" | ForEach-Object { "$_".Trim() }
+          $needs | Set-Content check\libraries.txt
+          Check "no Visual C++ runtime" (-not ($needs -match "vcruntime|msvcp"))
+
+          $setup = (Get-ChildItem dist\*-setup.exe).FullName
+          $folder = "$env:LOCALAPPDATA\Programs\dblcmdr"
+          $key = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\dblcmdr"
+          $menu = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\RR Commander.lnk"
+          $run = Start-Process $setup /S -Wait -PassThru
+          Check "installs" ($run.ExitCode -eq 0 -and (Test-Path "$folder\dblcmdr.exe"))
+          Check "licences" ((Test-Path "$folder\LICENSE.txt") -and (Get-Item "$folder\third-party-licenses.txt").Length -gt 100000)
+          Check "Start menu" (Test-Path $menu)
+          Check "list of programs" ((Get-ItemProperty $key).DisplayName -eq "RR Commander")
+          Try-Program "$folder\dblcmdr.exe" "installed"
+          Check "settings in the profile" (Test-Path "$env:APPDATA\dblcmdr")
+          $app = Start-Process "$folder\dblcmdr.exe" -PassThru; Start-Sleep 4
+          Check "waits for a running copy" ((Start-Process $setup /S -Wait -PassThru).ExitCode -eq 2)
+          $app.Kill(); $app.WaitForExit()
+          Check "installs over itself" ((Start-Process $setup /S -Wait -PassThru).ExitCode -eq 0)
+          Start-Process "$folder\uninstall.exe" /S -Wait; Start-Sleep 5
+          Check "uninstalls" (-not (Test-Path $folder) -and -not (Test-Path $menu) -and -not (Test-Path $key))
+          Check "leaves the settings" (Test-Path "$env:APPDATA\dblcmdr")
+
+          Remove-Item -Recurse "$env:APPDATA\dblcmdr"
+          Expand-Archive (Get-ChildItem dist\*-portable.zip) C:\portable
+          Try-Program "C:\portable\dblcmdr\dblcmdr.exe" "portable"
+          Get-ChildItem C:\portable\dblcmdr\settings | ForEach-Object Name
+          Check "portable settings beside the program" ((Get-ChildItem C:\portable\dblcmdr\settings).Count -gt 1)
+          Check "and none in the profile" (-not (Test-Path "$env:APPDATA\dblcmdr"))
+
+          # The installer's own window, for a look.
+          $app = Start-Process $setup -PassThru; Start-Sleep 5; Shot "setup"; Stop-Process -Id $app.Id -Force
+          if ($bad) { throw "$bad checks failed" }
+
+      - name: Upload the pictures
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: check-windows-package
+          path: check
+          if-no-files-found: ignore
+          retention-days: 5

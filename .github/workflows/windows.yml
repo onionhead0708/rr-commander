@@ -1,0 +1,288 @@
+# Windows test build (ADR-000148): builds, runs the tests, starts the app and
+# takes a picture. By hand, or by a push to the branch `windows` whose last
+# commit says "[build]": Windows minutes cost money on a private repository.
+name: Windows build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [windows]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-build
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: never
+  CARGO_INCREMENTAL: "0"
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[build]')
+    runs-on: windows-2025
+    timeout-minutes: 60
+    steps:
+      # Tests compare files byte by byte.
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v7
+
+      - name: Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustc -vV
+          mkdir -p check
+
+      - name: Restore the cache
+        id: cache
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            target/debug
+          key: windows-${{ hashFiles('Cargo.lock') }}-${{ github.run_id }}
+          restore-keys: |
+            windows-${{ hashFiles('Cargo.lock') }}-
+            windows-
+
+      - name: Build
+        run: cargo build --locked -p dc-ui 2>&1 | tee check/build.txt; exit "${PIPESTATUS[0]}"
+
+      # Later steps say more, even if tests fail; the last step fails then.
+      # Its plugins are tried by `real_windows` and in the app below.
+      - name: Double Commander's plugins
+        continue-on-error: true
+        run: |
+          curl -sSLf -o dc.zip https://github.com/doublecmd/doublecmd/releases/download/v1.2.12/doublecmd-1.2.12.x86_64-win64.zip
+          7z x -y -o/c/dc dc.zip > check/dc.txt
+          echo 'DBLCMDR_DC_DIR=C:\dc\doublecmd' >> "$GITHUB_ENV"
+
+      - name: Tests
+        id: tests
+        continue-on-error: true
+        timeout-minutes: 25
+        run: |
+          set +e
+          cargo test --locked --workspace --exclude dnd-lab --no-fail-fast 2>&1 | tee check/tests.txt
+          tests="${PIPESTATUS[0]}"
+          # Which kinds of files this machine has a preview handler for.
+          cargo test --locked -p dc-platform --lib handlers_are -- --nocapture 2>&1 | tee check/handlers.txt
+          exit "$tests"
+
+      - name: Start the app
+        shell: pwsh
+        run: |
+          $env:RUST_BACKTRACE = "1"
+          try { Set-DisplayResolution -Width 1600 -Height 900 -Force } catch { "$_" }
+          # A folder with something of everything.
+          $show = "C:\show"
+          New-Item -ItemType Directory "$show\folder", "$show\hidden folder" | Out-Null
+          "text" > "$show\read only.txt"; "text" > "$show\hidden.txt"; "text" > "$show\plain.txt"
+          (Get-Item "$show\read only.txt").Attributes = "ReadOnly, Archive"
+          (Get-Item "$show\hidden.txt").Attributes = "Hidden, System"
+          (Get-Item "$show\hidden folder").Attributes = "Hidden"
+          New-Item -ItemType Junction "$show\junction" -Target C:\Windows | Out-Null
+          New-Item -ItemType SymbolicLink "$show\link.txt" -Target "plain.txt" | Out-Null
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          # One of each kind, for icons, thumbnails and previews.
+          $kinds = "C:\kinds"
+          New-Item -ItemType Directory $kinds | Out-Null
+          "<h1>A page</h1><p>Shown by its preview handler.</p>" > "$kinds\a page.html"
+          "{\rtf1\ansi A {\b rich} text}" | Set-Content -Encoding ascii "$kinds\b rich.rtf"
+          $red = New-Object System.Drawing.Bitmap 600, 400
+          [System.Drawing.Graphics]::FromImage($red).Clear([System.Drawing.Color]::Crimson)
+          $red.Save("$kinds\c picture.png")
+          "echo hello" | Set-Content -Encoding ascii "$kinds\d script.bat"
+          Copy-Item C:\Windows\explorer.exe "$kinds\e program.exe"
+          $link = (New-Object -ComObject WScript.Shell).CreateShortcut("$kinds\f shortcut.lnk")
+          $link.TargetPath = "C:\Windows\explorer.exe"; $link.Save()
+          "plain" > "$kinds\g text.txt"; "x" > "$kinds\h archive.zip"; "x" > "$kinds\i none"
+          New-Item -ItemType Directory "$kinds\folder" | Out-Null
+          function Shot($name) {
+            $area = [System.Windows.Forms.SystemInformation]::VirtualScreen
+            $picture = New-Object System.Drawing.Bitmap $area.Width, $area.Height
+            $draw = [System.Drawing.Graphics]::FromImage($picture)
+            $draw.CopyFromScreen($area.Location, [System.Drawing.Point]::Empty, $area.Size)
+            $picture.Save("$PWD\check\$name.png")
+          }
+          function Keys($keys) { [System.Windows.Forms.SendKeys]::SendWait($keys); Start-Sleep 2 }
+          $app = Start-Process target/debug/dblcmdr.exe -PassThru `
+            -ArgumentList $show, "D:\" `
+            -RedirectStandardError check/app-err.txt -RedirectStandardOutput check/app-out.txt
+          Start-Sleep 12
+          Shot "screen"
+          # The last file is the read-only one.
+          Keys "{END}"; Keys "%{ENTER}"; Shot "properties"; Keys "{ESC}"
+          Keys "^+{F8}"; Shot "tree"
+          function Done($app) {
+            if ($app.HasExited) { "the app ended by itself: $($app.ExitCode)" } else { "still running"; $app.Kill(); $app.WaitForExit() }
+          }
+          Done $app
+
+          # Round two: dark although Windows is light, and working with others.
+          New-Item -ItemType Directory -Force "$env:APPDATA\dblcmdr" | Out-Null
+          "[panel-colors]`nstyle = `"dark`"" | Set-Content -Encoding ascii "$env:APPDATA\dblcmdr\settings.toml"
+          $env:RUST_LOG = "info,dc_platform=debug"
+          function Others { (Get-Process | Where-Object MainWindowTitle | ForEach-Object { "$($_.Name): $($_.MainWindowTitle)" }) -join "; " }
+          $files = New-Object System.Collections.Specialized.StringCollection
+          $files.Add("$show\plain.txt") | Out-Null
+          [System.Windows.Forms.Clipboard]::SetFileDropList($files)
+          $app = Start-Process target/debug/dblcmdr.exe -PassThru `
+            -ArgumentList $kinds, $show `
+            -RedirectStandardError check/app2-err.txt -RedirectStandardOutput check/app2-out.txt
+          Start-Sleep 8
+          Shot "kinds-dark"
+          "windows before: $(Others)"
+          Keys "^v"; Shot "pasted"; "pasted: $(Test-Path "$kinds\plain.txt")"
+          Keys "{HOME}"; Keys "{DOWN}{DOWN}"; Keys "^c"
+          "copied for others: $([System.Windows.Forms.Clipboard]::GetFileDropList())"
+          Keys "^x"
+          "drop effect of cut: $([System.Windows.Forms.Clipboard]::GetDataObject().GetData('Preferred DropEffect').ReadByte())"
+          Keys "^q"; Start-Sleep 6; Shot "preview-html"
+          Keys "{DOWN}"; Start-Sleep 4; Shot "preview-rtf"
+          Keys "{DOWN}"; Shot "preview-png"
+          Keys "{F5}"; Shot "preview-dialog"; Keys "{ESC}"
+          Keys "^q"; Keys "^+{F1}"; Start-Sleep 3; Shot "thumbnails"
+          Keys "+{F10}"; Shot "menu"; Keys "{ESC}"
+          Keys "{HOME}"
+          Keys "{F9}"; Start-Sleep 2; Shot "terminal"; "after F9: $(Others)"
+          # Never by its process: this script runs in the same terminal program.
+          Keys "exit{ENTER}"
+          Keys "+{F2}"; Keys "notepad `"$show\plain.txt`"{ENTER}"; Start-Sleep 3
+          Shot "command-line"; "after notepad: $(Others)"
+          Get-Process notepad -ErrorAction Ignore | Stop-Process -Force; Start-Sleep 1
+          Keys "+{F2}"; Keys "ping -n 9 127.0.0.1{ENTER}"; Shot "console"; "after ping: $(Others)"
+          Done $app
+
+          # Round three: the mouse. Dragging into Explorer, and its menu.
+          Add-Type @"
+          using System; using System.Runtime.InteropServices; using System.Threading;
+          public static class Mouse {
+            [DllImport("user32.dll")] static extern bool SetCursorPos(int x, int y);
+            [DllImport("user32.dll")] static extern void mouse_event(uint f, uint x, uint y, uint d, UIntPtr e);
+            [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr FindWindow(string c, string t);
+            [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr w, IntPtr a, int x, int y, int cx, int cy, uint f);
+            public static bool Place(string c, int x, int y, int cx, int cy) {
+              IntPtr w = FindWindow(c, null);
+              return w != IntPtr.Zero && SetWindowPos(w, new IntPtr(-1), x, y, cx, cy, 0x50);
+            }
+            public static void Click(int x, int y, bool right) {
+              SetCursorPos(x, y); Thread.Sleep(150);
+              mouse_event(right ? 8u : 2u, 0, 0, 0, UIntPtr.Zero); Thread.Sleep(80);
+              mouse_event(right ? 16u : 4u, 0, 0, 0, UIntPtr.Zero); Thread.Sleep(400);
+            }
+            public static void Drag(int x, int y, int tx, int ty) { Hover(x, y, tx, ty); Drop(); }
+            public static void Hover(int x, int y, int tx, int ty) {
+              SetCursorPos(x, y); Thread.Sleep(200);
+              mouse_event(2, 0, 0, 0, UIntPtr.Zero); Thread.Sleep(200);
+              for (int i = 1; i <= 40; i++) {
+                SetCursorPos(x + (tx - x) * i / 40, y + (ty - y) * i / 40); Thread.Sleep(25);
+              }
+              Thread.Sleep(600);
+            }
+            public static void Drop() { mouse_event(4, 0, 0, 0, UIntPtr.Zero); Thread.Sleep(2500); }
+          }
+          "@
+          function Inside($dir) { (Get-ChildItem -Recurse $dir | ForEach-Object { $_.FullName.Substring($dir.Length) }) -join ", " }
+          $target = "C:\target"; New-Item -ItemType Directory $target, "C:\pack\sub" | Out-Null
+          "inner" > "C:\pack\inner.txt"; "deep" > "C:\pack\sub\deep.txt"
+          Remove-Item "$kinds\h archive.zip"; Compress-Archive "C:\pack\*" "$kinds\h archive.zip"
+          Remove-Item "$kinds\plain.txt" -ErrorAction Ignore
+          # No view or tabs of the rounds before.
+          Remove-Item -Recurse "$env:APPDATA\dblcmdr"
+          $env:RUST_LOG = "info,dc_platform=debug,dc_ui::drag=debug,dc_dnd=debug,gpui_windows=debug"
+          $app = Start-Process target/debug/dblcmdr.exe -PassThru `
+            -ArgumentList $kinds, $show `
+            -RedirectStandardError check/app3-err.txt -RedirectStandardOutput check/app3-out.txt
+          Start-Sleep 8
+          Start-Process explorer.exe $target; Start-Sleep 6
+          "Explorer placed: $([Mouse]::Place('CabinetWClass', 960, 440, 620, 400))"; Start-Sleep 1
+          # Rows are 20 pixels high; ".." is at 214.
+          [Mouse]::Hover(250, 374, 1350, 740); Shot "drag-over-explorer"; [Mouse]::Drop()
+          Shot "dropped"; "after dragging g text.txt: $(Inside $target); still there: $(Test-Path "$kinds\g text.txt")"
+          [Mouse]::Hover(250, 254, 1100, 330); Shot "drag-over-panel"; [Mouse]::Drop()
+          Shot "dropped-on-panel"; Keys "{ESC}"
+          # The file is the only one in Explorer.
+          [Mouse]::Hover(1200, 618, 1100, 330); Shot "drag-from-explorer"; [Mouse]::Drop()
+          Shot "dropped-from-explorer"; Keys "{ESC}"
+          [Mouse]::Click(250, 254, $false)
+          Keys "{HOME}"; Keys "{DOWN 8}"; Keys "{ENTER}"; Shot "in-zip"
+          [Mouse]::Drag(250, 254, 1350, 740); "after dragging out of the zip: $(Inside $target)"
+          [Mouse]::Drag(250, 234, 1350, 740); "and its folder: $(Inside $target)"
+          Shot "dropped-from-zip"
+          [Mouse]::Click(250, 254, $false); Keys "{HOME}"; Keys "{ENTER}"
+          [Mouse]::Click(250, 254, $true); Start-Sleep 3; Shot "shell-menu"
+          Keys "r"; Start-Sleep 3; Shot "shell-properties"; "after the menu's Properties: $(Others)"; Keys "{ESC}"
+          [Mouse]::Click(400, 640, $true); Start-Sleep 3; Shot "shell-folder-menu"; Keys "{ESC}"
+          Done $app
+
+          # Round four: a plugin for archives, 7-Zip for one without, and a
+          # file system plugin, each in a process of the app itself.
+          $plug = "C:\plug"
+          New-Item -ItemType Directory $plug | Out-Null
+          makecab "$show\plain.txt" "$plug\a.cab" | Out-Null
+          [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("from the plugin")) | Set-Content -Encoding ascii "$plug\b.txt.b64"
+          $dc = "C:/dc/doublecmd/plugins"
+          @"
+          [[plugins.archives]]
+          extension = "b64"
+          path = "$dc/wcx/base64/base64.wcx"
+          flags = 1
+          [[plugins.file-systems]]
+          name = "FTP"
+          path = "$dc/wfx/ftp/ftp.wfx"
+          "@ | Set-Content -Encoding ascii "$env:APPDATA\dblcmdr\settings.toml"
+          $app = Start-Process target/debug/dblcmdr.exe -PassThru `
+            -ArgumentList $plug, $show `
+            -RedirectStandardError check/app4-err.txt -RedirectStandardOutput check/app4-out.txt
+          Start-Sleep 8
+          Keys "{HOME}{DOWN}{ENTER}"; Start-Sleep 2; Shot "plugin-cab"
+          Keys "{BACKSPACE}"; Keys "{HOME}{DOWN}{DOWN}{ENTER}"; Start-Sleep 2; Shot "plugin-base64"
+          Keys "+{F2}"; Keys "cd wfx://FTP{ENTER}"; Start-Sleep 3; Shot "plugin-ftp"
+          Get-CimInstance Win32_Process -Filter "Name='dblcmdr.exe'" | ForEach-Object { $_.CommandLine }
+          Done $app; Start-Sleep 1
+          "helpers left: $((Get-Process dblcmdr -ErrorAction SilentlyContinue | Measure-Object).Count)"
+          Get-Content check/app4-err.txt, check/app4-out.txt | Select-Object -Last 60
+          Get-Content check/app3-err.txt, check/app3-out.txt | Select-Object -Last 90
+          Get-Content check/app2-err.txt, check/app2-out.txt | Select-Object -Last 60
+          Get-Content check/app-err.txt, check/app-out.txt | Select-Object -Last 60
+
+      - name: Upload the app
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: dblcmdr-windows
+          path: target/debug/dblcmdr.exe
+          if-no-files-found: ignore
+          retention-days: 5
+
+      - name: Upload the logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: check-windows
+          path: check
+          if-no-files-found: ignore
+          retention-days: 5
+
+      - name: Save the cache
+        if: always() && steps.cache.outcome == 'success'
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            target/debug
+          key: ${{ steps.cache.outputs.cache-primary-key }}
+
+      - name: Result of the tests
+        if: steps.tests.outcome != 'success'
+        run: exit 1

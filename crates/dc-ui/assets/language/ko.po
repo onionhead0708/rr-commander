@@ -1,0 +1,2735 @@
+# Made from Double Commander's translation by scripts/update-languages.py.
+# Copyright (C) its translators; GPL-2.0-or-later. Do not edit by hand.
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Native-Language: 한국어\n"
+
+msgctxt "cm_About.caption"
+msgid "&About"
+msgstr "제품 정보(&A)"
+
+msgctxt "cm_ActivateTabByIndex.caption"
+msgid "Activate Tab By Index"
+msgstr "인덱스별 탭 활성화"
+
+msgctxt "cm_AddFilenameToCmdLine.caption"
+msgid "Add file name to command line"
+msgstr "명령줄에 파일 이름 추가"
+
+msgctxt "cm_AddNewSearch.caption"
+msgid "New search instance..."
+msgstr "새 검색 인스턴스..."
+
+msgctxt "cm_AddPathAndFilenameToCmdLine.caption"
+msgid "Add path and file name to command line"
+msgstr "명령줄에 경로 및 파일 이름 추가"
+
+msgctxt "cm_AddPathToCmdLine.caption"
+msgid "Copy path to command line"
+msgstr "명령줄에 경로 복사"
+
+msgctxt "cm_AddPlugin.caption"
+msgid "Add Plugin"
+msgstr "플러그인 추가"
+
+msgctxt "cm_AddToStash.caption"
+msgid "Add to Stash"
+msgstr "보관함에 추가"
+
+msgctxt "cm_Benchmark.caption"
+msgid "&Benchmark"
+msgstr "벤치마크(&B)"
+
+msgctxt "cm_BriefView.caption"
+msgid "Brief view"
+msgstr "간단히 보기"
+
+msgctxt "cm_BriefView.hint"
+msgid "Brief View"
+msgstr "간단히 보기"
+
+msgctxt "cm_CalculateSpace.caption"
+msgid "Calculate &Occupied Space"
+msgstr "점유된 공간 계산(&O)"
+
+msgctxt "cm_CallPlatformFunctions.caption"
+msgid "Call platform functions"
+msgstr "플랫폼 함수 호출"
+
+msgctxt "cm_CallPlatformFunctions.hint"
+msgid "Call platform functions (the function to be called is specified by the parameter 'func')"
+msgstr "플랫폼 함수 호출 (호출할 함수는 'func' 매개변수로 지정됨)"
+
+msgctxt "cm_ChangeDir.caption"
+msgid "Change directory"
+msgstr "디렉터리 변경"
+
+msgctxt "cm_ChangeDirToHome.caption"
+msgid "Change directory to home"
+msgstr "디렉터리를 홈으로 변경"
+
+msgctxt "cm_ChangeDirToParent.caption"
+msgid "Change Directory To Parent"
+msgstr "디렉터리를 상위 디렉터리로 변경"
+
+msgctxt "cm_ChangeDirToRoot.caption"
+msgid "Change directory to root"
+msgstr "디렉터리를 루트로 변경"
+
+msgctxt "cm_CheckSumCalc.caption"
+msgid "Calculate Check&sum..."
+msgstr "체크섬 계산(&S)..."
+
+msgctxt "cm_CheckSumVerify.caption"
+msgid "&Verify Checksum..."
+msgstr "체크섬 검증(&V)..."
+
+msgctxt "cm_ClearLogFile.caption"
+msgid "Clear log file"
+msgstr "로그 파일 지우기"
+
+msgctxt "cm_ClearLogWindow.caption"
+msgid "Clear log window"
+msgstr "로그 창 지우기"
+
+msgctxt "cm_CloseAllTabs.caption"
+msgid "Close &All Tabs"
+msgstr "모든 탭 닫기(&A)"
+
+msgctxt "cm_CloseDuplicateTabs.caption"
+msgid "Close Duplicate Tabs"
+msgstr "중복 탭 닫기"
+
+msgctxt "cm_CloseTab.caption"
+msgid "&Close Tab"
+msgstr "탭 닫기(&C)"
+
+msgctxt "cm_CmdLineNext.caption"
+msgid "Next Command Line"
+msgstr "다음 명령줄"
+
+msgctxt "cm_CmdLineNext.hint"
+msgid "Set command line to next command in history"
+msgstr "기록에서 명령줄을 다음 명령으로 설정"
+
+msgctxt "cm_CmdLinePrev.caption"
+msgid "Previous Command Line"
+msgstr "이전 명령줄"
+
+msgctxt "cm_CmdLinePrev.hint"
+msgid "Set command line to previous command in history"
+msgstr "기록에서 명령줄을 이전 명령으로 설정"
+
+msgctxt "cm_ColumnsView.caption"
+msgid "Full"
+msgstr "자세히"
+
+msgctxt "cm_ColumnsView.hint"
+msgid "Columns View"
+msgstr "열 보기"
+
+msgctxt "cm_CompareContents.caption"
+msgid "Compare by &Contents"
+msgstr "내용별 비교(&C)"
+
+msgctxt "cm_CompareDirectories.caption"
+msgid "Compare Directories"
+msgstr "디렉터리 비교"
+
+msgctxt "cm_CompareDirectories.hint"
+msgid "Compare Directories"
+msgstr "디렉터리 비교"
+
+msgctxt "cm_ConfigArchivers.caption"
+msgid "Configuration of Archivers"
+msgstr "압축기 구성"
+
+msgctxt "cm_ConfigDirHotList.caption"
+msgid "Configuration of Directory Hotlist"
+msgstr "자주 찾는 디렉터리 목록 구성"
+
+msgctxt "cm_ConfigFavoriteTabs.caption"
+msgid "Configuration of Favorite Tabs"
+msgstr "즐겨찾기 탭 구성"
+
+msgctxt "cm_ConfigFolderTabs.caption"
+msgid "Configuration of folder tabs"
+msgstr "폴더 탭 구성"
+
+msgctxt "cm_ConfigHotKeys.caption"
+msgid "Configuration of hot keys"
+msgstr "단축키 구성"
+
+msgctxt "cm_ConfigPlugins.caption"
+msgid "Configuration of Plugins"
+msgstr "플러그인 구성"
+
+msgctxt "cm_ConfigSavePos.caption"
+msgid "Save Position"
+msgstr "위치 저장"
+
+msgctxt "cm_ConfigSaveSettings.caption"
+msgid "Save Settings"
+msgstr "설정 저장"
+
+msgctxt "cm_ConfigSearches.caption"
+msgid "Configuration of searches"
+msgstr "검색 구성"
+
+msgctxt "cm_ConfigToolbars.caption"
+msgid "Toolbar..."
+msgstr "도구 모음..."
+
+msgctxt "cm_ConfigTooltips.caption"
+msgid "Configuration of tooltips"
+msgstr "도구 설명 구성"
+
+msgctxt "cm_ConfigTreeViewMenus.caption"
+msgid "Configuration of Tree View Menu"
+msgstr "트리 보기 메뉴 구성"
+
+msgctxt "cm_ConfigTreeViewMenusColors.caption"
+msgid "Configuration of Tree View Menu Colors"
+msgstr "트리 보기 메뉴 색상 구성"
+
+msgctxt "cm_ContextMenu.caption"
+msgid "Show context menu"
+msgstr "상황에 맞는 메뉴 표시"
+
+msgctxt "cm_Copy.caption"
+msgid "Copy"
+msgstr "복사"
+
+msgctxt "cm_CopyAllTabsToOpposite.caption"
+msgid "Copy all tabs to opposite side"
+msgstr "모든 탭을 반대편으로 복사"
+
+msgctxt "cm_CopyFileDetailsToClip.caption"
+msgid "Copy all shown &columns"
+msgstr "표시된 모든 열 복사(&C)"
+
+msgctxt "cm_CopyFullNamesToClip.caption"
+msgid "Copy Filename(s) with Full &Path"
+msgstr "전체 경로 포함해 파일 이름 복사(&P)"
+
+msgctxt "cm_CopyNamesToClip.caption"
+msgid "Copy &Filename(s) to Clipboard"
+msgstr "파일 이름을 클립보드에 복사(&F)"
+
+msgctxt "cm_CopyNetNamesToClip.caption"
+msgid "Copy names with UNC path"
+msgstr "UNC 경로로 이름 복사"
+
+msgctxt "cm_CopyNoAsk.caption"
+msgid "Copy files without asking for confirmation"
+msgstr "확인 요청 없이 파일 복사"
+
+msgctxt "cm_CopyPathNoSepOfFilesToClip.caption"
+msgid "Copy Full Path of selected file(s) with no ending dir separator"
+msgstr "끝 디렉터리 구분자 없이 선택한 파일의 전체 경로 복사"
+
+msgctxt "cm_CopyPathOfFilesToClip.caption"
+msgid "Copy Full Path of selected file(s)"
+msgstr "선택한 파일의 전체 경로 복사"
+
+msgctxt "cm_CopySamePanel.caption"
+msgid "Copy to same panel"
+msgstr "동일한 패널로 복사"
+
+msgctxt "cm_CopyToClipboard.caption"
+msgid "&Copy"
+msgstr "복사(&C)"
+
+msgctxt "cm_CountDirContent.caption"
+msgid "Sho&w Occupied Space"
+msgstr "점유된 공간 표시(&W)"
+
+msgctxt "cm_CutToClipboard.caption"
+msgid "Cu&t"
+msgstr "잘라내기(&T)"
+
+msgctxt "cm_DebugShowCommandParameters.caption"
+msgid "Show Command Parameters"
+msgstr "명령 매개변수 표시"
+
+msgctxt "cm_Delete.caption"
+msgid "Delete"
+msgstr "삭제"
+
+msgctxt "cm_DeleteSearches.caption"
+msgid "For all searches, cancel, close and free memory"
+msgstr "모든 검색에 대해 취소, 닫기 및 메모리 비우기"
+
+msgctxt "cm_DirHistory.caption"
+msgid "Directory history"
+msgstr "디렉터리 이력"
+
+msgctxt "cm_DirHotList.caption"
+msgid "Directory &Hotlist"
+msgstr "자주 찾는 디렉터리 목록(&H)"
+
+msgctxt "cm_DoAnyCmCommand.caption"
+msgid "Execute &internal command..."
+msgstr "내부 명령 실행(&I)..."
+
+msgctxt "cm_DoAnyCmCommand.hint"
+msgid "Select any command and execute it"
+msgstr "임의의 명령을 선택하고 실행"
+
+msgctxt "cm_Edit.caption"
+msgid "Edit"
+msgstr "편집"
+
+msgctxt "cm_EditComment.caption"
+msgid "Edit Co&mment..."
+msgstr "주석 편집(&M)..."
+
+msgctxt "cm_EditNew.caption"
+msgid "Edit new file"
+msgstr "새 파일 편집"
+
+msgctxt "cm_EditPath.caption"
+msgid "Edit path field above file list"
+msgstr "파일 목록 위의 경로 필드 편집"
+
+msgctxt "cm_EmptyStash.caption"
+msgid "Empty Stash"
+msgstr "보관함 비우기"
+
+msgctxt "cm_Exchange.caption"
+msgid "Swap &Panels"
+msgstr "패널 교환(&P)"
+
+msgctxt "cm_ExecuteScript.caption"
+msgid "Execute Script"
+msgstr "스크립트 실행"
+
+msgctxt "cm_Exit.caption"
+msgid "E&xit"
+msgstr "종료(&E)"
+
+msgctxt "cm_ExtractFiles.caption"
+msgid "&Extract Files..."
+msgstr "압축 추출(&E)..."
+
+msgctxt "cm_FileAssoc.caption"
+msgid "Configuration of File &Associations"
+msgstr "파일 연결 구성(&A)"
+
+msgctxt "cm_FileLinker.caption"
+msgid "Com&bine Files..."
+msgstr "파일 결합(&B)..."
+
+msgctxt "cm_FileProperties.caption"
+msgid "Show &File Properties"
+msgstr "파일 속성 표시(&F)"
+
+msgctxt "cm_FileSpliter.caption"
+msgid "Spl&it File..."
+msgstr "파일 분할(&I)..."
+
+msgctxt "cm_FlatView.caption"
+msgid "&Flat view"
+msgstr "평면 보기(&F)"
+
+msgctxt "cm_FlatViewSel.caption"
+msgid "&Flat view, only selected"
+msgstr "평면 보기, 선택된 항목만(&F)"
+
+msgctxt "cm_FocusCmdLine.caption"
+msgid "Focus command line"
+msgstr "명령줄 초점"
+
+msgctxt "cm_FocusSwap.caption"
+msgid "Swap focus"
+msgstr "초점 교환"
+
+msgctxt "cm_FocusSwap.hint"
+msgid "Switch between left and right file list"
+msgstr "왼쪽 및 오른쪽 파일 목록 간 전환"
+
+msgctxt "cm_FocusTreeView.caption"
+msgid "Focus on tree view"
+msgstr "트리 보기에 초점"
+
+msgctxt "cm_FocusTreeView.hint"
+msgid "Switch between current file list and tree view (if enabled)"
+msgstr "현재 파일 목록 및 트리 보기 간 전환(활성화된 경우)"
+
+msgctxt "cm_GoToFirstEntry.caption"
+msgid "Place cursor on first folder or file"
+msgstr "첫 번째 폴더 또는 파일에 커서 배치"
+
+msgctxt "cm_GoToFirstFile.caption"
+msgid "Place cursor on first file in list"
+msgstr "목록의 첫 번째 파일에 커서 배치"
+
+msgctxt "cm_GoToLastEntry.caption"
+msgid "Place cursor on last folder or file"
+msgstr "마지막 폴더 또는 파일에 커서 배치"
+
+msgctxt "cm_GoToLastFile.caption"
+msgid "Place cursor on last file in list"
+msgstr "목록의 마지막 파일에 커서 배치"
+
+msgctxt "cm_GoToNextEntry.caption"
+msgid "Place cursor on next folder or file"
+msgstr "다음 폴더 또는 파일에 커서 배치"
+
+msgctxt "cm_GoToPrevEntry.caption"
+msgid "Place cursor on previous folder or file"
+msgstr "이전 폴더 또는 파일에 커서 배치"
+
+msgctxt "cm_HardLink.caption"
+msgid "Create &Hard Link..."
+msgstr "하드 링크 만들기(&H)..."
+
+msgctxt "cm_HelpIndex.caption"
+msgid "&Contents"
+msgstr "내용(&C)"
+
+msgctxt "cm_HorizontalFilePanels.caption"
+msgid "&Horizontal Panels Mode"
+msgstr "수평 패널 모드(&H)"
+
+msgctxt "cm_Keyboard.caption"
+msgid "&Keyboard"
+msgstr "키보드(&K)"
+
+msgctxt "cm_LeftBriefView.caption"
+msgid "Brief view on left panel"
+msgstr "왼쪽 패널의 간단히 보기"
+
+msgctxt "cm_LeftColumnsView.caption"
+msgid "Columns view on left panel"
+msgstr "왼쪽 패널의 열 보기"
+
+msgctxt "cm_LeftEqualRight.caption"
+msgid "Left &= Right"
+msgstr "왼쪽 = 오른쪽(&=)"
+
+msgctxt "cm_LeftFlatView.caption"
+msgid "&Flat view on left panel"
+msgstr "왼쪽 패널의 평면 보기(&F)"
+
+msgctxt "cm_LeftOpenDrives.caption"
+msgid "Open left drive list"
+msgstr "왼쪽 드라이브 목록 열기"
+
+msgctxt "cm_LeftReverseOrder.caption"
+msgid "Re&verse order on left panel"
+msgstr "왼쪽 패널의 역순(&V)"
+
+msgctxt "cm_LeftSortByAttr.caption"
+msgid "Sort left panel by &Attributes"
+msgstr "속성별로 왼쪽 패널 정렬(&A)"
+
+msgctxt "cm_LeftSortByDate.caption"
+msgid "Sort left panel by &Date"
+msgstr "날짜별로 왼쪽 패널 정렬(&D)"
+
+msgctxt "cm_LeftSortByExt.caption"
+msgid "Sort left panel by &Extension"
+msgstr "확장자별로 왼쪽 패널 정렬(&E)"
+
+msgctxt "cm_LeftSortByName.caption"
+msgid "Sort left panel by &Name"
+msgstr "이름별로 왼쪽 패널 정렬(&N)"
+
+msgctxt "cm_LeftSortBySize.caption"
+msgid "Sort left panel by &Size"
+msgstr "크기별로 왼쪽 패널 정렬(&S)"
+
+msgctxt "cm_LeftThumbView.caption"
+msgid "Thumbnails view on left panel"
+msgstr "왼쪽 패널의 썸네일 보기"
+
+msgctxt "cm_LoadFavoriteTabs.caption"
+msgid "Load tabs from Favorite Tabs"
+msgstr "즐겨찾기 탭에서 탭 불러오기"
+
+msgctxt "cm_LoadList.caption"
+msgid "Load List"
+msgstr "목록 불러오기"
+
+msgctxt "cm_LoadList.hint"
+msgid "Load list of files/folders from the specified text file"
+msgstr "지정된 텍스트 파일에서 파일/폴더 목록 불러오기"
+
+msgctxt "cm_LoadSelectionFromClip.caption"
+msgid "Load Selection from Clip&board"
+msgstr "클립보드에서 선택 항목 불러오기(&B)"
+
+msgctxt "cm_LoadSelectionFromFile.caption"
+msgid "&Load Selection from File..."
+msgstr "파일에서 선택 항목 불러오기(&L)..."
+
+msgctxt "cm_LoadTabs.caption"
+msgid "&Load Tabs from File"
+msgstr "파일에서 탭 불러오기(&L)"
+
+msgctxt "cm_MainFontZoomIn.caption"
+msgid "Zoom In"
+msgstr "확대"
+
+msgctxt "cm_MainFontZoomOut.caption"
+msgid "Zoom Out"
+msgstr "축소"
+
+msgctxt "cm_MakeDir.caption"
+msgid "Create &Directory"
+msgstr "디렉터리 만들기(&D)"
+
+msgctxt "cm_MapNetworkDrive.caption"
+msgid "Map Network Drive..."
+msgstr "네트워크 드라이브 맵..."
+
+msgctxt "cm_MarkCurrentExtension.caption"
+msgid "Select All with the Same E&xtension"
+msgstr "동일한 확장자 모두 선택(&X)"
+
+msgctxt "cm_MarkCurrentName.caption"
+msgid "Select all files with same name"
+msgstr "이름이 같은 모든 파일 선택"
+
+msgctxt "cm_MarkCurrentNameExt.caption"
+msgid "Select all files with same name and extension"
+msgstr "이름과 확장자가 같은 모든 파일 선택"
+
+msgctxt "cm_MarkCurrentPath.caption"
+msgid "Select all in same path"
+msgstr "동일한 경로에서 모두 선택"
+
+msgctxt "cm_MarkInvert.caption"
+msgid "&Invert Selection"
+msgstr "선택 반전(&I)"
+
+msgctxt "cm_MarkMarkAll.caption"
+msgid "&Select All"
+msgstr "모두 선택(&S)"
+
+msgctxt "cm_MarkMinus.caption"
+msgid "Unselect a Gro&up..."
+msgstr "그룹 선택 해제(&U)..."
+
+msgctxt "cm_MarkPlus.caption"
+msgid "Select a &Group..."
+msgstr "그룹 선택(&G)..."
+
+msgctxt "cm_MarkUnmarkAll.caption"
+msgid "&Unselect All"
+msgstr "모두 선택 해제(&U)"
+
+msgctxt "cm_Minimize.caption"
+msgid "Minimize window"
+msgstr "창 최소화"
+
+msgctxt "cm_MoveTabLeft.caption"
+msgid "Move current tab to the left"
+msgstr "현재 탭을 왼쪽으로 이동"
+
+msgctxt "cm_MoveTabRight.caption"
+msgid "Move current tab to the right"
+msgstr "현재 탭을 오른쪽으로 이동"
+
+msgctxt "cm_MultiRename.caption"
+msgid "Multi-&Rename Tool"
+msgstr "다중 이름 바꾸기 도구(&R)"
+
+msgctxt "cm_NetworkConnect.caption"
+msgid "Network &Connect..."
+msgstr "네트워크 연결(&C)..."
+
+msgctxt "cm_NetworkDisconnect.caption"
+msgid "Network &Disconnect"
+msgstr "네트워크 연결 끊기(&D)"
+
+msgctxt "cm_NetworkQuickConnect.caption"
+msgid "Network &Quick Connect..."
+msgstr "네트워크 빠른 연결(&Q)..."
+
+msgctxt "cm_NewTab.caption"
+msgid "&New Tab"
+msgstr "새 탭(&N)"
+
+msgctxt "cm_NextFavoriteTabs.caption"
+msgid "Load the Next Favorite Tabs in the list"
+msgstr "목록에서 다음 즐겨찾기 탭 불러오기"
+
+msgctxt "cm_NextTab.caption"
+msgid "Switch to Nex&t Tab"
+msgstr "다음 탭으로 전환(&T)"
+
+msgctxt "cm_Open.caption"
+msgid "Open"
+msgstr "열기"
+
+msgctxt "cm_OpenArchive.caption"
+msgid "Try open archive"
+msgstr "압축파일 열기 시도"
+
+msgctxt "cm_OpenBar.caption"
+msgid "Open bar file"
+msgstr "표시줄 파일 열기"
+
+msgctxt "cm_OpenDirInNewTab.caption"
+msgid "Open &Folder in a New Tab"
+msgstr "새 탭에 폴더 열기(&F)"
+
+msgctxt "cm_OpenDriveByIndex.caption"
+msgid "Open Drive by Index"
+msgstr "인덱스로 드라이브 열기"
+
+msgctxt "cm_OpenVirtualFileSystemList.caption"
+msgid "Open &VFS List"
+msgstr "가상 파일 시스템 목록 열기(&V)"
+
+msgctxt "cm_OperationsViewer.caption"
+msgid "Operations &Viewer"
+msgstr "작업 뷰어(&V)"
+
+msgctxt "cm_Options.caption"
+msgid "&Options..."
+msgstr "옵션(&O)..."
+
+msgctxt "cm_PackFiles.caption"
+msgid "&Pack Files..."
+msgstr "파일 압축(&P)..."
+
+msgctxt "cm_PanelsSplitterPerPos.caption"
+msgid "Set splitter position"
+msgstr "분할 위치 설정"
+
+msgctxt "cm_PasteFromClipboard.caption"
+msgid "&Paste"
+msgstr "붙여넣기(&P)"
+
+msgctxt "cm_PreviousFavoriteTabs.caption"
+msgid "Load the Previous Favorite Tabs in the list"
+msgstr "목록에서 이전 즐겨찾기 탭 불러오기"
+
+msgctxt "cm_PrevTab.caption"
+msgid "Switch to &Previous Tab"
+msgstr "이전 탭으로 전환(&P)"
+
+msgctxt "cm_QuickFilter.caption"
+msgid "Quick filter"
+msgstr "빠른 필터"
+
+msgctxt "cm_QuickSearch.caption"
+msgid "Quick search"
+msgstr "빠른 검색"
+
+msgctxt "cm_QuickView.caption"
+msgid "&Quick View Panel"
+msgstr "빠른 보기 패널(&Q)"
+
+msgctxt "cm_Refresh.caption"
+msgid "&Refresh"
+msgstr "새로 고침(&R)"
+
+msgctxt "cm_ReloadFavoriteTabs.caption"
+msgid "Reload the last Favorite Tabs loaded"
+msgstr "마지막으로 불러온 즐겨찾기 탭 다시 불러오기"
+
+msgctxt "cm_RemoveFromStash.caption"
+msgid "Remove Stash Items"
+msgstr "보관함 항목 제거"
+
+msgctxt "cm_Rename.caption"
+msgid "Move"
+msgstr "이동"
+
+msgctxt "cm_RenameNoAsk.caption"
+msgid "Move/Rename files without asking for confirmation"
+msgstr "확인 요청 없이 파일 이동/이름 바꾸기"
+
+msgctxt "cm_RenameOnly.caption"
+msgid "Rename"
+msgstr "이름 바꾸기"
+
+msgctxt "cm_RenameTab.caption"
+msgid "&Rename Tab"
+msgstr "탭 이름 바꾸기(&R)"
+
+msgctxt "cm_ResaveFavoriteTabs.caption"
+msgid "Resave on the last Favorite Tabs loaded"
+msgstr "마지막으로 불러온 즐겨찾기 탭에 저장"
+
+msgctxt "cm_RestoreSelection.caption"
+msgid "&Restore Selection"
+msgstr "선택 항목 복원(&R)"
+
+msgctxt "cm_ReverseOrder.caption"
+msgid "Re&verse Order"
+msgstr "순서 반전(&V)"
+
+msgctxt "cm_RightBriefView.caption"
+msgid "Brief view on right panel"
+msgstr "오른쪽 패널의 간단히 보기"
+
+msgctxt "cm_RightColumnsView.caption"
+msgid "Columns view on right panel"
+msgstr "오른쪽 패널의 열 보기"
+
+msgctxt "cm_RightEqualLeft.caption"
+msgid "Right &= Left"
+msgstr "오른쪽 = 왼쪽(&=)"
+
+msgctxt "cm_RightFlatView.caption"
+msgid "&Flat view on right panel"
+msgstr "오른쪽 패널의 평면 보기(&F)"
+
+msgctxt "cm_RightOpenDrives.caption"
+msgid "Open right drive list"
+msgstr "오른쪽 드라이브 목록 열기"
+
+msgctxt "cm_RightReverseOrder.caption"
+msgid "Re&verse order on right panel"
+msgstr "오른쪽 패널의 역순(&V)"
+
+msgctxt "cm_RightSortByAttr.caption"
+msgid "Sort right panel by &Attributes"
+msgstr "속성별로 오른쪽 패널 정렬(&A)"
+
+msgctxt "cm_RightSortByDate.caption"
+msgid "Sort right panel by &Date"
+msgstr "날짜별로 오른쪽 패널 정렬(&D)"
+
+msgctxt "cm_RightSortByExt.caption"
+msgid "Sort right panel by &Extension"
+msgstr "확장자별로 오른쪽 패널 정렬(&E)"
+
+msgctxt "cm_RightSortByName.caption"
+msgid "Sort right panel by &Name"
+msgstr "이름별로 오른쪽 패널 정렬(&N)"
+
+msgctxt "cm_RightSortBySize.caption"
+msgid "Sort right panel by &Size"
+msgstr "크기별로 오른쪽 패널 정렬(&S)"
+
+msgctxt "cm_RightThumbView.caption"
+msgid "Thumbnails view on right panel"
+msgstr "오른쪽 패널의 썸네일 보기"
+
+msgctxt "cm_RunTerm.caption"
+msgid "Run &Terminal"
+msgstr "터미널 실행(&T)"
+
+msgctxt "cm_SaveFavoriteTabs.caption"
+msgid "Save current tabs to a New Favorite Tabs"
+msgstr "현재 탭을 새 즐겨찾기에 저장"
+
+msgctxt "cm_SaveFileDetailsToFile.caption"
+msgid "Save all shown columns to file"
+msgstr "표시된 모든 열을 파일에 저장"
+
+msgctxt "cm_SaveSelection.caption"
+msgid "Sa&ve Selection"
+msgstr "선택 항목 저장(&V)"
+
+msgctxt "cm_SaveSelectionToFile.caption"
+msgid "Save S&election to File..."
+msgstr "선택 항목을 파일에 저장...(&E)..."
+
+msgctxt "cm_SaveTabs.caption"
+msgid "&Save Tabs to File"
+msgstr "파일에 탭 저장(&S)"
+
+msgctxt "cm_Search.caption"
+msgid "&Search..."
+msgstr "검색(&S)..."
+
+msgctxt "cm_SetAllTabsOptionDirsInNewTab.caption"
+msgid "All tabs Locked with Dir Opened in New Tabs"
+msgstr "디렉터리로 잠긴 모든 탭을 새 탭에서 열기"
+
+msgctxt "cm_SetAllTabsOptionNormal.caption"
+msgid "Set all tabs to Normal"
+msgstr "모든 탭을 일반으로 설정"
+
+msgctxt "cm_SetAllTabsOptionPathLocked.caption"
+msgid "Set all tabs to Locked"
+msgstr "모든 탭을 잠김으로 설정"
+
+msgctxt "cm_SetAllTabsOptionPathResets.caption"
+msgid "All tabs Locked with Dir Changes Allowed"
+msgstr "디렉터리 변경 허용으로 모든 탭이 잠김"
+
+msgctxt "cm_SetFileProperties.caption"
+msgid "Change &Attributes..."
+msgstr "속성 변경(&A)..."
+
+msgctxt "cm_SetSortMode.caption"
+msgid "Set Sort Mode"
+msgstr "정렬 모드 설정"
+
+msgctxt "cm_SetTabOptionDirsInNewTab.caption"
+msgid "Locked with Directories Opened in New &Tabs"
+msgstr "새 탭에서 디렉터리를 열면 잠김(&T)"
+
+msgctxt "cm_SetTabOptionNormal.caption"
+msgid "&Normal"
+msgstr "일반(&N)"
+
+msgctxt "cm_SetTabOptionPathLocked.caption"
+msgid "&Locked"
+msgstr "잠김(&L)"
+
+msgctxt "cm_SetTabOptionPathResets.caption"
+msgid "Locked with &Directory Changes Allowed"
+msgstr "디렉터리 변경 허용으로 잠김(&D)"
+
+msgctxt "cm_ShellExecute.caption"
+msgid "Open"
+msgstr "열기"
+
+msgctxt "cm_ShellExecute.hint"
+msgid "Open using system associations"
+msgstr "시스템 연결을 사용하여 열기"
+
+msgctxt "cm_ShowButtonMenu.caption"
+msgid "Show button menu"
+msgstr "버튼 메뉴 표시"
+
+msgctxt "cm_ShowCmdLineHistory.caption"
+msgid "Show command line history"
+msgstr "명령줄 기록 표시"
+
+msgctxt "cm_ShowMainMenu.caption"
+msgid "Menu"
+msgstr "메뉴"
+
+msgctxt "cm_ShowSysFiles.caption"
+msgid "Show &Hidden/System Files"
+msgstr "숨김/시스템 파일 표시(&H)"
+
+msgctxt "cm_ShowTabsList.caption"
+msgid "Show Tabs List"
+msgstr "탭 목록 표시"
+
+msgctxt "cm_ShowTabsList.hint"
+msgid "Show list of all open tabs"
+msgstr "열려 있는 모든 탭 목록 표시"
+
+msgctxt "cm_SortByAttr.caption"
+msgid "Sort by &Attributes"
+msgstr "속성별 정렬(&A)"
+
+msgctxt "cm_SortByDate.caption"
+msgid "Sort by &Date"
+msgstr "날짜별 정렬(&D)"
+
+msgctxt "cm_SortByExt.caption"
+msgid "Sort by &Extension"
+msgstr "확장자별 정렬(&E)"
+
+msgctxt "cm_SortByName.caption"
+msgid "Sort by &Name"
+msgstr "이름별 정렬(&N)"
+
+msgctxt "cm_SortBySize.caption"
+msgid "Sort by &Size"
+msgstr "크기별 정렬(&S)"
+
+msgctxt "cm_SrcOpenDrives.caption"
+msgid "Open drive list"
+msgstr "드라이브 목록 열기"
+
+msgctxt "cm_SwitchIgnoreList.caption"
+msgid "Enable/disable ignore list file to not show file names"
+msgstr "파일 이름을 표시하지 않도록 무시 목록 파일 사용/사용 안 함"
+
+msgctxt "cm_SymLink.caption"
+msgid "Create Symbolic &Link..."
+msgstr "심볼릭 링크 만들기(&L)..."
+
+msgctxt "cm_SyncChangeDir.caption"
+msgid "Synchronous navigation"
+msgstr "동기식 탐색"
+
+msgctxt "cm_SyncChangeDir.hint"
+msgid "Synchronous directory changing in both panels"
+msgstr "두 패널 모두에서 동기식 디렉터리 변경"
+
+msgctxt "cm_SyncDirs.caption"
+msgid "Syn&chronize dirs..."
+msgstr "디렉터리 동기화(&C)..."
+
+msgctxt "cm_TargetEqualSource.caption"
+msgid "Target &= Source"
+msgstr "대상 = 원본(&=)"
+
+msgctxt "cm_TestArchive.caption"
+msgid "&Test Archive(s)"
+msgstr "압축파일 테스트(&T)"
+
+msgctxt "cm_ThumbnailsView.caption"
+msgid "Thumbnails"
+msgstr "썸네일"
+
+msgctxt "cm_ThumbnailsView.hint"
+msgid "Thumbnails View"
+msgstr "썸네일 보기"
+
+msgctxt "cm_ToggleFullscreenConsole.caption"
+msgid "Toggle fullscreen mode console"
+msgstr "전체 화면 모드 콘솔 전환"
+
+msgctxt "cm_TransferLeft.caption"
+msgid "Transfer dir under cursor to left window"
+msgstr "커서 아래의 디렉터리를 왼쪽 창으로 전송"
+
+msgctxt "cm_TransferRight.caption"
+msgid "Transfer dir under cursor to right window"
+msgstr "커서 아래의 디렉터리를 오른쪽 창으로 전송"
+
+msgctxt "cm_TreeView.caption"
+msgid "&Tree View Panel"
+msgstr "트리 보기 패널(&T)"
+
+msgctxt "cm_UniversalSingleDirectSort.caption"
+msgid "Sort according to parameters"
+msgstr "매개변수에 따라 정렬"
+
+msgctxt "cm_UnmarkCurrentExtension.caption"
+msgid "Unselect All with the Same Ex&tension"
+msgstr "동일한 확장자 모두 선택 취소(&T)"
+
+msgctxt "cm_UnmarkCurrentName.caption"
+msgid "Unselect all files with same name"
+msgstr "이름이 같은 모든 파일 선택 취소"
+
+msgctxt "cm_UnmarkCurrentNameExt.caption"
+msgid "Unselect all files with same name and extension"
+msgstr "이름과 확장자가 같은 모든 파일 선택 취소"
+
+msgctxt "cm_UnmarkCurrentPath.caption"
+msgid "Unselect all in same path"
+msgstr "동일한 경로에서 모두 선택 취소"
+
+msgctxt "cm_View.caption"
+msgid "View"
+msgstr "보기"
+
+msgctxt "cm_ViewHistory.caption"
+msgid "Show history of visited paths for active view"
+msgstr "활성 보기를 위해 방문한 경로 기록 표시"
+
+msgctxt "cm_ViewHistoryNext.caption"
+msgid "Go to next entry in history"
+msgstr "기록의 다음 항목으로 가기"
+
+msgctxt "cm_ViewHistoryPrev.caption"
+msgid "Go to previous entry in history"
+msgstr "기록의 이전 항목으로 가기"
+
+msgctxt "cm_ViewLogFile.caption"
+msgid "View log file"
+msgstr "로그 파일 보기"
+
+msgctxt "cm_ViewSearches.caption"
+msgid "View current search instances"
+msgstr "현재 검색 인스턴스 보기"
+
+msgctxt "cm_VisitHomePage.caption"
+msgid "&Visit Double Commander Website"
+msgstr "Double Commander 웹사이트 방문(&V)"
+
+msgctxt "cm_Wipe.caption"
+msgid "Wipe"
+msgstr "영구 삭제"
+
+msgctxt "cm_WorkWithDirectoryHotlist.caption"
+msgid "Work with Directory Hotlist and parameters"
+msgstr "자주 찾는 디렉터리 목록 및 매개변수로 작업"
+
+msgid "&About"
+msgstr "제품 정보(&A)"
+
+msgid "&Close Tab"
+msgstr "탭 닫기(&C)"
+
+msgid "&Commands"
+msgstr "명령(&C)"
+
+msgid "&Contents"
+msgstr "내용(&C)"
+
+msgid "&Copy..."
+msgstr "복사..."
+
+msgid "&Delete"
+msgstr "삭제(&D)"
+
+msgid "&Edit"
+msgstr "편집(&E)"
+
+msgid "&Extract Files..."
+msgstr "압축 추출(&E)..."
+
+msgid "&Files"
+msgstr "파일(&F)"
+
+msgid "&Flat view"
+msgstr "평면 보기(&F)"
+
+msgid "&Help"
+msgstr "도움말(&H)"
+
+msgid "&Horizontal Panels Mode"
+msgstr "수평 패널 모드(&H)"
+
+msgid "&Invert Selection"
+msgstr "선택 반전(&I)"
+
+msgid "&Keyboard"
+msgstr "키보드(&K)"
+
+msgid "&Load Selection from File..."
+msgstr "파일에서 선택 항목 불러오기(&L)..."
+
+msgid "&Load Tabs from File"
+msgstr "파일에서 탭 불러오기(&L)"
+
+msgid "&Locked"
+msgstr "잠김(&L)"
+
+msgid "&Mark"
+msgstr "선택(&M)"
+
+msgid "&Move..."
+msgstr "이동..."
+
+msgid "&Network"
+msgstr "네트워크(&N)"
+
+msgid "&New Tab"
+msgstr "새 탭(&N)"
+
+msgid "&Normal"
+msgstr "일반(&N)"
+
+msgid "&Options..."
+msgstr "옵션(&O)..."
+
+msgid "&Pack Files..."
+msgstr "파일 압축(&P)..."
+
+msgid "&Quick View Panel"
+msgstr "빠른 보기 패널(&Q)"
+
+msgid "&Refresh"
+msgstr "새로 고침(&R)"
+
+msgid "&Rename Tab"
+msgstr "탭 이름 바꾸기(&R)"
+
+msgid "&Restore Selection"
+msgstr "선택 항목 복원(&R)"
+
+msgid "&Save Tabs to File"
+msgstr "파일에 탭 저장(&S)"
+
+msgid "&Search..."
+msgstr "검색(&S)..."
+
+msgid "&Select All"
+msgstr "모두 선택(&S)"
+
+msgid "&Show"
+msgstr "표시(&S)"
+
+msgid "&Tabs"
+msgstr "탭(&T)"
+
+msgid "&Test Archive(s)"
+msgstr "압축파일 테스트(&T)"
+
+msgid "&Toolbar..."
+msgstr "도구 모음..."
+
+msgid "&Tree View Panel"
+msgstr "트리 보기 패널(&T)"
+
+msgid "&Unselect All"
+msgstr "모두 선택 해제(&U)"
+
+msgid "&Verify Checksum..."
+msgstr "체크섬 검증(&V)..."
+
+msgid "&Visit Double Commander Website"
+msgstr "Double Commander 웹사이트 방문(&V)"
+
+msgid "&{text}"
+msgstr "{}"
+
+msgid "A double click on a tab:"
+msgstr "탭을 두 번 클릭할 때 수행할 작업:"
+
+msgid "Abort"
+msgstr "중단"
+
+msgid "About"
+msgstr "제품 정보"
+
+msgid "Access date/time"
+msgstr "엑세스 날짜/시간"
+
+msgid "Accessed"
+msgstr "액세스 날짜"
+
+msgid "Action name"
+msgstr "동작 이름"
+
+msgid "Active"
+msgstr "활성"
+
+msgid "Add"
+msgstr "추가"
+
+msgid "Add column"
+msgstr "열 추가"
+
+msgid "Add current dir"
+msgstr "현재 디렉터리 추가"
+
+msgid "Add path from active frame"
+msgstr "활성 프레임에서 경로 추가"
+
+msgid "Add path from inactive frame"
+msgstr "비활성 프레임에서 경로 추가"
+
+msgid "Add selected names"
+msgstr "선택한 이름 추가"
+
+msgid "Add selected names with full path"
+msgstr "전체 경로로 선택한 이름 추가"
+
+msgid "Add separator"
+msgstr "구분자 추가"
+
+msgid "Add sub-menu"
+msgstr "하위 메뉴 추가"
+
+msgid "Add to Stash"
+msgstr "보관함에 추가"
+
+msgid "Add {} selected dirs"
+msgstr "{} 선택된 디렉터리 추가"
+
+msgid "Algorithm"
+msgstr "알고리즘"
+
+msgid "Align"
+msgstr "정렬"
+
+msgid "All"
+msgstr "모두"
+
+msgid "All (unlimited)"
+msgstr "모두 (무제한 깊이)"
+
+msgid "All tabs Locked with Dir Changes Allowed"
+msgstr "디렉터리 변경 허용으로 모든 탭이 잠김"
+
+msgid "All tabs Locked with Dir Opened in New Tabs"
+msgstr "디렉터리로 잠긴 모든 탭을 새 탭에서 열기"
+
+msgid "Alphabetical order"
+msgstr "알파벳순 정렬"
+
+msgid "Also in the extension"
+msgstr "파일 확장자에서도 대체"
+
+msgid "Alt+X Exit"
+msgstr "Alt+X 종료"
+
+msgid "Append"
+msgstr "추가하기"
+
+msgid "Apply"
+msgstr "적용"
+
+msgid "Archiver"
+msgstr "압축기"
+
+msgid "Archivers"
+msgstr "압축기"
+
+msgid "At the beginning"
+msgstr "시작에 추가"
+
+msgid "At the end"
+msgstr "마지막에 추가"
+
+msgid "Attr"
+msgstr "속성"
+
+msgid "Attributes"
+msgstr "속성"
+
+msgid "Auto configure"
+msgstr "자동 구성"
+
+msgid "Auto refresh"
+msgstr "자동 새로 고침"
+
+msgid "Auto-rename"
+msgstr "원본 파일 이름 자동 바꾸기"
+
+msgid "BYTE"
+msgstr "바이트"
+
+msgid "Backup"
+msgstr "백업"
+
+msgid "Behaviors"
+msgstr "동작"
+
+msgid "Bold"
+msgstr "굵게"
+
+msgid "Brief"
+msgstr "간단히"
+
+msgid "Brief view"
+msgstr "간단히 보기"
+
+msgid "Browse and use selected path"
+msgstr "선택한 경로 찾아보기 및 사용"
+
+msgid "Buffer size for file operations (KiB):"
+msgstr "파일 작업을 위한 버퍼 크기 (KB):"
+
+msgid "Bytes"
+msgstr "바이트"
+
+msgid "C&onfiguration"
+msgstr "구성(&O)"
+
+msgid "Calculate &Occupied Space"
+msgstr "점유된 공간 계산(&O)"
+
+msgid "Calculate Check&sum..."
+msgstr "체크섬 계산(&S)..."
+
+msgid "Cancel"
+msgstr "취소"
+
+msgid "Cancel (Esc)"
+msgstr "취소 (Esc)"
+
+msgid "Cannot copy or move a file onto itself: {}"
+msgstr "\"{}\" 파일을 자신에게 복사/이동할 수 없습니다!"
+
+msgid "Cannot copy the special file {}"
+msgstr "특수 파일 {}을(를) 복사할 수 없습니다"
+
+msgid "Cannot overwrite folder {} with a file"
+msgstr "\"{}\"이라는 이름의 디렉터리가 이미 있습니다."
+
+msgid "Case sensitive"
+msgstr "대소문자 구분"
+
+msgid "Center"
+msgstr "가운데"
+
+msgid "Change &Attributes..."
+msgstr "속성 변경(&A)..."
+
+msgid "Change date/time"
+msgstr "날짜/시간 변경"
+
+msgid "Check free space"
+msgstr "여유 공간 확인"
+
+msgid "Choose"
+msgstr "선택"
+
+msgid "Clone"
+msgstr "복제"
+
+msgid "Close"
+msgstr "닫기"
+
+msgid "Close &All Tabs"
+msgstr "모든 탭 닫기(&A)"
+
+msgid "Close (Esc)"
+msgstr "닫기 (Esc)"
+
+msgid "Close Duplicate Tabs"
+msgstr "중복 탭 닫기"
+
+msgid "Colors"
+msgstr "색상"
+
+msgid "Columns"
+msgstr "열"
+
+msgid "Columns view"
+msgstr "열 보기"
+
+msgid "Com&bine Files..."
+msgstr "파일 결합(&B)..."
+
+msgid "Command"
+msgstr "명령"
+
+msgid "Command for just running a terminal (F9):"
+msgstr "터미널만 실행하는 명령:"
+
+msgid "Command for running a command in a terminal and closing it afterwards:"
+msgstr "터미널에서 명령을 실행하고 다음 이후에 닫기 위한 명령:"
+
+msgid "Command for running a command in a terminal that stays open:"
+msgstr "터미널에서 명령을 실행하고 열려 있는 상태를 유지하기 위한 명령:"
+
+msgid "Command line"
+msgstr "명령줄"
+
+msgid "Command line history"
+msgstr "명령줄 기록"
+
+msgid "Commands"
+msgstr "명령"
+
+msgid "Comment"
+msgstr "주석"
+
+msgid "Commit"
+msgstr "커밋"
+
+msgid "Compare"
+msgstr "비교"
+
+msgid "Compare Directories"
+msgstr "디렉터리 비교"
+
+msgid "Compare by &Contents"
+msgstr "내용별 비교(&C)"
+
+msgid "Comparing…"
+msgstr "비교..."
+
+msgid "Compressed size"
+msgstr "압축된 크기"
+
+msgid "Configuration"
+msgstr "구성"
+
+msgid "Configuration of &Plugins"
+msgstr "플러그인 구성"
+
+msgid "Configuration of Archivers"
+msgstr "압축기 구성"
+
+msgid "Configuration of Directory Hotlist"
+msgstr "자주 찾는 디렉터리 목록 구성"
+
+msgid "Configuration of Favorite Tabs"
+msgstr "즐겨찾기 탭 구성"
+
+msgid "Configuration of File &Associations"
+msgstr "파일 연결 구성(&A)"
+
+msgid "Configuration of folder tabs"
+msgstr "폴더 탭 구성"
+
+msgid "Configure custom columns"
+msgstr "사용자 지정 열 구성"
+
+msgid "Confirm overwrites"
+msgstr "덮어쓰기 확인"
+
+msgid "Connect"
+msgstr "연결"
+
+msgid "Copy"
+msgstr "복사"
+
+msgid "Copy &Filename(s) to Clipboard"
+msgstr "파일 이름을 클립보드에 복사(&F)"
+
+msgid "Copy Filename(s) with Full &Path"
+msgstr "전체 경로 포함해 파일 이름 복사(&P)"
+
+msgid "Copy all shown &columns"
+msgstr "표시된 모든 열 복사(&C)"
+
+msgid "Copy attributes"
+msgstr "속성 복사"
+
+msgid "Copy date/time"
+msgstr "날짜/시간 복사"
+
+msgid "Copy file {}"
+msgstr "{} 파일 복사"
+
+msgid "Copy ownership"
+msgstr "소유권 복사"
+
+msgid "Copy to clipboard"
+msgstr "클립보드로 복사"
+
+msgid "Copy {} to:"
+msgstr "파일 복사:"
+
+msgid "Copy/Move/Create link/symlink"
+msgstr "복사/이동/링크 만들기/심링크"
+
+msgid "Copying"
+msgstr "복사"
+
+msgid "Copy…"
+msgstr "복사…"
+
+msgid "Correct links"
+msgstr "올바른 링크"
+
+msgid "Counter"
+msgstr "카운터"
+
+msgid "Create &Directory"
+msgstr "디렉터리 만들기(&D)"
+
+msgid "Create &Hard Link..."
+msgstr "하드 링크 만들기(&H)..."
+
+msgid "Create &link..."
+msgstr "링크 만들기..."
+
+msgid "Create &symlink..."
+msgstr "심링크 만들기..."
+
+msgid "Create Symbolic &Link..."
+msgstr "심볼릭 링크 만들기(&L)..."
+
+msgid "Create a log file:"
+msgstr "로그 파일 만들기:"
+
+msgid "Create directory {name}"
+msgstr "{} 디렉터리 만들기"
+
+msgid "Create directory {}"
+msgstr "{} 디렉터리 만들기"
+
+msgid "Create hard link"
+msgstr "하드 링크 만들기"
+
+msgid "Create link {}"
+msgstr "{} 링크 생성"
+
+msgid "Create new directory:"
+msgstr "새 디렉터리 만들기:"
+
+msgid "Create separate archives, one per selected file/dir"
+msgstr "선택한 파일/디렉터리당 하나씩 별도의 압축파일 만들기"
+
+msgid "Create separate checksum file for each directory"
+msgstr "각 디렉터리에 대해 별도의 체크섬 파일 만들기"
+
+msgid "Create separate checksum file for each file"
+msgstr "각 파일에 대해 별도의 체크섬 파일 생성"
+
+msgid "Create symbolic link"
+msgstr "심볼 링크 만들기"
+
+msgid "Create/Delete directories"
+msgstr "디렉터리 만들기/삭제"
+
+msgid "Created"
+msgstr "생성 날짜"
+
+msgid "Creation date/time"
+msgstr "날짜/시간 생성"
+
+msgid "Current folder only"
+msgstr "현재 디렉터리만"
+
+msgid "Current operation:"
+msgstr "현재 작업:"
+
+msgid "Custom columns"
+msgstr "사용자 지정 열"
+
+msgid "Cut"
+msgstr "잘라내기"
+
+msgid "Date"
+msgstr "날짜"
+
+msgid "Date and time format:"
+msgstr "날짜 및 시간 형식:"
+
+msgid "Default"
+msgstr "기본값"
+
+msgid "Delete"
+msgstr "삭제"
+
+msgid "Delete  (Ctrl+D)"
+msgstr "삭제  (Ctrl+D)"
+
+msgid "Delete \"{}\"?"
+msgstr "선택한 \"{}\"를 삭제하시겠습니까?"
+
+msgid "Delete file {}"
+msgstr "{} 파일 삭제"
+
+msgid "Delete preset \"{name}\"?"
+msgstr "사전 설정된 \"{}\"를 삭제하시겠습니까?"
+
+msgid "Delete {} items?"
+msgstr "선택한 파일/디렉터리 {}을(를) 삭제하시겠습니까?"
+
+msgid "Deleted"
+msgstr "삭제됨"
+
+msgid "Delete… (Del)"
+msgstr "삭제… (Del)"
+
+msgid "Deleting"
+msgstr "삭제 중"
+
+msgid "Description"
+msgstr "설명"
+
+msgid "Destination that the link will point to"
+msgstr "링크가 가리킬 대상"
+
+msgid "Differ"
+msgstr "차이"
+
+msgid "Directory &Hotlist"
+msgstr "자주 찾는 디렉터리 목록(&H)"
+
+msgid "Directory Hotlist"
+msgstr "자주 찾는 디렉터리 목록"
+
+msgid "Directory history"
+msgstr "디렉터리 이력"
+
+msgid "Directory hotlist"
+msgstr "자주 찾는 디렉터리 목록"
+
+msgid "Disable all"
+msgstr "모두 사용 안 함"
+
+msgid "Do command"
+msgstr "명령 실행"
+
+msgid "Do you want to test selected archives?"
+msgstr "선택한 압축파일를 테스트하시겠습니까?"
+
+msgid "Do you want to verify selected checksums?"
+msgstr "선택한 체크섬을 확인하시겠습니까?"
+
+msgid "Don't show the files and folders below"
+msgstr "다음 파일 및 폴더는 무시 (표시하지 않음)"
+
+msgid "Done: "
+msgstr "완료: "
+
+msgid "Down"
+msgstr "아래로"
+
+msgid "Down (Alt+↓)"
+msgstr "아래로 (Alt+↓)"
+
+msgid "Drag & drop"
+msgstr "끌어서 놓기"
+
+msgid "Drives"
+msgstr "드라이브"
+
+msgid "Duplicated name auto-rename style:"
+msgstr "중복된 이름 자동 이름 바꾸기 스타일:"
+
+msgid "E&xit"
+msgstr "종료(&X)"
+
+msgid "Edit"
+msgstr "편집"
+
+msgid "Edit Co&mment..."
+msgstr "주석 편집(&M)..."
+
+msgid "Edit names…  (F4)"
+msgstr "이름 편집...  (F4)"
+
+msgid "Edit new file"
+msgstr "새 파일 편집"
+
+msgid "Editor"
+msgstr "편집기"
+
+msgid "Empty Stash"
+msgstr "보관함 비우기"
+
+msgid "Enable all"
+msgstr "모두 사용"
+
+msgid "Enabled"
+msgstr "사용함"
+
+msgid "Encodings"
+msgstr "인코딩"
+
+msgid "Encrypt"
+msgstr "암호화"
+
+msgid "Encrypt (asks for a password)"
+msgstr "암호화"
+
+msgid "Error: "
+msgstr "오류: "
+
+msgid "Exclude files"
+msgstr "파일 제외"
+
+msgid "Execute"
+msgstr "실행"
+
+msgid "Execute &internal command..."
+msgstr "내부 명령 실행(&I)..."
+
+msgid "Executing operations"
+msgstr "작업 실행"
+
+msgid "Export selected…"
+msgstr "선택한 항목 내보내기…"
+
+msgid "Ext"
+msgstr "확장자"
+
+msgid "Extension"
+msgstr "확장자"
+
+msgid "Extensions"
+msgstr "확장자"
+
+msgid "External command line execution"
+msgstr "외부 명령줄 실행"
+
+msgid "Extract"
+msgstr "추출"
+
+msgid "Extract \"{}\" to:"
+msgstr "파일 압축 풀기:"
+
+msgid "Extract file {}"
+msgstr "{} 파일 추출"
+
+msgid "Extract without path"
+msgstr "경로 없이 추출"
+
+msgid "Extract {} archives to:"
+msgstr "파일 압축 풀기:"
+
+msgid "F&avorites"
+msgstr "즐겨찾기(&A)"
+
+msgid "F3 View"
+msgstr "F3 보기"
+
+msgid "F4 Edit"
+msgstr "F4 편집"
+
+msgid "F5 Copy"
+msgstr "F5 복사"
+
+msgid "F6 Move"
+msgstr "F6 이동"
+
+msgid "F7 New folder"
+msgstr "F7 디렉터리 만들기"
+
+msgid "F8 Delete"
+msgstr "F8 삭제"
+
+msgid "F9 Terminal"
+msgstr "F9 터미널"
+
+msgid "FLOAT"
+msgstr "부동"
+
+msgid "Favorite Tabs"
+msgstr "즐겨찾기 탭"
+
+msgid "Favorite tabs"
+msgstr "즐겨찾기 탭"
+
+msgid "Feed to panel"
+msgstr "목록 상자에 피드"
+
+msgid "File"
+msgstr "파일"
+
+msgid "File associations"
+msgstr "파일 연결"
+
+msgid "File masks"
+msgstr "파일 마스크"
+
+msgid "File not found: {}"
+msgstr "\"{}\" 파일을 찾을 수 없습니다."
+
+msgid "File operation log file"
+msgstr "파일 작업 로그 파일"
+
+msgid "File operations"
+msgstr "파일 작업"
+
+msgid "File panels"
+msgstr "파일 패널"
+
+msgid "File size format:"
+msgstr "파일 크기 형식:"
+
+msgid "File system"
+msgstr "파일 시스템"
+
+msgid "File system plugins"
+msgstr "파일 시스템 플러그인"
+
+msgid "File types"
+msgstr "파일 유형"
+
+msgid "File {} exists, overwrite?"
+msgstr "{} 파일이 있습니다. 덮어쓰시겠습니까?"
+
+msgid "Files views"
+msgstr "파일 보기"
+
+msgid "Files: {}, Dirs: {}, Size: {} ({} bytes)"
+msgstr "파일: {}개, 디렉터리: {}, 크기: {} ({} 바이트)"
+
+msgid "Filter:"
+msgstr "필터:"
+
+msgid "Find"
+msgstr "찾기"
+
+msgid "Find files"
+msgstr "파일 찾기"
+
+msgid "Find text"
+msgstr "파일에서 텍스트 찾기"
+
+msgid "First match only"
+msgstr "파일당 한 번만 바꾸기"
+
+msgid "Flat buttons"
+msgstr "평면 버튼"
+
+msgid "Folder"
+msgstr "디렉터리"
+
+msgid "Folder tabs"
+msgstr "폴더 탭"
+
+msgid "Folder {} exists. Merge into it?"
+msgstr "{} 폴더가 있습니다. 병합하시겠습니까?"
+
+msgid "Follow links"
+msgstr "링크 따라가기"
+
+msgid "Fonts"
+msgstr "글꼴"
+
+msgid "Format parsing mode:"
+msgstr "형식 구문 분석 모드:"
+
+msgid "Formatting"
+msgstr "형식 지정"
+
+msgid "From:"
+msgstr "대상:"
+
+msgid "Full"
+msgstr "자세히"
+
+msgid "Function key buttons"
+msgstr "기능 키 버튼 표시"
+
+msgid "Gigabytes"
+msgstr "기가바이트"
+
+msgid "Go to Double Commander special path..."
+msgstr "Double Commander 특수 경로로 가기..."
+
+msgid "Go to environment variable..."
+msgstr "환경 변수로 가기..."
+
+msgid "Go to file"
+msgstr "파일로 가기"
+
+msgid "Group"
+msgstr "그룹"
+
+msgid "Hide these drives (masks, separated by ;)"
+msgstr "드라이브 블랙리스트"
+
+msgid "Home folder"
+msgstr "홈 디렉터리로 가기"
+
+msgid "Hot keys"
+msgstr "단축키"
+
+msgid "Hotdir name"
+msgstr "자주 찾는 디렉터리 이름"
+
+msgid "Hotdir path"
+msgstr "자주 찾는 디렉터리 경로"
+
+msgid "ID position"
+msgstr "ID 위치"
+
+msgid "ID seek range"
+msgstr "ID 탐색 범위"
+
+msgid "Icon"
+msgstr "아이콘"
+
+msgid "Icon size"
+msgstr "아이콘 크기"
+
+msgid "Ignore"
+msgstr "무시"
+
+msgid "Ignore All"
+msgstr "모두 무시"
+
+msgid "Ignore list"
+msgstr "무시 목록"
+
+msgid "Import…"
+msgstr "가져오기..."
+
+msgid "Include date in log filename"
+msgstr "로그 파일 이름에 날짜 포함"
+
+msgid "Info: "
+msgstr "정보: "
+
+msgid "Insert"
+msgstr "삽입"
+
+msgid "Italic"
+msgstr "기울임꼴"
+
+msgid "Keep existing tabs"
+msgstr "유지하려는 기존 탭"
+
+msgid "Keep made thumbnails in the desktop's thumbnail cache"
+msgstr "캐시에 썸네일 저장"
+
+msgid "Keep the terminal open afterwards"
+msgstr "프로그램 실행 후 터미널 창을 열어두기"
+
+msgid "Keyboard"
+msgstr "키"
+
+msgid "Kilobytes"
+msgstr "킬로바이트"
+
+msgid "Language"
+msgstr "언어"
+
+msgid "Launch external"
+msgstr "외부 실행"
+
+msgid "Layout"
+msgstr "배치"
+
+msgid "Left"
+msgstr "왼쪽"
+
+msgid "Left panel shows the right one's folder"
+msgstr "왼쪽 패널에 오른쪽 패널의 현재 디렉터리 표시"
+
+msgid "Limit tab title length to"
+msgstr "탭 제목 길이 제한"
+
+msgid "Link name"
+msgstr "링크 이름"
+
+msgid "Link to"
+msgstr "링크"
+
+msgid "List"
+msgstr "목록"
+
+msgid "List of \"Find files\" windows"
+msgstr "\"파일 찾기\" 창 목록"
+
+msgid "Listing format"
+msgstr "목록화 형식"
+
+msgid "Load"
+msgstr "불러오기"
+
+msgid "Load Selection from Clip&board"
+msgstr "클립보드에서 선택 항목 불러오기(&B)"
+
+msgid "Load names from clipboard"
+msgstr "클립보드에서 이름 가져오기"
+
+msgid "Load names from file…  (F3)"
+msgstr "파일에서 이름 불러오기...  (F3)"
+
+msgid "Load tabs from Favorite Tabs"
+msgstr "즐겨찾기 탭에서 탭 불러오기"
+
+msgid "Locked with &Directory Changes Allowed"
+msgstr "디렉터리 변경 허용으로 잠김(&D)"
+
+msgid "Locked with Directories Opened in New &Tabs"
+msgstr "새 탭에서 디렉터리를 열면 잠김(&T)"
+
+msgid "Log"
+msgstr "로그"
+
+msgid "Log errors"
+msgstr "오류 로그"
+
+msgid "Log information messages"
+msgstr "로그 정보 메시지"
+
+msgid "Log operations"
+msgstr "로그 작업"
+
+msgid "Log result"
+msgstr "로그 결과"
+
+msgid "Log successful operations"
+msgstr "작업 성공 로그"
+
+msgid "Main"
+msgstr "기본"
+
+msgid "Main font"
+msgstr "기본 글꼴"
+
+msgid "Make path absolute"
+msgstr "절대 경로 만들기"
+
+msgid "Make relative to Double Commander special path..."
+msgstr "Double Commander 특수 경로에 상대 경로 만들기..."
+
+msgid "Make relative to environment variable..."
+msgstr "환경 변수를 기준으로 만들기..."
+
+msgid "Make relative to hotdir path"
+msgstr "자주 찾는 디렉터리 경로를 상대 경로로 만들기"
+
+msgid "Media type"
+msgstr "미디어 유형"
+
+msgid "Megabytes"
+msgstr "메가바이트"
+
+msgid "Menu"
+msgstr "메뉴"
+
+msgid "Merge"
+msgstr "병합"
+
+msgid "Merge All"
+msgstr "모두 병합"
+
+msgid "Miscellaneous"
+msgstr "기타 설정"
+
+msgid "Missing"
+msgstr "누락"
+
+msgid "Mode"
+msgstr "모드"
+
+msgid "Modification date/time"
+msgstr "수정한 날짜/시간"
+
+msgid "Modified"
+msgstr "수정한 날짜"
+
+msgid "Mouse"
+msgstr "마우스"
+
+msgid "Move"
+msgstr "이동"
+
+msgid "Move \"{}\" to the trash?"
+msgstr "선택한 \"{}\"를 휴지통에 삭제하시겠습니까?"
+
+msgid "Move file {}"
+msgstr "{} 파일 이동"
+
+msgid "Move to archive"
+msgstr "압축파일로 이동"
+
+msgid "Move {} items to the trash?"
+msgstr "선택한 파일/디렉터리 {}을(를) 휴지통에 삭제하시겠습니까?"
+
+msgid "Move/rename {} to:"
+msgstr "파일 이동:"
+
+msgid "Move…"
+msgstr "이동…"
+
+msgid "Moving"
+msgstr "이동"
+
+msgid "Multi-&Rename Tool"
+msgstr "다중 이름 바꾸기 도구(&R)"
+
+msgid "Name"
+msgstr "이름"
+
+msgid "Name without extension"
+msgstr "확장자 없는 이름"
+
+msgid "Name, a-z"
+msgstr "이름, a-z"
+
+msgid "Network &Connect..."
+msgstr "네트워크 연결(&C)..."
+
+msgid "Network &Disconnect"
+msgstr "네트워크 연결 끊기(&D)"
+
+msgid "Network &Quick Connect..."
+msgstr "네트워크 빠른 연결(&Q)..."
+
+msgid "New"
+msgstr "새로 만들기"
+
+msgid "New (Ins)"
+msgstr "새로 만들기 (Ins)"
+
+msgid "New file"
+msgstr "새 파일"
+
+msgid "New name"
+msgstr "새 이름"
+
+msgid "New name:"
+msgstr "새 이름:"
+
+msgid "New preset name"
+msgstr "사전 설정된 새 이름 입력"
+
+msgid "New search instance..."
+msgstr "새 검색 인스턴스..."
+
+msgid "New tab name:"
+msgstr "새 탭 이름:"
+
+msgid "No"
+msgstr "아니요"
+
+msgid "None"
+msgstr "없음"
+
+msgid "Not containing"
+msgstr "텍스트를 포함하지 않는 파일 찾기"
+
+msgid "Number of wipe passes:"
+msgstr "영구 삭제 통과 횟수::"
+
+msgid "OCTAL"
+msgstr "8진수"
+
+msgid "OK"
+msgstr "확인"
+
+msgid "Octal"
+msgstr "8진수"
+
+msgid "Old name"
+msgstr "이전 파일 이름"
+
+msgid "Open"
+msgstr "열기"
+
+msgid "Open &Folder in a New Tab"
+msgstr "새 탭에 폴더 열기(&F)"
+
+msgid "Open &VFS List"
+msgstr "가상 파일 시스템 목록 열기(&V)"
+
+msgid "Open Stash"
+msgstr "보관함 열기"
+
+msgid "Open new tabs next to the current tab (else at the end)"
+msgstr "현재 탭 근처에 새 탭 열기"
+
+msgid "Operation status"
+msgstr "작업 상태"
+
+msgid "Operations &Viewer"
+msgstr "작업 뷰어(&V)"
+
+msgid "Options"
+msgstr "옵션"
+
+msgid "Options (F2)"
+msgstr "옵션 (F2)"
+
+msgid "Others"
+msgstr "기타"
+
+msgid "Overwrite"
+msgstr "덮어쓰기"
+
+msgid "Overwrite All"
+msgstr "모두 덮어쓰기"
+
+msgid "Overwrite All Larger"
+msgstr "큰 것 모두 덮어쓰기"
+
+msgid "Overwrite All Older"
+msgstr "오래된 것 덮어쓰기"
+
+msgid "Overwrite All Smaller"
+msgstr "작은 것 모두 덮어쓰기"
+
+msgid "Overwrite existing files"
+msgstr "기존파일 덮어쓰기"
+
+msgid "Overwrite larger"
+msgstr "큰 것 모두 덮어쓰기"
+
+msgid "Overwrite smaller"
+msgstr "작은 것 모두 덮어쓰기"
+
+msgid "Overwrite:"
+msgstr "덮어쓰기:"
+
+msgid "Owner"
+msgstr "소유자"
+
+msgid "Pack \"{}\" to the archive:"
+msgstr "파일에 파일 압축:"
+
+msgid "Pack to file {}"
+msgstr "{} 파일로 압축"
+
+msgid "Pack {} items to the archive:"
+msgstr "파일에 파일 압축:"
+
+msgid "Pack/Unpack"
+msgstr "압축/압축 풀기"
+
+msgid "Parameters"
+msgstr "매개변수"
+
+msgid "Parent folder"
+msgstr "상위 디렉터리로 가기"
+
+msgid "Partial name"
+msgstr "파일 이름의 일부로 검색"
+
+msgid "Password"
+msgstr "비밀번호"
+
+msgid "Paste"
+msgstr "붙여넣기"
+
+msgid "Path"
+msgstr "경로"
+
+msgid "Pause"
+msgstr "일시 중지"
+
+msgid "Please select only checksum files!"
+msgstr "체크섬 파일만 선택하세요!"
+
+msgid "Plugin"
+msgstr "플러그인"
+
+msgid "Plugins"
+msgstr "플러그인"
+
+msgid "Preset \"{name}\" already exists. Overwrite?"
+msgstr "사전 설정된 \"{}\"가 이미 있습니다. 덮어쓰시겠습니까?"
+
+msgid "Preset name"
+msgstr "사전 설정 이름"
+
+msgid "Presets"
+msgstr "사전 설정"
+
+msgid "Process comments with files and folders (descript.ion)"
+msgstr "파일/폴더로 주석 처리"
+
+msgid "Program shutdown"
+msgstr "프로그램 종료"
+
+msgid "Program start"
+msgstr "프로그램 시작"
+
+msgid "Queue (Shift+Enter)"
+msgstr "대기열 (Shift+Enter)"
+
+msgid "Quick search/filter"
+msgstr "빠른 검색/필터"
+
+msgid "Re&verse Order"
+msgstr "순서 반전(&V)"
+
+msgid "Read"
+msgstr "읽기"
+
+msgid "Regular expression"
+msgstr "정규식"
+
+msgid "Regular expressions"
+msgstr "정규식"
+
+msgid "Reload the last Favorite Tabs loaded"
+msgstr "마지막으로 불러온 즐겨찾기 탭 다시 불러오기"
+
+msgid "Remove"
+msgstr "제거"
+
+msgid "Remove (Del)"
+msgstr "제거 (Del)"
+
+msgid "Remove Stash Items"
+msgstr "보관함 항목 제거"
+
+msgid "Remove all inactive tabs?"
+msgstr "비활성 탭을 모두 제거하시겠습니까?"
+
+msgid "Remove directory {}"
+msgstr "{} 디렉터리 제거"
+
+msgid "Remove selection"
+msgstr "선택 제거"
+
+msgid "Rename"
+msgstr "이름 바꾸기"
+
+msgid "Rename (F9)"
+msgstr "이름 바꾸기 (F9)"
+
+msgid "Rename existing"
+msgstr "대상 파일의 자동 이름 바꾸기"
+
+msgid "Rename…  (Shift+F6)"
+msgstr "이름 바꾸기…  (Shift+F6)"
+
+msgid "Replace"
+msgstr "바꾸기"
+
+msgid "Replace with"
+msgstr "바꿀 내용"
+
+msgid "Require a CRC32 verification file"
+msgstr "CRC32 검증 파일 필요"
+
+msgid "Resave on the last Favorite Tabs loaded"
+msgstr "마지막으로 불러온 즐겨찾기 탭에 저장"
+
+msgid "Reserve space"
+msgstr "예비 공간"
+
+msgid "Reset (Ctrl+R)"
+msgstr "재설정 (Ctrl+R)"
+
+msgid "Restore"
+msgstr "복원"
+
+msgid "Resume"
+msgstr "재개"
+
+msgid "Retry"
+msgstr "재시도"
+
+msgid "Reverse copy direction"
+msgstr "역 복사 방향"
+
+msgid "Right"
+msgstr "오른쪽"
+
+msgid "Right panel shows the left one's folder"
+msgstr "오른쪽 패널에 왼쪽 패널의 현재 디렉터리 표시"
+
+msgid "Root folder"
+msgstr "루트 디렉터리로 가기"
+
+msgid "Run &Terminal"
+msgstr "터미널 실행(&T)"
+
+msgid "Run in terminal"
+msgstr "터미널에서 실행"
+
+msgid "Sa&ve Selection"
+msgstr "선택 항목 저장(&V)"
+
+msgid "Save"
+msgstr "저장"
+
+msgid "Save  (Ctrl+S)"
+msgstr "저장  (Ctrl+S)"
+
+msgid "Save Position"
+msgstr "위치 저장"
+
+msgid "Save S&election to File..."
+msgstr "선택 항목을 파일에 저장...(&E)..."
+
+msgid "Save Settings"
+msgstr "설정 저장"
+
+msgid "Save as…  (F12)"
+msgstr "다음으로 저장...  (F12)"
+
+msgid "Save checksum file(s) to:"
+msgstr "체크섬 파일 저장 위치:"
+
+msgid "Save current tabs to a New Favorite Tabs"
+msgstr "현재 탭을 새 즐겨찾기에 저장"
+
+msgid "Save preset as"
+msgstr "사전 설정을 다음과 같이 저장"
+
+msgid "Save the directory history"
+msgstr "디렉터리 기록 저장"
+
+msgid "Saved left tabs go"
+msgstr "왼쪽에 저장된 탭은 다음과 같이 복원"
+
+msgid "Saved right tabs go"
+msgstr "오른쪽에 저장된 탭은 다음과 같이 복원"
+
+msgid "Search"
+msgstr "검색"
+
+msgid "Search in"
+msgstr "디렉터리에서 시작"
+
+msgid "Search in archives"
+msgstr "압축파일에서 찾기"
+
+msgid "Search:"
+msgstr "검색:"
+
+msgid "Select All with the Same E&xtension"
+msgstr "동일한 확장자 모두 선택(&X)"
+
+msgid "Select a &Group..."
+msgstr "그룹 선택(&G)..."
+
+msgid "Select for copying (default direction)"
+msgstr "복사할 경우 선택 (기본 방향)"
+
+msgid "Select for copying -> (left to right)"
+msgstr "복사할 경우 선택 -> (왼쪽에서 오른쪽)"
+
+msgid "Select for copying <- (right to left)"
+msgstr "복사할 경우 선택 <-> (오른쪽에서 왼쪽)"
+
+msgid "Select for deleting -> (right)"
+msgstr "삭제할 경우 선택 -> (오른쪽)"
+
+msgid "Select for deleting <- (left)"
+msgstr "삭제할 경우 선택 <- (왼쪽)"
+
+msgid "Select for deleting <-> (both)"
+msgstr "삭제할 경우 선택 <-> (둘 다)"
+
+msgid "Selected: {} of {}, files: {} of {}, folders: {} of {}"
+msgstr "선택: {}/{}, 파일: {}/{}, 폴더: {}/{}"
+
+msgid "Separator"
+msgstr "구분자"
+
+msgid "Set all tabs to Locked"
+msgstr "모든 탭을 잠김으로 설정"
+
+msgid "Set all tabs to Normal"
+msgstr "모든 탭을 일반으로 설정"
+
+msgid "Settings file"
+msgstr "구성 파일"
+
+msgid "Sho&w Occupied Space"
+msgstr "점유된 공간 표시(&W)"
+
+msgid "Show &File Properties"
+msgstr "파일 속성 표시(&F)"
+
+msgid "Show &Hidden/System Files"
+msgstr "숨김/시스템 파일 표시(&H)"
+
+msgid "Show a confirmation window for:"
+msgstr "다음에 대한 확인 창 표시:"
+
+msgid "Show a tooltip for files in the panels"
+msgstr "파일 패널에 파일에 대한 도구 설명 표시"
+
+msgid "Show captions"
+msgstr "제목 표시"
+
+msgid "Show file extensions"
+msgstr "파일 확장자 표시"
+
+msgid "Show locked tabs with an asterisk *"
+msgstr "별표 * 로 잠긴 탭 표시"
+
+msgid "Show square brackets around directories"
+msgstr "디렉터리 주변에 대괄호 표시"
+
+msgid "Show the active folder in the window title"
+msgstr "기본 창 제목 표시줄에 현재 디렉터리 표시"
+
+msgid "Show the copy/move dialog after a drop"
+msgstr "드롭 후 확인 대화 상자 표시"
+
+msgid "Show the progress of operations at first in:"
+msgstr "초기에 작업 진행률 표시:"
+
+msgid "Show the tab row also when there is only one tab"
+msgstr "탭이 하나뿐인 경우에도 탭 머리글 표시"
+
+msgid "Show toolbar"
+msgstr "도구 모음 표시"
+
+msgid "Show:"
+msgstr "표시:"
+
+msgid "Size"
+msgstr "크기"
+
+msgid "Skip"
+msgstr "건너뛰기"
+
+msgid "Skip All"
+msgstr "모두 건너뛰기"
+
+msgid "Skip errors of file operations without asking"
+msgstr "파일 작업 오류를 건너뛰고 로그 창에 기록"
+
+msgid "Sorry, no \"Find files\" window yet..."
+msgstr "죄송합니다. 아직 \"파일 찾기\" 창이 없습니다..."
+
+msgid "Sort by &Attributes"
+msgstr "속성별 정렬(&A)"
+
+msgid "Sort by &Date"
+msgstr "날짜별 정렬(&D)"
+
+msgid "Sort by &Extension"
+msgstr "확장자별 정렬(&E)"
+
+msgid "Sort by &Name"
+msgstr "이름별 정렬(&N)"
+
+msgid "Sort by &Size"
+msgstr "크기별 정렬(&S)"
+
+msgid "Sorting"
+msgstr "정렬"
+
+msgid "Sorting directories:"
+msgstr "디렉터리 정렬:"
+
+msgid "Special Dirs"
+msgstr "특수 디렉터리"
+
+msgid "Speed {}/s, time remaining {}"
+msgstr "속도 {}/초, 남은 시간 {}"
+
+msgid "Spl&it File..."
+msgstr "파일 분할(&I)..."
+
+msgid "Split the file to directory:"
+msgstr "파일을 디렉터리로 분할:"
+
+msgid "Start"
+msgstr "시작"
+
+msgid "Start (Enter)"
+msgstr "시작 (Enter)"
+
+msgid "Start path"
+msgstr "시작 경로"
+
+msgid "Start/shutdown"
+msgstr "시작/종료"
+
+msgid "Stash"
+msgstr "보관함"
+
+msgid "Status line"
+msgstr "상태 표시줄 표시"
+
+msgid "Sticky"
+msgstr "스티커"
+
+msgid "Stop"
+msgstr "중지"
+
+msgid "Stopped"
+msgstr "정지됨"
+
+msgid "Style"
+msgstr "스타일"
+
+msgid "Subfolders"
+msgstr "하위 디렉터리에서 검색"
+
+msgid "Submenu name"
+msgstr "하위 메뉴 이름"
+
+msgid "Swap &Panels"
+msgstr "패널 교환(&P)"
+
+msgid "Switch to &Previous Tab"
+msgstr "이전 탭으로 전환(&P)"
+
+msgid "Switch to Nex&t Tab"
+msgstr "다음 탭으로 전환(&T)"
+
+msgid "Symbolic link"
+msgstr "심볼 링크"
+
+msgid "Syn&chronize dirs..."
+msgstr "디렉터리 동기화(&C)..."
+
+msgid "Synchronize"
+msgstr "동기화"
+
+msgid "Synchronize directories"
+msgstr "디렉리 동기화"
+
+msgid "Synchronize:"
+msgstr "동기화:"
+
+msgid "Tab &Options"
+msgstr "탭 옵션(&O)"
+
+msgid "Tabs"
+msgstr "탭"
+
+msgid "Target"
+msgstr "대상"
+
+msgid "Target &= Source"
+msgstr "대상 = 원본(=)"
+
+msgid "Terabytes"
+msgstr "테라바이트"
+
+msgid "Terminal"
+msgstr "터미널"
+
+msgid "Test"
+msgstr "테스트"
+
+msgid "Test file integrity {}"
+msgstr "{} 파일 무결성 테스트"
+
+msgid "Text"
+msgstr "텍스트"
+
+msgid "The passwords differ. "
+msgstr "비밀번호가 다릅니다!"
+
+msgid "There is not enough free space. Copy it anyway?"
+msgstr "대상 드라이브에 여유 공간이 부족합니다. 계속하시겠습니까?"
+
+msgid "This tab ({title}) is locked! Open directory in another tab?"
+msgstr "이 탭 ({})이 잠겨 있습니다! 다른 탭에서 디렉터리를 여시겠습니까?"
+
+msgid "Thumbnails"
+msgstr "썸네일"
+
+msgid "Time"
+msgstr "시간"
+
+msgid "To panel"
+msgstr "패널로"
+
+msgid "To:"
+msgstr "압축 위치:"
+
+msgid "Toolbar"
+msgstr "도구 모음"
+
+msgid "Tools"
+msgstr "도구"
+
+msgid "Tooltip"
+msgstr "도구 설명"
+
+msgid "Tooltips"
+msgstr "도구 설명"
+
+msgid "Tree view menu"
+msgstr "트리 보기 메뉴"
+
+msgid "Type"
+msgstr "유형"
+
+msgid "Unix file attributes"
+msgstr "Unix 파일 속성"
+
+msgid "Unselect All with the Same Ex&tension"
+msgstr "동일한 확장자 모두 선택 취소(&T)"
+
+msgid "Unselect a Gro&up..."
+msgstr "그룹 선택 해제(&U)..."
+
+msgid "Up"
+msgstr "위로"
+
+msgid "Up (Alt+↑)"
+msgstr "위로 (Alt+↑)"
+
+msgid "Use Double Commander special path..."
+msgstr "Double Commander 특수 경로 사용..."
+
+msgid "Use an external differ"
+msgstr "외부 프로그램 사용"
+
+msgid "Use an external editor (F4)"
+msgstr "외부 프로그램 사용"
+
+msgid "Use an external viewer (F3)"
+msgstr "외부 프로그램 사용"
+
+msgid "Use archive name without extension as list"
+msgstr "확장자가 없는 압축파일 이름을 목록으로 사용"
+
+msgid "Use environment variable..."
+msgstr "환경 변수 사용..."
+
+msgid "Use hotdir path"
+msgstr "자주 찾는 디렉터리 경로 사용"
+
+msgid "Use relative path when possible"
+msgstr "가능한 경우 상대 경로 사용"
+
+msgid "User interface"
+msgstr "사용자 인터페이스"
+
+msgid "Variable"
+msgstr "변수"
+
+msgid "Version"
+msgstr "버전"
+
+msgid "View"
+msgstr "보기"
+
+msgid "View all"
+msgstr "모두 보기"
+
+msgid "View current search instances"
+msgstr "현재 검색 인스턴스 보기"
+
+msgid "View left"
+msgstr "왼쪽 보기"
+
+msgid "View right"
+msgstr "오른쪽 보기"
+
+msgid "Viewer"
+msgstr "뷰어"
+
+msgid "When cannot set property"
+msgstr "속성을 설정할 수 없는 경우"
+
+msgid "When directory exists"
+msgstr "디렉터리가 존재하는 경우"
+
+msgid "When file exists"
+msgstr "파일이 존재하는 경우"
+
+msgid "Whole words"
+msgstr "완전한 단어만"
+
+msgid "Width"
+msgstr "너비"
+
+msgid "Windows file attributes"
+msgstr "Windows 파일 속성"
+
+msgid "Wipe"
+msgstr "영구 삭제"
+
+msgid "Wipe file {}"
+msgstr "{} 파일 영구 삭제"
+
+msgid "Wipe selected \"{}\"?"
+msgstr "선택한 \"{}\"을(를) 영구 삭제하시겠습니까?"
+
+msgid "Wipe {} selected files/directories?"
+msgstr "선택한 파일/디렉터리 {}을(를) 영구 삭제하시겠습니까?"
+
+msgid "With file:"
+msgstr "원본 파일:"
+
+msgid "Write"
+msgstr "쓰기"
+
+msgid "Yes"
+msgstr "예"
+
+msgid "all"
+msgstr "모두"
+
+msgid "asking"
+msgstr "사용자 응답 대기 중"
+
+msgid "by content"
+msgstr "내용별"
+
+msgid "characters"
+msgstr "문자"
+
+msgid "content"
+msgstr "동일 내용"
+
+msgid "days"
+msgstr "일"
+
+msgid "hash"
+msgstr "동일 해시값"
+
+msgid "hours"
+msgstr "시"
+
+msgid "minutes"
+msgstr "분"
+
+msgid "months"
+msgstr "월"
+
+msgid "name"
+msgstr "동일 이름"
+
+msgid "paused"
+msgstr "일시중지됨"
+
+msgid "seconds"
+msgstr "초"
+
+msgid "size"
+msgstr "동일 크기"
+
+msgid "weeks"
+msgstr "주"
+
+msgid "years"
+msgstr "년"
+
+msgid "{} is read-only or hidden. Delete it?"
+msgstr "{} 파일이 읽기 전용/숨김/시스템으로 표시됩니다. 삭제하시겠습니까?"

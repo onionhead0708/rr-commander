@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doublecmd DCVersion="1.1.32 gamma">
+  <Hotkeys Version="63">
+    <Form Name="Main">
+      <Hotkey>
+        <Shortcut>F5</Shortcut>
+        <Command>cm_Copy</Command>
+      </Hotkey>
+      <Hotkey>
+        <Shortcut>Shift+F3</Shortcut>
+        <Command>cm_View</Command>
+        <Param>cursor=1</Param>
+      </Hotkey>
+      <Hotkey>
+        <Shortcut>Ctrl+K</Shortcut>
+        <Shortcut>Ctrl+D</Shortcut>
+        <Command>cm_Delete</Command>
+        <Control>Files Panel</Control>
+      </Hotkey>
+      <Hotkey>
+        <Command>cm_Broken</Command>
+      </Hotkey>
+    </Form>
+    <Form Name="Viewer">
+      <Hotkey>
+        <Shortcut>Q</Shortcut>
+        <Command>cm_ExitViewer</Command>
+      </Hotkey>
+    </Form>
+  </Hotkeys>
+</doublecmd>

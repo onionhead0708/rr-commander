@@ -1,0 +1,30 @@
+{
+  Styles : [
+    {
+      Name : "Light",
+      FilePanel : {
+        ForeColor : -2147483640,
+        BackColor : -2147483643
+      }
+    }
+  ],
+  FileColors : [
+    {
+      Name : "Archives",
+      Masks : "*.zip;*.7z;*.tar.gz",
+      Colors : [
+        255,
+        16711680
+      ],
+      Attributes : ""
+    },
+    {
+      Name : "Folders",
+      Masks : "*",
+      Colors : [
+        -2147483640
+      ],
+      Attributes : "d*"
+    }
+  ]
+}

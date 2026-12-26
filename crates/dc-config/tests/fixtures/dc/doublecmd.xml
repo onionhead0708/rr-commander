@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doublecmd DCVersion="1.1.32 gamma" ConfigVersion="15">
+  <FileOperations>
+    <BufferSize>262144</BufferSize>
+    <DropReadOnlyFlag>False</DropReadOnlyFlag>
+    <UseTrash>False</UseTrash>
+    <SkipFileOpError>True</SkipFileOpError>
+    <WipePassNumber>3</WipePassNumber>
+    <TypeOfDuplicatedRename>1</TypeOfDuplicatedRename>
+    <Confirmations>15</Confirmations>
+    <ProgressKind>2</ProgressKind>
+    <ProcessComments>True</ProcessComments>
+    <Options>
+      <Symlink>2</Symlink>
+      <CorrectLinks>True</CorrectLinks>
+      <FileExists>3</FileExists>
+      <DirectoryExists>2</DirectoryExists>
+      <SetPropertyError>2</SetPropertyError>
+      <CheckFreeSpace>False</CheckFreeSpace>
+      <CopyAttributes>True</CopyAttributes>
+      <CopyXattributes>False</CopyXattributes>
+      <CopyTime>True</CopyTime>
+      <CopyOwnership>True</CopyOwnership>
+      <CopyPermissions>False</CopyPermissions>
+    </Options>
+    <AutoCopyBackward>False</AutoCopyBackward>
+    <Extract>
+      <Overwrite>True</Overwrite>
+    </Extract>
+    <MultiRename>
+      <MulRenInvalidCharReplacement>_</MulRenInvalidCharReplacement>
+      <MulRenLaunchBehavor>1</MulRenLaunchBehavor>
+      <MulRenExitModifiedPreset>1</MulRenExitModifiedPreset>
+      <MulRenSaveRenamingLog>1</MulRenSaveRenamingLog>
+      <MulRenLogFilename>$DC_CONFIG_PATH/renames.log</MulRenLogFilename>
+      <MultRenDailyIndividualDirLog>True</MultRenDailyIndividualDirLog>
+      <MulRenFilenameWithFullPathInLog>True</MulRenFilenameWithFullPathInLog>
+    </MultiRename>
+  </FileOperations>
+  <ColumnsSets DefaultTitleHash="540805403">
+    <ColumnsSet UseFrameCursor="False">
+      <Name>Default</Name>
+      <FileSystem>&lt;General&gt;</FileSystem>
+      <PixelsPerInch>192</PixelsPerInch>
+      <Columns>
+        <Column>
+          <Title>Name</Title>
+          <FuncString>[DC().GETFILENAMENOEXT{}]</FuncString>
+          <Width>650</Width>
+          <Align>0</Align>
+        </Column>
+        <Column>
+          <Title>Size</Title>
+          <FuncString>[DC().GETFILESIZE{}]</FuncString>
+          <Width>140</Width>
+          <Align>1</Align>
+        </Column>
+      </Columns>
+    </ColumnsSet>
+  </ColumnsSets>
+  <NameShortcutFile>keys.scf</NameShortcutFile>
+  <Miscellaneous>
+    <HotDirAddTargetOrNot>True</HotDirAddTargetOrNot>
+    <ShowPathInPopup>True</ShowPathInPopup>
+    <WhereToAddNewHotDir>1</WhereToAddNewHotDir>
+    <ShowOnlyValidEnv>False</ShowOnlyValidEnv>
+    <FilenameStyle>2</FilenameStyle>
+    <PathToBeRelativeTo>$HOME</PathToBeRelativeTo>
+    <PathModifierElements>2</PathModifierElements>
+  </Miscellaneous>
+  <DirectoryHotList>
+    <HotDir Name="Home" Path="$HOME/"/>
+    <HotDir Name="-"  Path=""/>
+    <HotDir Name="-Work" Path=""/>
+    <HotDir Name="Sources" Path="/src/" Target="/build/" PathSort="3"/>
+    <HotDir Name="Find" Path="cm_Search"/>
+    <HotDir Name="--" Path=""/>
+    <HotDir Name="No path"/>
+  </DirectoryHotList>
+  <FilesViews>
+    <BriefView>
+      <FileExtAligned>True</FileExtAligned>
+      <Columns>
+        <FixedWidth>180</FixedWidth>
+        <FixedCount>3</FixedCount>
+        <AutoSize>1</AutoSize>
+      </Columns>
+    </BriefView>
+  </FilesViews>
+  <QuickSearch>
+    <MatchBeginning>False</MatchBeginning>
+    <MatchEnding>True</MatchEnding>
+    <Case>0</Case>
+    <Items>0</Items>
+  </QuickSearch>
+  <QuickFilter>
+    <AutoHide>False</AutoHide>
+  </QuickFilter>
+  <IgnoreList Enabled="True">
+    <IgnoreListFile>%DC_CONFIG_PATH%/ignorelist.txt</IgnoreListFile>
+  </IgnoreList>
+  <Thumbnails Save="False">
+    <Width>96</Width>
+    <Height>64</Height>
+  </Thumbnails>
+  <Configuration>
+    <FolderTabs Save="False"/>
+  </Configuration>
+  <History>
+    <DirHistory Save="False"/>
+  </History>
+  <ToolTips>
+    <ShowToolTipMode>False</ShowToolTipMode>
+  </ToolTips>
+  <Behaviours>
+    <GoToRoot>True</GoToRoot>
+    <DriveBlackList>/snap/*;/dev/loop*</DriveBlackList>
+    <ShowCurDirTitleBar>True</ShowCurDirTitleBar>
+  </Behaviours>
+  <Layout>
+    <DriveBar2>False</DriveBar2>
+    <CmdLine>False</CmdLine>
+    <SeparateTree>True</SeparateTree>
+    <ShortFormatDriveInfo>False</ShortFormatDriveInfo>
+    <DrivesListButton Enabled="False"/>
+    <ButtonBar Enabled="True">
+      <FlatIcons>False</FlatIcons>
+      <ButtonHeight>32</ButtonHeight>
+      <IconSize>24</IconSize>
+      <ShowCaptions>True</ShowCaptions>
+    </ButtonBar>
+  </Layout>
+  <Toolbars>
+    <MainToolbar>
+      <Row>
+        <Command>
+          <ID>{EBD0B2F5-1323-41C7-85DD-20E916179671}</ID>
+          <Icon>cm_refresh</Icon>
+          <Command>cm_Refresh</Command>
+        </Command>
+        <Separator>
+          <Style>False</Style>
+        </Separator>
+        <Command>
+          <Icon>cm_copy</Icon>
+          <Hint>Copy to trash</Hint>
+          <Command>cm_Delete</Command>
+          <Param>trashcan=1</Param>
+          <Param>confirmation=0</Param>
+        </Command>
+        <Separator>
+          <Style>2</Style>
+        </Separator>
+        <Program>
+          <Text>Top</Text>
+          <Icon>utilities-system-monitor</Icon>
+          <Command>xterm</Command>
+          <Params>-e top</Params>
+          <StartPath>%D</StartPath>
+        </Program>
+        <Menu>
+          <Text>Tools</Text>
+          <Icon>cm_options</Icon>
+          <MenuItems>
+            <Command>
+              <Icon>cm_search</Icon>
+              <Command>cm_Search</Command>
+            </Command>
+            <Drive>
+              <Text>ignored</Text>
+            </Drive>
+          </MenuItems>
+        </Menu>
+      </Row>
+    </MainToolbar>
+  </Toolbars>
+  <FavoriteTabsOptions>
+    <FavoriteTabsUseRestoreExtraOptions>True</FavoriteTabsUseRestoreExtraOptions>
+    <WhereToAdd>2</WhereToAdd>
+    <GotoConfigAftSav>True</GotoConfigAftSav>
+    <DfltLeftGoTo>2</DfltLeftGoTo>
+    <DfltKeep>4</DfltKeep>
+    <DfltSaveDirHistory>True</DfltSaveDirHistory>
+    <FavTabsLastUniqueID>{11111111-2222-3333-4444-555555555555}</FavTabsLastUniqueID>
+  </FavoriteTabsOptions>
+  <SearchTemplates>
+    <Template>
+      <Name>Recent logs</Name>
+      <StartPath>/var/log</StartPath>
+      <ExcludeDirectories>old</ExcludeDirectories>
+      <FilesMasks>*.log</FilesMasks>
+      <ExcludeFiles/>
+      <SearchDepth>2</SearchDepth>
+      <IsPartialNameSearch>True</IsPartialNameSearch>
+      <RegExp>False</RegExp>
+      <FollowSymLinks>False</FollowSymLinks>
+      <FindInArchives>True</FindInArchives>
+      <AttributesPattern>r+</AttributesPattern>
+      <IsDateFrom>True</IsDateFrom>
+      <IsDateTo>True</IsDateTo>
+      <IsTimeFrom>True</IsTimeFrom>
+      <IsTimeTo>False</IsTimeTo>
+      <DateTimeFrom>46024,75</DateTimeFrom>
+      <DateTimeTo>46030.5</DateTimeTo>
+      <IsNotOlderThan>True</IsNotOlderThan>
+      <NotOlderThan>3.0</NotOlderThan>
+      <NotOlderThanUnit>4</NotOlderThanUnit>
+      <IsFileSizeFrom>True</IsFileSizeFrom>
+      <IsFileSizeTo>False</IsFileSizeTo>
+      <FileSizeFrom>10</FileSizeFrom>
+      <FileSizeUnit>1</FileSizeUnit>
+      <IsFindText>True</IsFindText>
+      <FindText>error</FindText>
+      <IsReplaceText>False</IsReplaceText>
+      <HexValue>False</HexValue>
+      <CaseSensitive>True</CaseSensitive>
+      <NotContainingText>False</NotContainingText>
+      <TextRegExp>False</TextRegExp>
+      <TextEncoding>UTF-8BOM|UCS-2LE</TextEncoding>
+      <OfficeXML>False</OfficeXML>
+      <Duplicates Enabled="False"/>
+      <SearchPlugin/>
+      <ContentPlugins Enabled="False"/>
+    </Template>
+    <Template>
+      <Name>Twins</Name>
+      <StartPath/>
+      <FilesMasks>*</FilesMasks>
+      <SearchDepth>-1</SearchDepth>
+      <IsTimeFrom>True</IsTimeFrom>
+      <DateTimeFrom>0.5</DateTimeFrom>
+      <IsFindText>False</IsFindText>
+      <Duplicates Enabled="True">
+        <Name>False</Name>
+        <Size>True</Size>
+        <Hash>True</Hash>
+        <Content>False</Content>
+      </Duplicates>
+      <ContentPlugins Enabled="True" Combine="False">
+        <Plugin>
+          <Name>audioinfo</Name>
+          <Field>Artist</Field>
+          <Unit/>
+          <FieldType>8</FieldType>
+          <Compare>8</Compare>
+          <Value>Bach</Value>
+        </Plugin>
+      </ContentPlugins>
+    </Template>
+  </SearchTemplates>
+  <Tools>
+    <Differ Enabled="True">
+      <Path>/usr/bin/meld</Path>
+      <Parameters>--newtab</Parameters>
+      <RunInTerminal>False</RunInTerminal>
+      <KeepTerminalOpen>False</KeepTerminalOpen>
+    </Differ>
+  </Tools>
+  <MultiRenamePresets>
+    <LastPreset>Photos</LastPreset>
+    <Presets>
+      <Preset>
+        <Name>{BC322BF1-2185-47F6-9F99-D27ED1E23E53}</Name>
+        <Filename>[N]_old</Filename>
+        <Extension>[E]</Extension>
+      </Preset>
+      <Preset>
+        <Name>Photos</Name>
+        <Filename>[YYYY]-[MM]-[DD]_[C]</Filename>
+        <Extension>[E]</Extension>
+        <FilenameStyle>2</FilenameStyle>
+        <ExtensionStyle>1</ExtensionStyle>
+        <Find Value="IMG|DSC"/>
+        <Replace Value="P"/>
+        <RepExt>False</RepExt>
+        <RegExp>False</RegExp>
+        <UseSubs>True</UseSubs>
+        <CaseSensitive>True</CaseSensitive>
+        <OnlyFirst>False</OnlyFirst>
+        <Counter>10</Counter>
+        <Interval>5</Interval>
+        <Width>2</Width>
+        <Log>
+          <Enabled>True</Enabled>
+          <Append>True</Append>
+          <File>/tmp/photos.log</File>
+        </Log>
+      </Preset>
+      <Preset>
+        <Name>Old style</Name>
+        <Find>a</Find>
+        <Replace>b</Replace>
+      </Preset>
+      <Preset>
+        <Name>photos</Name>
+      </Preset>
+    </Presets>
+  </MultiRenamePresets>
+  <Plugins>
+    <DsxPlugins>
+      <DsxPlugin>
+        <Name>Locate</Name>
+        <Path>/opt/plugins/dsxlocate.dsx</Path>
+        <Description>asks a database</Description>
+      </DsxPlugin>
+      <DsxPlugin>
+        <Name>no path</Name>
+      </DsxPlugin>
+    </DsxPlugins>
+    <WcxPlugins>
+      <WcxPlugin Enabled="True">
+        <ArchiveExt>deb</ArchiveExt>
+        <Path>/opt/plugins/deb.wcx</Path>
+        <Flags>4</Flags>
+      </WcxPlugin>
+      <WcxPlugin Enabled="False">
+        <ArchiveExt>cpio</ArchiveExt>
+        <Path>/opt/plugins/cpio.wcx</Path>
+        <Flags>4</Flags>
+      </WcxPlugin>
+      <WcxPlugin Enabled="True">
+        <ArchiveExt>rar</ArchiveExt>
+        <Path>/opt/plugins/unrar.wcx</Path>
+        <Flags>607</Flags>
+      </WcxPlugin>
+      <WcxPlugin>
+        <ArchiveExt>b64</ArchiveExt>
+        <Path>/opt/plugins/base64.wcx</Path>
+      </WcxPlugin>
+      <WcxPlugin Enabled="True">
+        <ArchiveExt>nopath</ArchiveExt>
+      </WcxPlugin>
+    </WcxPlugins>
+    <WdxPlugins>
+      <WdxPlugin>
+        <Name>audioinfo</Name>
+        <Path>/opt/plugins/audioinfo.wdx</Path>
+        <DetectString>(EXT="MP3") | (EXT="OGG")</DetectString>
+      </WdxPlugin>
+      <WdxPlugin>
+        <Name>textline</Name>
+        <Path>/opt/plugins/textline.lua</Path>
+      </WdxPlugin>
+      <WdxPlugin>
+        <Path>/opt/plugins/no-name.wdx</Path>
+      </WdxPlugin>
+    </WdxPlugins>
+    <WfxPlugins>
+      <WfxPlugin Enabled="True">
+        <Name>FTP: all</Name>
+        <Path>/opt/plugins/ftp.wfx</Path>
+      </WfxPlugin>
+      <WfxPlugin Enabled="False">
+        <Name>Windows Network</Name>
+        <Path>/opt/plugins/samba.wfx</Path>
+      </WfxPlugin>
+      <WfxPlugin Enabled="True">
+        <Name>No path</Name>
+      </WfxPlugin>
+    </WfxPlugins>
+  </Plugins>
+</doublecmd>

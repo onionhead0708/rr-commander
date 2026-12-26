@@ -1,0 +1,2669 @@
+# Made from Double Commander's translation by scripts/update-languages.py.
+# Copyright (C) its translators; GPL-2.0-or-later. Do not edit by hand.
+msgid ""
+msgstr ""
+"Language: be\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Native-Language: Беларуская\n"
+
+msgctxt "cm_About.caption"
+msgid "&About"
+msgstr "&Пра праграму"
+
+msgctxt "cm_ActivateTabByIndex.caption"
+msgid "Activate Tab By Index"
+msgstr "Задзейнічаць укладку па індэксе"
+
+msgctxt "cm_AddFilenameToCmdLine.caption"
+msgid "Add file name to command line"
+msgstr "Дадаць назву файла ў загадны радок"
+
+msgctxt "cm_AddNewSearch.caption"
+msgid "New search instance..."
+msgstr "Новы асобнік пошуку..."
+
+msgctxt "cm_AddPathAndFilenameToCmdLine.caption"
+msgid "Add path and file name to command line"
+msgstr "Дадаць шлях і назву файла ў загадны радок"
+
+msgctxt "cm_AddPathToCmdLine.caption"
+msgid "Copy path to command line"
+msgstr "Скапіяваць шлях у загадны радок"
+
+msgctxt "cm_AddPlugin.caption"
+msgid "Add Plugin"
+msgstr "Дадаць убудову"
+
+msgctxt "cm_Benchmark.caption"
+msgid "&Benchmark"
+msgstr "&Тэставанне"
+
+msgctxt "cm_BriefView.caption"
+msgid "Brief view"
+msgstr "Сціслы выгляд"
+
+msgctxt "cm_BriefView.hint"
+msgid "Brief View"
+msgstr "Сціслы выгляд"
+
+msgctxt "cm_CalculateSpace.caption"
+msgid "Calculate &Occupied Space"
+msgstr "Падлічыць &прастору, якая выкарыстоўваецца"
+
+msgctxt "cm_ChangeDir.caption"
+msgid "Change directory"
+msgstr "Змяніць каталог"
+
+msgctxt "cm_ChangeDirToHome.caption"
+msgid "Change directory to home"
+msgstr "Змяніць каталог на хатні"
+
+msgctxt "cm_ChangeDirToParent.caption"
+msgid "Change Directory To Parent"
+msgstr "Змяніць каталог на бацькоўскі"
+
+msgctxt "cm_ChangeDirToRoot.caption"
+msgid "Change directory to root"
+msgstr "Змяніць каталог на корань файлавай сістэмы"
+
+msgctxt "cm_CheckSumCalc.caption"
+msgid "Calculate Check&sum..."
+msgstr "Падлічыць кантрольную &суму..."
+
+msgctxt "cm_CheckSumVerify.caption"
+msgid "&Verify Checksum..."
+msgstr "&Праверыць кантрольную суму..."
+
+msgctxt "cm_ClearLogFile.caption"
+msgid "Clear log file"
+msgstr "Ачысціць журнал"
+
+msgctxt "cm_ClearLogWindow.caption"
+msgid "Clear log window"
+msgstr "Ачысціць акно журнала"
+
+msgctxt "cm_CloseAllTabs.caption"
+msgid "Close &All Tabs"
+msgstr "Закрыць &усе ўкладкі"
+
+msgctxt "cm_CloseDuplicateTabs.caption"
+msgid "Close Duplicate Tabs"
+msgstr "Закрыць дублікаты ўкладак"
+
+msgctxt "cm_CloseTab.caption"
+msgid "&Close Tab"
+msgstr "&Закрыць укладку"
+
+msgctxt "cm_CmdLineNext.caption"
+msgid "Next Command Line"
+msgstr "Наступны загадны радок"
+
+msgctxt "cm_CmdLineNext.hint"
+msgid "Set command line to next command in history"
+msgstr "Абраць наступны загад з гісторыі"
+
+msgctxt "cm_CmdLinePrev.caption"
+msgid "Previous Command Line"
+msgstr "Папярэдні загадны радок"
+
+msgctxt "cm_CmdLinePrev.hint"
+msgid "Set command line to previous command in history"
+msgstr "Абраць папярэдні загад з гісторыі"
+
+msgctxt "cm_ColumnsView.caption"
+msgid "Full"
+msgstr "Падрабязны"
+
+msgctxt "cm_ColumnsView.hint"
+msgid "Columns View"
+msgstr "Падрабязны выгляд"
+
+msgctxt "cm_CompareContents.caption"
+msgid "Compare by &Contents"
+msgstr "Параўнаць па &змесціву"
+
+msgctxt "cm_CompareDirectories.caption"
+msgid "Compare Directories"
+msgstr "Параўнаць каталогі"
+
+msgctxt "cm_CompareDirectories.hint"
+msgid "Compare Directories"
+msgstr "Параўнаць каталогі"
+
+msgctxt "cm_ConfigArchivers.caption"
+msgid "Configuration of Archivers"
+msgstr "Налады архіватараў"
+
+msgctxt "cm_ConfigDirHotList.caption"
+msgid "Configuration of Directory Hotlist"
+msgstr "Налады спіса выбраных каталогаў"
+
+msgctxt "cm_ConfigFavoriteTabs.caption"
+msgid "Configuration of Favorite Tabs"
+msgstr "Налады выбраных укладак"
+
+msgctxt "cm_ConfigFolderTabs.caption"
+msgid "Configuration of folder tabs"
+msgstr "Налады ўкладак каталогаў"
+
+msgctxt "cm_ConfigHotKeys.caption"
+msgid "Configuration of hot keys"
+msgstr "Налады гарачых клавішаў"
+
+msgctxt "cm_ConfigPlugins.caption"
+msgid "Configuration of Plugins"
+msgstr "Налады ўбудоў"
+
+msgctxt "cm_ConfigSavePos.caption"
+msgid "Save Position"
+msgstr "Захаваць пазіцыю"
+
+msgctxt "cm_ConfigSaveSettings.caption"
+msgid "Save Settings"
+msgstr "Захаваць налады"
+
+msgctxt "cm_ConfigSearches.caption"
+msgid "Configuration of searches"
+msgstr "Налады гарачых клавішаў"
+
+msgctxt "cm_ConfigToolbars.caption"
+msgid "Toolbar..."
+msgstr "Панэль інструментаў..."
+
+msgctxt "cm_ConfigTooltips.caption"
+msgid "Configuration of tooltips"
+msgstr "Налады выплыўных падказак"
+
+msgctxt "cm_ConfigTreeViewMenus.caption"
+msgid "Configuration of Tree View Menu"
+msgstr "Налады меню ў выглядзе дрэва"
+
+msgctxt "cm_ConfigTreeViewMenusColors.caption"
+msgid "Configuration of Tree View Menu Colors"
+msgstr "Налады колераў меню ў выглядзе дрэва"
+
+msgctxt "cm_ContextMenu.caption"
+msgid "Show context menu"
+msgstr "Паказаць кантэкстнае меню"
+
+msgctxt "cm_Copy.caption"
+msgid "Copy"
+msgstr "Капіяваць"
+
+msgctxt "cm_CopyAllTabsToOpposite.caption"
+msgid "Copy all tabs to opposite side"
+msgstr "Скапіяваць усе ўкладкі на супрацьлеглы бок"
+
+msgctxt "cm_CopyFileDetailsToClip.caption"
+msgid "Copy all shown &columns"
+msgstr "Скапіяваць змесціва ўсіх бачных &слупкоў"
+
+msgctxt "cm_CopyFullNamesToClip.caption"
+msgid "Copy Filename(s) with Full &Path"
+msgstr "Скапіяваць назву файла(ў) разам са шляхам"
+
+msgctxt "cm_CopyNamesToClip.caption"
+msgid "Copy &Filename(s) to Clipboard"
+msgstr "Скапіяваць &назву(ы) ў буфер абмену"
+
+msgctxt "cm_CopyNetNamesToClip.caption"
+msgid "Copy names with UNC path"
+msgstr "Скапіяваць назвы ў буфер са шляхам UNC"
+
+msgctxt "cm_CopyNoAsk.caption"
+msgid "Copy files without asking for confirmation"
+msgstr "Скапіяваць файлы без пацвярджэння"
+
+msgctxt "cm_CopyPathNoSepOfFilesToClip.caption"
+msgid "Copy Full Path of selected file(s) with no ending dir separator"
+msgstr "Скапіяваць поўны шлях абраных файлаў без канцавога падзяляльніка"
+
+msgctxt "cm_CopyPathOfFilesToClip.caption"
+msgid "Copy Full Path of selected file(s)"
+msgstr "Скапіяваць поўны шлях да абранага(ых) файла(аў)"
+
+msgctxt "cm_CopySamePanel.caption"
+msgid "Copy to same panel"
+msgstr "Скапіяваць на іншую панэль"
+
+msgctxt "cm_CopyToClipboard.caption"
+msgid "&Copy"
+msgstr "&Капіяваць"
+
+msgctxt "cm_CountDirContent.caption"
+msgid "Sho&w Occupied Space"
+msgstr "Па&казваць памер прасторы, якая выкарыстоўваецца"
+
+msgctxt "cm_CutToClipboard.caption"
+msgid "Cu&t"
+msgstr "&Выразаць"
+
+msgctxt "cm_DebugShowCommandParameters.caption"
+msgid "Show Command Parameters"
+msgstr "Паказаць параметры загаду"
+
+msgctxt "cm_Delete.caption"
+msgid "Delete"
+msgstr "Выдаліць"
+
+msgctxt "cm_DeleteSearches.caption"
+msgid "For all searches, cancel, close and free memory"
+msgstr "Спыніць і закрыць усе вокны"
+
+msgctxt "cm_DirHistory.caption"
+msgid "Directory history"
+msgstr "Гісторыя каталогаў"
+
+msgctxt "cm_DirHotList.caption"
+msgid "Directory &Hotlist"
+msgstr "&Спіс выбраных каталогаў"
+
+msgctxt "cm_DoAnyCmCommand.caption"
+msgid "Execute &internal command..."
+msgstr "Выканаць &унутраны загад..."
+
+msgctxt "cm_DoAnyCmCommand.hint"
+msgid "Select any command and execute it"
+msgstr "Абраць загад і выканаць яго"
+
+msgctxt "cm_Edit.caption"
+msgid "Edit"
+msgstr "Рэдагаваць"
+
+msgctxt "cm_EditComment.caption"
+msgid "Edit Co&mment..."
+msgstr "Рэдагаваць ка&ментар..."
+
+msgctxt "cm_EditNew.caption"
+msgid "Edit new file"
+msgstr "Рэдагаваць новы файл"
+
+msgctxt "cm_EditPath.caption"
+msgid "Edit path field above file list"
+msgstr "Рэдагаваць поле са шляхам па-над спісам файлаў"
+
+msgctxt "cm_Exchange.caption"
+msgid "Swap &Panels"
+msgstr "Памяняць &панэлі"
+
+msgctxt "cm_ExecuteScript.caption"
+msgid "Execute Script"
+msgstr "Выканаць скрыпт"
+
+msgctxt "cm_Exit.caption"
+msgid "E&xit"
+msgstr "&Выйсці"
+
+msgctxt "cm_ExtractFiles.caption"
+msgid "&Extract Files..."
+msgstr "&Выняць файлы..."
+
+msgctxt "cm_FileAssoc.caption"
+msgid "Configuration of File &Associations"
+msgstr "Налады файлавых &асацыяцый"
+
+msgctxt "cm_FileLinker.caption"
+msgid "Com&bine Files..."
+msgstr "Аб'яд&наць файлы..."
+
+msgctxt "cm_FileProperties.caption"
+msgid "Show &File Properties"
+msgstr "Паказаць уласцівасці &файла"
+
+msgctxt "cm_FileSpliter.caption"
+msgid "Spl&it File..."
+msgstr "Падзя&ліць файл..."
+
+msgctxt "cm_FlatView.caption"
+msgid "&Flat view"
+msgstr "&Плоскі інтэрфейс"
+
+msgctxt "cm_FlatViewSel.caption"
+msgid "&Flat view, only selected"
+msgstr "&Сціслы выгляд, толькі ў абраным"
+
+msgctxt "cm_FocusCmdLine.caption"
+msgid "Focus command line"
+msgstr "Перайсці да загаднага радка"
+
+msgctxt "cm_FocusSwap.caption"
+msgid "Swap focus"
+msgstr "Змяніць фокус"
+
+msgctxt "cm_FocusSwap.hint"
+msgid "Switch between left and right file list"
+msgstr "Пераключыцца на іншую файлавую панэль"
+
+msgctxt "cm_FocusTreeView.caption"
+msgid "Focus on tree view"
+msgstr "Перайсці да дрэва каталогаў"
+
+msgctxt "cm_FocusTreeView.hint"
+msgid "Switch between current file list and tree view (if enabled)"
+msgstr "Пераключыцца паміж спісам файлаў і дрэвам (калі ўключана)"
+
+msgctxt "cm_GoToFirstEntry.caption"
+msgid "Place cursor on first folder or file"
+msgstr "Размясціць курсор на першым каталозе альбо файле са спіса"
+
+msgctxt "cm_GoToFirstFile.caption"
+msgid "Place cursor on first file in list"
+msgstr "Размясціць курсор на першым файле са спіса"
+
+msgctxt "cm_GoToLastEntry.caption"
+msgid "Place cursor on last folder or file"
+msgstr "Размясціць курсор на апошнім каталозе альбо файле са спіса"
+
+msgctxt "cm_GoToLastFile.caption"
+msgid "Place cursor on last file in list"
+msgstr "Размясціць курсор на апошнім файле са спіса"
+
+msgctxt "cm_GoToNextEntry.caption"
+msgid "Place cursor on next folder or file"
+msgstr "Размясціць курсор на наступным каталозе альбо файле са спіса"
+
+msgctxt "cm_GoToPrevEntry.caption"
+msgid "Place cursor on previous folder or file"
+msgstr "Размясціць курсор на папярэднім каталозе альбо файле са спіса"
+
+msgctxt "cm_HardLink.caption"
+msgid "Create &Hard Link..."
+msgstr "Стварыць &жорсткую спасылку..."
+
+msgctxt "cm_HelpIndex.caption"
+msgid "&Contents"
+msgstr "&Змест"
+
+msgctxt "cm_HorizontalFilePanels.caption"
+msgid "&Horizontal Panels Mode"
+msgstr "&Рэжым гарызантальных панэляў"
+
+msgctxt "cm_Keyboard.caption"
+msgid "&Keyboard"
+msgstr "&Клавіятура"
+
+msgctxt "cm_LeftBriefView.caption"
+msgid "Brief view on left panel"
+msgstr "Сціслы выгляд левай панэлі"
+
+msgctxt "cm_LeftColumnsView.caption"
+msgid "Columns view on left panel"
+msgstr "Падрабязны выгляд левай панэлі"
+
+msgctxt "cm_LeftEqualRight.caption"
+msgid "Left &= Right"
+msgstr "Левая &=Правая"
+
+msgctxt "cm_LeftFlatView.caption"
+msgid "&Flat view on left panel"
+msgstr "&Плоскі выгляд левай панэлі"
+
+msgctxt "cm_LeftOpenDrives.caption"
+msgid "Open left drive list"
+msgstr "Адкрыць спіс дыскаў злева"
+
+msgctxt "cm_LeftReverseOrder.caption"
+msgid "Re&verse order on left panel"
+msgstr "Ад&вярнуць парадак элементаў левай панэлі"
+
+msgctxt "cm_LeftSortByAttr.caption"
+msgid "Sort left panel by &Attributes"
+msgstr "Упарадкаваць элементы левай панэлі па &атрыбутах"
+
+msgctxt "cm_LeftSortByDate.caption"
+msgid "Sort left panel by &Date"
+msgstr "Упарадкаваць элементы левай панэлі па &даце"
+
+msgctxt "cm_LeftSortByExt.caption"
+msgid "Sort left panel by &Extension"
+msgstr "Упарадкаваць элементы левай панэлі па &пашырэнні"
+
+msgctxt "cm_LeftSortByName.caption"
+msgid "Sort left panel by &Name"
+msgstr "Упарадкаваць элементы левай панэлі па &назве"
+
+msgctxt "cm_LeftSortBySize.caption"
+msgid "Sort left panel by &Size"
+msgstr "Упарадкаваць элементы левай панэлі па &памеры"
+
+msgctxt "cm_LeftThumbView.caption"
+msgid "Thumbnails view on left panel"
+msgstr "Прагляд мініяцюр у левай панэлі"
+
+msgctxt "cm_LoadFavoriteTabs.caption"
+msgid "Load tabs from Favorite Tabs"
+msgstr "Загрузіць укладкі з улюбёных"
+
+msgctxt "cm_LoadList.caption"
+msgid "Load List"
+msgstr "Загрузіць спіс"
+
+msgctxt "cm_LoadList.hint"
+msgid "Load list of files/folders from the specified text file"
+msgstr "Загрузіць спіс файлаў або каталогаў з пазначанага тэкставага файла"
+
+msgctxt "cm_LoadSelectionFromClip.caption"
+msgid "Load Selection from Clip&board"
+msgstr "Загрузіць вылучэнне з &буфера абмену"
+
+msgctxt "cm_LoadSelectionFromFile.caption"
+msgid "&Load Selection from File..."
+msgstr "&Загрузіць вылучэнне з файла..."
+
+msgctxt "cm_LoadTabs.caption"
+msgid "&Load Tabs from File"
+msgstr "&Загрузіць укладкі з файла"
+
+msgctxt "cm_MainFontZoomIn.caption"
+msgid "Zoom In"
+msgstr "Наблізіць"
+
+msgctxt "cm_MainFontZoomOut.caption"
+msgid "Zoom Out"
+msgstr "Аддаліць"
+
+msgctxt "cm_MakeDir.caption"
+msgid "Create &Directory"
+msgstr "Стварыць &каталог"
+
+msgctxt "cm_MapNetworkDrive.caption"
+msgid "Map Network Drive..."
+msgstr "Мапа сеткавага дыска..."
+
+msgctxt "cm_MarkCurrentExtension.caption"
+msgid "Select All with the Same E&xtension"
+msgstr "Абраць усе з гэтым пашырэннем"
+
+msgctxt "cm_MarkCurrentName.caption"
+msgid "Select all files with same name"
+msgstr "Абраць усе з гэтай назвай"
+
+msgctxt "cm_MarkCurrentNameExt.caption"
+msgid "Select all files with same name and extension"
+msgstr "Абраць усе з гэтай назвай і пашырэннем"
+
+msgctxt "cm_MarkCurrentPath.caption"
+msgid "Select all in same path"
+msgstr "Абраць усе з гэтым шляхам"
+
+msgctxt "cm_MarkInvert.caption"
+msgid "&Invert Selection"
+msgstr "&Адвярнуць"
+
+msgctxt "cm_MarkMarkAll.caption"
+msgid "&Select All"
+msgstr "&Вылучыць усё"
+
+msgctxt "cm_MarkMinus.caption"
+msgid "Unselect a Gro&up..."
+msgstr "Прыбраць вылучэнне з &групы..."
+
+msgctxt "cm_MarkPlus.caption"
+msgid "Select a &Group..."
+msgstr "Вылучыць &групу..."
+
+msgctxt "cm_MarkUnmarkAll.caption"
+msgid "&Unselect All"
+msgstr "&Прыбраць вылучэнне з усяго"
+
+msgctxt "cm_Minimize.caption"
+msgid "Minimize window"
+msgstr "Згарнуць акно"
+
+msgctxt "cm_MoveTabLeft.caption"
+msgid "Move current tab to the left"
+msgstr "Перамясціць бягучую ўкладку ўлева"
+
+msgctxt "cm_MoveTabRight.caption"
+msgid "Move current tab to the right"
+msgstr "Перамясціць бягучую ўкладку ўправа"
+
+msgctxt "cm_MultiRename.caption"
+msgid "Multi-&Rename Tool"
+msgstr "&Масавая змена назвы"
+
+msgctxt "cm_NetworkConnect.caption"
+msgid "Network &Connect..."
+msgstr "&Злучыцца з сеткай..."
+
+msgctxt "cm_NetworkDisconnect.caption"
+msgid "Network &Disconnect"
+msgstr "&Адлучыцца ад сеткі"
+
+msgctxt "cm_NetworkQuickConnect.caption"
+msgid "Network &Quick Connect..."
+msgstr "&Новае злучэнне..."
+
+msgctxt "cm_NewTab.caption"
+msgid "&New Tab"
+msgstr "&Новая ўкладка"
+
+msgctxt "cm_NextFavoriteTabs.caption"
+msgid "Load the Next Favorite Tabs in the list"
+msgstr "Загрузіць наступныя ўлюбёныя ўкладкі са спіса"
+
+msgctxt "cm_NextTab.caption"
+msgid "Switch to Nex&t Tab"
+msgstr "Перайсці да нас&тупнай укладкі"
+
+msgctxt "cm_Open.caption"
+msgid "Open"
+msgstr "Адкрыць"
+
+msgctxt "cm_OpenArchive.caption"
+msgid "Try open archive"
+msgstr "Паспрабаваць адкрыць архіў"
+
+msgctxt "cm_OpenBar.caption"
+msgid "Open bar file"
+msgstr "Адкрыць файл панэлі"
+
+msgctxt "cm_OpenDirInNewTab.caption"
+msgid "Open &Folder in a New Tab"
+msgstr "Адкрыць &каталог у новай укладцы"
+
+msgctxt "cm_OpenDriveByIndex.caption"
+msgid "Open Drive by Index"
+msgstr "Адкрыць дыск па індэксе"
+
+msgctxt "cm_OpenVirtualFileSystemList.caption"
+msgid "Open &VFS List"
+msgstr "Адкрыць спіс &VFS"
+
+msgctxt "cm_OperationsViewer.caption"
+msgid "Operations &Viewer"
+msgstr "&Сродак прагляду аперацый"
+
+msgctxt "cm_Options.caption"
+msgid "&Options..."
+msgstr "&Параметры..."
+
+msgctxt "cm_PackFiles.caption"
+msgid "&Pack Files..."
+msgstr "&Запакаваць файлы..."
+
+msgctxt "cm_PanelsSplitterPerPos.caption"
+msgid "Set splitter position"
+msgstr "Прызначыць пазіцыю падзяляльніка"
+
+msgctxt "cm_PasteFromClipboard.caption"
+msgid "&Paste"
+msgstr "&Уставіць"
+
+msgctxt "cm_PreviousFavoriteTabs.caption"
+msgid "Load the Previous Favorite Tabs in the list"
+msgstr "Загрузіць папярэднюю ўлюбёную ўкладку са спіса"
+
+msgctxt "cm_PrevTab.caption"
+msgid "Switch to &Previous Tab"
+msgstr "Перайсці да &папярэдняй укладкі"
+
+msgctxt "cm_QuickFilter.caption"
+msgid "Quick filter"
+msgstr "Хуткі фільтр"
+
+msgctxt "cm_QuickSearch.caption"
+msgid "Quick search"
+msgstr "Хуткі пошук"
+
+msgctxt "cm_QuickView.caption"
+msgid "&Quick View Panel"
+msgstr "&Панэль хуткага прагляду"
+
+msgctxt "cm_Refresh.caption"
+msgid "&Refresh"
+msgstr "&Абнавіць"
+
+msgctxt "cm_ReloadFavoriteTabs.caption"
+msgid "Reload the last Favorite Tabs loaded"
+msgstr "Перазагрузіць апошнія загружаныя ўлюбёныя ўкладкі"
+
+msgctxt "cm_Rename.caption"
+msgid "Move"
+msgstr "Перамясціць"
+
+msgctxt "cm_RenameNoAsk.caption"
+msgid "Move/Rename files without asking for confirmation"
+msgstr "Перамясціць/змяніць назву файла без пацвярджэння"
+
+msgctxt "cm_RenameOnly.caption"
+msgid "Rename"
+msgstr "Змяніць назву"
+
+msgctxt "cm_RenameTab.caption"
+msgid "&Rename Tab"
+msgstr "&Змяніць назву ўкладкі"
+
+msgctxt "cm_ResaveFavoriteTabs.caption"
+msgid "Resave on the last Favorite Tabs loaded"
+msgstr "Перазахаваць апошнія загружаныя ўлюбёныя ўкладкі"
+
+msgctxt "cm_RestoreSelection.caption"
+msgid "&Restore Selection"
+msgstr "&Аднавіць вылучэнне"
+
+msgctxt "cm_ReverseOrder.caption"
+msgid "Re&verse Order"
+msgstr "Ад&варотны парадак"
+
+msgctxt "cm_RightBriefView.caption"
+msgid "Brief view on right panel"
+msgstr "Сціслы выгляд правай панэлі"
+
+msgctxt "cm_RightColumnsView.caption"
+msgid "Columns view on right panel"
+msgstr "Падрабязны выгляд правай панэлі"
+
+msgctxt "cm_RightEqualLeft.caption"
+msgid "Right &= Left"
+msgstr "Правая &=Левая"
+
+msgctxt "cm_RightFlatView.caption"
+msgid "&Flat view on right panel"
+msgstr "&Плоскі выгляд правай панэлі"
+
+msgctxt "cm_RightOpenDrives.caption"
+msgid "Open right drive list"
+msgstr "Адкрыць правы спіс дыскаў"
+
+msgctxt "cm_RightReverseOrder.caption"
+msgid "Re&verse order on right panel"
+msgstr "Ад&вярнуць парадак элементаў правай панэлі"
+
+msgctxt "cm_RightSortByAttr.caption"
+msgid "Sort right panel by &Attributes"
+msgstr "Упарадкаваць элементы правай панэлі па &атрыбутах"
+
+msgctxt "cm_RightSortByDate.caption"
+msgid "Sort right panel by &Date"
+msgstr "Упарадкаваць элементы правай панэлі па &даце"
+
+msgctxt "cm_RightSortByExt.caption"
+msgid "Sort right panel by &Extension"
+msgstr "Упарадкаваць элементы правай панэлі па &пашырэнні"
+
+msgctxt "cm_RightSortByName.caption"
+msgid "Sort right panel by &Name"
+msgstr "Упарадкаваць элементы правай панэлі па &назве"
+
+msgctxt "cm_RightSortBySize.caption"
+msgid "Sort right panel by &Size"
+msgstr "Упарадкаваць элементы правай панэлі па &памеры"
+
+msgctxt "cm_RightThumbView.caption"
+msgid "Thumbnails view on right panel"
+msgstr "Прагляд мініяцюр на правай панэлі"
+
+msgctxt "cm_RunTerm.caption"
+msgid "Run &Terminal"
+msgstr "Запусціць &тэрмінал"
+
+msgctxt "cm_SaveFavoriteTabs.caption"
+msgid "Save current tabs to a New Favorite Tabs"
+msgstr "Захаваць бягучыя ўкладкі як новыя улюбёныя"
+
+msgctxt "cm_SaveSelection.caption"
+msgid "Sa&ve Selection"
+msgstr "З&ахаваць вылучэнне"
+
+msgctxt "cm_SaveSelectionToFile.caption"
+msgid "Save S&election to File..."
+msgstr "Захаваць вылучэнне ў файл..."
+
+msgctxt "cm_SaveTabs.caption"
+msgid "&Save Tabs to File"
+msgstr "&Захаваць укладкі ў файл"
+
+msgctxt "cm_Search.caption"
+msgid "&Search..."
+msgstr "&Пошук..."
+
+msgctxt "cm_SetAllTabsOptionDirsInNewTab.caption"
+msgid "All tabs Locked with Dir Opened in New Tabs"
+msgstr "Заблакаваць усе ўкладкі і адкрываць каталогі ў новых укладках"
+
+msgctxt "cm_SetAllTabsOptionNormal.caption"
+msgid "Set all tabs to Normal"
+msgstr "Разблакаваць усе ўкладкі"
+
+msgctxt "cm_SetAllTabsOptionPathLocked.caption"
+msgid "Set all tabs to Locked"
+msgstr "Заблакаваць усе ўкладкі"
+
+msgctxt "cm_SetAllTabsOptionPathResets.caption"
+msgid "All tabs Locked with Dir Changes Allowed"
+msgstr "Заблакаваць усе ўкладкі з магчымасцю змены каталога"
+
+msgctxt "cm_SetFileProperties.caption"
+msgid "Change &Attributes..."
+msgstr "Змяніць &атрыбуты..."
+
+msgctxt "cm_SetTabOptionDirsInNewTab.caption"
+msgid "Locked with Directories Opened in New &Tabs"
+msgstr "Заблакаваць і адкрываць каталогі ў новых укладках"
+
+msgctxt "cm_SetTabOptionNormal.caption"
+msgid "&Normal"
+msgstr "&Звычайная"
+
+msgctxt "cm_SetTabOptionPathLocked.caption"
+msgid "&Locked"
+msgstr "&Заблакаваная"
+
+msgctxt "cm_SetTabOptionPathResets.caption"
+msgid "Locked with &Directory Changes Allowed"
+msgstr "Заблакаваць з магчымасцю змены &каталога"
+
+msgctxt "cm_ShellExecute.caption"
+msgid "Open"
+msgstr "Адкрыць"
+
+msgctxt "cm_ShellExecute.hint"
+msgid "Open using system associations"
+msgstr "Адкрыць выкарыстоўваючы сістэмныя асацыяцыі"
+
+msgctxt "cm_ShowButtonMenu.caption"
+msgid "Show button menu"
+msgstr "Паказаць кнопкі меню"
+
+msgctxt "cm_ShowCmdLineHistory.caption"
+msgid "Show command line history"
+msgstr "Паказаць гісторыю загаднага радка"
+
+msgctxt "cm_ShowMainMenu.caption"
+msgid "Menu"
+msgstr "Меню"
+
+msgctxt "cm_ShowSysFiles.caption"
+msgid "Show &Hidden/System Files"
+msgstr "Паказваць с&хаваныя/сістэмныя файлы"
+
+msgctxt "cm_SortByAttr.caption"
+msgid "Sort by &Attributes"
+msgstr "Упарадкаваць па &атрыбутах"
+
+msgctxt "cm_SortByDate.caption"
+msgid "Sort by &Date"
+msgstr "Упарадкаваць па &даце"
+
+msgctxt "cm_SortByExt.caption"
+msgid "Sort by &Extension"
+msgstr "Упарадкаваць па &пашырэнні"
+
+msgctxt "cm_SortByName.caption"
+msgid "Sort by &Name"
+msgstr "Упарадкаваць па &назве"
+
+msgctxt "cm_SortBySize.caption"
+msgid "Sort by &Size"
+msgstr "Упарадкаваць па &памеры"
+
+msgctxt "cm_SrcOpenDrives.caption"
+msgid "Open drive list"
+msgstr "Адкрыць спіс дыскаў"
+
+msgctxt "cm_SwitchIgnoreList.caption"
+msgid "Enable/disable ignore list file to not show file names"
+msgstr "Уключыць/выключыць функцыю выключэння назваў файлаў"
+
+msgctxt "cm_SymLink.caption"
+msgid "Create Symbolic &Link..."
+msgstr "Стварыць сімвалічную &спасылку..."
+
+msgctxt "cm_SyncChangeDir.caption"
+msgid "Synchronous navigation"
+msgstr "Сінхронная навігацыя"
+
+msgctxt "cm_SyncChangeDir.hint"
+msgid "Synchronous directory changing in both panels"
+msgstr "Сінхронная змена каталогаў на абедзвюх панэлях"
+
+msgctxt "cm_SyncDirs.caption"
+msgid "Syn&chronize dirs..."
+msgstr "Сінхранізаваць каталогі..."
+
+msgctxt "cm_TargetEqualSource.caption"
+msgid "Target &= Source"
+msgstr "Мэта &= Крыніца"
+
+msgctxt "cm_TestArchive.caption"
+msgid "&Test Archive(s)"
+msgstr "&Праверыць архіў(вы)"
+
+msgctxt "cm_ThumbnailsView.caption"
+msgid "Thumbnails"
+msgstr "Мініяцюры"
+
+msgctxt "cm_ThumbnailsView.hint"
+msgid "Thumbnails View"
+msgstr "Прагляд мініяцюр"
+
+msgctxt "cm_ToggleFullscreenConsole.caption"
+msgid "Toggle fullscreen mode console"
+msgstr "Пераключыць акно кансолі ў поўнаэкранны рэжым"
+
+msgctxt "cm_TransferLeft.caption"
+msgid "Transfer dir under cursor to left window"
+msgstr "Адкрыць каталог пад курсорам у левай панэлі"
+
+msgctxt "cm_TransferRight.caption"
+msgid "Transfer dir under cursor to right window"
+msgstr "Адкрыць каталог пад курсорам у правай панэлі"
+
+msgctxt "cm_TreeView.caption"
+msgid "&Tree View Panel"
+msgstr "&Панэль у выглядзе дрэва"
+
+msgctxt "cm_UniversalSingleDirectSort.caption"
+msgid "Sort according to parameters"
+msgstr "Упарадкаваць па параметрах"
+
+msgctxt "cm_UnmarkCurrentExtension.caption"
+msgid "Unselect All with the Same Ex&tension"
+msgstr "Прыбраць вылучэнне з файлаў з такім жа пашы&рэннем"
+
+msgctxt "cm_UnmarkCurrentName.caption"
+msgid "Unselect all files with same name"
+msgstr "Прыбраць вылучэнне з файлаў з такой жа назвай"
+
+msgctxt "cm_UnmarkCurrentNameExt.caption"
+msgid "Unselect all files with same name and extension"
+msgstr "Прыбраць вылучэнне з файлаў з такім жа пашырэннем і назвай"
+
+msgctxt "cm_UnmarkCurrentPath.caption"
+msgid "Unselect all in same path"
+msgstr "Прыбраць вылучэнне з гэтым шляхам"
+
+msgctxt "cm_View.caption"
+msgid "View"
+msgstr "Праглядзець"
+
+msgctxt "cm_ViewHistory.caption"
+msgid "Show history of visited paths for active view"
+msgstr "Паказаць гісторыю наведаных месцаў"
+
+msgctxt "cm_ViewHistoryNext.caption"
+msgid "Go to next entry in history"
+msgstr "Перайсці да наступнага запісу ў гісторыі"
+
+msgctxt "cm_ViewHistoryPrev.caption"
+msgid "Go to previous entry in history"
+msgstr "Перайсці да папярэдняга запісу ў гісторыі"
+
+msgctxt "cm_ViewLogFile.caption"
+msgid "View log file"
+msgstr "Паказаць журнал"
+
+msgctxt "cm_ViewSearches.caption"
+msgid "View current search instances"
+msgstr "Паказаць спіс запушчаных акон пошуку"
+
+msgctxt "cm_VisitHomePage.caption"
+msgid "&Visit Double Commander Website"
+msgstr "&Наведаць сайт Double Commander"
+
+msgctxt "cm_Wipe.caption"
+msgid "Wipe"
+msgstr "Сцерці"
+
+msgctxt "cm_WorkWithDirectoryHotlist.caption"
+msgid "Work with Directory Hotlist and parameters"
+msgstr "Працаваць са спісам выбраных каталогаў і параметрамі"
+
+msgid "&About"
+msgstr "&Пра праграму"
+
+msgid "&Close Tab"
+msgstr "&Закрыць укладку"
+
+msgid "&Commands"
+msgstr "&Загады"
+
+msgid "&Contents"
+msgstr "&Змест"
+
+msgid "&Copy..."
+msgstr "Капіяваць..."
+
+msgid "&Delete"
+msgstr "&Выдаліць"
+
+msgid "&Edit"
+msgstr "&Рэдагаваць"
+
+msgid "&Extract Files..."
+msgstr "&Выняць файлы..."
+
+msgid "&Files"
+msgstr "&Файлы"
+
+msgid "&Flat view"
+msgstr "&Плоскі інтэрфейс"
+
+msgid "&Help"
+msgstr "&Даведка"
+
+msgid "&Horizontal Panels Mode"
+msgstr "&Рэжым гарызантальных панэляў"
+
+msgid "&Invert Selection"
+msgstr "&Адвярнуць"
+
+msgid "&Keyboard"
+msgstr "&Клавіятура"
+
+msgid "&Load Selection from File..."
+msgstr "&Загрузіць вылучэнне з файла..."
+
+msgid "&Load Tabs from File"
+msgstr "&Загрузіць укладкі з файла"
+
+msgid "&Locked"
+msgstr "&Заблакаваная"
+
+msgid "&Mark"
+msgstr "&Пазначэнне"
+
+msgid "&Move..."
+msgstr "Перамясціць..."
+
+msgid "&Network"
+msgstr "Сетка"
+
+msgid "&New Tab"
+msgstr "&Новая ўкладка"
+
+msgid "&Normal"
+msgstr "&Звычайная"
+
+msgid "&Options..."
+msgstr "&Параметры..."
+
+msgid "&Pack Files..."
+msgstr "&Запакаваць файлы..."
+
+msgid "&Quick View Panel"
+msgstr "&Панэль хуткага прагляду"
+
+msgid "&Refresh"
+msgstr "&Абнавіць"
+
+msgid "&Rename Tab"
+msgstr "&Змяніць назву ўкладкі"
+
+msgid "&Restore Selection"
+msgstr "&Аднавіць вылучэнне"
+
+msgid "&Save Tabs to File"
+msgstr "&Захаваць укладкі ў файл"
+
+msgid "&Search..."
+msgstr "&Пошук..."
+
+msgid "&Select All"
+msgstr "&Вылучыць усё"
+
+msgid "&Show"
+msgstr "&Выгляд"
+
+msgid "&Tabs"
+msgstr "&Укладкі"
+
+msgid "&Test Archive(s)"
+msgstr "&Праверыць архіў(вы)"
+
+msgid "&Toolbar..."
+msgstr "Панэль інструментаў..."
+
+msgid "&Tree View Panel"
+msgstr "&Панэль у выглядзе дрэва"
+
+msgid "&Unselect All"
+msgstr "&Прыбраць вылучэнне з усяго"
+
+msgid "&Verify Checksum..."
+msgstr "&Праверыць кантрольную суму..."
+
+msgid "&Visit Double Commander Website"
+msgstr "&Наведаць сайт Double Commander"
+
+msgid "&{text}"
+msgstr "{}"
+
+msgid "A double click on a tab:"
+msgstr "Дзеянне па падвойнай пстрычцы па ўкладцы:"
+
+msgid "Abort"
+msgstr "Скасаваць"
+
+msgid "About"
+msgstr "Пра праграму"
+
+msgid "Access date/time"
+msgstr "Дата/час доступу"
+
+msgid "Accessed"
+msgstr "Апошні доступ"
+
+msgid "Action name"
+msgstr "Назва дзеяння"
+
+msgid "Active"
+msgstr "Актыўна"
+
+msgid "Add"
+msgstr "Дадаць"
+
+msgid "Add column"
+msgstr "Дадаць слупок"
+
+msgid "Add current dir"
+msgstr "Дадаць бягучы каталог"
+
+msgid "Add path from active frame"
+msgstr "Дадаць шлях з актыўнай панэлі"
+
+msgid "Add path from inactive frame"
+msgstr "Дадаць шлях з неактыўнай панэлі"
+
+msgid "Add selected names"
+msgstr "Дадаць абраныя назвы"
+
+msgid "Add selected names with full path"
+msgstr "Дадаць абраныя назвы разам са шляхам"
+
+msgid "Add separator"
+msgstr "Дадаць падзяляльнік"
+
+msgid "Add sub-menu"
+msgstr "Дадаць падменю"
+
+msgid "Add {} selected dirs"
+msgstr "Дадаць {} абраных каталогаў"
+
+msgid "Align"
+msgstr "Выраўноўванне"
+
+msgid "All"
+msgstr "Усё"
+
+msgid "All (unlimited)"
+msgstr "усё (неабмежавана)"
+
+msgid "All tabs Locked with Dir Changes Allowed"
+msgstr "Заблакаваць усе ўкладкі з магчымасцю змены каталога"
+
+msgid "All tabs Locked with Dir Opened in New Tabs"
+msgstr "Заблакаваць усе ўкладкі і адкрываць каталогі ў новых укладках"
+
+msgid "Alphabetical order"
+msgstr "Па алфавіце"
+
+msgid "Alt+X Exit"
+msgstr "Alt+X Выйсці"
+
+msgid "Append"
+msgstr "Дадаць"
+
+msgid "Apply"
+msgstr "Ужыць"
+
+msgid "Archiver"
+msgstr "Архіватар"
+
+msgid "Archivers"
+msgstr "Архіватары"
+
+msgid "At the beginning"
+msgstr "Дадаць у пачатак"
+
+msgid "At the end"
+msgstr "Дадаць у канец"
+
+msgid "Attr"
+msgstr "Атр"
+
+msgid "Attributes"
+msgstr "Атрыбуты"
+
+msgid "Auto configure"
+msgstr "Аўтаматычнае наладжванне"
+
+msgid "Auto refresh"
+msgstr "Аўтаабнаўленне"
+
+msgid "Auto-rename"
+msgstr "Аўтаматычная змена назвы зыходных файлаў"
+
+msgid "BYTE"
+msgstr "Байтаў"
+
+msgid "Backup"
+msgstr "Стварыць рэзервовую копію"
+
+msgid "Behaviors"
+msgstr "Паводзіны"
+
+msgid "Bold"
+msgstr "Тлусты"
+
+msgid "Brief"
+msgstr "Сціслы выгляд"
+
+msgid "Brief view"
+msgstr "Сціслы выгляд"
+
+msgid "Browse and use selected path"
+msgstr "Праглядзець і выкарыстаць абраны шлях"
+
+msgid "Buffer size for file operations (KiB):"
+msgstr "Памер буфера абмену для файлавых аперацый (КБ):"
+
+msgid "Bytes"
+msgstr "Байтаў"
+
+msgid "C&onfiguration"
+msgstr "&Канфігурацыя"
+
+msgid "Calculate &Occupied Space"
+msgstr "Падлічыць &прастору, якая выкарыстоўваецца"
+
+msgid "Calculate Check&sum..."
+msgstr "Падлічыць кантрольную &суму..."
+
+msgid "Cancel"
+msgstr "Скасаваць"
+
+msgid "Cancel (Esc)"
+msgstr "Скасаваць (Esc)"
+
+msgid "Cannot copy or move a file onto itself: {}"
+msgstr "Нельга скапіяваць/перамясціць файл \"{}\" у самога сябе!"
+
+msgid "Cannot copy the special file {}"
+msgstr "Немагчыма скапіяваць адмысловы файл {}"
+
+msgid "Cannot overwrite folder {} with a file"
+msgstr "Каталог з назвай \"{}\" ужо існуе."
+
+msgid "Case sensitive"
+msgstr "Зважаць на рэгістр"
+
+msgid "Center"
+msgstr "Па цэнтры"
+
+msgid "Change &Attributes..."
+msgstr "Змяніць &атрыбуты..."
+
+msgid "Change date/time"
+msgstr "Змяніць дату/час"
+
+msgid "Check free space"
+msgstr "Праверыць на вольнае месца"
+
+msgid "Choose"
+msgstr "Абраць"
+
+msgid "Clone"
+msgstr "Кланаваць"
+
+msgid "Close"
+msgstr "Закрыць"
+
+msgid "Close &All Tabs"
+msgstr "Закрыць &усе ўкладкі"
+
+msgid "Close (Esc)"
+msgstr "Закрыць (Esc)"
+
+msgid "Close Duplicate Tabs"
+msgstr "Закрыць дублікаты ўкладак"
+
+msgid "Colors"
+msgstr "Колеры"
+
+msgid "Columns"
+msgstr "Слупкі"
+
+msgid "Columns view"
+msgstr "Падрабязны выгляд"
+
+msgid "Com&bine Files..."
+msgstr "Аб'яд&наць файлы..."
+
+msgid "Command"
+msgstr "Загад"
+
+msgid "Command for just running a terminal (F9):"
+msgstr "Загад на запуск тэрмінала:"
+
+msgid "Command for running a command in a terminal and closing it afterwards:"
+msgstr "Загад на запуск загаду ў тэрмінале з закрыццём акна:"
+
+msgid "Command for running a command in a terminal that stays open:"
+msgstr "Загад на запуск загаду ў тэрмінале з адкрытым акном:"
+
+msgid "Command line"
+msgstr "Загадны радок"
+
+msgid "Command line history"
+msgstr "Гісторыя загаднага радка"
+
+msgid "Commands"
+msgstr "Загады"
+
+msgid "Comment"
+msgstr "Каментар"
+
+msgid "Commit"
+msgstr "Унесці"
+
+msgid "Compare"
+msgstr "Параўнаць"
+
+msgid "Compare Directories"
+msgstr "Параўнаць каталогі"
+
+msgid "Compare by &Contents"
+msgstr "Параўнаць па &змесціву"
+
+msgid "Comparing…"
+msgstr "Параўнанне..."
+
+msgid "Compressed size"
+msgstr "Памер у сціснутым выглядзе"
+
+msgid "Configuration"
+msgstr "Канфігурацыя"
+
+msgid "Configuration of &Plugins"
+msgstr "Налады ўбудоў"
+
+msgid "Configuration of Archivers"
+msgstr "Налады архіватараў"
+
+msgid "Configuration of Directory Hotlist"
+msgstr "Налады спіса выбраных каталогаў"
+
+msgid "Configuration of Favorite Tabs"
+msgstr "Налады выбраных укладак"
+
+msgid "Configuration of File &Associations"
+msgstr "Налады файлавых &асацыяцый"
+
+msgid "Configuration of folder tabs"
+msgstr "Налады ўкладак каталогаў"
+
+msgid "Configure custom columns"
+msgstr "Наладзіць адвольныя слупкі"
+
+msgid "Confirm overwrites"
+msgstr "Пацвердзіць перазапіс"
+
+msgid "Connect"
+msgstr "Злучыцца"
+
+msgid "Copy"
+msgstr "Капіяваць"
+
+msgid "Copy &Filename(s) to Clipboard"
+msgstr "Скапіяваць &назву(ы) ў буфер абмену"
+
+msgid "Copy Filename(s) with Full &Path"
+msgstr "Скапіяваць назву файла(ў) разам са шляхам"
+
+msgid "Copy all shown &columns"
+msgstr "Скапіяваць змесціва ўсіх бачных &слупкоў"
+
+msgid "Copy attributes"
+msgstr "Скапіяваць атрыбуты"
+
+msgid "Copy date/time"
+msgstr "Скапіяваць дату/час"
+
+msgid "Copy file {}"
+msgstr "Скапіяваць файл {}"
+
+msgid "Copy ownership"
+msgstr "Скапіяваць уладальнікаў"
+
+msgid "Copy to clipboard"
+msgstr "Скапіяваць у буфер абмену"
+
+msgid "Copy {} to:"
+msgstr "Капіяваць файл(ы):"
+
+msgid "Copy/Move/Create link/symlink"
+msgstr "Скапіяваць/перамясціць/стварыць спасылку/сімвалічную спасылку"
+
+msgid "Copying"
+msgstr "Капіяванне"
+
+msgid "Copy…"
+msgstr "Капіяваць…"
+
+msgid "Correct links"
+msgstr "Выправіць спасылкі"
+
+msgid "Counter"
+msgstr "Лічыльнік"
+
+msgid "Create &Directory"
+msgstr "Стварыць &каталог"
+
+msgid "Create &Hard Link..."
+msgstr "Стварыць &жорсткую спасылку..."
+
+msgid "Create &link..."
+msgstr "Стварыць спасылку..."
+
+msgid "Create &symlink..."
+msgstr "Стварыць спасылку..."
+
+msgid "Create Symbolic &Link..."
+msgstr "Стварыць сімвалічную &спасылку..."
+
+msgid "Create a log file:"
+msgstr "Стварыць файл журнала:"
+
+msgid "Create directory {name}"
+msgstr "Стварыць каталог {}"
+
+msgid "Create directory {}"
+msgstr "Стварыць каталог {}"
+
+msgid "Create hard link"
+msgstr "Стварыць жорсткую спасылку"
+
+msgid "Create link {}"
+msgstr "Стварыць спасылку {}"
+
+msgid "Create new directory:"
+msgstr "Стварыць новы каталог:"
+
+msgid "Create separate archives, one per selected file/dir"
+msgstr "Стварыць асобныя архівы, адзін архіў на кожны абраны файл/каталог"
+
+msgid "Create separate checksum file for each file"
+msgstr "Ствараць асобны файл кантрольнай сумы для кожнага файла"
+
+msgid "Create symbolic link"
+msgstr "Стварыць сімвалічную спасылку"
+
+msgid "Create/Delete directories"
+msgstr "Стварыць/Выдаліць каталогі"
+
+msgid "Created"
+msgstr "Створаны"
+
+msgid "Creation date/time"
+msgstr "Дата/час стварэння"
+
+msgid "Current folder only"
+msgstr "толькі бягучы каталог"
+
+msgid "Current operation:"
+msgstr "Бягучая аперацыя:"
+
+msgid "Custom columns"
+msgstr "Адвольныя слупкі"
+
+msgid "Cut"
+msgstr "Выразаць"
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "Date and time format:"
+msgstr "Фармат даты і часу:"
+
+msgid "Default"
+msgstr "Прадвызначана"
+
+msgid "Delete"
+msgstr "Выдаліць"
+
+msgid "Delete  (Ctrl+D)"
+msgstr "Выдаліць  (Ctrl+D)"
+
+msgid "Delete \"{}\"?"
+msgstr "Выдаліць абраны \"{}\"?"
+
+msgid "Delete file {}"
+msgstr "Выдаліць файл {}"
+
+msgid "Delete preset \"{name}\"?"
+msgstr "Сапраўды хочаце выдаліць перадналады: \"{}\"?"
+
+msgid "Delete {} items?"
+msgstr "Выдаліць {} абраныя файлы/каталогі?"
+
+msgid "Delete… (Del)"
+msgstr "Выдаліць… (Del)"
+
+msgid "Deleting"
+msgstr "Выдаленне"
+
+msgid "Description"
+msgstr "Апісанне"
+
+msgid "Destination that the link will point to"
+msgstr "На што паказвае спасылка"
+
+msgid "Differ"
+msgstr "Адрозненні"
+
+msgid "Directory &Hotlist"
+msgstr "&Спіс выбраных каталогаў"
+
+msgid "Directory Hotlist"
+msgstr "Спіс выбраных каталогаў"
+
+msgid "Directory history"
+msgstr "Гісторыя каталогаў"
+
+msgid "Directory hotlist"
+msgstr "Спіс выбраных каталогаў"
+
+msgid "Disable all"
+msgstr "Выключыць усе"
+
+msgid "Do command"
+msgstr "Выканаць загад"
+
+msgid "Do you want to test selected archives?"
+msgstr "Хочаце правесці тэставанне абраных архіваў?"
+
+msgid "Do you want to verify selected checksums?"
+msgstr "Праверыць абраныя кантрольныя сумы?"
+
+msgid "Don't show the files and folders below"
+msgstr "Не зважаць на наступныя файлы і каталогі"
+
+msgid "Done: "
+msgstr "Завершана: "
+
+msgid "Down"
+msgstr "Уніз"
+
+msgid "Down (Alt+↓)"
+msgstr "Уніз (Alt+↓)"
+
+msgid "Drag & drop"
+msgstr "Перацягванні"
+
+msgid "Duplicated name auto-rename style:"
+msgstr "Стыль аўтаматычнай змены супадаючых назваў:"
+
+msgid "E&xit"
+msgstr "&Выйсці"
+
+msgid "Edit"
+msgstr "Рэдагаваць"
+
+msgid "Edit Co&mment..."
+msgstr "Рэдагаваць ка&ментар..."
+
+msgid "Edit names…  (F4)"
+msgstr "Рэдагаваць назвы...  (F4)"
+
+msgid "Edit new file"
+msgstr "Рэдагаваць новы файл"
+
+msgid "Editor"
+msgstr "Рэдактар"
+
+msgid "Enable all"
+msgstr "Уключыць усе"
+
+msgid "Enabled"
+msgstr "Уключана"
+
+msgid "Encodings"
+msgstr "Кадаванне"
+
+msgid "Encrypt"
+msgstr "Шыфраванне"
+
+msgid "Encrypt (asks for a password)"
+msgstr "Шыфраванне"
+
+msgid "Error: "
+msgstr "Памылка: "
+
+msgid "Exclude files"
+msgstr "Выключыць файлы"
+
+msgid "Execute"
+msgstr "Выкананне"
+
+msgid "Execute &internal command..."
+msgstr "Выканаць &унутраны загад..."
+
+msgid "Executing operations"
+msgstr "Выкананне аперацый"
+
+msgid "Export selected…"
+msgstr "Экспартаваць абранае…"
+
+msgid "Ext"
+msgstr "Паш"
+
+msgid "Extension"
+msgstr "Пашырэнне"
+
+msgid "Extensions"
+msgstr "Пашырэнні"
+
+msgid "External command line execution"
+msgstr "Выкананне вонкавага загаднага радка"
+
+msgid "Extract"
+msgstr "Выняць"
+
+msgid "Extract \"{}\" to:"
+msgstr "Распакаваць файлы:"
+
+msgid "Extract file {}"
+msgstr "Распакаваць файл {}"
+
+msgid "Extract without path"
+msgstr "Выняць без уліку шляху"
+
+msgid "Extract {} archives to:"
+msgstr "Распакаваць файлы:"
+
+msgid "F&avorites"
+msgstr "Улюбёнае"
+
+msgid "F3 View"
+msgstr "F3 Праглядзець"
+
+msgid "F4 Edit"
+msgstr "F4 Рэдагаваць"
+
+msgid "F5 Copy"
+msgstr "F5 Капіяваць"
+
+msgid "F6 Move"
+msgstr "F6 Перамясціць"
+
+msgid "F7 New folder"
+msgstr "F7 Стварыць каталог"
+
+msgid "F8 Delete"
+msgstr "F8 Выдаліць"
+
+msgid "F9 Terminal"
+msgstr "F9 Тэрмінал"
+
+msgid "FLOAT"
+msgstr "плавальны"
+
+msgid "Favorite Tabs"
+msgstr "Улюбёныя ўкладкі"
+
+msgid "Favorite tabs"
+msgstr "Улюбёныя ўкладкі"
+
+msgid "Feed to panel"
+msgstr "Файлы для панэлі"
+
+msgid "File"
+msgstr "Файл"
+
+msgid "File associations"
+msgstr "Асацыяцыі файлаў"
+
+msgid "File masks"
+msgstr "Файлавая маска"
+
+msgid "File not found: {}"
+msgstr "Файл \"{}\" не знойдзены."
+
+msgid "File operation log file"
+msgstr "Журнал аперацый з файламі"
+
+msgid "File operations"
+msgstr "Файлавыя аперацыі"
+
+msgid "File panels"
+msgstr "Файлавыя панэлі"
+
+msgid "File size format:"
+msgstr "Фармат памеру файла:"
+
+msgid "File system"
+msgstr "Файлавая сістэма"
+
+msgid "File types"
+msgstr "Тыпы файлаў"
+
+msgid "File {} exists, overwrite?"
+msgstr "Файл {} ужо існуе, перазапісаць?"
+
+msgid "Files views"
+msgstr "Адлюстраванне файлаў"
+
+msgid "Files: {}, Dirs: {}, Size: {} ({} bytes)"
+msgstr "Файлаў: {}, Каталогаў: {}, Памер: {} ({} байтаў)"
+
+msgid "Filter:"
+msgstr "Фільтр:"
+
+msgid "Find"
+msgstr "Шукаць"
+
+msgid "Find files"
+msgstr "Пошук файлаў"
+
+msgid "Find text"
+msgstr "Шукаць тэкст у файле"
+
+msgid "First match only"
+msgstr "Замяняць толькі адзін раз для кожнага файла"
+
+msgid "Flat buttons"
+msgstr "Плоскія кнопкі"
+
+msgid "Folder"
+msgstr "Каталог"
+
+msgid "Folder tabs"
+msgstr "Укладкі каталогаў"
+
+msgid "Folder {} exists. Merge into it?"
+msgstr "Каталог {} ужо існуе, аб'яднаць?"
+
+msgid "Follow links"
+msgstr "Выкарыcтоўваць спасылкі"
+
+msgid "Fonts"
+msgstr "Шрыфты"
+
+msgid "Format parsing mode:"
+msgstr "Рэжым разбору фармату:"
+
+msgid "Formatting"
+msgstr "Фарматаванне"
+
+msgid "From:"
+msgstr "З:"
+
+msgid "Full"
+msgstr "Падрабязны"
+
+msgid "Function key buttons"
+msgstr "Паказваць кнопкі функцыянальных клавішаў"
+
+msgid "GB"
+msgstr "Гб"
+
+msgid "Gigabytes"
+msgstr "Гігабайтаў"
+
+msgid "Go to Double Commander special path..."
+msgstr "Каталог Double Commander..."
+
+msgid "Go to environment variable..."
+msgstr "Зменная асяроддзя..."
+
+msgid "Go to file"
+msgstr "Перайсці да файла"
+
+msgid "Group"
+msgstr "Група"
+
+msgid "Hide these drives (masks, separated by ;)"
+msgstr "Чорны спіс дыскаў"
+
+msgid "Home folder"
+msgstr "Перайсці да хатняга каталога"
+
+msgid "Hot keys"
+msgstr "Гарачыя клавішы"
+
+msgid "Hotdir name"
+msgstr "Назва выбранага каталога"
+
+msgid "Hotdir path"
+msgstr "Шлях да выбранага каталога"
+
+msgid "ID"
+msgstr "Ідэнтыфікатар"
+
+msgid "ID position"
+msgstr "Пазіцыя ідэнтыфікатара"
+
+msgid "ID seek range"
+msgstr "Дыяпазон пошуку ідэнтыфікатара"
+
+msgid "Icon"
+msgstr "Значок"
+
+msgid "Icon size"
+msgstr "Памер значкоў"
+
+msgid "Ignore"
+msgstr "Не зважаць"
+
+msgid "Ignore All"
+msgstr "Не зважаць ні на што"
+
+msgid "Ignore list"
+msgstr "Спіс выключэнняў"
+
+msgid "Import…"
+msgstr "Імпарт..."
+
+msgid "Include date in log filename"
+msgstr "Уключаць дату ў назву журнала"
+
+msgid "Info: "
+msgstr "Інфармацыя: "
+
+msgid "Insert"
+msgstr "Уставіць"
+
+msgid "Italic"
+msgstr "Курсіў"
+
+msgid "KB"
+msgstr "Кб"
+
+msgid "Keep existing tabs"
+msgstr "Захоўваць існыя ўкладкі"
+
+msgid "Keep made thumbnails in the desktop's thumbnail cache"
+msgstr "Захоўваць мініяцюры ў кэшы"
+
+msgid "Keep the terminal open afterwards"
+msgstr "Пакідаць адкрытым акно тэрмінала пасля выканання праграмы"
+
+msgid "Keyboard"
+msgstr "Ключы"
+
+msgid "Kilobytes"
+msgstr "Кілабайтаў"
+
+msgid "Language"
+msgstr "Мова"
+
+msgid "Launch external"
+msgstr "Запусціць вонкавы загад"
+
+msgid "Layout"
+msgstr "Выгляд"
+
+msgid "Left"
+msgstr "Па леваму краю"
+
+msgid "Left panel shows the right one's folder"
+msgstr "Паказаць бягучы каталог правай панэлі ў левай"
+
+msgid "Limit tab title length to"
+msgstr "Найбольшая працягласць загалоўка ўкладкі"
+
+msgid "Link name"
+msgstr "Назва спасылкі"
+
+msgid "Link to"
+msgstr "Спасылка на"
+
+msgid "List"
+msgstr "Спіс"
+
+msgid "List of \"Find files\" windows"
+msgstr "Спіс акон \"Пошук файлаў\""
+
+msgid "Listing format"
+msgstr "Фармат спіса"
+
+msgid "Load"
+msgstr "Загрузіць"
+
+msgid "Load Selection from Clip&board"
+msgstr "Загрузіць вылучэнне з &буфера абмену"
+
+msgid "Load names from file…  (F3)"
+msgstr "Загрузіць назвы з файла...  (F3)"
+
+msgid "Load tabs from Favorite Tabs"
+msgstr "Загрузіць укладкі з улюбёных"
+
+msgid "Locked with &Directory Changes Allowed"
+msgstr "Заблакаваць з магчымасцю змены &каталога"
+
+msgid "Locked with Directories Opened in New &Tabs"
+msgstr "Заблакаваць і адкрываць каталогі ў новых укладках"
+
+msgid "Log"
+msgstr "Журнал"
+
+msgid "Log errors"
+msgstr "Журнал памылак"
+
+msgid "Log information messages"
+msgstr "Інфармацыйныя паведамленні журнала"
+
+msgid "Log operations"
+msgstr "Журнал аперацый"
+
+msgid "Log result"
+msgstr "Журнал вынікаў"
+
+msgid "Log successful operations"
+msgstr "Паспяховыя аперацыі"
+
+msgid "MB"
+msgstr "Мб"
+
+msgid "Main"
+msgstr "Асноўныя"
+
+msgid "Main font"
+msgstr "Асноўны шрыфт"
+
+msgid "Make path absolute"
+msgstr "Зрабіць шлях абсалютным"
+
+msgid "Make relative to Double Commander special path..."
+msgstr "Зрабіць адносным шляху да адмысловага каталога Double Commander..."
+
+msgid "Make relative to environment variable..."
+msgstr "Зрабіць адноснай зменнай асяроддзя..."
+
+msgid "Make relative to hotdir path"
+msgstr "Зрабіць адносным шляху выбраных каталогаў"
+
+msgid "Megabytes"
+msgstr "Мегабайтаў"
+
+msgid "Menu"
+msgstr "Меню"
+
+msgid "Merge"
+msgstr "Аб'яднаць"
+
+msgid "Merge All"
+msgstr "Аб'яднаць усе"
+
+msgid "Miscellaneous"
+msgstr "Рознае"
+
+msgid "Missing"
+msgstr "Не знойдзена"
+
+msgid "Mode"
+msgstr "Рэжым"
+
+msgid "Modification date/time"
+msgstr "Дата/час змены"
+
+msgid "Mouse"
+msgstr "Мыш"
+
+msgid "Move"
+msgstr "Перамясціць"
+
+msgid "Move \"{}\" to the trash?"
+msgstr "Выдаліць абраны \"{}\" у сметніцу?"
+
+msgid "Move file {}"
+msgstr "Перамясціць файл {}"
+
+msgid "Move to archive"
+msgstr "Перамяшчаць у архіў"
+
+msgid "Move {} items to the trash?"
+msgstr "Выдаліць {} абраныя файлы/каталогі ў сметніцу?"
+
+msgid "Move/rename {} to:"
+msgstr "Перамясціць файл(ы):"
+
+msgid "Move…"
+msgstr "Перамясціць…"
+
+msgid "Moving"
+msgstr "Перамяшчэнне"
+
+msgid "Multi-&Rename Tool"
+msgstr "&Масавая змена назвы"
+
+msgid "Name"
+msgstr "Назва"
+
+msgid "Name without extension"
+msgstr "Назва без пашырэння"
+
+msgid "Name, a-z"
+msgstr "Назва, а-я"
+
+msgid "Network &Connect..."
+msgstr "&Злучыцца з сеткай..."
+
+msgid "Network &Disconnect"
+msgstr "&Адлучыцца ад сеткі"
+
+msgid "Network &Quick Connect..."
+msgstr "&Новае злучэнне..."
+
+msgid "New"
+msgstr "Новы"
+
+msgid "New (Ins)"
+msgstr "Новы (Ins)"
+
+msgid "New file"
+msgstr "Новы файл"
+
+msgid "New name"
+msgstr "Новая назва"
+
+msgid "New name:"
+msgstr "Новая назва:"
+
+msgid "New preset name"
+msgstr "Увядзіце новую назву перадналадаў"
+
+msgid "New search instance..."
+msgstr "Новы асобнік пошуку..."
+
+msgid "New tab name:"
+msgstr "Новая назва ўкладкі:"
+
+msgid "No"
+msgstr "Не"
+
+msgid "None"
+msgstr "Няма"
+
+msgid "Not containing"
+msgstr "Шукаць файлы без тэксту"
+
+msgid "Number of wipe passes:"
+msgstr "Колькасць перазапісаў пры сціранні:"
+
+msgid "OCTAL"
+msgstr "Васьмярковы"
+
+msgid "OK"
+msgstr "Добра"
+
+msgid "Octal"
+msgstr "Васьмярковы"
+
+msgid "Old name"
+msgstr "Старая назва файла"
+
+msgid "Open"
+msgstr "Адкрыць"
+
+msgid "Open &Folder in a New Tab"
+msgstr "Адкрыць &каталог у новай укладцы"
+
+msgid "Open &VFS List"
+msgstr "Адкрыць спіс &VFS"
+
+msgid "Open new tabs next to the current tab (else at the end)"
+msgstr "Адкрывае новую ўкладку побач з бягучай"
+
+msgid "Operation status"
+msgstr "Стан аперацыі"
+
+msgid "Operations &Viewer"
+msgstr "&Сродак прагляду аперацый"
+
+msgid "Options"
+msgstr "Параметры"
+
+msgid "Options (F2)"
+msgstr "Параметры (F2)"
+
+msgid "Others"
+msgstr "Іншае"
+
+msgid "Overwrite"
+msgstr "Перазапісаць"
+
+msgid "Overwrite All"
+msgstr "Перазапісаць усе"
+
+msgid "Overwrite All Larger"
+msgstr "Перазапісаць усе большыя"
+
+msgid "Overwrite All Older"
+msgstr "Перазапісаць усе старэйшыя"
+
+msgid "Overwrite All Smaller"
+msgstr "Перазапісаць усе меншыя"
+
+msgid "Overwrite existing files"
+msgstr "Перазапісаць існыя файлы"
+
+msgid "Overwrite larger"
+msgstr "Перазапісаць усе большыя"
+
+msgid "Overwrite smaller"
+msgstr "Перазапісаць усе меншыя"
+
+msgid "Overwrite:"
+msgstr "Перазапісаць:"
+
+msgid "Owner"
+msgstr "Уладальнік"
+
+msgid "Pack \"{}\" to the archive:"
+msgstr "Файл(ы) у архіве:"
+
+msgid "Pack to file {}"
+msgstr "Запакаваць у файл {}"
+
+msgid "Pack {} items to the archive:"
+msgstr "Файл(ы) у архіве:"
+
+msgid "Pack/Unpack"
+msgstr "Запакаваць/распакаваць"
+
+msgid "Parameters"
+msgstr "Параметры"
+
+msgid "Parent folder"
+msgstr "Перайсці да бацькоўскага каталога"
+
+msgid "Partial name"
+msgstr "Шукаць частку назвы"
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid "Paste"
+msgstr "Уставіць"
+
+msgid "Path"
+msgstr "Шлях"
+
+msgid "Pause"
+msgstr "Прыпыніць"
+
+msgid "Please select only checksum files!"
+msgstr "Калі ласка, абірайце толькі файлы кантрольнай сумы!"
+
+msgid "Plugin"
+msgstr "Убудова"
+
+msgid "Plugins"
+msgstr "Убудовы"
+
+msgid "Preset \"{name}\" already exists. Overwrite?"
+msgstr "Шаблон \"{}\" ужо існуе. Перазапісаць?"
+
+msgid "Preset name"
+msgstr "Назва перадналадаў"
+
+msgid "Presets"
+msgstr "Профілі"
+
+msgid "Process comments with files and folders (descript.ion)"
+msgstr "Апрацоўваць каментары з файламі/каталогамі"
+
+msgid "Program shutdown"
+msgstr "Выключэнне праграмы"
+
+msgid "Program start"
+msgstr "Запуск праграмы"
+
+msgid "Queue (Shift+Enter)"
+msgstr "Чарга (Shift+Enter)"
+
+msgid "Quick search/filter"
+msgstr "Хуткі пошук/фільтраванне"
+
+msgid "Re&verse Order"
+msgstr "Ад&варотны парадак"
+
+msgid "Read"
+msgstr "Чытанне"
+
+msgid "Regular expression"
+msgstr "Рэгулярны выраз"
+
+msgid "Regular expressions"
+msgstr "Рэгулярны выраз"
+
+msgid "Reload the last Favorite Tabs loaded"
+msgstr "Перазагрузіць апошнія загружаныя ўлюбёныя ўкладкі"
+
+msgid "Remove"
+msgstr "Выдаліць"
+
+msgid "Remove (Del)"
+msgstr "Выдаліць (Del)"
+
+msgid "Remove all inactive tabs?"
+msgstr "Выдаліць усе неактыўныя ўкладкі?"
+
+msgid "Remove directory {}"
+msgstr "Выдаліць каталог {}"
+
+msgid "Remove selection"
+msgstr "Прыбраць адмеціну капіявання/выдалення"
+
+msgid "Rename"
+msgstr "Змяніць назву"
+
+msgid "Rename (F9)"
+msgstr "Змяніць назву (F9)"
+
+msgid "Rename existing"
+msgstr "Аўтаматычная змена назвы мэтавых файлаў"
+
+msgid "Rename…  (Shift+F6)"
+msgstr "Змяніць назву…  (Shift+F6)"
+
+msgid "Replace"
+msgstr "Замяніць"
+
+msgid "Replace with"
+msgstr "Замяніць"
+
+msgid "Require a CRC32 verification file"
+msgstr "Стварыць файл кантрольнай сумы"
+
+msgid "Resave on the last Favorite Tabs loaded"
+msgstr "Перазахаваць апошнія загружаныя ўлюбёныя ўкладкі"
+
+msgid "Reserve space"
+msgstr "Рэзерваваць прастору"
+
+msgid "Reset (Ctrl+R)"
+msgstr "Скінуць (Ctrl+R)"
+
+msgid "Restore"
+msgstr "Аднавіць"
+
+msgid "Resume"
+msgstr "Працягнуць"
+
+msgid "Retry"
+msgstr "Паўтарыць"
+
+msgid "Reverse copy direction"
+msgstr "Змяніць напрамак капіявання"
+
+msgid "Right"
+msgstr "Па праваму краю"
+
+msgid "Right panel shows the left one's folder"
+msgstr "Паказаць бягучы каталог левай панэлі ў правай"
+
+msgid "Root folder"
+msgstr "Перайсці да каранёвага каталога"
+
+msgid "Run &Terminal"
+msgstr "Запусціць &тэрмінал"
+
+msgid "Run in terminal"
+msgstr "Запусціць у тэрмінале"
+
+msgid "Sa&ve Selection"
+msgstr "З&ахаваць вылучэнне"
+
+msgid "Save"
+msgstr "Захаваць"
+
+msgid "Save  (Ctrl+S)"
+msgstr "Захаваць  (Ctrl+S)"
+
+msgid "Save Position"
+msgstr "Захаваць пазіцыю"
+
+msgid "Save S&election to File..."
+msgstr "Захаваць вылучэнне ў файл..."
+
+msgid "Save Settings"
+msgstr "Захаваць налады"
+
+msgid "Save as…  (F12)"
+msgstr "Захаваць як...  (F12)"
+
+msgid "Save checksum file(s) to:"
+msgstr "Захаваць файл(ы) кантрольнай сумы ў:"
+
+msgid "Save current tabs to a New Favorite Tabs"
+msgstr "Захаваць бягучыя ўкладкі як новыя улюбёныя"
+
+msgid "Save preset as"
+msgstr "Захаваць перадналады як"
+
+msgid "Save the directory history"
+msgstr "Захоўваць гісторыю каталога"
+
+msgid "Saved left tabs go"
+msgstr "Укладкі, захаваныя злева, адновяцца"
+
+msgid "Saved right tabs go"
+msgstr "Укладкі, захаваныя справа, адновяцца"
+
+msgid "Search"
+msgstr "Пошук"
+
+msgid "Search in"
+msgstr "Запускаць у каталозе"
+
+msgid "Search in archives"
+msgstr "Шукаць у архівах"
+
+msgid "Search:"
+msgstr "Пошук..."
+
+msgid "Select All with the Same E&xtension"
+msgstr "Абраць усе з гэтым пашырэннем"
+
+msgid "Select a &Group..."
+msgstr "Вылучыць &групу..."
+
+msgid "Select for copying (default direction)"
+msgstr "Абраць для капіявання (прадвызначаны напрамак)"
+
+msgid "Select for copying -> (left to right)"
+msgstr "Абраць для капіявання -> (злева ўправа)"
+
+msgid "Select for copying <- (right to left)"
+msgstr "Абраць для капіявання <- (справа ўлева)"
+
+msgid "Select for deleting -> (right)"
+msgstr "Абраць для выдалення -> (справа)"
+
+msgid "Select for deleting <- (left)"
+msgstr "Абраць для выдалення <- (злева)"
+
+msgid "Select for deleting <-> (both)"
+msgstr "Абраць для выдалення <-> (абодва)"
+
+msgid "Selected: {} of {}, files: {} of {}, folders: {} of {}"
+msgstr "Абрана: {} з {}, файлаў: {} з {}, каталогаў: {} з {}"
+
+msgid "Separator"
+msgstr "Падзяляльнік"
+
+msgid "Set all tabs to Locked"
+msgstr "Заблакаваць усе ўкладкі"
+
+msgid "Set all tabs to Normal"
+msgstr "Разблакаваць усе ўкладкі"
+
+msgid "Settings file"
+msgstr "Файл канфігурацыі"
+
+msgid "Sho&w Occupied Space"
+msgstr "Па&казваць памер прасторы, якая выкарыстоўваецца"
+
+msgid "Show &File Properties"
+msgstr "Паказаць уласцівасці &файла"
+
+msgid "Show &Hidden/System Files"
+msgstr "Паказваць с&хаваныя/сістэмныя файлы"
+
+msgid "Show a confirmation window for:"
+msgstr "Паказваць акно пацвярджэння для:"
+
+msgid "Show a tooltip for files in the panels"
+msgstr "Паказваць на файлавай панэлі выплыўныя падказкі"
+
+msgid "Show captions"
+msgstr "Паказваць надпісы"
+
+msgid "Show file extensions"
+msgstr "Паказваць пашырэнні файлаў"
+
+msgid "Show locked tabs with an asterisk *"
+msgstr "Пазначаць заблакаваныя ўкладкі \"*\""
+
+msgid "Show square brackets around directories"
+msgstr "Паказваць квадратныя дужкі ў назвах каталогаў"
+
+msgid "Show the active folder in the window title"
+msgstr "Паказваць бягучы каталог на панэлі загалоўкаў"
+
+msgid "Show the copy/move dialog after a drop"
+msgstr "Паказваць дыялог пацвярджэння пры перацягванні"
+
+msgid "Show the progress of operations at first in:"
+msgstr "Паказваць прагрэс аперацый у:"
+
+msgid "Show the tab row also when there is only one tab"
+msgstr "Паказваць загаловак укладкі нават калі яна адна"
+
+msgid "Show toolbar"
+msgstr "Паказваць панэль прылад"
+
+msgid "Show:"
+msgstr "Паказваць:"
+
+msgid "Size"
+msgstr "Памер"
+
+msgid "Skip"
+msgstr "Прапусціць"
+
+msgid "Skip All"
+msgstr "Прапусціць усё"
+
+msgid "Skip errors of file operations without asking"
+msgstr "Мінаць памылкі падчас аперацый з файламі і выводзіць іх у акно журнала"
+
+msgid "Sorry, no \"Find files\" window yet..."
+msgstr "Выбачайце, вокны пошуку файлаў адсутнічаюць..."
+
+msgid "Sort by &Attributes"
+msgstr "Упарадкаваць па &атрыбутах"
+
+msgid "Sort by &Date"
+msgstr "Упарадкаваць па &даце"
+
+msgid "Sort by &Extension"
+msgstr "Упарадкаваць па &пашырэнні"
+
+msgid "Sort by &Name"
+msgstr "Упарадкаваць па &назве"
+
+msgid "Sort by &Size"
+msgstr "Упарадкаваць па &памеры"
+
+msgid "Sorting"
+msgstr "Упарадкаванне"
+
+msgid "Sorting directories:"
+msgstr "Упарадкаванне каталогаў:"
+
+msgid "Special Dirs"
+msgstr "Адмысловыя каталогі"
+
+msgid "Speed {}/s, time remaining {}"
+msgstr "Хуткасць {}/s, часу засталося {}"
+
+msgid "Spl&it File..."
+msgstr "Падзя&ліць файл..."
+
+msgid "Split the file to directory:"
+msgstr "Разбіць файл у каталог:"
+
+msgid "Start"
+msgstr "Пачаць"
+
+msgid "Start (Enter)"
+msgstr "Пачаць (Enter)"
+
+msgid "Start path"
+msgstr "Шлях запуску"
+
+msgid "Start/shutdown"
+msgstr "Уключэнне/выключэнне"
+
+msgid "Status line"
+msgstr "Паказваць панэль стану"
+
+msgid "Sticky"
+msgstr "Мацавальны"
+
+msgid "Stop"
+msgstr "Спыніць"
+
+msgid "Stopped"
+msgstr "Спынена"
+
+msgid "Style"
+msgstr "Стыль"
+
+msgid "Subfolders"
+msgstr "Шукаць падкаталогі"
+
+msgid "Submenu name"
+msgstr "Назва падменю"
+
+msgid "Swap &Panels"
+msgstr "Памяняць &панэлі"
+
+msgid "Switch to &Previous Tab"
+msgstr "Перайсці да &папярэдняй укладкі"
+
+msgid "Switch to Nex&t Tab"
+msgstr "Перайсці да нас&тупнай укладкі"
+
+msgid "Symbolic link"
+msgstr "Сімвалічная спасылка"
+
+msgid "Syn&chronize dirs..."
+msgstr "Сінхранізаваць каталогі..."
+
+msgid "Synchronize"
+msgstr "Сінхранізаваць"
+
+msgid "Synchronize directories"
+msgstr "Сінхранізаваць каталогі"
+
+msgid "Synchronize:"
+msgstr "Сінхранізаваць:"
+
+msgid "TB"
+msgstr "Тб"
+
+msgid "Tab &Options"
+msgstr "&Параметры ўкладкі"
+
+msgid "Tabs"
+msgstr "Укладкі"
+
+msgid "Target"
+msgstr "Мэта"
+
+msgid "Target &= Source"
+msgstr "Мэта = Крыніца"
+
+msgid "Terabytes"
+msgstr "Тэрабайтаў"
+
+msgid "Terminal"
+msgstr "Тэрмінал"
+
+msgid "Test file integrity {}"
+msgstr "Праверыць файл {} на цэласнасць"
+
+msgid "Text"
+msgstr "Тэкст"
+
+msgid "The passwords differ. "
+msgstr "Паролі адрозніваюцца!"
+
+msgid "There is not enough free space. Copy it anyway?"
+msgstr "На мэтавым дыску не стае вольнага месца. Працягнуць?"
+
+msgid "This tab ({title}) is locked! Open directory in another tab?"
+msgstr "Гэтая ўкладка ({}) заблакаваная! Адкрыць каталог у іншай укладцы?"
+
+msgid "Thumbnails"
+msgstr "Мініяцюры"
+
+msgid "Time"
+msgstr "Час"
+
+msgid "To panel"
+msgstr "На панэль"
+
+msgid "To:"
+msgstr "У:"
+
+msgid "Toolbar"
+msgstr "Панэль інструментаў"
+
+msgid "Tools"
+msgstr "Інструменты"
+
+msgid "Tooltip"
+msgstr "Падказка"
+
+msgid "Tooltips"
+msgstr "Падказкі"
+
+msgid "Tree view menu"
+msgstr "Меню ў выглядзе дрэва"
+
+msgid "Type"
+msgstr "Тып"
+
+msgid "Unix file attributes"
+msgstr "Unix-атрыбуты файлаў"
+
+msgid "Unselect All with the Same Ex&tension"
+msgstr "Прыбраць вылучэнне з файлаў з такім жа пашы&рэннем"
+
+msgid "Unselect a Gro&up..."
+msgstr "Прыбраць вылучэнне з &групы..."
+
+msgid "Up"
+msgstr "Уверх"
+
+msgid "Up (Alt+↑)"
+msgstr "Уверх (Alt+↑)"
+
+msgid "Use Double Commander special path..."
+msgstr "Выкарыстаць адмысловыя шляхі Double Commander..."
+
+msgid "Use an external differ"
+msgstr "Выкарыстоўваць вонкавую праграму"
+
+msgid "Use an external editor (F4)"
+msgstr "Выкарыстоўваць вонкавую праграму"
+
+msgid "Use an external viewer (F3)"
+msgstr "Выкарыстоўваць вонкавую праграму"
+
+msgid "Use archive name without extension as list"
+msgstr "Выкарыстоўваць назву архіва без пашырэння, як спіс"
+
+msgid "Use environment variable..."
+msgstr "Выкарыстоўваць зменную асяроддзя..."
+
+msgid "Use hotdir path"
+msgstr "Выкарыстаць шлях выбраных каталогаў"
+
+msgid "Use relative path when possible"
+msgstr "Адносны шлях па магчымасці"
+
+msgid "User interface"
+msgstr "Інтэрфейс карыстальніка"
+
+msgid "Variable"
+msgstr "Зменная"
+
+msgid "Version"
+msgstr "Версія"
+
+msgid "View"
+msgstr "Праглядзець"
+
+msgid "View all"
+msgstr "Праглядзець усё"
+
+msgid "View current search instances"
+msgstr "Паказаць спіс запушчаных акон пошуку"
+
+msgid "View left"
+msgstr "Паказаць злева"
+
+msgid "View right"
+msgstr "Паказаць справа"
+
+msgid "Viewer"
+msgstr "Праграма для прагляду"
+
+msgid "When cannot set property"
+msgstr "Калі немагчыма вызначыць уласцівасць"
+
+msgid "When directory exists"
+msgstr "Калі каталог існуе"
+
+msgid "When file exists"
+msgstr "Калі файл існуе"
+
+msgid "Whole words"
+msgstr "Толькі цэлыя словы"
+
+msgid "Width"
+msgstr "Шырыня"
+
+msgid "Windows file attributes"
+msgstr "Windows-атрыбуты файлаў"
+
+msgid "Wipe"
+msgstr "Сцерці"
+
+msgid "Wipe file {}"
+msgstr "Сцерці файл {}"
+
+msgid "Wipe selected \"{}\"?"
+msgstr "Сцерці абраны \"{}\"?"
+
+msgid "Wipe {} selected files/directories?"
+msgstr "Сцерці {} абраныя файлы/каталогі?"
+
+msgid "With file:"
+msgstr "З файлам:"
+
+msgid "Write"
+msgstr "Запісаць"
+
+msgid "Yes"
+msgstr "Так"
+
+msgid "all"
+msgstr "Усё"
+
+msgid "asking"
+msgstr "Чаканне адказу ад карыстальніка"
+
+msgid "by content"
+msgstr "па змесціву"
+
+msgid "characters"
+msgstr "сімвалаў"
+
+msgid "content"
+msgstr "па змесціву"
+
+msgid "days"
+msgstr "Дзень(ён)"
+
+msgid "hash"
+msgstr "па хэшу"
+
+msgid "hours"
+msgstr "Гадзіна(ы)"
+
+msgid "minutes"
+msgstr "Хвіліна(ы)"
+
+msgid "months"
+msgstr "Месяц(ы)"
+
+msgid "name"
+msgstr "па назве"
+
+msgid "paused"
+msgstr "Прыпынена"
+
+msgid "seconds"
+msgstr "Секунда(ы)"
+
+msgid "size"
+msgstr "па памеры"
+
+msgid "weeks"
+msgstr "Тыдзень(і)"
+
+msgid "years"
+msgstr "Год(ы)"
+
+msgid "{} is read-only or hidden. Delete it?"
+msgstr "Файл {} пазначаны як толькі для чытання/схаваны/сістэмны. Выдаліць яго ?"

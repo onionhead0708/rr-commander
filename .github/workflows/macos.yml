@@ -1,0 +1,128 @@
+# macOS build (ADR-000078). By hand, or called by release.yml: macOS minutes
+# are expensive on a private repository.
+name: macOS build
+
+on:
+  workflow_call:
+    inputs:
+      target:
+        type: string
+        default: aarch64-apple-darwin
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Mac type
+        type: choice
+        default: aarch64-apple-darwin
+        options:
+          - aarch64-apple-darwin
+          - x86_64-apple-darwin
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-build
+  cancel-in-progress: true
+
+env:
+  TARGET: ${{ inputs.target }}
+  MACOSX_DEPLOYMENT_TARGET: "11.0"
+  CARGO_TERM_COLOR: never
+  CARGO_INCREMENTAL: "0"
+  CARGO_PROFILE_RELEASE_STRIP: symbols
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Rust
+        run: |
+          rustup toolchain install stable --profile minimal --target "$TARGET"
+          rustup default stable
+          rustc -vV
+
+      - name: Restore the cache
+        id: cache
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            target/${{ inputs.target }}/release
+            target/release
+          key: macos-${{ inputs.target }}-${{ hashFiles('Cargo.lock') }}-${{ github.run_id }}
+          restore-keys: |
+            macos-${{ inputs.target }}-${{ hashFiles('Cargo.lock') }}-
+            macos-${{ inputs.target }}-
+
+      - name: Build
+        run: cargo build --release --locked -p dc-ui --target "$TARGET"
+
+      - name: Save the cache
+        if: always() && steps.cache.outcome == 'success'
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            target/${{ inputs.target }}/release
+            target/release
+          key: ${{ steps.cache.outputs.cache-primary-key }}
+
+      - name: Make the app
+        run: |
+          scripts/macos-bundle.sh "target/$TARGET/release/dblcmdr" dist
+          # Zipped here: the artifact upload drops the executable bit.
+          ditto -c -k --keepParent "dist/RR Commander.app" "dist/dblcmdr-$TARGET.zip"
+
+      - name: Upload the app
+        uses: actions/upload-artifact@v7
+        with:
+          name: dblcmdr-${{ inputs.target }}
+          path: dist/dblcmdr-*.zip
+          retention-days: 5
+
+      # An Intel program would need Rosetta on this machine.
+      - name: Start the app
+        if: inputs.target == 'aarch64-apple-darwin'
+        run: |
+          mkdir -p check/thumbs/folder
+          # Files for the thumbnails, shown by tabs "of the last run" beside
+          # the icons of the programs.
+          cp assets/icon/dblcmdr-512.png check/thumbs/
+          cp assets/icon/dblcmdr-512.png check/thumbs/folder/
+          sips -s format heic assets/icon/dblcmdr-512.png --out check/thumbs/photo.heic || true
+          sips -s format pdf assets/icon/dblcmdr-512.png --out check/thumbs/page.pdf || true
+          cp README.md check/thumbs/text.md
+          config="$HOME/Library/Application Support/dblcmdr"
+          mkdir -p "$config"
+          printf '[[%s.tabs]]\npath = "%s"\nview = "%s"\n' \
+            left "$PWD/check/thumbs" thumbnails left "$PWD" columns \
+            right /Applications columns right /System/Applications thumbnails \
+            > "$config/tabs.toml"
+          RUST_BACKTRACE=1 "dist/RR Commander.app/Contents/MacOS/dblcmdr" > check/log.txt 2>&1 &
+          app=$!
+          sleep 15
+          screencapture -x check/screen.png || true
+          if kill -0 "$app" 2>/dev/null; then
+            echo "still running after 15 s"
+            kill "$app"
+          else
+            echo "the app ended by itself"
+            cat check/log.txt
+            exit 1
+          fi
+          cat check/log.txt
+
+      - name: Upload the screenshot and log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: start-check-${{ inputs.target }}
+          path: check
+          if-no-files-found: ignore
+          retention-days: 5

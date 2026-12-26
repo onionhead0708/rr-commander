@@ -1,0 +1,130 @@
+--- a/gpui-pre-macos/Cargo.toml
++++ b/gpui-pre-macos/Cargo.toml
+@@ -159,6 +159,7 @@ features = [
+     "NSButton",
+     "NSControl",
+     "NSDraggingItem",
++    "NSDraggingSession",
+     "NSFilePromiseProvider",
+     "NSFilePromiseReceiver",
+     "NSGraphics",
+--- a/gpui-pre-macos/src/platform_drag.rs
++++ b/gpui-pre-macos/src/platform_drag.rs
+@@ -20,13 +20,16 @@ use gpui::{
+     DragAction, DragActions, DragEventHandler, DragFile, DragFilePromise, DragIcon,
+     DragSourceEvent, DragSourceRequest, PlatformDropData, StartDragError,
+ };
++use std::cell::RefCell;
++
+ use objc2::{
+-    AnyThread, DefinedClass, define_class, msg_send,
++    AnyThread, DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send,
+     rc::Retained,
+     runtime::{AnyObject, NSObject, NSObjectProtocol, ProtocolObject},
+ };
+ use objc2_app_kit::{
+-    NSBitmapImageRep, NSDeviceRGBColorSpace, NSDraggingItem, NSFilePromiseProvider,
++    NSBitmapImageRep, NSDeviceRGBColorSpace, NSDragOperation, NSDraggingContext, NSDraggingItem,
++    NSDraggingSession, NSDraggingSource, NSFilePromiseProvider,
+     NSFilePromiseProviderDelegate, NSFilePromiseReceiver, NSImage, NSPasteboardWriting,
+ };
+ use objc2_foundation::{
+@@ -183,6 +186,11 @@ pub(crate) fn dragging_items(
+                     log::warn!("drag: skipped a path with a NUL byte");
+                     continue;
+                 };
++                log::debug!(
++                    "drag: item {} is {:?}",
++                    items.count(),
++                    url.absoluteString().map(|url| url.to_string())
++                );
+                 new_item(ProtocolObject::from_ref(&*url))
+             }
+             DragFile::Promise(promise) => {
+@@ -335,3 +343,63 @@ fn promise_provider(promise: &DragFilePromise) -> Retained<NSFilePromiseProvider
+     unsafe { provider.setUserInfo(Some(delegate.as_ref())) };
+     provider
+ }
++
++/// The dragging source: an object of its own, as Double Commander has, rather
++/// than the window. With the window as the source, Finder moved the app bundle
++/// in place of the first dragged file after the app had been installed by a
++/// Finder drag. The window keeps the session state; this forwards to it.
++pub(crate) fn dragging_source(window: Retained<AnyObject>) -> Retained<AnyObject> {
++    let mtm = MainThreadMarker::new().expect("drags start on the main thread");
++    let source = DragSource::alloc(mtm).set_ivars(SourceIvars { window });
++    // SAFETY: plain NSObject initialiser.
++    let source: Retained<DragSource> = unsafe { msg_send![super(source), init] };
++    // AppKit does not keep the source alive: kept until the next drag.
++    CURRENT_SOURCE.with(|current| current.replace(Some(source.clone())));
++    source.into_super().into()
++}
++
++thread_local! {
++    static CURRENT_SOURCE: RefCell<Option<Retained<DragSource>>> = const { RefCell::new(None) };
++}
++
++struct SourceIvars {
++    window: Retained<AnyObject>,
++}
++
++define_class!(
++    // SAFETY: NSObject has no subclassing requirements; no Drop is implemented.
++    #[unsafe(super(NSObject))]
++    #[thread_kind = MainThreadOnly]
++    #[name = "GPUIDraggingSource"]
++    #[ivars = SourceIvars]
++    struct DragSource;
++
++    // SAFETY: NSObjectProtocol has no safety requirements.
++    unsafe impl NSObjectProtocol for DragSource {}
++
++    // SAFETY: the signatures are those of the protocol; the window class
++    // implements both selectors with the same signatures.
++    unsafe impl NSDraggingSource for DragSource {
++        #[unsafe(method(draggingSession:sourceOperationMaskForDraggingContext:))]
++        fn operation_mask(
++            &self,
++            session: &NSDraggingSession,
++            context: NSDraggingContext,
++        ) -> NSDragOperation {
++            let window = &*self.ivars().window;
++            // SAFETY: see above.
++            unsafe {
++                msg_send![window, draggingSession: session, sourceOperationMaskForDraggingContext: context]
++            }
++        }
++
++        #[unsafe(method(draggingSession:endedAtPoint:operation:))]
++        fn ended(&self, session: &NSDraggingSession, point: NSPoint, operation: NSDragOperation) {
++            let window = &*self.ivars().window;
++            // SAFETY: see above.
++            unsafe {
++                let _: () = msg_send![window, draggingSession: session, endedAtPoint: point, operation: operation];
++            }
++        }
++    }
++);
+--- a/gpui-pre-macos/src/window.rs
++++ b/gpui-pre-macos/src/window.rs
+@@ -2390,6 +2390,11 @@ impl PlatformWindow for MacWindow {
+         .ok_or(gpui::StartDragError::NoInputEvent)?;
+ 
+         let items = platform_drag::dragging_items(&event, &request)?;
++        // SAFETY: the window is a live NSWindow.
++        let window = unsafe { Retained::retain(native_window.cast()) }
++            .ok_or_else(|| gpui::StartDragError::Platform("no window".to_owned()))?;
++        let source = platform_drag::dragging_source(window);
++        let source: id = Retained::as_ptr(&source).cast_mut().cast();
+         // Stored first: AppKit asks for the operations right away.
+         let session = PlatformDragSession::new(request, &drop_formats);
+         self.0.lock().platform_drag = Some(session);
+@@ -2400,7 +2405,7 @@ impl PlatformWindow for MacWindow {
+                 native_view,
+                 beginDraggingSessionWithItems: Retained::as_ptr(&items) as id
+                 event: Retained::as_ptr(&event) as id
+-                source: native_window
++                source: source
+             ]
+         };
+         let mut state = self.0.lock();

@@ -1,0 +1,2461 @@
+# Made from Double Commander's translation by scripts/update-languages.py.
+# Copyright (C) its translators; GPL-2.0-or-later. Do not edit by hand.
+msgid ""
+msgstr ""
+"Language: zh_TW\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Native-Language: 繁體中文\n"
+
+msgctxt "cm_About.caption"
+msgid "&About"
+msgstr "關於 (&A)"
+
+msgctxt "cm_ActivateTabByIndex.caption"
+msgid "Activate Tab By Index"
+msgstr "按索引激活分頁"
+
+msgctxt "cm_AddFilenameToCmdLine.caption"
+msgid "Add file name to command line"
+msgstr "加入檔案名稱到指令行"
+
+msgctxt "cm_AddNewSearch.caption"
+msgid "New search instance..."
+msgstr "新建搜尋實例..."
+
+msgctxt "cm_AddPathAndFilenameToCmdLine.caption"
+msgid "Add path and file name to command line"
+msgstr "加入路徑和檔案名稱到指令行"
+
+msgctxt "cm_AddPathToCmdLine.caption"
+msgid "Copy path to command line"
+msgstr "複製路徑到指令行"
+
+msgctxt "cm_AddPlugin.caption"
+msgid "Add Plugin"
+msgstr "添加插件"
+
+msgctxt "cm_AddToStash.caption"
+msgid "Add to Stash"
+msgstr "添加至暫存區"
+
+msgctxt "cm_Benchmark.caption"
+msgid "&Benchmark"
+msgstr "基準測試(&B)"
+
+msgctxt "cm_BriefView.caption"
+msgid "Brief view"
+msgstr "簡要"
+
+msgctxt "cm_BriefView.hint"
+msgid "Brief View"
+msgstr "簡要檢視"
+
+msgctxt "cm_CalculateSpace.caption"
+msgid "Calculate &Occupied Space"
+msgstr "計算佔用空間 (&O)"
+
+msgctxt "cm_ChangeDir.caption"
+msgid "Change directory"
+msgstr "變更資料夾"
+
+msgctxt "cm_ChangeDirToHome.caption"
+msgid "Change directory to home"
+msgstr "切換到個人資料夾"
+
+msgctxt "cm_ChangeDirToParent.caption"
+msgid "Change Directory To Parent"
+msgstr "回到上一層資料夾"
+
+msgctxt "cm_ChangeDirToRoot.caption"
+msgid "Change directory to root"
+msgstr "變更到根資料夾"
+
+msgctxt "cm_CheckSumCalc.caption"
+msgid "Calculate Check&sum..."
+msgstr "計算校驗碼... (&S)"
+
+msgctxt "cm_CheckSumVerify.caption"
+msgid "&Verify Checksum..."
+msgstr "核實校驗碼... (&V)"
+
+msgctxt "cm_ClearLogFile.caption"
+msgid "Clear log file"
+msgstr "清除記錄檔案"
+
+msgctxt "cm_ClearLogWindow.caption"
+msgid "Clear log window"
+msgstr "清除記錄視窗"
+
+msgctxt "cm_CloseAllTabs.caption"
+msgid "Close &All Tabs"
+msgstr "關閉所有分頁 (&A)"
+
+msgctxt "cm_CloseDuplicateTabs.caption"
+msgid "Close Duplicate Tabs"
+msgstr "關閉重復分頁"
+
+msgctxt "cm_CloseTab.caption"
+msgid "&Close Tab"
+msgstr "關閉分頁 (&C)"
+
+msgctxt "cm_CmdLineNext.caption"
+msgid "Next Command Line"
+msgstr "下一個指令"
+
+msgctxt "cm_CmdLineNext.hint"
+msgid "Set command line to next command in history"
+msgstr "將歷史記錄中的下一個指令設置到指令行"
+
+msgctxt "cm_CmdLinePrev.caption"
+msgid "Previous Command Line"
+msgstr "上一個指令"
+
+msgctxt "cm_CmdLinePrev.hint"
+msgid "Set command line to previous command in history"
+msgstr "將歷史記錄中的上一個指令設置到指令行"
+
+msgctxt "cm_ColumnsView.caption"
+msgid "Full"
+msgstr "完整"
+
+msgctxt "cm_ColumnsView.hint"
+msgid "Columns View"
+msgstr "欄位檢視"
+
+msgctxt "cm_CompareContents.caption"
+msgid "Compare by &Contents"
+msgstr "比較檔案內容 (&C)"
+
+msgctxt "cm_CompareDirectories.caption"
+msgid "Compare Directories"
+msgstr "比較資料夾"
+
+msgctxt "cm_CompareDirectories.hint"
+msgid "Compare Directories"
+msgstr "比較資料夾"
+
+msgctxt "cm_ConfigArchivers.caption"
+msgid "Configuration of Archivers"
+msgstr "壓縮檔案配置"
+
+msgctxt "cm_ConfigDirHotList.caption"
+msgid "Configuration of Directory Hotlist"
+msgstr "常用資料夾清單配置"
+
+msgctxt "cm_ConfigFavoriteTabs.caption"
+msgid "Configuration of Favorite Tabs"
+msgstr "「我的最愛」配置"
+
+msgctxt "cm_ConfigFolderTabs.caption"
+msgid "Configuration of folder tabs"
+msgstr "資料夾分頁配置"
+
+msgctxt "cm_ConfigHotKeys.caption"
+msgid "Configuration of hot keys"
+msgstr "熱鍵配置"
+
+msgctxt "cm_ConfigPlugins.caption"
+msgid "Configuration of Plugins"
+msgstr "插件配置"
+
+msgctxt "cm_ConfigSavePos.caption"
+msgid "Save Position"
+msgstr "儲存位置"
+
+msgctxt "cm_ConfigSaveSettings.caption"
+msgid "Save Settings"
+msgstr "儲存設定"
+
+msgctxt "cm_ConfigSearches.caption"
+msgid "Configuration of searches"
+msgstr "搜尋配置"
+
+msgctxt "cm_ConfigToolbars.caption"
+msgid "Toolbar..."
+msgstr "工具列..."
+
+msgctxt "cm_ConfigTooltips.caption"
+msgid "Configuration of tooltips"
+msgstr "工具提示配置"
+
+msgctxt "cm_ConfigTreeViewMenus.caption"
+msgid "Configuration of Tree View Menu"
+msgstr "樹形檢視選單配置"
+
+msgctxt "cm_ConfigTreeViewMenusColors.caption"
+msgid "Configuration of Tree View Menu Colors"
+msgstr "樹形檢視選單顏色配置"
+
+msgctxt "cm_ContextMenu.caption"
+msgid "Show context menu"
+msgstr "顯示內文選單"
+
+msgctxt "cm_Copy.caption"
+msgid "Copy"
+msgstr "複製"
+
+msgctxt "cm_CopyAllTabsToOpposite.caption"
+msgid "Copy all tabs to opposite side"
+msgstr "將所有分頁複製到對側"
+
+msgctxt "cm_CopyFileDetailsToClip.caption"
+msgid "Copy all shown &columns"
+msgstr "複製所有顯示的欄 (&C)"
+
+msgctxt "cm_CopyFullNamesToClip.caption"
+msgid "Copy Filename(s) with Full &Path"
+msgstr "複製包含完整路徑的檔案名稱"
+
+msgctxt "cm_CopyNamesToClip.caption"
+msgid "Copy &Filename(s) to Clipboard"
+msgstr "複製檔案名稱到剪貼簿 (&F)"
+
+msgctxt "cm_CopyNetNamesToClip.caption"
+msgid "Copy names with UNC path"
+msgstr "使用網路路徑複製名稱"
+
+msgctxt "cm_CopyNoAsk.caption"
+msgid "Copy files without asking for confirmation"
+msgstr "無需確認複製檔案"
+
+msgctxt "cm_CopyPathNoSepOfFilesToClip.caption"
+msgid "Copy Full Path of selected file(s) with no ending dir separator"
+msgstr "複製所選文件的不含路徑結束分隔符的完整路徑"
+
+msgctxt "cm_CopyPathOfFilesToClip.caption"
+msgid "Copy Full Path of selected file(s)"
+msgstr "複製所選文件的完整路徑"
+
+msgctxt "cm_CopySamePanel.caption"
+msgid "Copy to same panel"
+msgstr "複製到同面板下"
+
+msgctxt "cm_CopyToClipboard.caption"
+msgid "&Copy"
+msgstr "複製 (&C)"
+
+msgctxt "cm_CountDirContent.caption"
+msgid "Sho&w Occupied Space"
+msgstr "顯示佔用空間 (&W)"
+
+msgctxt "cm_CutToClipboard.caption"
+msgid "Cu&t"
+msgstr "剪下 (&T)"
+
+msgctxt "cm_DebugShowCommandParameters.caption"
+msgid "Show Command Parameters"
+msgstr "顯示指令參數"
+
+msgctxt "cm_Delete.caption"
+msgid "Delete"
+msgstr "刪除"
+
+msgctxt "cm_DeleteSearches.caption"
+msgid "For all searches, cancel, close and free memory"
+msgstr "取消並關閉所有「搜尋」，並釋放內存"
+
+msgctxt "cm_DirHistory.caption"
+msgid "Directory history"
+msgstr "資料夾歷史記錄"
+
+msgctxt "cm_DirHotList.caption"
+msgid "Directory &Hotlist"
+msgstr "常用資料夾清單 (&H)"
+
+msgctxt "cm_DoAnyCmCommand.caption"
+msgid "Execute &internal command..."
+msgstr "執行内部指令 (&I)..."
+
+msgctxt "cm_DoAnyCmCommand.hint"
+msgid "Select any command and execute it"
+msgstr "選擇任意指令並執行"
+
+msgctxt "cm_Edit.caption"
+msgid "Edit"
+msgstr "編輯"
+
+msgctxt "cm_EditComment.caption"
+msgid "Edit Co&mment..."
+msgstr "編輯註解... (&M)"
+
+msgctxt "cm_EditNew.caption"
+msgid "Edit new file"
+msgstr "編輯新檔案"
+
+msgctxt "cm_EditPath.caption"
+msgid "Edit path field above file list"
+msgstr "變更路徑"
+
+msgctxt "cm_EmptyStash.caption"
+msgid "Empty Stash"
+msgstr "清空暫存區"
+
+msgctxt "cm_Exchange.caption"
+msgid "Swap &Panels"
+msgstr "交換面板 (&P)"
+
+msgctxt "cm_ExecuteScript.caption"
+msgid "Execute Script"
+msgstr "執行指令碼"
+
+msgctxt "cm_Exit.caption"
+msgid "E&xit"
+msgstr "離開 (&X)"
+
+msgctxt "cm_ExtractFiles.caption"
+msgid "&Extract Files..."
+msgstr "解壓縮檔案... (&E)"
+
+msgctxt "cm_FileAssoc.caption"
+msgid "Configuration of File &Associations"
+msgstr "檔案關聯設置 (&A)"
+
+msgctxt "cm_FileLinker.caption"
+msgid "Com&bine Files..."
+msgstr "合併檔案... (&B)"
+
+msgctxt "cm_FileProperties.caption"
+msgid "Show &File Properties"
+msgstr "顯示檔案內容 (&F)"
+
+msgctxt "cm_FileSpliter.caption"
+msgid "Spl&it File..."
+msgstr "分割檔案... (&I)"
+
+msgctxt "cm_FlatView.caption"
+msgid "&Flat view"
+msgstr "平面檢視 (&F)"
+
+msgctxt "cm_FlatViewSel.caption"
+msgid "&Flat view, only selected"
+msgstr "平面檢視 (&F)，僅被選中時"
+
+msgctxt "cm_FocusCmdLine.caption"
+msgid "Focus command line"
+msgstr "切換到指令行"
+
+msgctxt "cm_FocusSwap.caption"
+msgid "Swap focus"
+msgstr "交換焦點"
+
+msgctxt "cm_FocusSwap.hint"
+msgid "Switch between left and right file list"
+msgstr "左右側切換"
+
+msgctxt "cm_FocusTreeView.caption"
+msgid "Focus on tree view"
+msgstr "聚焦到樹形檢視"
+
+msgctxt "cm_FocusTreeView.hint"
+msgid "Switch between current file list and tree view (if enabled)"
+msgstr "切換當前文件清單和樹形檢視（如果已啓用）"
+
+msgctxt "cm_GoToFirstEntry.caption"
+msgid "Place cursor on first folder or file"
+msgstr "將指標放在第一個資料夾或檔案上"
+
+msgctxt "cm_GoToFirstFile.caption"
+msgid "Place cursor on first file in list"
+msgstr "移到清單中第一個檔案"
+
+msgctxt "cm_GoToLastEntry.caption"
+msgid "Place cursor on last folder or file"
+msgstr "將遊標放在最後一個資料夾或檔案上"
+
+msgctxt "cm_GoToLastFile.caption"
+msgid "Place cursor on last file in list"
+msgstr "移到清單中最後一個檔案"
+
+msgctxt "cm_GoToNextEntry.caption"
+msgid "Place cursor on next folder or file"
+msgstr "將遊標放在下一個資料夾或檔案上"
+
+msgctxt "cm_GoToPrevEntry.caption"
+msgid "Place cursor on previous folder or file"
+msgstr "將遊標放在上一個資料夾或檔案上"
+
+msgctxt "cm_HardLink.caption"
+msgid "Create &Hard Link..."
+msgstr "建立硬式連結... (&H)"
+
+msgctxt "cm_HelpIndex.caption"
+msgid "&Contents"
+msgstr "內容 (&C)"
+
+msgctxt "cm_HorizontalFilePanels.caption"
+msgid "&Horizontal Panels Mode"
+msgstr "水平面板模式 (&H)"
+
+msgctxt "cm_Keyboard.caption"
+msgid "&Keyboard"
+msgstr "鍵盤配置 (&K)"
+
+msgctxt "cm_LeftBriefView.caption"
+msgid "Brief view on left panel"
+msgstr "左面板簡要檢視"
+
+msgctxt "cm_LeftColumnsView.caption"
+msgid "Columns view on left panel"
+msgstr "左面板欄位檢視"
+
+msgctxt "cm_LeftEqualRight.caption"
+msgid "Left &= Right"
+msgstr "左面板 &= 右面板"
+
+msgctxt "cm_LeftFlatView.caption"
+msgid "&Flat view on left panel"
+msgstr "左面板平面檢視 (&F)"
+
+msgctxt "cm_LeftOpenDrives.caption"
+msgid "Open left drive list"
+msgstr "開啟左面板磁碟清單"
+
+msgctxt "cm_LeftReverseOrder.caption"
+msgid "Re&verse order on left panel"
+msgstr "左面板反向排序 (&V)"
+
+msgctxt "cm_LeftSortByAttr.caption"
+msgid "Sort left panel by &Attributes"
+msgstr "左面板依屬性排序 (&A)"
+
+msgctxt "cm_LeftSortByDate.caption"
+msgid "Sort left panel by &Date"
+msgstr "左面板依日期排序 (&D)"
+
+msgctxt "cm_LeftSortByExt.caption"
+msgid "Sort left panel by &Extension"
+msgstr "左面板依副檔名排序 (&E)"
+
+msgctxt "cm_LeftSortByName.caption"
+msgid "Sort left panel by &Name"
+msgstr "左面板依檔名排序 (&N)"
+
+msgctxt "cm_LeftSortBySize.caption"
+msgid "Sort left panel by &Size"
+msgstr "左面板依大小排序 (&S)"
+
+msgctxt "cm_LeftThumbView.caption"
+msgid "Thumbnails view on left panel"
+msgstr "左面板縮圖檢視"
+
+msgctxt "cm_LoadFavoriteTabs.caption"
+msgid "Load tabs from Favorite Tabs"
+msgstr "從「我的最愛」載入分頁"
+
+msgctxt "cm_LoadList.caption"
+msgid "Load List"
+msgstr "載入清單"
+
+msgctxt "cm_LoadList.hint"
+msgid "Load list of files/folders from the specified text file"
+msgstr "從指定的文字檔案中載入檔案/資料夾列表"
+
+msgctxt "cm_LoadSelectionFromClip.caption"
+msgid "Load Selection from Clip&board"
+msgstr "從剪貼簿載入所選項目 (&B)"
+
+msgctxt "cm_LoadSelectionFromFile.caption"
+msgid "&Load Selection from File..."
+msgstr "從檔案載入所選項目 (&L)..."
+
+msgctxt "cm_LoadTabs.caption"
+msgid "&Load Tabs from File"
+msgstr "从档案载入分頁 (&L)"
+
+msgctxt "cm_MainFontZoomIn.caption"
+msgid "Zoom In"
+msgstr "放大"
+
+msgctxt "cm_MainFontZoomOut.caption"
+msgid "Zoom Out"
+msgstr "縮小"
+
+msgctxt "cm_MakeDir.caption"
+msgid "Create &Directory"
+msgstr "建立資料夾"
+
+msgctxt "cm_MapNetworkDrive.caption"
+msgid "Map Network Drive..."
+msgstr "映射網路磁碟..."
+
+msgctxt "cm_MarkCurrentExtension.caption"
+msgid "Select All with the Same E&xtension"
+msgstr "選擇所有相同副檔名 (&X)"
+
+msgctxt "cm_MarkCurrentName.caption"
+msgid "Select all files with same name"
+msgstr "選擇所有檔名相同的档案"
+
+msgctxt "cm_MarkCurrentNameExt.caption"
+msgid "Select all files with same name and extension"
+msgstr "選擇所有檔名和副檔名相同的档案"
+
+msgctxt "cm_MarkCurrentPath.caption"
+msgid "Select all in same path"
+msgstr "選擇同一路徑中的所有內容"
+
+msgctxt "cm_MarkInvert.caption"
+msgid "&Invert Selection"
+msgstr "反向選擇 (&I)"
+
+msgctxt "cm_MarkMarkAll.caption"
+msgid "&Select All"
+msgstr "全選 (&S)"
+
+msgctxt "cm_MarkMinus.caption"
+msgid "Unselect a Gro&up..."
+msgstr "取消所選群組... (&U)"
+
+msgctxt "cm_MarkPlus.caption"
+msgid "Select a &Group..."
+msgstr "選擇群組 (&G)"
+
+msgctxt "cm_MarkUnmarkAll.caption"
+msgid "&Unselect All"
+msgstr "取消全選 (&U)"
+
+msgctxt "cm_Minimize.caption"
+msgid "Minimize window"
+msgstr "最小化視窗"
+
+msgctxt "cm_MoveTabLeft.caption"
+msgid "Move current tab to the left"
+msgstr "移動當前分頁至左側"
+
+msgctxt "cm_MoveTabRight.caption"
+msgid "Move current tab to the right"
+msgstr "移動當前分頁至右側"
+
+msgctxt "cm_MultiRename.caption"
+msgid "Multi-&Rename Tool"
+msgstr "多重命名工具 (&R)"
+
+msgctxt "cm_NetworkConnect.caption"
+msgid "Network &Connect..."
+msgstr "連接網路... (&C)"
+
+msgctxt "cm_NetworkDisconnect.caption"
+msgid "Network &Disconnect"
+msgstr "中斷連接網路 (&D)"
+
+msgctxt "cm_NetworkQuickConnect.caption"
+msgid "Network &Quick Connect..."
+msgstr "快速連接網路 (&Q)..."
+
+msgctxt "cm_NewTab.caption"
+msgid "&New Tab"
+msgstr "新增分頁 (&N)"
+
+msgctxt "cm_NextFavoriteTabs.caption"
+msgid "Load the Next Favorite Tabs in the list"
+msgstr "载入清單中的下一个「我的最愛」分頁"
+
+msgctxt "cm_NextTab.caption"
+msgid "Switch to Nex&t Tab"
+msgstr "切換到下一個分頁 (&T)"
+
+msgctxt "cm_Open.caption"
+msgid "Open"
+msgstr "開啟"
+
+msgctxt "cm_OpenArchive.caption"
+msgid "Try open archive"
+msgstr "嘗試開啟壓縮檔"
+
+msgctxt "cm_OpenBar.caption"
+msgid "Open bar file"
+msgstr "開啟 bar 檔案"
+
+msgctxt "cm_OpenDirInNewTab.caption"
+msgid "Open &Folder in a New Tab"
+msgstr "在新分頁開啟資料夾 (&F)"
+
+msgctxt "cm_OpenDriveByIndex.caption"
+msgid "Open Drive by Index"
+msgstr "依索引開啟磁碟"
+
+msgctxt "cm_OpenVirtualFileSystemList.caption"
+msgid "Open &VFS List"
+msgstr "開啟虛擬檔案系統清單 (&V)"
+
+msgctxt "cm_OperationsViewer.caption"
+msgid "Operations &Viewer"
+msgstr "操作檢視器 (&V)"
+
+msgctxt "cm_Options.caption"
+msgid "&Options..."
+msgstr "選項... (&O)"
+
+msgctxt "cm_PackFiles.caption"
+msgid "&Pack Files..."
+msgstr "壓縮檔案... (&P)"
+
+msgctxt "cm_PanelsSplitterPerPos.caption"
+msgid "Set splitter position"
+msgstr "設置分隔位置"
+
+msgctxt "cm_PasteFromClipboard.caption"
+msgid "&Paste"
+msgstr "貼上 (&P)"
+
+msgctxt "cm_PreviousFavoriteTabs.caption"
+msgid "Load the Previous Favorite Tabs in the list"
+msgstr "載入清單中的上一個「我的最愛」分頁"
+
+msgctxt "cm_PrevTab.caption"
+msgid "Switch to &Previous Tab"
+msgstr "切換到上一個分頁 (&P)"
+
+msgctxt "cm_QuickFilter.caption"
+msgid "Quick filter"
+msgstr "快速篩選"
+
+msgctxt "cm_QuickSearch.caption"
+msgid "Quick search"
+msgstr "快速搜尋"
+
+msgctxt "cm_QuickView.caption"
+msgid "&Quick View Panel"
+msgstr "快速檢視面板 (&Q)"
+
+msgctxt "cm_Refresh.caption"
+msgid "&Refresh"
+msgstr "重新整理 (&R)"
+
+msgctxt "cm_ReloadFavoriteTabs.caption"
+msgid "Reload the last Favorite Tabs loaded"
+msgstr "重新載入上次加載的「我的最愛」分頁"
+
+msgctxt "cm_RemoveFromStash.caption"
+msgid "Remove Stash Items"
+msgstr "從暫存區移除"
+
+msgctxt "cm_Rename.caption"
+msgid "Move"
+msgstr "移動"
+
+msgctxt "cm_RenameNoAsk.caption"
+msgid "Move/Rename files without asking for confirmation"
+msgstr "移動/重新命名時無需確認"
+
+msgctxt "cm_RenameOnly.caption"
+msgid "Rename"
+msgstr "重新命名"
+
+msgctxt "cm_RenameTab.caption"
+msgid "&Rename Tab"
+msgstr "重新命名分頁 (&R)"
+
+msgctxt "cm_ResaveFavoriteTabs.caption"
+msgid "Resave on the last Favorite Tabs loaded"
+msgstr "重新儲存上次加載的「我的最愛」分頁"
+
+msgctxt "cm_RestoreSelection.caption"
+msgid "&Restore Selection"
+msgstr "回復所選項目 (&R)"
+
+msgctxt "cm_ReverseOrder.caption"
+msgid "Re&verse Order"
+msgstr "反向排序 (&V)"
+
+msgctxt "cm_RightBriefView.caption"
+msgid "Brief view on right panel"
+msgstr "右面板簡要檢視"
+
+msgctxt "cm_RightColumnsView.caption"
+msgid "Columns view on right panel"
+msgstr "右面板欄位檢視"
+
+msgctxt "cm_RightEqualLeft.caption"
+msgid "Right &= Left"
+msgstr "右面板 &= 左面板"
+
+msgctxt "cm_RightFlatView.caption"
+msgid "&Flat view on right panel"
+msgstr "右面板平面檢視 (&F)"
+
+msgctxt "cm_RightOpenDrives.caption"
+msgid "Open right drive list"
+msgstr "開啟右面板磁碟清單"
+
+msgctxt "cm_RightReverseOrder.caption"
+msgid "Re&verse order on right panel"
+msgstr "右面板反向排序 (&V)"
+
+msgctxt "cm_RightSortByAttr.caption"
+msgid "Sort right panel by &Attributes"
+msgstr "右面板依屬性排序 (&A)"
+
+msgctxt "cm_RightSortByDate.caption"
+msgid "Sort right panel by &Date"
+msgstr "右面板依日期排序 (&D)"
+
+msgctxt "cm_RightSortByExt.caption"
+msgid "Sort right panel by &Extension"
+msgstr "右面板依副檔名排序 (&E)"
+
+msgctxt "cm_RightSortByName.caption"
+msgid "Sort right panel by &Name"
+msgstr "右面板依檔名排序 (&N)"
+
+msgctxt "cm_RightSortBySize.caption"
+msgid "Sort right panel by &Size"
+msgstr "右面板依大小排序 (&S)"
+
+msgctxt "cm_RightThumbView.caption"
+msgid "Thumbnails view on right panel"
+msgstr "右面板縮圖檢視"
+
+msgctxt "cm_RunTerm.caption"
+msgid "Run &Terminal"
+msgstr "開啟終端機 (&T)"
+
+msgctxt "cm_SaveFavoriteTabs.caption"
+msgid "Save current tabs to a New Favorite Tabs"
+msgstr "將當前分頁保存到新的「我的最愛」分頁"
+
+msgctxt "cm_SaveSelection.caption"
+msgid "Sa&ve Selection"
+msgstr "儲存所選項目 (&V)"
+
+msgctxt "cm_SaveSelectionToFile.caption"
+msgid "Save S&election to File..."
+msgstr "儲存所選項目到檔案... (&E)"
+
+msgctxt "cm_SaveTabs.caption"
+msgid "&Save Tabs to File"
+msgstr "保存分頁到檔案 (&S)"
+
+msgctxt "cm_Search.caption"
+msgid "&Search..."
+msgstr "搜尋... (&S)"
+
+msgctxt "cm_SetAllTabsOptionDirsInNewTab.caption"
+msgid "All tabs Locked with Dir Opened in New Tabs"
+msgstr "將所有分頁設置為在新分頁中開啓資料夾的鎖定狀態"
+
+msgctxt "cm_SetAllTabsOptionNormal.caption"
+msgid "Set all tabs to Normal"
+msgstr "將所有分頁設置為正常狀態"
+
+msgctxt "cm_SetAllTabsOptionPathLocked.caption"
+msgid "Set all tabs to Locked"
+msgstr "將所有分頁設置為鎖定狀態"
+
+msgctxt "cm_SetAllTabsOptionPathResets.caption"
+msgid "All tabs Locked with Dir Changes Allowed"
+msgstr "將所有分頁設置為允許變更資料夾的鎖定狀態"
+
+msgctxt "cm_SetFileProperties.caption"
+msgid "Change &Attributes..."
+msgstr "變更檔案屬性... (&A)"
+
+msgctxt "cm_SetSortMode.caption"
+msgid "Set Sort Mode"
+msgstr "設置排序模式"
+
+msgctxt "cm_SetTabOptionDirsInNewTab.caption"
+msgid "Locked with Directories Opened in New &Tabs"
+msgstr "鎖定並可在新分頁開啟資料夾 (&T)"
+
+msgctxt "cm_SetTabOptionNormal.caption"
+msgid "&Normal"
+msgstr "普通 (&N)"
+
+msgctxt "cm_SetTabOptionPathLocked.caption"
+msgid "&Locked"
+msgstr "鎖定 (&L)"
+
+msgctxt "cm_SetTabOptionPathResets.caption"
+msgid "Locked with &Directory Changes Allowed"
+msgstr "鎖定並允許在目前分頁變更資料夾 (&D)"
+
+msgctxt "cm_ShellExecute.caption"
+msgid "Open"
+msgstr "開啟"
+
+msgctxt "cm_ShellExecute.hint"
+msgid "Open using system associations"
+msgstr "使用系統預設的關聯應用程式開啟"
+
+msgctxt "cm_ShowButtonMenu.caption"
+msgid "Show button menu"
+msgstr "顯示底部選單"
+
+msgctxt "cm_ShowCmdLineHistory.caption"
+msgid "Show command line history"
+msgstr "顯示指令行歷史記錄"
+
+msgctxt "cm_ShowMainMenu.caption"
+msgid "Menu"
+msgstr "選單"
+
+msgctxt "cm_ShowSysFiles.caption"
+msgid "Show &Hidden/System Files"
+msgstr "顯示/隱藏系統檔案 (&H)"
+
+msgctxt "cm_SortByAttr.caption"
+msgid "Sort by &Attributes"
+msgstr "依屬性排序 (&A)"
+
+msgctxt "cm_SortByDate.caption"
+msgid "Sort by &Date"
+msgstr "依日期排序 (&D)"
+
+msgctxt "cm_SortByExt.caption"
+msgid "Sort by &Extension"
+msgstr "依副檔名排序 (&E)"
+
+msgctxt "cm_SortByName.caption"
+msgid "Sort by &Name"
+msgstr "依檔名排序 (&N)"
+
+msgctxt "cm_SortBySize.caption"
+msgid "Sort by &Size"
+msgstr "依大小排序 (&S)"
+
+msgctxt "cm_SrcOpenDrives.caption"
+msgid "Open drive list"
+msgstr "開啟磁碟清單"
+
+msgctxt "cm_SwitchIgnoreList.caption"
+msgid "Enable/disable ignore list file to not show file names"
+msgstr "啟用/停用不顯示在忽略清單下所設定的檔案或資料夾"
+
+msgctxt "cm_SymLink.caption"
+msgid "Create Symbolic &Link..."
+msgstr "建立符號連結... (&L)"
+
+msgctxt "cm_SyncChangeDir.caption"
+msgid "Synchronous navigation"
+msgstr "同步導航"
+
+msgctxt "cm_SyncChangeDir.hint"
+msgid "Synchronous directory changing in both panels"
+msgstr "同步切換兩個面板的資料夾"
+
+msgctxt "cm_SyncDirs.caption"
+msgid "Syn&chronize dirs..."
+msgstr "同步資料夾"
+
+msgctxt "cm_TargetEqualSource.caption"
+msgid "Target &= Source"
+msgstr "目標面板 &= 來源面板"
+
+msgctxt "cm_TestArchive.caption"
+msgid "&Test Archive(s)"
+msgstr "測試壓縮檔 (&T)"
+
+msgctxt "cm_ThumbnailsView.caption"
+msgid "Thumbnails"
+msgstr "縮圖"
+
+msgctxt "cm_ThumbnailsView.hint"
+msgid "Thumbnails View"
+msgstr "縮圖檢視"
+
+msgctxt "cm_ToggleFullscreenConsole.caption"
+msgid "Toggle fullscreen mode console"
+msgstr "切換終端機全螢幕模式"
+
+msgctxt "cm_TransferLeft.caption"
+msgid "Transfer dir under cursor to left window"
+msgstr "傳送指標行上的資料夾到左視窗"
+
+msgctxt "cm_TransferRight.caption"
+msgid "Transfer dir under cursor to right window"
+msgstr "傳送指標行上的資料夾到右視窗"
+
+msgctxt "cm_TreeView.caption"
+msgid "&Tree View Panel"
+msgstr "樹形檢視面板 (&T)"
+
+msgctxt "cm_UnmarkCurrentExtension.caption"
+msgid "Unselect All with the Same Ex&tension"
+msgstr "取消選擇所有相同副檔名 (&T)"
+
+msgctxt "cm_View.caption"
+msgid "View"
+msgstr "檢視"
+
+msgctxt "cm_ViewHistory.caption"
+msgid "Show history of visited paths for active view"
+msgstr "顯示路徑歷史記錄"
+
+msgctxt "cm_ViewHistoryNext.caption"
+msgid "Go to next entry in history"
+msgstr "移到下一個歷史記錄"
+
+msgctxt "cm_ViewHistoryPrev.caption"
+msgid "Go to previous entry in history"
+msgstr "移到上一個歷史記錄"
+
+msgctxt "cm_ViewLogFile.caption"
+msgid "View log file"
+msgstr "檢視記錄檔案"
+
+msgctxt "cm_ViewSearches.caption"
+msgid "View current search instances"
+msgstr "檢視當前搜尋實例"
+
+msgctxt "cm_VisitHomePage.caption"
+msgid "&Visit Double Commander Website"
+msgstr "參觀 Double Commander 網站 (&V)"
+
+msgctxt "cm_Wipe.caption"
+msgid "Wipe"
+msgstr "抹除檔案"
+
+msgid "&About"
+msgstr "關於 (&A)"
+
+msgid "&Close Tab"
+msgstr "關閉分頁 (&C)"
+
+msgid "&Commands"
+msgstr "指令 (&C)"
+
+msgid "&Contents"
+msgstr "內容 (&C)"
+
+msgid "&Copy..."
+msgstr "複製..."
+
+msgid "&Delete"
+msgstr "刪除 (&D)"
+
+msgid "&Edit"
+msgstr "編輯 (&E)"
+
+msgid "&Extract Files..."
+msgstr "解壓縮檔案... (&E)..."
+
+msgid "&Files"
+msgstr "檔案 (&F)"
+
+msgid "&Flat view"
+msgstr "平面檢視 (&F)"
+
+msgid "&Help"
+msgstr "說明 (&H)"
+
+msgid "&Horizontal Panels Mode"
+msgstr "水平面板模式 (&H)"
+
+msgid "&Invert Selection"
+msgstr "反向選擇 (&I)"
+
+msgid "&Keyboard"
+msgstr "鍵盤配置 (&K)"
+
+msgid "&Load Selection from File..."
+msgstr "從檔案載入所選項目 (&L)..."
+
+msgid "&Load Tabs from File"
+msgstr "从档案载入分頁 (&L)"
+
+msgid "&Locked"
+msgstr "鎖定 (&L)"
+
+msgid "&Mark"
+msgstr "標記 (&M)"
+
+msgid "&Move..."
+msgstr "移動..."
+
+msgid "&Network"
+msgstr "網路"
+
+msgid "&New Tab"
+msgstr "新增分頁 (&N)"
+
+msgid "&Normal"
+msgstr "普通 (&N)"
+
+msgid "&Options..."
+msgstr "選項... (&O)..."
+
+msgid "&Pack Files..."
+msgstr "壓縮檔案... (&P)..."
+
+msgid "&Quick View Panel"
+msgstr "快速檢視面板 (&Q)"
+
+msgid "&Refresh"
+msgstr "重新整理 (&R)"
+
+msgid "&Rename Tab"
+msgstr "重新命名分頁 (&R)"
+
+msgid "&Restore Selection"
+msgstr "回復所選項目 (&R)"
+
+msgid "&Save Tabs to File"
+msgstr "保存分頁到檔案 (&S)"
+
+msgid "&Search..."
+msgstr "搜尋... (&S)..."
+
+msgid "&Select All"
+msgstr "全選 (&S)"
+
+msgid "&Show"
+msgstr "顯示 (&S)"
+
+msgid "&Tabs"
+msgstr "分頁 (&T)"
+
+msgid "&Test Archive(s)"
+msgstr "測試壓縮檔 (&T)"
+
+msgid "&Toolbar..."
+msgstr "工具列..."
+
+msgid "&Tree View Panel"
+msgstr "樹形檢視面板 (&T)"
+
+msgid "&Unselect All"
+msgstr "取消全選 (&U)"
+
+msgid "&Verify Checksum..."
+msgstr "核實校驗碼... (&V)..."
+
+msgid "&Visit Double Commander Website"
+msgstr "參觀 Double Commander 網站 (&V)"
+
+msgid "&{text}"
+msgstr "{}"
+
+msgid "A double click on a tab:"
+msgstr "雙擊選分頁時執行:"
+
+msgid "Abort"
+msgstr "放棄"
+
+msgid "About"
+msgstr "關於"
+
+msgid "Access date/time"
+msgstr "存取日期/時間"
+
+msgid "Accessed"
+msgstr "訪問時間"
+
+msgid "Action name"
+msgstr "動作"
+
+msgid "Active"
+msgstr "啟動"
+
+msgid "Add"
+msgstr "新增"
+
+msgid "Add column"
+msgstr "新增欄位"
+
+msgid "Add current dir"
+msgstr "加入當前資料夾"
+
+msgid "Add selected names"
+msgstr "加入已選取項目的名稱"
+
+msgid "Add selected names with full path"
+msgstr "加入已選取項目的完整路徑名稱"
+
+msgid "Add to Stash"
+msgstr "添加至暫存區"
+
+msgid "Algorithm"
+msgstr "算法"
+
+msgid "Align"
+msgstr "對齊"
+
+msgid "All"
+msgstr "全部"
+
+msgid "All (unlimited)"
+msgstr "全部 (不限層次)"
+
+msgid "All tabs Locked with Dir Changes Allowed"
+msgstr "將所有分頁設置為允許變更資料夾的鎖定狀態"
+
+msgid "All tabs Locked with Dir Opened in New Tabs"
+msgstr "將所有分頁設置為在新分頁中開啓資料夾的鎖定狀態"
+
+msgid "Also in the extension"
+msgstr "同時在檔案副檔名中替換"
+
+msgid "Alt+X Exit"
+msgstr "Alt+X 離開"
+
+msgid "Append"
+msgstr "追加"
+
+msgid "Apply"
+msgstr "套用"
+
+msgid "Archiver"
+msgstr "壓縮器"
+
+msgid "Archivers"
+msgstr "壓縮工具"
+
+msgid "Attr"
+msgstr "屬性"
+
+msgid "Attributes"
+msgstr "屬性"
+
+msgid "Auto configure"
+msgstr "自動設置"
+
+msgid "Auto refresh"
+msgstr "自動更新"
+
+msgid "BYTE"
+msgstr "位元組"
+
+msgid "Behaviors"
+msgstr "行為"
+
+msgid "Bold"
+msgstr "粗體"
+
+msgid "Brief"
+msgstr "簡要"
+
+msgid "Brief view"
+msgstr "簡要"
+
+msgid "Buffer size for file operations (KiB):"
+msgstr "檔案操作的緩衝區大小 (單位: KB):"
+
+msgid "Bytes"
+msgstr "位元組"
+
+msgid "C&onfiguration"
+msgstr "設置 (&O)"
+
+msgid "Calculate &Occupied Space"
+msgstr "計算佔用空間 (&O)"
+
+msgid "Calculate Check&sum..."
+msgstr "計算校驗碼... (&S)..."
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Cancel (Esc)"
+msgstr "取消 (Esc)"
+
+msgid "Cannot copy or move a file onto itself: {}"
+msgstr "你不能複製/移動檔案「{}」到相同目錄"
+
+msgid "Cannot overwrite folder {} with a file"
+msgstr "目標已存在名稱為「{}」的資料夾。"
+
+msgid "Case sensitive"
+msgstr "大小寫視為相異"
+
+msgid "Change &Attributes..."
+msgstr "變更檔案屬性... (&A)..."
+
+msgid "Check free space"
+msgstr "檢查可用空間"
+
+msgid "Clone"
+msgstr "複製"
+
+msgid "Close"
+msgstr "關閉"
+
+msgid "Close &All Tabs"
+msgstr "關閉所有分頁 (&A)"
+
+msgid "Close (Esc)"
+msgstr "關閉 (Esc)"
+
+msgid "Close Duplicate Tabs"
+msgstr "關閉重復分頁"
+
+msgid "Colors"
+msgstr "顏色"
+
+msgid "Columns"
+msgstr "欄位"
+
+msgid "Columns view"
+msgstr "欄位檢視"
+
+msgid "Com&bine Files..."
+msgstr "合併檔案... (&B)..."
+
+msgid "Command"
+msgstr "指令"
+
+msgid "Command line history"
+msgstr "指令行歷史記錄"
+
+msgid "Commands"
+msgstr "指令"
+
+msgid "Comment"
+msgstr "註解"
+
+msgid "Commit"
+msgstr "提交"
+
+msgid "Compare"
+msgstr "比較"
+
+msgid "Compare Directories"
+msgstr "比較資料夾"
+
+msgid "Compare by &Contents"
+msgstr "比較檔案內容 (&C)"
+
+msgid "Compressed size"
+msgstr "壓縮大小"
+
+msgid "Configuration"
+msgstr "設置"
+
+msgid "Configuration of &Plugins"
+msgstr "插件配置"
+
+msgid "Configuration of Archivers"
+msgstr "壓縮檔案配置"
+
+msgid "Configuration of Directory Hotlist"
+msgstr "常用資料夾清單配置"
+
+msgid "Configuration of Favorite Tabs"
+msgstr "「我的最愛」配置"
+
+msgid "Configuration of File &Associations"
+msgstr "檔案關聯設置 (&A)"
+
+msgid "Configuration of folder tabs"
+msgstr "資料夾分頁配置"
+
+msgid "Configure custom columns"
+msgstr "設置自訂欄位"
+
+msgid "Confirm overwrites"
+msgstr "確認覆蓋"
+
+msgid "Connect"
+msgstr "連線"
+
+msgid "Copy"
+msgstr "複製"
+
+msgid "Copy &Filename(s) to Clipboard"
+msgstr "複製檔案名稱到剪貼簿 (&F)"
+
+msgid "Copy Filename(s) with Full &Path"
+msgstr "複製包含完整路徑的檔案名稱"
+
+msgid "Copy all shown &columns"
+msgstr "複製所有顯示的欄 (&C)"
+
+msgid "Copy attributes"
+msgstr "複製屬性"
+
+msgid "Copy date/time"
+msgstr "複製日期/時間"
+
+msgid "Copy file {}"
+msgstr "複製檔案 {}"
+
+msgid "Copy ownership"
+msgstr "複製擁有者"
+
+msgid "Copy to clipboard"
+msgstr "複製到剪貼簿"
+
+msgid "Copy {} to:"
+msgstr "複製檔案:"
+
+msgid "Copy/Move/Create link/symlink"
+msgstr "複製/移動/建立硬式連結/建立符號連結"
+
+msgid "Copying"
+msgstr "正在複製"
+
+msgid "Copy…"
+msgstr "複製…"
+
+msgid "Correct links"
+msgstr "修正連結"
+
+msgid "Counter"
+msgstr "計數器"
+
+msgid "Create &Directory"
+msgstr "建立資料夾"
+
+msgid "Create &Hard Link..."
+msgstr "建立硬式連結... (&H)..."
+
+msgid "Create &link..."
+msgstr "建立連結..."
+
+msgid "Create &symlink..."
+msgstr "建立符號連結..."
+
+msgid "Create Symbolic &Link..."
+msgstr "建立符號連結... (&L)..."
+
+msgid "Create a log file:"
+msgstr "建立記錄檔案:"
+
+msgid "Create directory {name}"
+msgstr "建立資料夾 {}"
+
+msgid "Create directory {}"
+msgstr "建立資料夾 {}"
+
+msgid "Create hard link"
+msgstr "建立硬式連結"
+
+msgid "Create link {}"
+msgstr "建立連結 {}"
+
+msgid "Create new directory:"
+msgstr "建立新資料夾:"
+
+msgid "Create separate archives, one per selected file/dir"
+msgstr "替每個選取的檔案/資料夾建立各自的壓縮檔案"
+
+msgid "Create separate checksum file for each directory"
+msgstr "為每個資料夾建立單獨的校驗碼檔案"
+
+msgid "Create separate checksum file for each file"
+msgstr "為每個檔案建立單獨的校驗碼檔案"
+
+msgid "Create symbolic link"
+msgstr "建立符號連結"
+
+msgid "Create/Delete directories"
+msgstr "建立/刪除資料夾"
+
+msgid "Created"
+msgstr "建立時間"
+
+msgid "Creation date/time"
+msgstr "建立日期/時間"
+
+msgid "Current folder only"
+msgstr "僅目前資料夾"
+
+msgid "Current operation:"
+msgstr "現正操作："
+
+msgid "Custom columns"
+msgstr "自訂欄位"
+
+msgid "Cut"
+msgstr "剪下"
+
+msgid "Date"
+msgstr "日期"
+
+msgid "Date and time format:"
+msgstr "日期及時間格式:"
+
+msgid "Default"
+msgstr "預設值"
+
+msgid "Delete"
+msgstr "刪除"
+
+msgid "Delete  (Ctrl+D)"
+msgstr "刪除  (Ctrl+D)"
+
+msgid "Delete \"{}\"?"
+msgstr "你確定要刪除所選擇的「{}」嗎?"
+
+msgid "Delete file {}"
+msgstr "刪除檔案 {}"
+
+msgid "Delete preset \"{name}\"?"
+msgstr "您確定要刪除預設「{}」嗎？"
+
+msgid "Delete {} items?"
+msgstr "你確定要刪除這 {} 個被選擇的檔案/資料夾嗎?"
+
+msgid "Deleted"
+msgstr "已刪除"
+
+msgid "Delete… (Del)"
+msgstr "刪除… (Del)"
+
+msgid "Deleting"
+msgstr "正在刪除"
+
+msgid "Description"
+msgstr "描述"
+
+msgid "Destination that the link will point to"
+msgstr "連結目標"
+
+msgid "Differ"
+msgstr "比對器"
+
+msgid "Directory &Hotlist"
+msgstr "常用資料夾清單 (&H)"
+
+msgid "Directory Hotlist"
+msgstr "常用資料夾清單"
+
+msgid "Directory history"
+msgstr "資料夾歷史記錄"
+
+msgid "Directory hotlist"
+msgstr "常用資料夾清單"
+
+msgid "Don't show the files and folders below"
+msgstr "忽略/不顯示下列的檔案及資料夾"
+
+msgid "Done: "
+msgstr "完成:"
+
+msgid "Down"
+msgstr "下移"
+
+msgid "Down (Alt+↓)"
+msgstr "下移 (Alt+↓)"
+
+msgid "Drag & drop"
+msgstr "拖曳"
+
+msgid "Drives"
+msgstr "磁碟"
+
+msgid "Duplicated name auto-rename style:"
+msgstr "重名自動重命名方式:"
+
+msgid "E&xit"
+msgstr "離開 (&X)"
+
+msgid "Edit"
+msgstr "編輯"
+
+msgid "Edit Co&mment..."
+msgstr "編輯註解... (&M)..."
+
+msgid "Edit names…  (F4)"
+msgstr "編輯名稱...  (F4)"
+
+msgid "Edit new file"
+msgstr "編輯新檔案"
+
+msgid "Editor"
+msgstr "編輯器"
+
+msgid "Empty Stash"
+msgstr "清空暫存區"
+
+msgid "Enabled"
+msgstr "啟用"
+
+msgid "Encodings"
+msgstr "編碼"
+
+msgid "Encrypt"
+msgstr "加密"
+
+msgid "Encrypt (asks for a password)"
+msgstr "加密"
+
+msgid "Error: "
+msgstr "錯誤:"
+
+msgid "Exclude files"
+msgstr "排除檔案"
+
+msgid "Execute"
+msgstr "執行"
+
+msgid "Execute &internal command..."
+msgstr "執行内部指令 (&I)..."
+
+msgid "Executing operations"
+msgstr "執行操作"
+
+msgid "Ext"
+msgstr "副檔名"
+
+msgid "Extension"
+msgstr "副檔名"
+
+msgid "Extensions"
+msgstr "副檔名"
+
+msgid "Extract"
+msgstr "解壓縮"
+
+msgid "Extract \"{}\" to:"
+msgstr "解壓縮檔案:"
+
+msgid "Extract file {}"
+msgstr "解壓縮檔案 {}"
+
+msgid "Extract without path"
+msgstr "解壓縮但不含路徑"
+
+msgid "Extract {} archives to:"
+msgstr "解壓縮檔案:"
+
+msgid "F&avorites"
+msgstr "我的最愛"
+
+msgid "F3 View"
+msgstr "F3 檢視"
+
+msgid "F4 Edit"
+msgstr "F4 編輯"
+
+msgid "F5 Copy"
+msgstr "F5 複製"
+
+msgid "F6 Move"
+msgstr "F6 移動"
+
+msgid "F7 New folder"
+msgstr "F7 建立資料夾"
+
+msgid "F8 Delete"
+msgstr "F8 刪除"
+
+msgid "F9 Terminal"
+msgstr "F9 終端機"
+
+msgid "FLOAT"
+msgstr "浮動"
+
+msgid "Favorite Tabs"
+msgstr "「我的最愛」分頁"
+
+msgid "Favorite tabs"
+msgstr "「我的最愛」分頁"
+
+msgid "Feed to panel"
+msgstr "傳送到清單列表"
+
+msgid "File"
+msgstr "檔案"
+
+msgid "File associations"
+msgstr "檔案關聯"
+
+msgid "File masks"
+msgstr "檔案遮罩"
+
+msgid "File not found: {}"
+msgstr "檔案不存在「{}」。"
+
+msgid "File operation log file"
+msgstr "檔案操作記錄檔案"
+
+msgid "File operations"
+msgstr "檔案操作"
+
+msgid "File panels"
+msgstr "檔案面板"
+
+msgid "File size format:"
+msgstr "檔案大小格式:"
+
+msgid "File system"
+msgstr "檔案系統"
+
+msgid "File system plugins"
+msgstr "檔案系統插件"
+
+msgid "File types"
+msgstr "檔案類型"
+
+msgid "File {} exists, overwrite?"
+msgstr "檔案 {} 已存在, 是否要覆蓋?"
+
+msgid "Files views"
+msgstr "檔案檢視"
+
+msgid "Files: {}, Dirs: {}, Size: {} ({} bytes)"
+msgstr "檔案: {}, 資料夾: {}, 大小: {} ({} 位元組)"
+
+msgid "Filter:"
+msgstr "篩選:"
+
+msgid "Find"
+msgstr "尋找"
+
+msgid "Find files"
+msgstr "尋找檔案"
+
+msgid "Find text"
+msgstr "在檔案中尋找文字"
+
+msgid "First match only"
+msgstr "每個檔案僅替換一次"
+
+msgid "Flat buttons"
+msgstr "平面按鈕"
+
+msgid "Folder"
+msgstr "資料夾"
+
+msgid "Folder tabs"
+msgstr "資料夾分頁"
+
+msgid "Folder {} exists. Merge into it?"
+msgstr "資料夾 {} 已存在, 是否要合併?"
+
+msgid "Follow links"
+msgstr "允許連結"
+
+msgid "Fonts"
+msgstr "字型"
+
+msgid "Format parsing mode:"
+msgstr "格式分析模式:"
+
+msgid "Formatting"
+msgstr "格式"
+
+msgid "From:"
+msgstr "從:"
+
+msgid "Full"
+msgstr "完整"
+
+msgid "Function key buttons"
+msgstr "顯示功能鍵按鈕"
+
+msgid "Gigabytes"
+msgstr "千兆位元組"
+
+msgid "Go to file"
+msgstr "移到檔案"
+
+msgid "Group"
+msgstr "群組"
+
+msgid "Hide these drives (masks, separated by ;)"
+msgstr "磁碟黑名單"
+
+msgid "Home folder"
+msgstr "移到個人資料夾"
+
+msgid "Hot keys"
+msgstr "熱鍵"
+
+msgid "ID position"
+msgstr "ID 位置"
+
+msgid "ID seek range"
+msgstr "ID 搜尋範圍"
+
+msgid "Icon"
+msgstr "圖示"
+
+msgid "Icon size"
+msgstr "圖示大小"
+
+msgid "Ignore All"
+msgstr "忽略全部"
+
+msgid "Ignore list"
+msgstr "忽略清單"
+
+msgid "Info: "
+msgstr "資訊: "
+
+msgid "Insert"
+msgstr "插入"
+
+msgid "Italic"
+msgstr "斜體"
+
+msgid "Keep made thumbnails in the desktop's thumbnail cache"
+msgstr "儲存縮圖快取"
+
+msgid "Keep the terminal open afterwards"
+msgstr "在執行程式後保持終端機視窗開啟"
+
+msgid "Keyboard"
+msgstr "按鍵"
+
+msgid "Kilobytes"
+msgstr "千位元組"
+
+msgid "Language"
+msgstr "語言"
+
+msgid "Layout"
+msgstr "佈局"
+
+msgid "Left panel shows the right one's folder"
+msgstr "在左面板顯示右面板目前的資料夾"
+
+msgid "Limit tab title length to"
+msgstr "限制分頁標題長度為"
+
+msgid "Link name"
+msgstr "連結名稱"
+
+msgid "Link to"
+msgstr "連結"
+
+msgid "List"
+msgstr "清單"
+
+msgid "Listing format"
+msgstr "清單格式"
+
+msgid "Load"
+msgstr "載入"
+
+msgid "Load Selection from Clip&board"
+msgstr "從剪貼簿載入所選項目 (&B)"
+
+msgid "Load names from clipboard"
+msgstr "從剪貼簿載入名稱"
+
+msgid "Load names from file…  (F3)"
+msgstr "從檔案載入名稱...  (F3)"
+
+msgid "Load tabs from Favorite Tabs"
+msgstr "從「我的最愛」載入分頁"
+
+msgid "Locked with &Directory Changes Allowed"
+msgstr "鎖定並允許在目前分頁變更資料夾 (&D)"
+
+msgid "Locked with Directories Opened in New &Tabs"
+msgstr "鎖定並可在新分頁開啟資料夾 (&T)"
+
+msgid "Log"
+msgstr "記錄"
+
+msgid "Log errors"
+msgstr "記錄錯誤"
+
+msgid "Log information messages"
+msgstr "記錄資訊"
+
+msgid "Log operations"
+msgstr "操作記錄"
+
+msgid "Log result"
+msgstr "記錄結果"
+
+msgid "Log successful operations"
+msgstr "記錄操作成功"
+
+msgid "Main"
+msgstr "主視窗"
+
+msgid "Main font"
+msgstr "主要字型"
+
+msgid "Media type"
+msgstr "媒體類別"
+
+msgid "Megabytes"
+msgstr "百萬位元組"
+
+msgid "Menu"
+msgstr "選單"
+
+msgid "Merge"
+msgstr "合併"
+
+msgid "Merge All"
+msgstr "全部合併"
+
+msgid "Miscellaneous"
+msgstr "雜項"
+
+msgid "Mode"
+msgstr "模式"
+
+msgid "Modification date/time"
+msgstr "修改日期/時間"
+
+msgid "Modified"
+msgstr "已修改"
+
+msgid "Mouse"
+msgstr "滑鼠"
+
+msgid "Move"
+msgstr "移動"
+
+msgid "Move \"{}\" to the trash?"
+msgstr "你確定要刪除所選擇的「{}」到資源回收筒嗎?"
+
+msgid "Move file {}"
+msgstr "移動檔案 {}"
+
+msgid "Move to archive"
+msgstr "移動到壓縮檔"
+
+msgid "Move {} items to the trash?"
+msgstr "你確定要刪除這 {} 個被選擇的檔案/資料夾到資源回收筒嗎?"
+
+msgid "Move/rename {} to:"
+msgstr "移動檔案:"
+
+msgid "Move…"
+msgstr "移動…"
+
+msgid "Moving"
+msgstr "正在移動"
+
+msgid "Multi-&Rename Tool"
+msgstr "多重命名工具 (&R)"
+
+msgid "Name"
+msgstr "名稱"
+
+msgid "Name without extension"
+msgstr "名稱但不含副檔名"
+
+msgid "Network &Connect..."
+msgstr "連接網路... (&C)..."
+
+msgid "Network &Disconnect"
+msgstr "中斷連接網路 (&D)"
+
+msgid "Network &Quick Connect..."
+msgstr "快速連接網路 (&Q)..."
+
+msgid "New"
+msgstr "新增"
+
+msgid "New (Ins)"
+msgstr "新增 (Ins)"
+
+msgid "New file"
+msgstr "新增檔案"
+
+msgid "New search instance..."
+msgstr "新建搜尋實例..."
+
+msgid "New tab name:"
+msgstr "新的分頁名稱:"
+
+msgid "No"
+msgstr "否"
+
+msgid "Not containing"
+msgstr "尋找不包含這些文字的檔案"
+
+msgid "Number of wipe passes:"
+msgstr "檔案抹除次數:"
+
+msgid "OCTAL"
+msgstr "8進制"
+
+msgid "OK"
+msgstr "確定"
+
+msgid "Old name"
+msgstr "舊檔名"
+
+msgid "Open"
+msgstr "開啟"
+
+msgid "Open &Folder in a New Tab"
+msgstr "在新分頁開啟資料夾 (&F)"
+
+msgid "Open &VFS List"
+msgstr "開啟虛擬檔案系統清單 (&V)"
+
+msgid "Open Stash"
+msgstr "開啟暫存區"
+
+msgid "Open new tabs next to the current tab (else at the end)"
+msgstr "開啟新分頁於目前分頁旁邊"
+
+msgid "Operation status"
+msgstr "操作狀態"
+
+msgid "Operations &Viewer"
+msgstr "操作檢視器 (&V)"
+
+msgid "Options"
+msgstr "選項"
+
+msgid "Options (F2)"
+msgstr "選項 (F2)"
+
+msgid "Others"
+msgstr "其他"
+
+msgid "Overwrite"
+msgstr "覆蓋"
+
+msgid "Overwrite All"
+msgstr "覆蓋全部"
+
+msgid "Overwrite All Larger"
+msgstr "覆蓋全部更大的"
+
+msgid "Overwrite All Older"
+msgstr "覆蓋全部舊檔"
+
+msgid "Overwrite All Smaller"
+msgstr "覆蓋全部更小的"
+
+msgid "Overwrite existing files"
+msgstr "覆寫已存在檔案"
+
+msgid "Overwrite larger"
+msgstr "覆蓋全部更大的"
+
+msgid "Overwrite smaller"
+msgstr "覆蓋全部更小的"
+
+msgid "Overwrite:"
+msgstr "覆蓋:"
+
+msgid "Owner"
+msgstr "擁有者"
+
+msgid "Pack \"{}\" to the archive:"
+msgstr "壓縮到這個檔案:"
+
+msgid "Pack to file {}"
+msgstr "壓縮檔案 {}"
+
+msgid "Pack {} items to the archive:"
+msgstr "壓縮到這個檔案:"
+
+msgid "Pack/Unpack"
+msgstr "壓縮/解壓縮"
+
+msgid "Parameters"
+msgstr "參數"
+
+msgid "Parent folder"
+msgstr "回到上一層資料夾"
+
+msgid "Partial name"
+msgstr "搜尋部分檔名名"
+
+msgid "Password"
+msgstr "密碼"
+
+msgid "Paste"
+msgstr "貼上"
+
+msgid "Path"
+msgstr "路徑"
+
+msgid "Pause"
+msgstr "暫停"
+
+msgid "Please select only checksum files!"
+msgstr "請僅選擇校驗碼檔案!"
+
+msgid "Plugin"
+msgstr "插件"
+
+msgid "Plugins"
+msgstr "插件"
+
+msgid "Preset \"{name}\" already exists. Overwrite?"
+msgstr "預先配置檔「{}」已存在。是否要覆蓋?"
+
+msgid "Presets"
+msgstr "預先配置"
+
+msgid "Process comments with files and folders (descript.ion)"
+msgstr "處理檔案/資料夾的註解"
+
+msgid "Queue (Shift+Enter)"
+msgstr "佇列 (Shift+Enter)"
+
+msgid "Quick search/filter"
+msgstr "快速搜尋/篩選"
+
+msgid "Re&verse Order"
+msgstr "反向排序 (&V)"
+
+msgid "Read"
+msgstr "讀取"
+
+msgid "Regular expression"
+msgstr "規則運算式"
+
+msgid "Regular expressions"
+msgstr "規則運算式"
+
+msgid "Reload the last Favorite Tabs loaded"
+msgstr "重新載入上次加載的「我的最愛」分頁"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Remove (Del)"
+msgstr "移除 (Del)"
+
+msgid "Remove Stash Items"
+msgstr "從暫存區移除"
+
+msgid "Remove all inactive tabs?"
+msgstr "你確定要關閉所有非現用的分頁嗎?"
+
+msgid "Remove directory {}"
+msgstr "移除資料夾 {}"
+
+msgid "Remove selection"
+msgstr "取消選擇"
+
+msgid "Rename"
+msgstr "重新命名"
+
+msgid "Rename (F9)"
+msgstr "重新命名 (F9)"
+
+msgid "Rename…  (Shift+F6)"
+msgstr "重新命名…  (Shift+F6)"
+
+msgid "Replace"
+msgstr "取代"
+
+msgid "Replace with"
+msgstr "取代"
+
+msgid "Require a CRC32 verification file"
+msgstr "需要 CRC32 驗證文件"
+
+msgid "Resave on the last Favorite Tabs loaded"
+msgstr "重新儲存上次加載的「我的最愛」分頁"
+
+msgid "Reserve space"
+msgstr "預留空間"
+
+msgid "Restore"
+msgstr "還原"
+
+msgid "Resume"
+msgstr "回復"
+
+msgid "Retry"
+msgstr "重試"
+
+msgid "Reverse copy direction"
+msgstr "反轉複製方向"
+
+msgid "Right panel shows the left one's folder"
+msgstr "在右面板顯示左面板目前的資料夾"
+
+msgid "Root folder"
+msgstr "移到根資料夾"
+
+msgid "Run &Terminal"
+msgstr "開啟終端機 (&T)"
+
+msgid "Run in terminal"
+msgstr "使用終端機執行"
+
+msgid "Sa&ve Selection"
+msgstr "儲存所選項目 (&V)"
+
+msgid "Save"
+msgstr "儲存"
+
+msgid "Save  (Ctrl+S)"
+msgstr "儲存  (Ctrl+S)"
+
+msgid "Save Position"
+msgstr "儲存位置"
+
+msgid "Save S&election to File..."
+msgstr "儲存所選項目到檔案... (&E)..."
+
+msgid "Save Settings"
+msgstr "儲存設定"
+
+msgid "Save as…  (F12)"
+msgstr "另存新檔...  (F12)"
+
+msgid "Save checksum file(s) to:"
+msgstr "儲存校驗碼檔案到:"
+
+msgid "Save current tabs to a New Favorite Tabs"
+msgstr "將當前分頁保存到新的「我的最愛」分頁"
+
+msgid "Search"
+msgstr "搜尋"
+
+msgid "Search in"
+msgstr "開始位置"
+
+msgid "Search in archives"
+msgstr "在壓縮档案中搜寻"
+
+msgid "Search:"
+msgstr "搜尋:"
+
+msgid "Select All with the Same E&xtension"
+msgstr "選擇所有相同副檔名 (&X)"
+
+msgid "Select a &Group..."
+msgstr "選擇群組 (&G)..."
+
+msgid "Select for copying (default direction)"
+msgstr "選擇複製 (預設方向)"
+
+msgid "Select for copying -> (left to right)"
+msgstr "選擇複製 -> (從左到右)"
+
+msgid "Select for copying <- (right to left)"
+msgstr "選擇複製 <- (從右到左)"
+
+msgid "Select for deleting -> (right)"
+msgstr "選擇刪除 -> (右側)"
+
+msgid "Select for deleting <- (left)"
+msgstr "選擇刪除 <- (左側)"
+
+msgid "Select for deleting <-> (both)"
+msgstr "選擇刪除 <-> (兩側)"
+
+msgid "Selected: {} of {}, files: {} of {}, folders: {} of {}"
+msgstr "選擇: {} / {}B  |  檔案: {} / {}  |  資料夾: {} / {}"
+
+msgid "Set all tabs to Locked"
+msgstr "將所有分頁設置為鎖定狀態"
+
+msgid "Set all tabs to Normal"
+msgstr "將所有分頁設置為正常狀態"
+
+msgid "Sho&w Occupied Space"
+msgstr "顯示佔用空間 (&W)"
+
+msgid "Show &File Properties"
+msgstr "顯示檔案內容 (&F)"
+
+msgid "Show &Hidden/System Files"
+msgstr "顯示/隱藏系統檔案 (&H)"
+
+msgid "Show a confirmation window for:"
+msgstr "顯示確認視窗在:"
+
+msgid "Show a tooltip for files in the panels"
+msgstr "顯示檔案面板中的檔案的提示"
+
+msgid "Show file extensions"
+msgstr "顯示副檔名"
+
+msgid "Show locked tabs with an asterisk *"
+msgstr "顯示星號在鎖定的分頁"
+
+msgid "Show square brackets around directories"
+msgstr "顯示方括號在資料夾項目的兩端"
+
+msgid "Show the copy/move dialog after a drop"
+msgstr "在拖曳操作後顯示確認對話盒"
+
+msgid "Show the progress of operations at first in:"
+msgstr "顯示操作處理進度在:"
+
+msgid "Show the tab row also when there is only one tab"
+msgstr "總是顯示分頁"
+
+msgid "Show toolbar"
+msgstr "顯示工具列"
+
+msgid "Show:"
+msgstr "顯示:"
+
+msgid "Size"
+msgstr "大小"
+
+msgid "Skip"
+msgstr "略過"
+
+msgid "Skip All"
+msgstr "略過全部"
+
+msgid "Skip errors of file operations without asking"
+msgstr "略過操作有錯誤的檔案並將錯誤寫到記錄視窗"
+
+msgid "Sort by &Attributes"
+msgstr "依屬性排序 (&A)"
+
+msgid "Sort by &Date"
+msgstr "依日期排序 (&D)"
+
+msgid "Sort by &Extension"
+msgstr "依副檔名排序 (&E)"
+
+msgid "Sort by &Name"
+msgstr "依檔名排序 (&N)"
+
+msgid "Sort by &Size"
+msgstr "依大小排序 (&S)"
+
+msgid "Sorting"
+msgstr "排序"
+
+msgid "Sorting directories:"
+msgstr "排序資料夾:"
+
+msgid "Special Dirs"
+msgstr "特殊資料夾"
+
+msgid "Speed {}/s, time remaining {}"
+msgstr "速度 {}/秒, 剩餘時間 {}"
+
+msgid "Spl&it File..."
+msgstr "分割檔案... (&I)..."
+
+msgid "Split the file to directory:"
+msgstr "分割檔案到資料夾:"
+
+msgid "Start"
+msgstr "開始"
+
+msgid "Start (Enter)"
+msgstr "開始 (Enter)"
+
+msgid "Start path"
+msgstr "開始路徑"
+
+msgid "Stash"
+msgstr "暫存區"
+
+msgid "Status line"
+msgstr "顯示狀態列"
+
+msgid "Sticky"
+msgstr "黏滯位"
+
+msgid "Stopped"
+msgstr "已停止"
+
+msgid "Subfolders"
+msgstr "搜尋子目錄"
+
+msgid "Swap &Panels"
+msgstr "交換面板 (&P)"
+
+msgid "Switch to &Previous Tab"
+msgstr "切換到上一個分頁 (&P)"
+
+msgid "Switch to Nex&t Tab"
+msgstr "切換到下一個分頁 (&T)"
+
+msgid "Symbolic link"
+msgstr "符號連結"
+
+msgid "Syn&chronize dirs..."
+msgstr "同步資料夾..."
+
+msgid "Synchronize"
+msgstr "同步"
+
+msgid "Synchronize directories"
+msgstr "同步資料夾"
+
+msgid "Synchronize:"
+msgstr "同步:"
+
+msgid "Tab &Options"
+msgstr "分頁選項 (&O)"
+
+msgid "Tabs"
+msgstr "分頁"
+
+msgid "Target &= Source"
+msgstr "目標面板 = 來源面板"
+
+msgid "Terabytes"
+msgstr "太位元組"
+
+msgid "Terminal"
+msgstr "終端機"
+
+msgid "Test"
+msgstr "測試"
+
+msgid "Test file integrity {}"
+msgstr "測試檔案完整性 {}"
+
+msgid "Text"
+msgstr "文字"
+
+msgid "The passwords differ. "
+msgstr "密碼不相同!"
+
+msgid "There is not enough free space. Copy it anyway?"
+msgstr "目標磁碟沒有足夠的可用空間, 仍要繼續嗎?"
+
+msgid "Thumbnails"
+msgstr "縮圖"
+
+msgid "Time"
+msgstr "時間"
+
+msgid "To panel"
+msgstr "移到面板"
+
+msgid "To:"
+msgstr "到:"
+
+msgid "Toolbar"
+msgstr "工具列"
+
+msgid "Tools"
+msgstr "工具"
+
+msgid "Tooltip"
+msgstr "工具提示"
+
+msgid "Tooltips"
+msgstr "提示工具"
+
+msgid "Tree view menu"
+msgstr "樹形檢視選單"
+
+msgid "Type"
+msgstr "類型"
+
+msgid "Unselect All with the Same Ex&tension"
+msgstr "取消選擇所有相同副檔名 (&T)"
+
+msgid "Unselect a Gro&up..."
+msgstr "取消所選群組... (&U)..."
+
+msgid "Up"
+msgstr "上移"
+
+msgid "Up (Alt+↑)"
+msgstr "上移 (Alt+↑)"
+
+msgid "Use an external differ"
+msgstr "使用外部程式"
+
+msgid "Use an external editor (F4)"
+msgstr "使用外部程式"
+
+msgid "Use an external viewer (F3)"
+msgstr "使用外部程式"
+
+msgid "Use relative path when possible"
+msgstr "盡可能使用相對路徑"
+
+msgid "User interface"
+msgstr "使用者介面"
+
+msgid "Version"
+msgstr "版本"
+
+msgid "View"
+msgstr "檢視"
+
+msgid "View all"
+msgstr "檢視全部"
+
+msgid "View current search instances"
+msgstr "檢視當前搜尋實例"
+
+msgid "View left"
+msgstr "檢視左側"
+
+msgid "View right"
+msgstr "檢視右側"
+
+msgid "Viewer"
+msgstr "檢視器"
+
+msgid "When cannot set property"
+msgstr "當不能設定檔案內容時"
+
+msgid "When directory exists"
+msgstr "當資料夾存在時"
+
+msgid "When file exists"
+msgstr "當檔案存在時"
+
+msgid "Whole words"
+msgstr "僅完整單字"
+
+msgid "Width"
+msgstr "寬度"
+
+msgid "Wipe"
+msgstr "抹除檔案"
+
+msgid "Wipe selected \"{}\"?"
+msgstr "你確定要抹除所選擇的「{}」嗎?"
+
+msgid "Wipe {} selected files/directories?"
+msgstr "你確定要抹除這 {} 個被選擇的檔案/資料夾嗎?"
+
+msgid "With file:"
+msgstr "为:"
+
+msgid "Write"
+msgstr "寫入"
+
+msgid "Yes"
+msgstr "是"
+
+msgid "all"
+msgstr "全部"
+
+msgid "asking"
+msgstr "正在等待使用者回應"
+
+msgid "by content"
+msgstr "比較內容"
+
+msgid "characters"
+msgstr "字元"
+
+msgid "content"
+msgstr "相同的内容"
+
+msgid "days"
+msgstr "天"
+
+msgid "hash"
+msgstr "相同的杂凑"
+
+msgid "hours"
+msgstr "小時"
+
+msgid "minutes"
+msgstr "分"
+
+msgid "months"
+msgstr "月"
+
+msgid "name"
+msgstr "相同的名称"
+
+msgid "paused"
+msgstr "已暫停"
+
+msgid "seconds"
+msgstr "秒"
+
+msgid "size"
+msgstr "相同的容量"
+
+msgid "weeks"
+msgstr "週"
+
+msgid "years"
+msgstr "年"
+
+msgid "{} is read-only or hidden. Delete it?"
+msgstr "檔案 {} 是唯讀/隱藏/系統檔。仍要刪除嗎？"

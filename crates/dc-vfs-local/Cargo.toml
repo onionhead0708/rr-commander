@@ -1,0 +1,38 @@
+[package]
+name = "dc-vfs-local"
+description = "Local file system backend"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+dunce.workspace = true
+blake2.workspace = true
+blake3.workspace = true
+crc32fast.workspace = true
+dc-core.workspace = true
+encoding_rs.workspace = true
+jiff.workspace = true
+md-5.workspace = true
+memchr.workspace = true
+notify.workspace = true
+regex.workspace = true
+sha1.workspace = true
+sha2.workspace = true
+sha3.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+xxhash-rust.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = ["Win32_Foundation", "Win32_Security", "Win32_Storage_FileSystem"] }
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+[target.'cfg(any(target_os = "linux", target_os = "macos", target_os = "freebsd"))'.dependencies]
+xattr.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

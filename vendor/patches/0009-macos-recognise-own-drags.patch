@@ -1,0 +1,31 @@
+--- a/gpui-pre-macos/src/platform_drag.rs
++++ b/gpui-pre-macos/src/platform_drag.rs
+@@ -358,6 +358,12 @@ pub(crate) fn dragging_source(window: Retained<AnyObject>) -> Retained<AnyObject
+     source.into_super().into()
+ }
+ 
++/// The window that started the drag of `source`, if [`dragging_source`] made it.
++pub(crate) fn source_window(source: &AnyObject) -> Option<Retained<AnyObject>> {
++    let source = source.downcast_ref::<DragSource>()?;
++    Some(source.ivars().window.clone())
++}
++
+ thread_local! {
+     static CURRENT_SOURCE: RefCell<Option<Retained<DragSource>>> = const { RefCell::new(None) };
+ }
+--- a/gpui-pre-macos/src/window.rs
++++ b/gpui-pre-macos/src/window.rs
+@@ -3780,9 +3780,10 @@ fn own_platform_drag<R>(
+     // apps' drags; only our window classes have the state ivar that is read.
+     let source_state = unsafe {
+         let source: id = msg_send![dragging_info, draggingSource];
+-        if source.is_null() {
+-            return None;
+-        }
++        // The source is the object that forwards to the window, see
++        // `platform_drag::dragging_source`.
++        let window = platform_drag::source_window(source.cast::<Objc2Object>().as_ref()?)?;
++        let source: id = Retained::as_ptr(&window).cast_mut().cast();
+         let is_window: BOOL = msg_send![source, isKindOfClass: WINDOW_CLASS];
+         let is_panel: BOOL = msg_send![source, isKindOfClass: PANEL_CLASS];
+         if is_window == NO && is_panel == NO {

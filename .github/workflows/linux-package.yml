@@ -1,0 +1,98 @@
+# The .deb and the Flatpak (ADR-000126, ADR-000127, ADR-000156), tried on the
+# build machine. Called by release.yml, by hand, or by a push to the branch
+# `windows` whose last commit says "[package-linux]".
+name: Linux packages
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+    branches: [windows]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: never
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  linux:
+    if: github.event_name != 'push' || github.ref_type == 'tag' || contains(github.event.head_commit.message, '[package-linux]')
+    # The oldest system the .deb runs on.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends $(scripts/linux-build-packages.sh) \
+            flatpak librsvg2-common xvfb imagemagick mesa-vulkan-drivers
+
+      - name: Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustc -vV
+
+      - name: Restore the cache
+        id: cache
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            target/package-build
+          key: linux-package-${{ hashFiles('Cargo.lock') }}-${{ github.run_id }}
+          restore-keys: |
+            linux-package-${{ hashFiles('Cargo.lock') }}-
+            linux-package-
+
+      - name: Build the .deb
+        run: scripts/make-deb.sh dist
+
+      - name: Build the Flatpak
+        run: |
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user --noninteractive flathub org.freedesktop.Platform//26.08
+          scripts/make-flatpak.sh dist
+
+      - name: Save the cache
+        if: always() && steps.cache.outcome == 'success'
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            target/package-build
+          key: ${{ steps.cache.outputs.cache-primary-key }}
+
+      - name: Upload the packages
+        uses: actions/upload-artifact@v7
+        with:
+          name: packages-linux
+          path: dist/dblcmdr*
+          if-no-files-found: error
+          retention-days: 5
+
+      - name: Try the .deb
+        run: |
+          mkdir check
+          sudo apt-get install -y ./dist/dblcmdr_*.deb
+          Xvfb :9 -screen 0 1280x800x24 & sleep 2
+          DISPLAY=:9 dblcmdr /usr /etc > check/log.txt 2>&1 & app=$!
+          sleep 12
+          DISPLAY=:9 import -window root check/deb.png
+          cat check/log.txt
+          kill "$app"
+
+      - name: Upload the picture
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: check-linux-package
+          path: check
+          if-no-files-found: ignore
+          retention-days: 5

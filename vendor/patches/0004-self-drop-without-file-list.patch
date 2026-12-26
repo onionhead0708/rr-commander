@@ -1,0 +1,298 @@
+--- a/gpui-pre/src/platform_drag.rs
++++ b/gpui-pre/src/platform_drag.rs
+@@ -133,6 +133,13 @@
+     /// The image shown under the pointer, if any. Without one the platform
+     /// shows only the drag cursor.
+     pub icon: Option<DragIcon>,
++    /// Whether the app's own windows read the file list (`text/uri-list`)
++    /// when this drag is over them. When `false`, their `FileDropEvent`s for
++    /// this drag carry no paths, and the app identifies what is dragged from
++    /// the formats it asked for with `Window::set_platform_drop_formats`. For
++    /// drags whose file list is expensive to produce (files created on
++    /// demand), which the app can handle in memory.
++    pub self_drop_reads_file_list: bool,
+ }
+ 
+ impl std::fmt::Debug for DragSourceRequest {
+@@ -141,6 +148,7 @@
+             .field("mime_types", &self.mime_types)
+             .field("actions", &self.actions)
+             .field("icon", &self.icon)
++            .field("self_drop_reads_file_list", &self.self_drop_reads_file_list)
+             .finish_non_exhaustive()
+     }
+ }
+--- a/gpui-pre-linux/src/linux/wayland/platform_drag.rs
++++ b/gpui-pre-linux/src/linux/wayland/platform_drag.rs
+@@ -53,6 +53,14 @@
+     /// every motion; only changes are reported.
+     last_target: Option<Option<String>>,
+     icon: Option<IconSurface>,
++    self_drop_reads_file_list: bool,
++}
++
++impl PlatformDrag {
++    /// Whether our own windows read the file list of this drag.
++    pub(super) fn self_drop_reads_file_list(&self) -> bool {
++        self.self_drop_reads_file_list
++    }
+ }
+ 
+ impl PlatformDrag {
+@@ -226,6 +234,7 @@
+             last_action: None,
+             last_target: None,
+             icon,
++            self_drop_reads_file_list: request.self_drop_reads_file_list,
+         });
+         drop(state);
+         if let Some(previous) = previous {
+--- a/gpui-pre-linux/src/linux/wayland/client.rs
++++ b/gpui-pre-linux/src/linux/wayland/client.rs
+@@ -2904,12 +2904,20 @@
+                     const ACTIONS: DndAction = DndAction::Copy;
+                     data_offer.set_actions(ACTIONS, ACTIONS);
+ 
+-                    let pipe = Pipe::new().unwrap();
+-                    data_offer.receive(FILE_LIST_MIME_TYPE.to_string(), unsafe {
+-                        BorrowedFd::borrow_raw(pipe.write.as_raw_fd())
++                    // dblcmdr fork: a drag of this client is the only drag on
++                    // the seat, so an enter during it is that drag. Its source
++                    // may ask not to have its file list read here.
++                    let skip_file_list = state
++                        .platform_drag
++                        .as_ref()
++                        .is_some_and(|drag| !drag.self_drop_reads_file_list());
++                    let fd = (!skip_file_list).then(|| {
++                        let pipe = Pipe::new().unwrap();
++                        data_offer.receive(FILE_LIST_MIME_TYPE.to_string(), unsafe {
++                            BorrowedFd::borrow_raw(pipe.write.as_raw_fd())
++                        });
++                        pipe.read
+                     });
+-                    let fd = pipe.read;
+-                    drop(pipe.write);
+                     let extra_fds = platform_drag::receive_drop_formats(
+                         &state.data_offers,
+                         &data_offer,
+@@ -2917,8 +2925,12 @@
+                     );
+ 
+                     let read_task = state.common.borrow().background_executor.spawn(async {
+-                        let buffer = read_fd_with_timeout(fd, PIPE_READ_TIMEOUT)?;
+-                        let text = String::from_utf8(buffer)?;
++                        let text = match fd {
++                            Some(fd) => {
++                                String::from_utf8(read_fd_with_timeout(fd, PIPE_READ_TIMEOUT)?)?
++                            }
++                            None => String::new(),
++                        };
+                         let extra = platform_drag::read_drop_formats(extra_fds);
+                         anyhow::Ok((text, extra))
+                     });
+@@ -2952,7 +2964,7 @@
+                             let position = Point::new(x.into(), y.into());
+ 
+                             // Prevent dropping text from other programs.
+-                            if paths.is_empty() {
++                            if paths.is_empty() && !skip_file_list {
+                                 data_offer.destroy();
+                                 return;
+                             }
+--- a/gpui-pre-linux/src/linux/x11/platform_drag.rs
++++ b/gpui-pre-linux/src/linux/x11/platform_drag.rs
+@@ -110,6 +110,16 @@
+     generation: u64,
+ }
+ 
++impl DragSourceState {
++    /// Whether a drag entering our window from `source_window` is our own
++    /// drag whose file list our windows must not read.
++    pub(crate) fn skips_file_list(&self, source_window: Window) -> bool {
++        self.active.as_ref().is_some_and(|drag| {
++            drag.source_window == source_window && !drag.self_drop_reads_file_list
++        })
++    }
++}
++
+ pub(crate) struct PlatformDrag {
+     generation: u64,
+     /// Our window: selection owner and `source` of every XDND message.
+@@ -121,6 +131,7 @@
+     write_data: DragDataWriter,
+     on_event: DragEventHandler,
+     icon: Option<IconWindow>,
++    self_drop_reads_file_list: bool,
+     /// The grabbed pointer (the client's master pointer).
+     pointer_device: xinput::DeviceId,
+     /// Pointer and keyboard are grabbed until the button is released.
+@@ -370,6 +381,7 @@
+                 write_data: request.write_data,
+                 on_event: request.on_event,
+                 icon,
++                self_drop_reads_file_list: request.self_drop_reads_file_list,
+                 pointer_device,
+                 grabbed: true,
+                 target: None,
+--- a/gpui-pre-linux/src/linux/x11/client.rs
++++ b/gpui-pre-linux/src/linux/x11/client.rs
+@@ -170,6 +170,8 @@
+     extra: gpui::PlatformDropData,
+     /// dblcmdr fork: `XdndDrop` arrived before the data; finish once it is read.
+     drop_pending: bool,
++    /// dblcmdr fork: our own drag, whose file list is not read.
++    skip_file_list: bool,
+ }
+ 
+ #[derive(Debug)]
+@@ -890,6 +892,31 @@
+         }
+     }
+ 
++    /// dblcmdr fork: all data of the drag over `x_window` is read: enters
++    /// the window with it, then finishes a drop that waited for it.
++    fn xdnd_entered(
++        &self,
++        window: &X11WindowStatePtr,
++        x_window: xproto::Window,
++        paths: SmallVec<[std::path::PathBuf; 2]>,
++    ) {
++        let (input, extra, drop_pending) = {
++            let mut state = self.0.borrow_mut();
++            state.xdnd_state.retrieved = true;
++            let input = PlatformInput::FileDrop(FileDropEvent::Entered {
++                position: state.xdnd_state.position,
++                paths: gpui::ExternalPaths(paths),
++            });
++            let extra = std::mem::take(&mut state.xdnd_state.extra);
++            (input, extra, state.xdnd_state.drop_pending)
++        };
++        window.set_platform_drop_data(Some(extra));
++        window.handle_input(input);
++        if drop_pending {
++            self.xdnd_complete_drop(window, x_window);
++        }
++    }
++
+     /// dblcmdr fork: finishes an XDND drop on `x_window`: tells the source,
+     /// dispatches the drop (handlers may read the extra formats) and resets.
+     fn xdnd_complete_drop(&self, window: &X11WindowStatePtr, x_window: xproto::Window) {
+@@ -965,6 +992,7 @@
+                 if event.type_ == state.atoms.XdndEnter {
+                     state.xdnd_state = Xdnd::default();
+                     state.xdnd_state.other_window = atom;
++                    state.xdnd_state.skip_file_list = state.platform_drag.skips_file_list(atom);
+                     let offered = if (arg1 & 0x1) == 0x1 {
+                         xdnd_type_list(&state.xcb_connection, &state.atoms, atom)
+                     } else {
+@@ -1001,10 +1029,11 @@
+                         state.xdnd_state.position =
+                             Point::new(px(pos.win_x as f32), px(pos.win_y as f32));
+                     }
++                    let mut nothing_to_read = false;
+                     if !state.xdnd_state.retrieved && !state.xdnd_state.requested {
+                         state.xdnd_state.requested = true;
+                         state.xdnd_state.request_time = arg3;
+-                        xdnd_request_next(&mut state, event.window);
++                        nothing_to_read = !xdnd_request_next(&mut state, event.window);
+                     }
+                     xdnd_send_status(
+                         &state.xcb_connection,
+@@ -1017,6 +1046,9 @@
+                     drop(state);
+                     window
+                         .handle_input(PlatformInput::FileDrop(FileDropEvent::Pending { position }));
++                    if nothing_to_read {
++                        self.xdnd_entered(&window, event.window, SmallVec::new());
++                    }
+                 } else if event.type_ == state.atoms.XdndDrop {
+                     // dblcmdr fork: a drop that overtakes the data conversion
+                     // waits for it; dispatching it now would drop nothing and
+@@ -1057,7 +1089,10 @@
+                     {
+                         state.xdnd_state.extra.insert(mime_type, reply.value);
+                     }
+-                    xdnd_request_next(&mut state, event.requestor);
++                    if !xdnd_request_next(&mut state, event.requestor) {
++                        drop(state);
++                        self.xdnd_entered(&window, event.requestor, SmallVec::new());
++                    }
+                     return Some(());
+                 }
+                 // dblcmdr fork: read the whole list (was 1024 * 4 bytes).
+@@ -1073,16 +1108,23 @@
+                     ),
+                 )
+                 .log_err();
+-                state.xdnd_state.retrieved = true;
+-                let drop_pending = state.xdnd_state.drop_pending;
+-                let Some(reply) = reply else {
+-                    drop(state);
++                drop(state);
++                let file_list = reply
++                    .as_ref()
++                    .and_then(|reply| str::from_utf8(&reply.value).log_err());
++                let Some(file_list) = file_list else {
++                    // Nothing to enter with; still answer a waiting drop.
++                    let drop_pending = {
++                        let mut state = self.0.borrow_mut();
++                        state.xdnd_state.retrieved = true;
++                        state.xdnd_state.drop_pending
++                    };
+                     if drop_pending {
+                         self.xdnd_complete_drop(&window, event.requestor);
+                     }
+                     return Some(());
+                 };
+-                if let Ok(file_list) = str::from_utf8(&reply.value) {
++                {
+                     let paths: SmallVec<[_; 2]> = file_list
+                         .lines()
+                         .filter_map(|path| Url::parse(path).log_err())
+@@ -1094,19 +1136,7 @@
+                             }
+                         })
+                         .collect();
+-                    let input = PlatformInput::FileDrop(FileDropEvent::Entered {
+-                        position: state.xdnd_state.position,
+-                        paths: gpui::ExternalPaths(paths),
+-                    });
+-                    let extra = std::mem::take(&mut state.xdnd_state.extra);
+-                    drop(state);
+-                    window.set_platform_drop_data(Some(extra));
+-                    window.handle_input(input);
+-                } else {
+-                    drop(state);
+-                }
+-                if drop_pending {
+-                    self.xdnd_complete_drop(&window, event.requestor);
++                    self.xdnd_entered(&window, event.requestor, paths);
+                 }
+             }
+             Event::ConfigureNotify(event) => {
+@@ -2455,13 +2485,15 @@
+ }
+ 
+ /// dblcmdr fork: converts the next extra drop format into `_GPUI_DROP_DATA`,
+-/// or, when none is left, the file list into `XDND_DATA`.
+-fn xdnd_request_next(state: &mut X11ClientState, window: xproto::Window) {
++/// or, when none is left, the file list into `XDND_DATA`. `false` when there
++/// is nothing left to convert (our own drag skips the file list).
++fn xdnd_request_next(state: &mut X11ClientState, window: xproto::Window) -> bool {
+     let (target, property) = match state.xdnd_state.extra_pending.pop() {
+         Some((mime_type, atom)) => {
+             state.xdnd_state.extra_current = Some(mime_type);
+             (atom, state.atoms._GPUI_DROP_DATA)
+         }
++        None if state.xdnd_state.skip_file_list => return false,
+         None => (state.xdnd_state.drag_type, state.atoms.XDND_DATA),
+     };
+     check_reply(
+@@ -2475,6 +2507,7 @@
+         ),
+     )
+     .log_err();
++    true
+ }
+ 
+ /// dblcmdr fork: every type in the source's `XdndTypeList`.

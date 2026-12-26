@@ -1,0 +1,1345 @@
+# Made from Double Commander's translation by scripts/update-languages.py.
+# Copyright (C) its translators; GPL-2.0-or-later. Do not edit by hand.
+msgid ""
+msgstr ""
+"Language: ca\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Native-Language: Català\n"
+
+msgctxt "cm_AddFilenameToCmdLine.caption"
+msgid "Add file name to command line"
+msgstr "Afegeix nom de fitxer a la linia d'ordres"
+
+msgctxt "cm_AddPathAndFilenameToCmdLine.caption"
+msgid "Add path and file name to command line"
+msgstr "Afegeix ruta i nom de fitxer a la linia d'ordres"
+
+msgctxt "cm_AddPathToCmdLine.caption"
+msgid "Copy path to command line"
+msgstr "Copia ruta a linia d'ordres"
+
+msgctxt "cm_BriefView.hint"
+msgid "Brief View"
+msgstr "Visualització reduïda"
+
+msgctxt "cm_ChangeDir.caption"
+msgid "Change directory"
+msgstr "Canviar de Carpeta"
+
+msgctxt "cm_ChangeDirToParent.caption"
+msgid "Change Directory To Parent"
+msgstr "Canvia a la carpeta superior"
+
+msgctxt "cm_ChangeDirToRoot.caption"
+msgid "Change directory to root"
+msgstr "Canvia a la carpeta arrel"
+
+msgctxt "cm_CheckSumCalc.caption"
+msgid "Calculate Check&sum..."
+msgstr "Calcula suma de comprovació"
+
+msgctxt "cm_CheckSumVerify.caption"
+msgid "&Verify Checksum..."
+msgstr "Verifica suma de comprovació"
+
+msgctxt "cm_ClearLogFile.caption"
+msgid "Clear log file"
+msgstr "Esborra fitxer log"
+
+msgctxt "cm_ClearLogWindow.caption"
+msgid "Clear log window"
+msgstr "Esborra finestra log"
+
+msgctxt "cm_CmdLineNext.caption"
+msgid "Next Command Line"
+msgstr "Següent línia d'ordres"
+
+msgctxt "cm_CmdLineNext.hint"
+msgid "Set command line to next command in history"
+msgstr "Estableix línia d'ordres per al proper comandament a historial"
+
+msgctxt "cm_CmdLinePrev.caption"
+msgid "Previous Command Line"
+msgstr "Línia de comandament prèvia"
+
+msgctxt "cm_CmdLinePrev.hint"
+msgid "Set command line to previous command in history"
+msgstr "Establir línia d'ordres per al mandat previ a la història"
+
+msgctxt "cm_ColumnsView.caption"
+msgid "Full"
+msgstr "Completa"
+
+msgctxt "cm_CompareContents.caption"
+msgid "Compare by &Contents"
+msgstr "Compara per &continguts"
+
+msgctxt "cm_CompareDirectories.caption"
+msgid "Compare Directories"
+msgstr "Compara carpetes"
+
+msgctxt "cm_CompareDirectories.hint"
+msgid "Compare Directories"
+msgstr "Compara carpetes"
+
+msgctxt "cm_ContextMenu.caption"
+msgid "Show context menu"
+msgstr "Mostra menú contextual"
+
+msgctxt "cm_CopyFullNamesToClip.caption"
+msgid "Copy Filename(s) with Full &Path"
+msgstr "Copia nom(s) de fitxer(s) amb ruta completa"
+
+msgctxt "cm_CopyNamesToClip.caption"
+msgid "Copy &Filename(s) to Clipboard"
+msgstr "Copia nom(s) de fitxer(s) al portapapers"
+
+msgctxt "cm_CopyNoAsk.caption"
+msgid "Copy files without asking for confirmation"
+msgstr "Copia fitxers sense demanar confirmació"
+
+msgctxt "cm_CopySamePanel.caption"
+msgid "Copy to same panel"
+msgstr "Copia al mateix panel"
+
+msgctxt "cm_CopyToClipboard.caption"
+msgid "&Copy"
+msgstr "Copia"
+
+msgctxt "cm_CountDirContent.caption"
+msgid "Sho&w Occupied Space"
+msgstr "Mostra espai ocupat"
+
+msgctxt "cm_CutToClipboard.caption"
+msgid "Cu&t"
+msgstr "Retalla"
+
+msgctxt "cm_DirHistory.caption"
+msgid "Directory history"
+msgstr "Història de carpetes"
+
+msgctxt "cm_EditComment.caption"
+msgid "Edit Co&mment..."
+msgstr "Edita comentari..."
+
+msgctxt "cm_EditNew.caption"
+msgid "Edit new file"
+msgstr "Edita nou Fitxer"
+
+msgctxt "cm_EditPath.caption"
+msgid "Edit path field above file list"
+msgstr "Edita camp de ruta sobre la llista de fitxers"
+
+msgctxt "cm_Exchange.caption"
+msgid "Swap &Panels"
+msgstr "Intercanvia panells"
+
+msgctxt "cm_Exit.caption"
+msgid "E&xit"
+msgstr "&Surt"
+
+msgctxt "cm_FocusCmdLine.caption"
+msgid "Focus command line"
+msgstr "Enfocament de linia d'ordres"
+
+msgctxt "cm_GoToFirstFile.caption"
+msgid "Place cursor on first file in list"
+msgstr "Col·locar el cursor sobre el primer fitxer"
+
+msgctxt "cm_GoToLastFile.caption"
+msgid "Place cursor on last file in list"
+msgstr "Col·locar el cursor sobre l'últim fitxer"
+
+msgctxt "cm_HelpIndex.caption"
+msgid "&Contents"
+msgstr "Continguts"
+
+msgctxt "cm_HorizontalFilePanels.caption"
+msgid "&Horizontal Panels Mode"
+msgstr "Panells en horitzontal"
+
+msgctxt "cm_Keyboard.caption"
+msgid "&Keyboard"
+msgstr "Teclat"
+
+msgctxt "cm_LeftEqualRight.caption"
+msgid "Left &= Right"
+msgstr "esquerra &= dreta"
+
+msgctxt "cm_LeftOpenDrives.caption"
+msgid "Open left drive list"
+msgstr "Obre llista d'unitats a l'esquerra"
+
+msgctxt "cm_LoadSelectionFromClip.caption"
+msgid "Load Selection from Clip&board"
+msgstr "Carrega selecció del portapapers"
+
+msgctxt "cm_LoadSelectionFromFile.caption"
+msgid "&Load Selection from File..."
+msgstr "Carrega se&lecció des de fitxer..."
+
+msgctxt "cm_MainFontZoomIn.caption"
+msgid "Zoom In"
+msgstr "Apropar"
+
+msgctxt "cm_MainFontZoomOut.caption"
+msgid "Zoom Out"
+msgstr "Allunya"
+
+msgctxt "cm_MarkCurrentExtension.caption"
+msgid "Select All with the Same E&xtension"
+msgstr "Selecciona amb la mateixa extensió"
+
+msgctxt "cm_MarkMarkAll.caption"
+msgid "&Select All"
+msgstr "&Selecciona tot"
+
+msgctxt "cm_Minimize.caption"
+msgid "Minimize window"
+msgstr "Minimitzar finestra"
+
+msgctxt "cm_MultiRename.caption"
+msgid "Multi-&Rename Tool"
+msgstr "&Reanomenat múltiple"
+
+msgctxt "cm_NetworkConnect.caption"
+msgid "Network &Connect..."
+msgstr "&Connectant xarxa..."
+
+msgctxt "cm_NetworkDisconnect.caption"
+msgid "Network &Disconnect"
+msgstr "&Desconnectant xarxa..."
+
+msgctxt "cm_NetworkQuickConnect.caption"
+msgid "Network &Quick Connect..."
+msgstr "Connexió &ràpida de xarxa..."
+
+msgctxt "cm_NextTab.caption"
+msgid "Switch to Nex&t Tab"
+msgstr "Canvia a la pestanya següen&t"
+
+msgctxt "cm_Open.caption"
+msgid "Open"
+msgstr "Obre"
+
+msgctxt "cm_OpenArchive.caption"
+msgid "Try open archive"
+msgstr "Intenta obrir fitxer"
+
+msgctxt "cm_OpenBar.caption"
+msgid "Open bar file"
+msgstr "Obre fitxer de barra"
+
+msgctxt "cm_OpenDirInNewTab.caption"
+msgid "Open &Folder in a New Tab"
+msgstr "Obre carpeta a nova pestanya"
+
+msgctxt "cm_OperationsViewer.caption"
+msgid "Operations &Viewer"
+msgstr "&Visualitzador d'operacions"
+
+msgctxt "cm_PanelsSplitterPerPos.caption"
+msgid "Set splitter position"
+msgstr "Fixar posició de separació"
+
+msgctxt "cm_PasteFromClipboard.caption"
+msgid "&Paste"
+msgstr "&Enganxa"
+
+msgctxt "cm_PrevTab.caption"
+msgid "Switch to &Previous Tab"
+msgstr "Canvia a la pestanya &prèvia"
+
+msgctxt "cm_QuickFilter.caption"
+msgid "Quick filter"
+msgstr "Filtre ràpid"
+
+msgctxt "cm_QuickSearch.caption"
+msgid "Quick search"
+msgstr "Cerca ràpida"
+
+msgctxt "cm_QuickView.caption"
+msgid "&Quick View Panel"
+msgstr "Panell de vista ràpida"
+
+msgctxt "cm_Refresh.caption"
+msgid "&Refresh"
+msgstr "&Actualitza"
+
+msgctxt "cm_RenameNoAsk.caption"
+msgid "Move/Rename files without asking for confirmation"
+msgstr "Mou/Elimina sense confirmació"
+
+msgctxt "cm_RenameOnly.caption"
+msgid "Rename"
+msgstr "Reanomena"
+
+msgctxt "cm_RestoreSelection.caption"
+msgid "&Restore Selection"
+msgstr "&Restaura selecció"
+
+msgctxt "cm_RightEqualLeft.caption"
+msgid "Right &= Left"
+msgstr "Dret &= Esquerra"
+
+msgctxt "cm_RightOpenDrives.caption"
+msgid "Open right drive list"
+msgstr "Obre llista d'unitats a la dreta"
+
+msgctxt "cm_SaveSelection.caption"
+msgid "Sa&ve Selection"
+msgstr "Desa selecció"
+
+msgctxt "cm_SaveSelectionToFile.caption"
+msgid "Save S&election to File..."
+msgstr "Desa sel&ecció a fitxer..."
+
+msgctxt "cm_SetFileProperties.caption"
+msgid "Change &Attributes..."
+msgstr "Canvia atributs..."
+
+msgctxt "cm_SetTabOptionDirsInNewTab.caption"
+msgid "Locked with Directories Opened in New &Tabs"
+msgstr "Bloqueja carpetes obertes a pestanyes noves"
+
+msgctxt "cm_SetTabOptionPathLocked.caption"
+msgid "&Locked"
+msgstr "B&loqueja"
+
+msgctxt "cm_SetTabOptionPathResets.caption"
+msgid "Locked with &Directory Changes Allowed"
+msgstr "Bloqueja amb canvis de carpeta permesos"
+
+msgctxt "cm_ShellExecute.caption"
+msgid "Open"
+msgstr "Obre"
+
+msgctxt "cm_ShellExecute.hint"
+msgid "Open using system associations"
+msgstr "Obre usant les associacions del sistema"
+
+msgctxt "cm_ShowButtonMenu.caption"
+msgid "Show button menu"
+msgstr "Mostra menú de botons"
+
+msgctxt "cm_ShowCmdLineHistory.caption"
+msgid "Show command line history"
+msgstr "Mostra històrial de linia d'ordres"
+
+msgctxt "cm_SwitchIgnoreList.caption"
+msgid "Enable/disable ignore list file to not show file names"
+msgstr "Habilita/deshabilita ignorar llista per no mostrar noms de Fitxer"
+
+msgctxt "cm_TargetEqualSource.caption"
+msgid "Target &= Source"
+msgstr "Destinació = Origen"
+
+msgctxt "cm_TestArchive.caption"
+msgid "&Test Archive(s)"
+msgstr "Comprova fitxer(s)"
+
+msgctxt "cm_ThumbnailsView.caption"
+msgid "Thumbnails"
+msgstr "Miniatures"
+
+msgctxt "cm_ThumbnailsView.hint"
+msgid "Thumbnails View"
+msgstr "Visualització en miniatures"
+
+msgctxt "cm_TransferLeft.caption"
+msgid "Transfer dir under cursor to left window"
+msgstr "Carpeta sota el cursor a l'esquerra"
+
+msgctxt "cm_TransferRight.caption"
+msgid "Transfer dir under cursor to right window"
+msgstr "Carpeta sota el cursor a la dreta"
+
+msgctxt "cm_UnmarkCurrentExtension.caption"
+msgid "Unselect All with the Same Ex&tension"
+msgstr "Deselecciona tot amb la mateixa extensió"
+
+msgctxt "cm_ViewHistory.caption"
+msgid "Show history of visited paths for active view"
+msgstr "Mostra hstòria de las direccions visitades per vista activa"
+
+msgctxt "cm_ViewHistoryNext.caption"
+msgid "Go to next entry in history"
+msgstr "Va a l'entrada següent"
+
+msgctxt "cm_ViewHistoryPrev.caption"
+msgid "Go to previous entry in history"
+msgstr "Va a la entrada prèvia"
+
+msgctxt "cm_VisitHomePage.caption"
+msgid "&Visit Double Commander Website"
+msgstr "Visita el lloc web de Double Commander"
+
+msgctxt "cm_Wipe.caption"
+msgid "Wipe"
+msgstr "Destrueix"
+
+msgid "&Commands"
+msgstr "&Ordres"
+
+msgid "&Contents"
+msgstr "Continguts"
+
+msgid "&Copy..."
+msgstr "Copia..."
+
+msgid "&Delete"
+msgstr "&Esborra"
+
+msgid "&Edit"
+msgstr "&Edita"
+
+msgid "&Help"
+msgstr "A&juda"
+
+msgid "&Horizontal Panels Mode"
+msgstr "Panells en horitzontal"
+
+msgid "&Keyboard"
+msgstr "Teclat"
+
+msgid "&Load Selection from File..."
+msgstr "Carrega se&lecció des de fitxer..."
+
+msgid "&Locked"
+msgstr "B&loqueja"
+
+msgid "&Mark"
+msgstr "&Selecció"
+
+msgid "&Move..."
+msgstr "Mou..."
+
+msgid "&Network"
+msgstr "Xarxa"
+
+msgid "&Quick View Panel"
+msgstr "Panell de vista ràpida"
+
+msgid "&Refresh"
+msgstr "&Actualitza"
+
+msgid "&Restore Selection"
+msgstr "&Restaura selecció"
+
+msgid "&Select All"
+msgstr "&Selecciona tot"
+
+msgid "&Show"
+msgstr "&Visualització"
+
+msgid "&Tabs"
+msgstr "&Pestanyes"
+
+msgid "&Test Archive(s)"
+msgstr "Comprova fitxer(s)"
+
+msgid "&Toolbar..."
+msgstr "Barra d'eines..."
+
+msgid "&Verify Checksum..."
+msgstr "Verifica suma de comprovació..."
+
+msgid "&Visit Double Commander Website"
+msgstr "Visita el lloc web de Double Commander"
+
+msgid "Abort"
+msgstr "Avorta"
+
+msgid "About"
+msgstr "Quant a"
+
+msgid "Access date/time"
+msgstr "Data/temps d'acces"
+
+msgid "Accessed"
+msgstr "Últim accès"
+
+msgid "Action name"
+msgstr "Acció"
+
+msgid "Active"
+msgstr "Actiu"
+
+msgid "Add"
+msgstr "Afegeix"
+
+msgid "Add selected names with full path"
+msgstr "Afegeix noms seleccionats amb la ruta completa"
+
+msgid "Align"
+msgstr "Alinia"
+
+msgid "All"
+msgstr "Tot"
+
+msgid "All (unlimited)"
+msgstr "Tot (profunditat sense límits)"
+
+msgid "Alt+X Exit"
+msgstr "Alt+X Surt"
+
+msgid "Apply"
+msgstr "Aplica"
+
+msgid "Archiver"
+msgstr "Arxivador"
+
+msgid "Archivers"
+msgstr "Compressors"
+
+msgid "Attr"
+msgstr "Atribut"
+
+msgid "Attributes"
+msgstr "Atributs"
+
+msgid "Auto configure"
+msgstr "Configuració automàtica"
+
+msgid "Auto refresh"
+msgstr "Actualitza"
+
+msgid "Behaviors"
+msgstr "Comportament"
+
+msgid "Bold"
+msgstr "Negreta"
+
+msgid "Brief"
+msgstr "Reduïda"
+
+msgid "Buffer size for file operations (KiB):"
+msgstr "Tamany de buffer per a fitxer d'operacions (en KB):"
+
+msgid "C&onfiguration"
+msgstr "C&onfiguració"
+
+msgid "Calculate Check&sum..."
+msgstr "Calcula suma de comprovació..."
+
+msgid "Cancel"
+msgstr "Cancel·la"
+
+msgid "Cancel (Esc)"
+msgstr "Cancel·la (Esc)"
+
+msgid "Cannot copy or move a file onto itself: {}"
+msgstr "No es pot copiar/moure un Fitxer \"{}\" dins d'ell mateix"
+
+msgid "Cannot overwrite folder {} with a file"
+msgstr "Ja existeix una carpeta anomenada \"{}\"."
+
+msgid "Case sensitive"
+msgstr "Sensibilitat a Majúscules"
+
+msgid "Change &Attributes..."
+msgstr "Canvia atributs..."
+
+msgid "Close"
+msgstr "Tanca"
+
+msgid "Close (Esc)"
+msgstr "Tanca (Esc)"
+
+msgid "Columns"
+msgstr "Columnes"
+
+msgid "Command"
+msgstr "Comandament"
+
+msgid "Comment"
+msgstr "Comentari"
+
+msgid "Compare"
+msgstr "Compara"
+
+msgid "Compare Directories"
+msgstr "Compara carpetes"
+
+msgid "Compare by &Contents"
+msgstr "Compara per &continguts"
+
+msgid "Compressed size"
+msgstr "Mida comrpimida"
+
+msgid "Configuration"
+msgstr "Configuració"
+
+msgid "Configure custom columns"
+msgstr "Configura columnes a mida"
+
+msgid "Copy"
+msgstr "Copia"
+
+msgid "Copy &Filename(s) to Clipboard"
+msgstr "Copia nom(s) de fitxer(s) al portapapers"
+
+msgid "Copy Filename(s) with Full &Path"
+msgstr "Copia nom(s) de fitxer(s) amb ruta completa"
+
+msgid "Copy attributes"
+msgstr "Copia atributs"
+
+msgid "Copy date/time"
+msgstr "Copia Data/Hora"
+
+msgid "Copy file {}"
+msgstr "Copia fitxer {}"
+
+msgid "Copy ownership"
+msgstr "Copia propietat"
+
+msgid "Copy to clipboard"
+msgstr "Copia al portapapers"
+
+msgid "Copy {} to:"
+msgstr "Copia fitxer(s):"
+
+msgid "Copying"
+msgstr "Copiant"
+
+msgid "Copy…"
+msgstr "Copia…"
+
+msgid "Counter"
+msgstr "Comptador"
+
+msgid "Create &link..."
+msgstr "Crea enllaç..."
+
+msgid "Create &symlink..."
+msgstr "Crea enllaç Simbòlic..."
+
+msgid "Create directory {name}"
+msgstr "Crea carpeta {}"
+
+msgid "Create directory {}"
+msgstr "Crea carpeta {}"
+
+msgid "Create link {}"
+msgstr "Crea enllaç {}"
+
+msgid "Create new directory:"
+msgstr "Crea nova carpeta:"
+
+msgid "Created"
+msgstr "Creat"
+
+msgid "Creation date/time"
+msgstr "data/temps de creació"
+
+msgid "Current folder only"
+msgstr "només carpeta actual"
+
+msgid "Current operation:"
+msgstr "Operació actual:"
+
+msgid "Custom columns"
+msgstr "Personalitza columnes"
+
+msgid "Cut"
+msgstr "Retalla"
+
+msgid "Date"
+msgstr "Data"
+
+msgid "Default"
+msgstr "Per defecte"
+
+msgid "Delete"
+msgstr "Esborra"
+
+msgid "Delete  (Ctrl+D)"
+msgstr "Esborra  (Ctrl+D)"
+
+msgid "Delete \"{}\"?"
+msgstr "Esborra \"{}\"?"
+
+msgid "Delete file {}"
+msgstr "Esborra fitxer {}"
+
+msgid "Delete {} items?"
+msgstr "Esborra {} Fitxers/carpetes seleccionats?"
+
+msgid "Delete… (Del)"
+msgstr "Esborra… (Del)"
+
+msgid "Deleting"
+msgstr "Esborrant"
+
+msgid "Description"
+msgstr "Descripció"
+
+msgid "Differ"
+msgstr "Differ(comparador)"
+
+msgid "Directory Hotlist"
+msgstr "Carpetes freqüents"
+
+msgid "Directory history"
+msgstr "Història de carpetes"
+
+msgid "Directory hotlist"
+msgstr "Carpetes freqüents"
+
+msgid "Don't show the files and folders below"
+msgstr "Ignora (no mostra) els següents fitxers i carpetes"
+
+msgid "Done: "
+msgstr "Fet: "
+
+msgid "Down"
+msgstr "Avall"
+
+msgid "Down (Alt+↓)"
+msgstr "Avall (Alt+↓)"
+
+msgid "Drag & drop"
+msgstr "Drag  drop (Arrossega i deixa anar)"
+
+msgid "E&xit"
+msgstr "&Surt"
+
+msgid "Edit"
+msgstr "Edita"
+
+msgid "Edit Co&mment..."
+msgstr "Edita comentari..."
+
+msgid "Edit new file"
+msgstr "Edita nou Fitxer"
+
+msgid "Enabled"
+msgstr "Habilita"
+
+msgid "Encrypt"
+msgstr "Encriptar"
+
+msgid "Encrypt (asks for a password)"
+msgstr "Encriptar"
+
+msgid "Exclude files"
+msgstr "Exclou fitxers"
+
+msgid "Execute"
+msgstr "Ejecució"
+
+msgid "Executing operations"
+msgstr "Executant operacions"
+
+msgid "Extension"
+msgstr "Extensió"
+
+msgid "Extract"
+msgstr "Extreu"
+
+msgid "Extract \"{}\" to:"
+msgstr "Descomprimeix Fitxers:"
+
+msgid "Extract file {}"
+msgstr "Extreu Fitxer {}"
+
+msgid "Extract without path"
+msgstr "Extreu sense ruta"
+
+msgid "Extract {} archives to:"
+msgstr "Descomprimeix Fitxers:"
+
+msgid "F3 View"
+msgstr "F3 Visualització"
+
+msgid "F4 Edit"
+msgstr "F4 Edita"
+
+msgid "F5 Copy"
+msgstr "F5 Copia"
+
+msgid "F6 Move"
+msgstr "F6 Mou"
+
+msgid "F8 Delete"
+msgstr "F8 Esborra"
+
+msgid "FLOAT"
+msgstr "flotant"
+
+msgid "Feed to panel"
+msgstr "Inclou a la llista"
+
+msgid "File"
+msgstr "Fitxer"
+
+msgid "File associations"
+msgstr "Associacions de fitxers"
+
+msgid "File masks"
+msgstr "Màscara de fitxer"
+
+msgid "File operation log file"
+msgstr "Registre de les operacions amb Fitxers"
+
+msgid "File operations"
+msgstr "Operacions amb fitxers"
+
+msgid "File panels"
+msgstr "Panells de fitxers"
+
+msgid "File size format:"
+msgstr "Format de mida de fitxer:"
+
+msgid "File types"
+msgstr "Tipus de Fitxer"
+
+msgid "File {} exists, overwrite?"
+msgstr "{} existeix ¿sobreescriure"
+
+msgid "Files views"
+msgstr "Visualitzadors de fitxers"
+
+msgid "Files: {}, Dirs: {}, Size: {} ({} bytes)"
+msgstr "Fitxers: {}, Carpetas: {}, Mida: {} ({} bytes)"
+
+msgid "Filter:"
+msgstr "Filtre:"
+
+msgid "Find"
+msgstr "Cerca"
+
+msgid "Find files"
+msgstr "Cerca fitxers"
+
+msgid "Find text"
+msgstr "Cerca text en Fitxer"
+
+msgid "Folder"
+msgstr "Carpeta"
+
+msgid "Folder tabs"
+msgstr "Pestanyes de carpeta"
+
+msgid "Format parsing mode:"
+msgstr "Format mode d'anàlisis:"
+
+msgid "Formatting"
+msgstr "Formatant"
+
+msgid "From:"
+msgstr "De:"
+
+msgid "Full"
+msgstr "Completa"
+
+msgid "Go to file"
+msgstr "Va al fitxer"
+
+msgid "Group"
+msgstr "Grup"
+
+msgid "Hide these drives (masks, separated by ;)"
+msgstr "Llista negra d'unitats"
+
+msgid "Home folder"
+msgstr "Va a la carpeta d'usuari"
+
+msgid "Hot keys"
+msgstr "Tecles ràpides"
+
+msgid "ID position"
+msgstr "Posició ID"
+
+msgid "ID seek range"
+msgstr "Rang de cerca ID"
+
+msgid "Icon"
+msgstr "Icona"
+
+msgid "Ignore All"
+msgstr "Ignora-ho tot"
+
+msgid "Ignore list"
+msgstr "Ignora llista"
+
+msgid "Info: "
+msgstr "Informació: "
+
+msgid "Italic"
+msgstr "Cursiva"
+
+msgid "Keyboard"
+msgstr "Tecles"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Layout"
+msgstr "Aparença"
+
+msgid "Left panel shows the right one's folder"
+msgstr "Mostra carpeta actual del panell dret al esquerra"
+
+msgid "Limit tab title length to"
+msgstr "Limita títol pestanya a"
+
+msgid "Link to"
+msgstr "Enllaça a"
+
+msgid "List"
+msgstr "Llista"
+
+msgid "Listing format"
+msgstr "Format de llistat"
+
+msgid "Load"
+msgstr "Carrega"
+
+msgid "Load Selection from Clip&board"
+msgstr "Carrega selecció del portapapers"
+
+msgid "Locked with &Directory Changes Allowed"
+msgstr "Bloqueja amb canvis de carpeta permesos"
+
+msgid "Locked with Directories Opened in New &Tabs"
+msgstr "Bloqueja carpetes obertes a pestanyes noves"
+
+msgid "Log"
+msgstr "Registre"
+
+msgid "Log errors"
+msgstr "Registra errors"
+
+msgid "Log operations"
+msgstr "Registre de les operacions"
+
+msgid "Log successful operations"
+msgstr "Registra operacions exitoses"
+
+msgid "Main"
+msgstr "Principal"
+
+msgid "Main font"
+msgstr "Font Principal"
+
+msgid "Miscellaneous"
+msgstr "Varis"
+
+msgid "Modification date/time"
+msgstr "Data/temps de modificació"
+
+msgid "Mouse"
+msgstr "Ratolí"
+
+msgid "Move"
+msgstr "Mou"
+
+msgid "Move \"{}\" to the trash?"
+msgstr "Envia \"{}\" a la paperera?"
+
+msgid "Move file {}"
+msgstr "Mou Fitxer {}"
+
+msgid "Move {} items to the trash?"
+msgstr "Envia {} Fitxers/carpetes seleccionats a la paperera?"
+
+msgid "Move/rename {} to:"
+msgstr "Mou Fitxer(s):"
+
+msgid "Move…"
+msgstr "Mou..."
+
+msgid "Moving"
+msgstr "Movent"
+
+msgid "Multi-&Rename Tool"
+msgstr "&Reanomenat múltiple"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Name without extension"
+msgstr "Nom sense extensió"
+
+msgid "Network &Connect..."
+msgstr "&Connectant xarxa..."
+
+msgid "Network &Disconnect"
+msgstr "&Desconnectant xarxa..."
+
+msgid "Network &Quick Connect..."
+msgstr "Connexió &ràpida de xarxa..."
+
+msgid "New"
+msgstr "Nou"
+
+msgid "New (Ins)"
+msgstr "Nou (Ins)"
+
+msgid "New file"
+msgstr "Nou Fitxer"
+
+msgid "New tab name:"
+msgstr "Nom de la nova pestanya:"
+
+msgid "Not containing"
+msgstr "Cerca fitxers que NO continguin el text"
+
+msgid "Number of wipe passes:"
+msgstr "Número de passos de neteja:"
+
+msgid "OCTAL"
+msgstr "Octal"
+
+msgid "OK"
+msgstr "Accepta"
+
+msgid "Old name"
+msgstr "Nom antic"
+
+msgid "Open"
+msgstr "Obre"
+
+msgid "Open &Folder in a New Tab"
+msgstr "Obre carpeta a nova pestanya"
+
+msgid "Open new tabs next to the current tab (else at the end)"
+msgstr "Obre una nova pestanya al costat de l'actual"
+
+msgid "Operation status"
+msgstr "Estat de les operacions"
+
+msgid "Operations &Viewer"
+msgstr "&Visualitzador d'operacions"
+
+msgid "Options"
+msgstr "Opcions"
+
+msgid "Options (F2)"
+msgstr "Opcions (F2)"
+
+msgid "Others"
+msgstr "Altres"
+
+msgid "Overwrite"
+msgstr "Sobrescriu"
+
+msgid "Overwrite All"
+msgstr "Sobr. Tot"
+
+msgid "Overwrite All Older"
+msgstr "Sobr. antics"
+
+msgid "Owner"
+msgstr "Propietari"
+
+msgid "Pack \"{}\" to the archive:"
+msgstr "Comprimeix en el fitxer:"
+
+msgid "Pack to file {}"
+msgstr "Comprimeix en fitxer {}"
+
+msgid "Pack {} items to the archive:"
+msgstr "Comprimeix en el fitxer:"
+
+msgid "Parameters"
+msgstr "Paràmetres"
+
+msgid "Parent folder"
+msgstr "Va a la carpeta superior"
+
+msgid "Password"
+msgstr "Contrasenya"
+
+msgid "Paste"
+msgstr "Enganxa"
+
+msgid "Path"
+msgstr "Ruta"
+
+msgid "Plugin"
+msgstr "Complement"
+
+msgid "Plugins"
+msgstr "Complements"
+
+msgid "Preset \"{name}\" already exists. Overwrite?"
+msgstr "La configuració \"{}\" ja exiteix.¿Sobreescriure?"
+
+msgid "Presets"
+msgstr "Configuració"
+
+msgid "Queue (Shift+Enter)"
+msgstr "Cua (Shift+Enter)"
+
+msgid "Read"
+msgstr "Lectura"
+
+msgid "Regular expressions"
+msgstr "Expresions regulars"
+
+msgid "Remove"
+msgstr "Elimina"
+
+msgid "Remove (Del)"
+msgstr "Elimina (Del)"
+
+msgid "Remove all inactive tabs?"
+msgstr "¿Tanca totes les pestanyes inactives?"
+
+msgid "Remove directory {}"
+msgstr "Elimina carpeta {}"
+
+msgid "Rename"
+msgstr "Reanomena"
+
+msgid "Rename (F9)"
+msgstr "Reanomena (F9)"
+
+msgid "Rename…  (Shift+F6)"
+msgstr "Reanomena…  (Shift+F6)"
+
+msgid "Replace"
+msgstr "Reemplaça"
+
+msgid "Replace with"
+msgstr "Reemplaça amb"
+
+msgid "Reserve space"
+msgstr "Reserva espai"
+
+msgid "Restore"
+msgstr "Restaura"
+
+msgid "Resume"
+msgstr "Reprèn"
+
+msgid "Retry"
+msgstr "Reintenta"
+
+msgid "Right panel shows the left one's folder"
+msgstr "Mostra la carpeta actual del panell esquerra al dret"
+
+msgid "Root folder"
+msgstr "Va a la carpeta arrel"
+
+msgid "Run in terminal"
+msgstr "Executa en el terminal"
+
+msgid "Sa&ve Selection"
+msgstr "Desa selecció"
+
+msgid "Save"
+msgstr "Desa"
+
+msgid "Save  (Ctrl+S)"
+msgstr "Desa  (Ctrl+S)"
+
+msgid "Save S&election to File..."
+msgstr "Desa sel&ecció a fitxer..."
+
+msgid "Save as…  (F12)"
+msgstr "Anomena i desa...  (F12)"
+
+msgid "Search"
+msgstr "Cerca"
+
+msgid "Search:"
+msgstr "Cerca:"
+
+msgid "Select All with the Same E&xtension"
+msgstr "Selecciona amb la mateixa extensió"
+
+msgid "Selected: {} of {}, files: {} of {}, folders: {} of {}"
+msgstr "Seleccionat: {} de {}, fitxers: {} de {}, carpetes: {} de {}\""
+
+msgid "Sho&w Occupied Space"
+msgstr "Mostra espai ocupat"
+
+msgid "Show locked tabs with an asterisk *"
+msgstr "Mostra les pestanyes bloquejades amb un asterisc *"
+
+msgid "Show square brackets around directories"
+msgstr "Mostra claudàtors quadrats per a les carpetes"
+
+msgid "Show the copy/move dialog after a drop"
+msgstr "Demana confirmació després de deixar anar"
+
+msgid "Show the progress of operations at first in:"
+msgstr "Mostra progrés d'operacions inicialment en:"
+
+msgid "Show the tab row also when there is only one tab"
+msgstr "Mostra pestanyes també si n'hi ha només una"
+
+msgid "Size"
+msgstr "Mida"
+
+msgid "Skip"
+msgstr "Omet"
+
+msgid "Skip All"
+msgstr "Omet Tots"
+
+msgid "Sorting"
+msgstr "Ordenant"
+
+msgid "Sorting directories:"
+msgstr "Ordena carpetes:"
+
+msgid "Start"
+msgstr "Inicia"
+
+msgid "Start (Enter)"
+msgstr "Inicia (Enter)"
+
+msgid "Start path"
+msgstr "Ruta d'inici"
+
+msgid "Status line"
+msgstr "Mostra barra de estat"
+
+msgid "Sticky"
+msgstr "Adhesiu"
+
+msgid "Stopped"
+msgstr "Parat"
+
+msgid "Subfolders"
+msgstr "Cerca subcarpetes"
+
+msgid "Swap &Panels"
+msgstr "Intercanvia panells"
+
+msgid "Switch to &Previous Tab"
+msgstr "Canvia a la pestanya &prèvia"
+
+msgid "Switch to Nex&t Tab"
+msgstr "Canvia a la pestanya següen&t"
+
+msgid "Symbolic link"
+msgstr "Enllaç simbòlic"
+
+msgid "Tabs"
+msgstr "Pestanyes"
+
+msgid "Target &= Source"
+msgstr "Destinació = Origen"
+
+msgid "Test file integrity {}"
+msgstr "Examinar la integritat del fitxer {}"
+
+msgid "The passwords differ. "
+msgstr "Passwords son diferents"
+
+msgid "There is not enough free space. Copy it anyway?"
+msgstr "Espai insuficient en disc de destí, Continuar?"
+
+msgid "Thumbnails"
+msgstr "Miniatures"
+
+msgid "Time"
+msgstr "Hora"
+
+msgid "To panel"
+msgstr "Al panell"
+
+msgid "To:"
+msgstr "Per:"
+
+msgid "Toolbar"
+msgstr "Barra d'eines"
+
+msgid "Tools"
+msgstr "Eines"
+
+msgid "Tooltip"
+msgstr "Indicador de funció"
+
+msgid "Tooltips"
+msgstr "Informació emergent"
+
+msgid "Type"
+msgstr "Tipus"
+
+msgid "Unselect All with the Same Ex&tension"
+msgstr "Deselecciona tot amb la mateixa extensió"
+
+msgid "Up"
+msgstr "Amunt"
+
+msgid "Up (Alt+↑)"
+msgstr "Amunt (Alt+↑)"
+
+msgid "User interface"
+msgstr "Interfície d'usuari"
+
+msgid "Version"
+msgstr "Versió"
+
+msgid "View"
+msgstr "Visualització"
+
+msgid "View all"
+msgstr "Visualitza tot"
+
+msgid "Viewer"
+msgstr "Visualitzador"
+
+msgid "When file exists"
+msgstr "Quan el fitxer existeix"
+
+msgid "Whole words"
+msgstr "Només paraules completes"
+
+msgid "Width"
+msgstr "Ample"
+
+msgid "Wipe"
+msgstr "Destrueix"
+
+msgid "Wipe selected \"{}\"?"
+msgstr "Destrueix \"{}\"?"
+
+msgid "Wipe {} selected files/directories?"
+msgstr "Destrueix {} Fitxers/carpetes seleccionats?"
+
+msgid "Write"
+msgstr "Escriptura"
+
+msgid "Yes"
+msgstr "Si"
+
+msgid "all"
+msgstr "Tots"
+
+msgid "asking"
+msgstr "Esperant per la resposta del usuario"
+
+msgid "characters"
+msgstr "caràcters"
+
+msgid "days"
+msgstr "Dia(s)"
+
+msgid "hours"
+msgstr "Hora(s)"
+
+msgid "minutes"
+msgstr "Minut(s)"
+
+msgid "months"
+msgstr "Mes(es)"
+
+msgid "paused"
+msgstr "Pausat"
+
+msgid "seconds"
+msgstr "Segon(s)"
+
+msgid "weeks"
+msgstr "Setmana(s)"
+
+msgid "years"
+msgstr "Any(s)"
