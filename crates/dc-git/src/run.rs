@@ -1,0 +1,209 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Raymond Chiu
+
+//! Starting `git`.
+
+use std::{
+    io,
+    path::PathBuf,
+    process::{Command, Output, Stdio},
+};
+
+use dc_core::host::{self, Lifetime};
+
+use crate::{repo::Repo, status::Status};
+
+/// Why there is no answer from git.
+#[derive(Debug, thiserror::Error)]
+pub enum GitError {
+    /// The repository's own configuration names programs that reading the
+    /// status would run.
+    #[error("the repository's configuration names programs to run")]
+    NotTrusted,
+    /// git refuses folders of other users (`safe.directory`).
+    #[error("{0}")]
+    OtherOwner(String),
+    #[error("git cannot be started: {0}")]
+    Start(#[from] io::Error),
+    /// What git printed.
+    #[error("{0}")]
+    Failed(String),
+}
+
+/// The git program.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Git {
+    program: PathBuf,
+}
+
+/// Variables that point git at another repository, set when we were started
+/// from a git hook or alias.
+const ELSEWHERE: &[&str] = &[
+    "GIT_DIR",
+    "GIT_WORK_TREE",
+    "GIT_INDEX_FILE",
+    "GIT_COMMON_DIR",
+    "GIT_OBJECT_DIRECTORY",
+    "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+    "GIT_NAMESPACE",
+    "GIT_PREFIX",
+];
+
+/// Where Homebrew and MacPorts put programs. An app started from the Finder
+/// does not have them on its `PATH`.
+#[cfg(target_os = "macos")]
+const MAC_DIRS: &[&str] = &["/opt/homebrew/bin", "/usr/local/bin", "/opt/local/bin"];
+
+impl Git {
+    /// The program `configured`, or if that is empty the installed one.
+    pub fn locate(configured: &str) -> Option<Self> {
+        let configured = configured.trim();
+        if !configured.is_empty() {
+            let program = host::which(configured.as_ref())?;
+            return Some(Self { program });
+        }
+        #[cfg(target_os = "macos")]
+        {
+            let own = MAC_DIRS.iter().map(|dir| PathBuf::from(dir).join("git"));
+            if let Some(program) = own.into_iter().find(|p| host::is_executable(p)) {
+                return Some(Self { program });
+            }
+        }
+        let program = host::which("git".as_ref())?;
+        // Without Apple's tools this one only offers to install them, in a
+        // window that would come up again and again.
+        #[cfg(target_os = "macos")]
+        if program == std::path::Path::new("/usr/bin/git") {
+            let tools = Command::new("/usr/bin/xcode-select")
+                .arg("-p")
+                .stdin(Stdio::null())
+                .output();
+            if !tools.is_ok_and(|out| out.status.success()) {
+                return None;
+            }
+        }
+        Some(Self { program })
+    }
+
+    /// A git command in `repo` that only looks. It asks nothing, connects to
+    /// nothing and does not write, so that a git at work elsewhere is not
+    /// disturbed.
+    fn look(&self, repo: &Repo) -> Command {
+        let mut command = Command::new(&self.program);
+        command
+            .current_dir(&repo.root)
+            // A plain `git status` writes the index, which would also wake
+            // whoever watches it.
+            .arg("--no-optional-locks")
+            // A program the repository can name, run by every status.
+            .args(["-c", "core.fsmonitor=false"])
+            // In a partial clone a missing object is fetched, with a program
+            // or an address the repository can name.
+            .env("GIT_ALLOW_PROTOCOL", "")
+            .env("GIT_NO_LAZY_FETCH", "1")
+            .env("GIT_TERMINAL_PROMPT", "0")
+            .env("LC_ALL", "C");
+        // With a broken `.git` it would take a repository further up.
+        if let Some(parent) = repo.root.parent() {
+            command.env("GIT_CEILING_DIRECTORIES", parent);
+        }
+        for name in ELSEWHERE {
+            command.env_remove(name);
+        }
+        #[cfg(target_os = "macos")]
+        {
+            let path = std::env::var_os("PATH").unwrap_or_default();
+            let dirs = std::env::split_paths(&path).chain(MAC_DIRS.iter().map(PathBuf::from));
+            if let Ok(path) = std::env::join_paths(dirs) {
+                command.env("PATH", path);
+            }
+        }
+        command
+    }
+
+    fn output(command: Command) -> io::Result<Output> {
+        let mut command = host::command(command, Lifetime::Ours);
+        command.stdin(Stdio::null()).output()
+    }
+
+    /// Whether the repository's own configuration, or a file that includes,
+    /// names filter programs (`filter.*.clean`). Filters of the user's own
+    /// configuration do not count. Reading the configuration runs nothing.
+    fn names_programs(&self, repo: &Repo) -> Result<bool, GitError> {
+        let mut command = self.look(repo);
+        command.args(["config", "--includes", "--null", "--show-scope"]);
+        command.args(["--get-regexp", r"^filter\..*\.(clean|process)$"]);
+        let out = Self::output(command)?;
+        match out.status.code() {
+            Some(0) => Ok(has_own_scope(&out.stdout)),
+            // Nothing found.
+            Some(1) => Ok(false),
+            _ => Err(failed(&out)),
+        }
+    }
+
+    /// The status of the whole repository. Unless `trusted`, it is
+    /// [`GitError::NotTrusted`] if reading it would run programs the
+    /// repository names.
+    pub fn status(&self, repo: &Repo, trusted: bool) -> Result<Status, GitError> {
+        if !trusted && self.names_programs(repo)? {
+            return Err(GitError::NotTrusted);
+        }
+        let mut command = self.look(repo);
+        command.args([
+            "status",
+            "--porcelain=v2",
+            "-z",
+            "--branch",
+            "--untracked-files=normal",
+            "--ignored=matching",
+            // Else git runs in each submodule, with its configuration.
+            "--ignore-submodules=dirty",
+            "--no-renames",
+        ]);
+        let out = Self::output(command)?;
+        if !out.status.success() {
+            return Err(failed(&out));
+        }
+        let mut status = Status::parse(&out.stdout);
+        status.activity = repo.activity();
+        Ok(status)
+    }
+}
+
+/// `scope NUL key LF value NUL …`: whether a scope is the repository's.
+fn has_own_scope(output: &[u8]) -> bool {
+    output
+        .split(|b| *b == 0)
+        .step_by(2)
+        // A scope git adds later is better not trusted.
+        .any(|scope| !matches!(scope, b"" | b"system" | b"global" | b"command"))
+}
+
+fn failed(out: &Output) -> GitError {
+    let text = String::from_utf8_lossy(&out.stderr).trim().to_owned();
+    if text.contains("safe.directory") {
+        GitError::OtherOwner(text)
+    } else if text.is_empty() {
+        GitError::Failed(format!("git: {}", out.status))
+    } else {
+        GitError::Failed(text)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn scopes() {
+        assert!(!has_own_scope(b""));
+        assert!(!has_own_scope(
+            b"system\0filter.lfs.clean\ngit-lfs clean\0global\0filter.x.clean\nlocal\0"
+        ));
+        assert!(has_own_scope(
+            b"system\0filter.lfs.clean\nx\0local\0filter.e.clean\nsh\0"
+        ));
+        assert!(has_own_scope(b"worktree\0filter.e.process\nsh\0"));
+    }
+}

@@ -21,6 +21,7 @@ dc-vfs-net = { path = "crates/dc-vfs-net" }
 dc-vfs-trash = { path = "crates/dc-vfs-trash" }
 dc-plugins = { path = "crates/dc-plugins" }
 dc-config = { path = "crates/dc-config" }
+dc-git = { path = "crates/dc-git" }
 dc-platform = { path = "crates/dc-platform" }
 dc-dnd = { path = "crates/dc-dnd" }
 

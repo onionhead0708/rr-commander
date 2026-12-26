@@ -41,11 +41,12 @@ use crate::{
 };
 
 mod folder_view;
+mod git;
 mod plugin;
 mod rename;
 mod views;
 
-use views::{Step, icon_place};
+use views::Step;
 
 /// Height of one row (logical pixels).
 /// The height of a row at the default font; see [`FilePanel::row_height`].
@@ -237,6 +238,9 @@ pub struct FilePanel {
     values_sorted: (Instant, Duration),
     /// The next time.
     values_sort: Option<Task<()>>,
+    /// The repository the panel is in, and the folders shown that are one.
+    git: Option<git::InRepository>,
+    repositories: HashSet<OsString>,
 }
 
 /// What a flat view lists.
@@ -323,6 +327,8 @@ impl FilePanel {
             values_for: None,
             values_sorted: (Instant::now(), Duration::ZERO),
             values_sort: None,
+            git: None,
+            repositories: HashSet::new(),
         }
     }
 
@@ -383,6 +389,11 @@ impl FilePanel {
         self.apply_ignore(cx);
         let rules = crate::model::SortRules::new(&Config::get(cx).settings.files_view);
         self.model.set_rules(rules);
+        // Its settings may have changed too.
+        if !self.asleep {
+            self.find_repository(true, cx);
+            self.find_inner_repositories(None, cx);
+        }
         cx.notify();
     }
 
@@ -826,6 +837,7 @@ impl FilePanel {
                 }
             }
         }));
+        self.find_repository(refresh, cx);
         cx.emit(PanelEvent::Navigated);
         cx.notify();
     }
@@ -873,6 +885,7 @@ impl FilePanel {
                 self.focus_name = None;
                 self.scroll_to_cursor();
                 self.load_comments(cx);
+                self.find_inner_repositories(None, cx);
                 cx.emit(PanelEvent::Listed);
             }
             Loaded::Failed(message) => {
@@ -907,7 +920,10 @@ impl FilePanel {
                 if self.loading {
                     self.early_changes.push((upserts, removed));
                 } else {
+                    let names = upserts.iter().map(|e| &e.name).chain(&removed);
+                    let names = names.cloned().collect();
                     self.model.apply_changes(upserts, &removed);
+                    self.files_changed(names, cx);
                     // A name an operation just made may come in only now.
                     self.place_focus_name();
                     cx.emit(PanelEvent::Listed);
@@ -1849,13 +1865,23 @@ impl FilePanel {
                     tip.push_str("\nSize: ");
                     tip.push_str(&crate::format::size(entry.size));
                 }
+                if let Some(sign) = self.sign(index, cx) {
+                    tip.push_str("\nGit: ");
+                    tip.push_str(sign.text(entry.is_dir_like()));
+                } else if self.is_ignored(index, cx) {
+                    tip.push_str("\nGit: ");
+                    tip.push_str(tr("ignored"));
+                }
                 Some(tip.into())
             }
             _ => None,
         };
         let row = div()
             .id(ElementId::Integer(index as u64))
-            .text_color(look.text)
+            .text_color(match self.is_ignored(index, cx) && !cursor && !selected {
+                true => look.text.opacity(PALE),
+                false => look.text,
+            })
             .when_some(look.background, |row, color| row.bg(color))
             .border_1()
             .border_color(look.border.unwrap_or(gpui::transparent_black()))
@@ -1923,7 +1949,7 @@ impl FilePanel {
             .flex_row()
             .items_center()
             .px_1()
-            .child(icon_place(icon))
+            .child(self.icon_place(index, icon, cx))
             .children(texts.into_iter().zip(shown).enumerate().filter_map(
                 |(at, (text, column))| match covered.contains(&at) {
                     true => field.take(),
@@ -2096,6 +2122,8 @@ pub(crate) struct Shown {
     width: f32,
 }
 
+/// How strong a file is drawn that git ignores.
+const PALE: f32 = 0.5;
 /// Room for the icon in front of the first column.
 const ICON_COLUMN: f32 = crate::icons::ICON_SIZE as f32 + 4.0;
 /// The rows' horizontal padding (`px_1` on both sides).

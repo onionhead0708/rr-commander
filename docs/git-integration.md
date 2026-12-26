@@ -1,8 +1,7 @@
 # Git integration — analysis, design and plan
 
-Status: **proposed** (2026-12-26), nothing built yet. The choices marked
-*(user)* were made by the user on that day. When building starts, the
-decisions below become ADRs.
+Status: **G1 is built** (2026-12-26, [ADR-000160](adr/adr-000160.md)), the rest
+proposed. The choices marked *(user)* were made by the user on that day.
 
 ## 1. What was asked
 
@@ -57,16 +56,16 @@ so that they can be told apart without seeing colours.
 
 | Status | Mark | In a folder's mark |
 |---|---|---|
-| Conflict | red `!` | 1st, wins over all |
+| Conflict | red triangle with `!` | 1st, wins over all |
 | Changed, not staged | orange dot | 2nd |
 | Staged and changed again | half green, half orange | 2nd, as "changed" |
 | Staged | green tick | 3rd |
-| Untracked | grey-blue `+` | 4th |
+| Untracked | violet `+` (blue is lost on blue folders) | 4th |
 | Ignored | none, the row is dimmed | none |
 | Unchanged | none | none |
 
-- 7 logical pixels over the 16-pixel icon, with a thin edge in the background
-  colour; in thumbnails 14 pixels in the corner of the frame.
+- 10 logical pixels over the 16-pixel icon, with a thin light or dark edge; in
+  thumbnails 16 pixels in the corner of the frame.
 - A folder shows the strongest status below it. A deleted file has no row, so
   it shows as "changed" on its folder; the commit window lists it.
 - A folder that is itself a repository gets a small git mark. That needs only
@@ -87,19 +86,19 @@ so that they can be told apart without seeing colours.
 ```
 git --no-optional-locks -c core.fsmonitor=false status
     --porcelain=v2 -z --branch --ignored=matching
-    --ignore-submodules=dirty
+    --ignore-submodules=dirty --no-renames
 ```
 
 - We look for `.git` upwards ourselves (a folder, or a file in worktrees and
   submodules). Outside a repository no process is ever started.
 - One status for the whole repository, kept once per root and shared by all
-  tabs. Going into a subfolder needs no new process.
+  tabs. In a subfolder the known status is shown at once, and read again.
 - `--no-optional-locks` matters: a plain `git status` rewrites the index,
   which would wake our own watcher again and again, and could get in the way of
   a git running in a terminal. Tested: with the option the index stays.
 - `--ignored=matching` names an ignored folder once (`! target/`) and not every
-  file in it. It took no longer in the test above (0.10 s), though nothing was
-  ignored there; to be measured with a big `node_modules`.
+  file in it. An ignored folder with 100,000 files makes no difference that can
+  be measured (2 ms).
 - The listing never waits. Marks appear when they are known; the old ones stay
   until then.
 - One run at a time per repository; changes during it cause one more.
@@ -218,9 +217,11 @@ is not killed halfway.
 ## 7. Safety: repositories from others
 
 `git status` can **run programs named in the repository's own `.git/config`**.
-Tried here, both work with a plain status:
+Tried here, all three work with a plain status:
 
 - `core.fsmonitor`: switched off by our `-c core.fsmonitor=false`.
+- In a partial clone, a missing object is fetched with a program or address the
+  repository names: no protocol is allowed (`GIT_ALLOW_PROTOCOL=`).
 - `filter.<name>.clean` with a line in `.git/info/attributes`: still runs.
 
 With automatic icons, *looking into* an unpacked zip would be enough. git's
@@ -232,7 +233,8 @@ help here.
 the user says once that they trust this repository; it is remembered by path.
 Filters from the user's own configuration (a usual `git lfs install`) are not
 affected. The same question comes before comparing and before the first
-operation, since hooks would run.
+operation, since hooks would run. Until that is built, only the status is
+guarded.
 
 git's refusal of folders of other users is shown as it is. We never change
 `safe.directory`.
@@ -279,7 +281,7 @@ Each can be used and released by itself.
 
 | | Content | Size |
 |---|---|---|
-| **G1** Icons | `dc-git` with status and trust, marks in all views, ignored files dimmed, branch in the status line, settings | large |
+| **G1** Icons *(done)* | `dc-git` with status and trust, marks in all views, ignored files dimmed, branch in the status line, settings | large |
 | **G2** Compare | the three comparisons for single files, Git submenu | small |
 | **G3** Local operations | stage, unstage, discard | medium |
 | **G4** Commit | commit window, amend | large |

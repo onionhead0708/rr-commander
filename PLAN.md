@@ -590,7 +590,8 @@ action names → hotkey files and toolbars can be imported.
   - [x] credits and links (ADR-000159)
   - [ ] public repository `rr-commander`, a trial of `release.yml`
 - [ ] Git: status icons, stage/commit/pull/push, comparing with the repository.
-      *Proposed, design and phases in [docs/git-integration.md](docs/git-integration.md).*
+      *Design and phases: [docs/git-integration.md](docs/git-integration.md). Done: G1,
+      status icons, ignored files paler, branch (ADR-000160).*
 
 ---
 

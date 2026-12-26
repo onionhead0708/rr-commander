@@ -326,6 +326,10 @@ impl Workspace {
                     tab.panel
                         .update(cx, |panel, cx| panel.set_foreground(active, cx));
                 }
+                if active {
+                    side.panel()
+                        .update(cx, |panel, cx| panel.look_at_git_again(cx));
+                }
             }
         }));
         let (operations, mut op_messages) = Operations::new();
@@ -1000,6 +1004,8 @@ impl Workspace {
                     panel.update(cx, |panel, cx| panel.navigate(home, None, cx));
                 }
             }
+            let panel = self.sides[side as usize].panel().clone();
+            panel.update(cx, |panel, cx| panel.look_at_git_again(cx));
             self.activate_side(side, window, cx);
         }
     }
@@ -1599,6 +1605,8 @@ impl Workspace {
         let panel = side.panel().clone();
         let location_value = panel.read(cx).location().clone();
         let status = panel.read(cx).status();
+        let git = panel.read(cx).repository();
+        let git = git.and_then(|repository| repository.read(cx).line());
         let has_own_view = panel.read(cx).has_folder_view(cx);
         self.update_drive_space(id, cx);
         let pane = self.pane_over(id, cx);
@@ -1917,9 +1925,24 @@ impl Workspace {
                         .apply(div())
                         .px_2()
                         .text_color(theme.muted_foreground)
+                        .flex()
+                        .flex_row()
+                        .gap_2()
                         .overflow_hidden()
                         .whitespace_nowrap()
-                        .child(status),
+                        .child(div().flex_1().min_w_0().overflow_hidden().child(status))
+                        // The repository's branch, or what is wrong with it.
+                        .children(git.map(|line| {
+                            div()
+                                .id(("git-line", id as usize))
+                                .max_w(gpui::relative(0.5))
+                                .overflow_hidden()
+                                .text_ellipsis()
+                                .child(line)
+                                .on_click(cx.listener(move |this, _, window, cx| {
+                                    this.show_git_problem(id, window, cx)
+                                }))
+                        })),
                 )
             })
     }

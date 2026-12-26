@@ -154,6 +154,7 @@ pub(crate) enum Page {
     Misc,
     AutoRefresh,
     IgnoreList,
+    Git,
     Archivers,
     FileAssociations,
     PanelColors,
@@ -239,7 +240,7 @@ fn parse_number(
 
 /// The page tree: label, the page it shows, indent.
 /// In upstream's order (`doublecmd/src/frames/foptionsframe.pas:368`).
-const TREE: [(&str, Page, u8); 36] = [
+const TREE: [(&str, Page, u8); 37] = [
     ("Language", Page::Language, 0),
     ("Behaviors", Page::Behaviors, 0),
     ("Tools", Page::Viewer, 0),
@@ -272,6 +273,8 @@ const TREE: [(&str, Page, u8); 36] = [
     ("Miscellaneous", Page::Misc, 0),
     ("Auto refresh", Page::AutoRefresh, 0),
     ("Ignore list", Page::IgnoreList, 0),
+    // Ours.
+    ("Git", Page::Git, 0),
     ("Archivers", Page::Archivers, 0),
     ("Tooltips", Page::Tooltips, 0),
     ("File associations", Page::FileAssociations, 0),
@@ -381,6 +384,10 @@ pub struct OptionsWindow {
     date_format: Entity<InputState>,
     /// Tooltips over files.
     file_tooltips: bool,
+    /// Git repositories, the program, and whether to forget the trusted ones.
+    git: dc_config::Git,
+    git_program: Entity<InputState>,
+    git_forget: bool,
     /// The language's code; empty for the system's.
     language: String,
     /// Keyboard ▸ Hot keys.
@@ -542,6 +549,12 @@ impl OptionsWindow {
                 .default_value(settings.behavior.hidden_drives.clone())
         });
         subscriptions.push(cx.observe(&hidden_drives, |_, _, cx| cx.notify()));
+        let git_program = cx.new(|cx| {
+            InputState::new(window, cx)
+                .placeholder("git")
+                .default_value(settings.git.program.clone())
+        });
+        subscriptions.push(cx.observe(&git_program, |_, _, cx| cx.notify()));
         let date_format = cx.new(|cx| {
             InputState::new(window, cx)
                 .placeholder("yyyy-mm-dd hh:nn")
@@ -558,6 +571,9 @@ impl OptionsWindow {
             files_view: settings.files_view.clone(),
             date_format,
             file_tooltips: settings.tooltips.files,
+            git: settings.git.clone(),
+            git_program,
+            git_forget: false,
             language: settings.language.clone(),
             page: Page::Viewer,
             fonts,
@@ -875,6 +891,9 @@ impl OptionsWindow {
         files_view.date_format = self.date_format.read(cx).value().trim().to_owned();
         crate::format::configure(&files_view);
         let file_tooltips = self.file_tooltips;
+        let mut git = self.git.clone();
+        git.program = self.git_program.read(cx).value().trim().to_owned();
+        let forget = std::mem::take(&mut self.git_forget);
         let language = self.language.clone();
         let mut auto_refresh = self.auto_refresh.clone();
         auto_refresh.exclude_dirs = self.exclude_dirs.read(cx).value().trim().to_owned();
@@ -908,6 +927,12 @@ impl OptionsWindow {
             let log_changed = s.log != log;
             s.log = log;
             s.tooltips.files = file_tooltips;
+            // Trusted in the main window, perhaps since this one opened.
+            git.trusted = match forget {
+                true => Vec::new(),
+                false => std::mem::take(&mut s.git.trusted),
+            };
+            s.git = git;
             s.language = language;
             // Changed in the main window, perhaps since this one opened.
             s.layout = dc_config::Layout {
@@ -2460,6 +2485,100 @@ impl OptionsWindow {
             .into_any_element()
     }
 
+    /// Git repositories (ADR-000160); upstream has no such page.
+    fn render_git(&self, cx: &mut Context<Self>) -> gpui::AnyElement {
+        let theme = cx.theme().clone();
+        let git = &self.git;
+        let check = |id: &'static str,
+                     text: &'static str,
+                     on: bool,
+                     disabled: bool,
+                     which: fn(&mut dc_config::Git) -> &mut bool| {
+            Checkbox::new(id)
+                .label(text)
+                .checked(on)
+                .disabled(disabled)
+                .on_click(cx.listener(move |this, _: &bool, _, cx| {
+                    let value = which(&mut this.git);
+                    *value = !*value;
+                    cx.notify();
+                }))
+        };
+        let trusted = Config::get(cx).settings.git.trusted.len();
+        div()
+            .flex()
+            .flex_col()
+            .gap_2()
+            .child(check(
+                "git-enabled",
+                tr("Show the status of files in git repositories"),
+                git.enabled,
+                false,
+                |g| &mut g.enabled,
+            ))
+            .child(
+                div()
+                    .pl_4()
+                    .flex()
+                    .flex_col()
+                    .gap_2()
+                    .child(check(
+                        "git-marks",
+                        tr("Signs on the icons of changed files"),
+                        git.marks,
+                        !git.enabled,
+                        |g| &mut g.marks,
+                    ))
+                    .child(check(
+                        "git-ignored",
+                        tr("Files ignored by git are paler"),
+                        git.dim_ignored,
+                        !git.enabled,
+                        |g| &mut g.dim_ignored,
+                    ))
+                    .child(check(
+                        "git-network",
+                        tr("Also on network drives (can be slow)"),
+                        git.network,
+                        !git.enabled,
+                        |g| &mut g.network,
+                    )),
+            )
+            .child(
+                div()
+                    .pt_2()
+                    .child(tr("The git program (empty: the installed one):")),
+            )
+            .child(
+                div()
+                    .pl_4()
+                    .w(px(480.0))
+                    .child(Input::new(&self.git_program).disabled(!git.enabled)),
+            )
+            .when(trusted > 0, |page| {
+                page.child(
+                    div().pt_2().child(
+                        Checkbox::new("git-forget")
+                            .label(trf!(
+                                "Forget which repositories I trust ({trusted})",
+                                trusted
+                            ))
+                            .checked(self.git_forget)
+                            .on_click(cx.listener(|this, _: &bool, _, cx| {
+                                this.git_forget = !this.git_forget;
+                                cx.notify();
+                            })),
+                    ),
+                )
+            })
+            .child(div().pt_2().text_color(theme.muted_foreground).child(tr(
+                "A repository can name programs that git runs just to show the status. \
+                 For such a repository nothing is shown until you click on \
+                 \"git: not trusted\" under the panel and say that you trust it.",
+            )))
+            .into_any_element()
+    }
+
     /// Upstream `TfrmOptionsIgnoreList`; the list is kept in the settings
     /// rather than a file of its own (ADR-000101).
     fn render_ignore_list(&self, cx: &mut Context<Self>) -> gpui::AnyElement {
@@ -2850,6 +2969,7 @@ impl Render for OptionsWindow {
             Page::FilesViews => self.render_files_views(cx),
             Page::AutoRefresh => self.render_auto_refresh(cx),
             Page::IgnoreList => self.render_ignore_list(cx),
+            Page::Git => self.render_git(cx),
             Page::Archivers => self.archivers.clone().into_any_element(),
             Page::FileAssociations => self.associations.clone().into_any_element(),
             Page::PanelColors => self.panel_colors.clone().into_any_element(),

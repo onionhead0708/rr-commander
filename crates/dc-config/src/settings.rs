@@ -116,6 +116,8 @@ pub struct Settings {
     pub behavior: Behavior,
     /// Tooltips over files (upstream `ToolTips`).
     pub tooltips: Tooltips,
+    /// Git repositories (ADR-000160).
+    pub git: Git,
     /// Width of the Path column the flat view adds to a set without one
     /// (0: the default).
     #[serde(skip_serializing_if = "is_zero")]
@@ -266,6 +268,38 @@ impl Default for Log {
             successes: true,
             errors: true,
             info: true,
+        }
+    }
+}
+
+/// Git repositories in the panels (ADR-000160; upstream has none).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default, rename_all = "kebab-case")]
+pub struct Git {
+    /// Ask git about the folders shown.
+    pub enabled: bool,
+    /// Signs on the icons of changed files.
+    pub marks: bool,
+    /// Files left out by `.gitignore` are drawn paler.
+    pub dim_ignored: bool,
+    /// Also on network drives.
+    pub network: bool,
+    /// The program; empty: the installed one.
+    pub program: String,
+    /// Repositories that may name programs for git to run.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub trusted: Vec<String>,
+}
+
+impl Default for Git {
+    fn default() -> Self {
+        Self {
+            enabled: true,
+            marks: true,
+            dim_ignored: true,
+            network: false,
+            program: String::new(),
+            trusted: Vec::new(),
         }
     }
 }
