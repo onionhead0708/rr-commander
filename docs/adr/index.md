@@ -167,3 +167,4 @@ One line per decision; newest last. Add a new decision as
 - [ADR-000162](adr-000162.md): Staging, unstaging, and discarding with a copy in the trash.
 - [ADR-000163](adr-000163.md): A State column in git folders, in words.
 - [ADR-000164](adr-000164.md): The commit window: ticks that stage, hooks only from trusted repositories.
+- [ADR-000165](adr-000165.md): Fetch, pull and push as operations; no force, and a question when both sides have commits.

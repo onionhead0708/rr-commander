@@ -36,6 +36,7 @@ pub mod format;
 mod git;
 mod git_actions;
 mod git_commit;
+mod git_remote;
 mod history;
 mod hotkeys_page;
 mod hotlist;

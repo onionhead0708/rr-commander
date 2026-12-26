@@ -7,13 +7,17 @@
 mod actions;
 mod blob;
 mod commit;
+mod remote;
 pub mod repo;
 pub mod run;
 pub mod status;
+mod talk;
 
 pub use actions::{Change, Discard, Kind};
 pub use blob::Version;
 pub use commit::Last;
+pub use remote::{Destination, Join, Joined, Pulled, Push, Pushed, Upstream};
 pub use repo::{Activity, Place, Repo, find, is_repository};
 pub use run::{Git, GitError};
 pub use status::{Head, Mark, State, Status};
+pub use talk::Talk;

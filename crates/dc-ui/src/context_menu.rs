@@ -299,11 +299,11 @@ impl Workspace {
                 Item::Command("cm_RunTerm"),
             ]);
         }
-        if let Some(repository) = self.active_panel().read(cx).repository() {
-            items.push(Item::Command(match repository.read(cx).is_untrusted() {
-                true => "cm_GitTrust",
-                false => "cm_GitCommit",
-            }));
+        let git = self.active_panel().read(cx).repository_commands(cx);
+        if !git.is_empty() {
+            items.push(Item::Separator);
+            items.extend(git.into_iter().map(Item::Command));
+            items.push(Item::Separator);
         }
         items.extend([
             Item::Command("cm_Refresh"),

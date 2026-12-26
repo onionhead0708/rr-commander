@@ -60,6 +60,8 @@ pub(crate) struct Repository {
     /// When the last look ended, and how long it took.
     ended: Option<Instant>,
     took: Duration,
+    /// An operation with the server is running.
+    pub(crate) busy: bool,
     /// Waits for the next look.
     timer: Option<Task<()>>,
     watch: Option<LocalWatch>,
@@ -108,6 +110,7 @@ impl Repository {
             again: false,
             ended: None,
             took: Duration::ZERO,
+            busy: false,
             timer: None,
             watch: None,
             _changes: task,

@@ -2032,6 +2032,10 @@ impl Workspace {
             .map(|row| {
                 let id = row.id;
                 let (fraction, detail) = match &row.progress {
+                    Some(p) if !p.step.is_empty() => (
+                        p.done_files as f32 / p.total_files.max(1) as f32,
+                        p.step.clone(),
+                    ),
                     Some(p) if p.total_bytes > 0 => (
                         p.done_bytes as f32 / p.total_bytes as f32,
                         format!(
@@ -2060,6 +2064,7 @@ impl Workspace {
                     (true, _) => format!("{:.0}%", fraction * 100.0),
                 };
                 let paused = row.state == Some(OperationState::Paused);
+                let can_pause = row.progress.as_ref().is_none_or(|p| p.step.is_empty());
                 let small = |label: &'static str| {
                     div()
                         .id((label, id as usize))
@@ -2114,7 +2119,8 @@ impl Workspace {
                             .text_color(theme.muted_foreground)
                             .child(detail),
                     )
-                    .child(
+                    // Another program cannot be paused.
+                    .children(can_pause.then(|| {
                         small(if paused { tr("Resume") } else { tr("Pause") }).on_click(
                             cx.listener(move |this, _: &ClickEvent, _, cx| {
                                 if let Some(control) = this.operations.manager.control(id) {
@@ -2126,8 +2132,8 @@ impl Workspace {
                                 }
                                 cx.notify();
                             }),
-                        ),
-                    )
+                        )
+                    }))
                     .child(small(tr("Cancel")).on_click(cx.listener(
                         move |this, _: &ClickEvent, window, cx| {
                             this.cancel_operation(id, window, cx);

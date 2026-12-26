@@ -29,7 +29,7 @@ pub struct Last {
 
 /// Hooks that committing runs. Seen to with git 2.43; an unknown one that is
 /// run is one of a git yet to come.
-const HOOKS: &[&str] = &[
+pub(crate) const COMMIT_HOOKS: &[&str] = &[
     "pre-commit",
     "prepare-commit-msg",
     "commit-msg",
@@ -42,8 +42,8 @@ const HOOKS: &[&str] = &[
 
 /// Settings that name programs committing runs: for signing, for cleaning up
 /// after it, and hooks as newer versions of git have them.
-const PROGRAMS: &str =
-    r"^(gpg\.(.*\.)?program|gpg\.ssh\.defaultkeycommand|gc\.recentobjectshook|hook\..*\.command)$";
+pub(crate) const SIGNERS: &str =
+    r"gpg\.(.*\.)?program|gpg\.ssh\.defaultkeycommand|gc\.recentobjectshook|hook\..*\.command";
 
 impl Git {
     /// The last commit; `None` before the first one.
@@ -87,7 +87,7 @@ impl Git {
     ) -> Result<(), GitError> {
         self.check_trust(repo, trusted)?;
         if !trusted {
-            let programs = self.commit_programs(repo)?;
+            let programs = self.programs(repo, &format!("^({SIGNERS})$"), COMMIT_HOOKS)?;
             if !programs.is_empty() {
                 return Err(GitError::WouldRun(programs));
             }
@@ -117,13 +117,22 @@ impl Git {
         })
     }
 
-    /// The hooks and settings of the repository's own that have committing
-    /// run programs.
-    fn commit_programs(&self, repo: &Repo) -> Result<Vec<String>, GitError> {
-        let mut found = self.own_settings(repo, PROGRAMS)?;
+    /// Those of the `hooks` and the settings like `pattern` that are the
+    /// repository's own.
+    pub(crate) fn programs(
+        &self,
+        repo: &Repo,
+        pattern: &str,
+        hooks: &[&str],
+    ) -> Result<Vec<String>, GitError> {
+        let mut found = self.own_settings(repo, pattern)?;
         if let Some(dir) = self.own_hooks(repo)? {
-            let hooks = HOOKS.iter().filter(|name| is_program(&dir.join(name)));
-            found.extend(hooks.map(|name| (*name).to_owned()));
+            let hooks = hooks.iter().filter(|name| is_program(&dir.join(name)));
+            for name in hooks {
+                if !found.iter().any(|known| known == name) {
+                    found.push((*name).to_owned());
+                }
+            }
         }
         Ok(found)
     }
@@ -160,7 +169,7 @@ fn is_program(file: &Path) -> bool {
 }
 
 /// `text` without colours and the like.
-fn plain(text: &str) -> String {
+pub(crate) fn plain(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     let mut chars = text.chars();
     while let Some(c) = chars.next() {

@@ -18,6 +18,7 @@ use crate::{
     config::Config,
     git::Comparison,
     git_actions::GitAction,
+    git_remote::Remote,
     i18n::{tr, trf},
     location::{Location, file_task},
     model::{Sort, SortColumn},
@@ -359,6 +360,25 @@ impl Workspace {
         .on_action(
             cx.listener(|this, _: &cm_GitCommit, window, cx| this.open_commit_window(window, cx)),
         )
+        .on_action(cx.listener(|this, _: &cm_GitFetch, window, cx| {
+            this.git_remote(Remote::Fetch, window, cx)
+        }))
+        .on_action(
+            cx.listener(|this, _: &cm_GitPull, window, cx| {
+                this.git_remote(Remote::Pull, window, cx)
+            }),
+        )
+        .on_action(
+            cx.listener(|this, _: &cm_GitPush, window, cx| {
+                this.git_remote(Remote::Push, window, cx)
+            }),
+        )
+        .on_action(cx.listener(|this, _: &cm_GitContinue, window, cx| {
+            this.git_remote(Remote::Continue, window, cx)
+        }))
+        .on_action(cx.listener(|this, _: &cm_GitAbort, window, cx| {
+            this.git_remote(Remote::Abort, window, cx)
+        }))
         .on_action(cx.listener(|this, _: &cm_GitTrust, window, cx| {
             this.show_git_problem(this.active, window, cx)
         }))

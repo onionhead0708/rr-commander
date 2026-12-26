@@ -1,7 +1,7 @@
 # Git integration — analysis, design and plan
 
-Status: **G1 to G4 are built** (2026-12-26, [ADR-000160](adr/adr-000160.md),
-[161](adr/adr-000161.md), [162](adr/adr-000162.md), [164](adr/adr-000164.md)), the rest proposed. The choices marked *(user)* were made by the user on that day.
+Status: **G1 to G5 are built** (2026-12-26, [ADR-000160](adr/adr-000160.md),
+[161](adr/adr-000161.md), [162](adr/adr-000162.md), [164](adr/adr-000164.md), [165](adr/adr-000165.md)), the rest proposed. The choices marked *(user)* were made by the user on that day.
 
 ## 1. What was asked
 
@@ -285,7 +285,7 @@ Each can be used and released by itself.
 | **G2** Compare *(done)* | the three comparisons for single files, Git submenu | small |
 | **G3** Local operations *(done)* | stage, unstage, discard | medium |
 | **G4** Commit *(done)* | commit window, amend | large |
-| **G5** Remote | fetch, pull, push, Commit & Push, abort merge/rebase, run in terminal | medium |
+| **G5** Remote *(done)* | fetch, pull, push, Commit & Push, abort merge/rebase, run in terminal | medium |
 | **G6** More | folder comparison, then from section 11 | open |
 
 G2 comes before G3 because one wants to see a change before staging or

@@ -28,6 +28,7 @@ use crate::{
     file_box::{self, FileBox},
     git::{Comparison, NO_GIT, NO_REPOSITORY, Repository, compare_task, error_text, git, trust},
     git_actions,
+    git_remote::{Remote, trust_question},
     i18n::{tr, trf},
     workspace::Workspace,
 };
@@ -64,12 +65,13 @@ impl Workspace {
             return;
         }
         let workspace = cx.entity().downgrade();
+        let main = window.window_handle();
         let bounds = gpui::Bounds::centered(None, size(px(820.0), px(640.0)), cx);
         let opened = cx.open_window(
             crate::chrome::window_options(bounds, size(px(560.0), px(420.0))),
             |window, cx| {
                 window.set_window_title(tr("Commit — RR Commander"));
-                let view = cx.new(|cx| CommitWindow::new(workspace, repository, window, cx));
+                let view = cx.new(|cx| CommitWindow::new(workspace, main, repository, window, cx));
                 cx.new(|cx| Root::new(view, window, cx))
             },
         );
@@ -208,6 +210,8 @@ enum Then {
 /// The window.
 pub(crate) struct CommitWindow {
     workspace: WeakEntity<Workspace>,
+    /// The workspace's window.
+    main: AnyWindowHandle,
     repository: Entity<Repository>,
     repo: Repo,
     focus: FocusHandle,
@@ -219,6 +223,8 @@ pub(crate) struct CommitWindow {
     last: Option<Last>,
     activity: Option<Activity>,
     amend: bool,
+    /// Push after committing.
+    push: bool,
     /// The message of the other mode, amending or not.
     other: Option<String>,
     question: Option<Question>,
@@ -237,6 +243,7 @@ pub(crate) struct CommitWindow {
 impl CommitWindow {
     fn new(
         workspace: WeakEntity<Workspace>,
+        main: AnyWindowHandle,
         repository: Entity<Repository>,
         window: &mut Window,
         cx: &mut Context<Self>,
@@ -267,6 +274,7 @@ impl CommitWindow {
         ];
         let mut this = Self {
             workspace,
+            main,
             repository,
             repo,
             focus: cx.focus_handle(),
@@ -278,6 +286,7 @@ impl CommitWindow {
             last: None,
             activity: None,
             amend: false,
+            push: false,
             other: None,
             question: None,
             busy: None,
@@ -376,10 +385,11 @@ impl CommitWindow {
     }
 
     fn can_amend(&self) -> bool {
-        // git refuses in the middle of these.
+        // git refuses in the middle of these, or in a rebase changes a commit
+        // that has nothing to do with the conflict.
         let between = matches!(
             self.activity,
-            Some(Activity::Merge | Activity::CherryPick | Activity::Revert)
+            Some(Activity::Merge | Activity::Rebase | Activity::CherryPick | Activity::Revert)
         );
         self.last.is_some() && !between
     }
@@ -609,6 +619,9 @@ impl CommitWindow {
         if self.message.read(cx).value().trim().is_empty() {
             return Some(tr("Write a message first"));
         }
+        if self.push && self.amend && self.last.as_ref().is_some_and(|last| last.pushed) {
+            return Some(tr("The server would refuse the changed commit"));
+        }
         None
     }
 
@@ -616,10 +629,11 @@ impl CommitWindow {
         self.rows.iter().any(|row| row.tick() != Tick::Off)
     }
 
-    fn commit(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+    fn commit(&mut self, push: bool, window: &mut Window, cx: &mut Context<Self>) {
         if self.busy.is_some() || self.question.is_some() {
             return;
         }
+        self.push = push;
         self.failure = None;
         cx.notify();
         if let Some(obstacle) = self.obstacle(cx) {
@@ -660,17 +674,12 @@ impl CommitWindow {
                 match done {
                     Ok(last) => this.committed(last, window, cx),
                     Err(Refusal::WouldRun(programs)) => {
+                        let (text, note) = trust_question(&this.repo.root);
+                        let programs = programs.iter().map(|name| ("", Path::new(name)));
                         let question = Question {
-                            text: trf!(
-                                "Trust the repository {}?",
-                                this.repo.root.display().to_string()
-                            ),
-                            files: None,
-                            note: trf!(
-                                "Committing runs programs that the repository brings along: {}.\n\
-                                 Only say yes if you know where it is from.",
-                                programs.join(", ")
-                            ),
+                            text,
+                            files: Some(FileBox::new(programs)),
+                            note,
                             then: Then::Trust,
                         };
                         this.ask(question, window, cx);
@@ -703,6 +712,19 @@ impl CommitWindow {
             }
             None => tr("Committed").to_owned(),
         };
+        if std::mem::take(&mut self.push) {
+            // Its questions are asked in the main window.
+            let (workspace, repository) = (self.workspace.clone(), self.repository.clone());
+            self.main
+                .update(cx, |_, window, cx| {
+                    window.activate_window();
+                    workspace.update(cx, |ws, cx| {
+                        ws.git_remote_of(repository, Remote::Push, window, cx)
+                    })
+                })
+                .ok();
+            return window.remove_window();
+        }
         // With files left there may be another commit to make.
         if self.rows.iter().all(|row| row.tick() == Tick::On) {
             let status = self.status.clone();
@@ -735,7 +757,7 @@ impl CommitWindow {
         const PAGE: usize = 10;
         match key {
             "escape" => window.remove_window(),
-            "enter" if modifiers.secondary() => self.commit(window, cx),
+            "enter" if modifiers.secondary() => self.commit(false, window, cx),
             "enter" if in_list => self.compare(window, cx),
             "space" if in_list => self.toggle(window, cx),
             "delete" if in_list => self.discard(window, cx),
@@ -974,7 +996,7 @@ impl Render for CommitWindow {
             .capture_action(cx.listener(|this, enter: &Enter, window, cx| {
                 if enter.secondary {
                     cx.stop_propagation();
-                    this.commit(window, cx);
+                    this.commit(false, window, cx);
                 }
             }))
             .on_key_down(cx.listener(Self::on_key_down))
@@ -1070,8 +1092,26 @@ impl Render for CommitWindow {
                                 button(&theme, "commit".into(), commit_text.into(), true)
                                     .flex_none()
                                     .on_click(cx.listener(|this, _: &ClickEvent, window, cx| {
-                                        this.commit(window, cx)
+                                        this.commit(false, window, cx)
                                     })),
+                            )
+                            .child(
+                                button(
+                                    &theme,
+                                    "push".into(),
+                                    match self.amend {
+                                        true => tr("Amend & Push"),
+                                        false => tr("Commit & Push"),
+                                    }
+                                    .into(),
+                                    false,
+                                )
+                                .flex_none()
+                                .on_click(cx.listener(
+                                    |this, _: &ClickEvent, window, cx| {
+                                        this.commit(true, window, cx)
+                                    },
+                                )),
                             )
                             .child(
                                 button(&theme, "close".into(), tr("Close").into(), false)

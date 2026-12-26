@@ -10,8 +10,8 @@ use std::{
 };
 
 use dc_git::{
-    Activity, Change, Discard, Git, GitError, Kind, Mark, Place, State, Status, Version, find,
-    is_repository,
+    Activity, Change, Discard, Git, GitError, Join, Joined, Kind, Mark, Place, Pulled, Push,
+    Pushed, State, Status, Version, find, is_repository,
 };
 
 struct Folder {
@@ -610,6 +610,205 @@ fn a_merge_has_its_message_ready() {
     assert_eq!(repo.status().activity, None);
 }
 
+/// Follows git without stopping it.
+fn quietly<T>(work: impl FnOnce(&mut dc_git::Talk<'_>) -> T) -> T {
+    work(&mut dc_git::Talk {
+        stopped: &|| false,
+        said: &mut |_, _| {},
+    })
+}
+
+/// A server, and two repositories that use it.
+struct Team {
+    server: Folder,
+    we: Folder,
+    they: Folder,
+}
+
+impl Team {
+    fn new() -> Self {
+        let server = Folder::new();
+        server.git(&["init", "-q", "--bare", "-b", "main"]);
+        let url = server.path.to_str().unwrap().to_owned();
+        let we = Folder::repository(&["a"]);
+        we.git(&["remote", "add", "origin", &url]);
+        we.git(&["push", "-qu", "origin", "main"]);
+        let they = Folder::new();
+        they.git(&["clone", "-q", &url, "."]);
+        for repo in [&we, &they] {
+            repo.git(&["config", "user.name", "t"]);
+            repo.git(&["config", "user.email", "t@example.com"]);
+            repo.git(&["config", "commit.gpgsign", "false"]);
+            repo.git(&["config", "core.autocrlf", "false"]);
+        }
+        Self { server, we, they }
+    }
+
+    /// The others push `text` in `file`.
+    fn theirs(&self, file: &str, text: &str) {
+        self.they.git(&["pull", "-q", "--rebase"]);
+        self.they.write(file, text);
+        self.they.git(&["add", "."]);
+        self.they.git(&["commit", "-qm", "theirs"]);
+        self.they.git(&["push", "-q", "origin", "HEAD"]);
+    }
+
+    fn ours(&self, file: &str, text: &str) {
+        self.we.write(file, text);
+        self.we.git(&["add", "."]);
+        self.we.git(&["commit", "-qm", "ours"]);
+    }
+
+    fn pull(&self) -> Result<Pulled, GitError> {
+        quietly(|talk| git().pull(&self.we.place().repo, true, talk))
+    }
+
+    fn diverged(&self) -> dc_git::Upstream {
+        match self.pull().unwrap() {
+            Pulled::Diverged {
+                ahead: 1,
+                behind: 1,
+                upstream,
+            } => upstream,
+            other => panic!("{other:?}"),
+        }
+    }
+
+    fn join(&self, how: Join) -> Result<Joined, GitError> {
+        let upstream = self.diverged();
+        quietly(|talk| git().join(&self.we.place().repo, true, &upstream, how, talk))
+    }
+
+    fn push(&self) -> Result<Pushed, GitError> {
+        let repo = self.we.place().repo;
+        match git().destination(&repo)? {
+            Push::To(to) => quietly(|talk| git().push(&repo, true, &to, talk)),
+            Push::New(to) => quietly(|talk| git().push(&repo, true, &to[0], talk)),
+        }
+    }
+}
+
+#[test]
+fn pulling_what_is_new() {
+    let team = Team::new();
+    assert_eq!(team.pull().unwrap(), Pulled::Nothing { ahead: 0 });
+    team.theirs("b", "1");
+    let repo = team.we.place().repo;
+    quietly(|talk| git().fetch(&repo, true, talk)).unwrap();
+    assert_eq!(team.we.status().head.ahead_behind, Some((0, 1)));
+    assert!(!team.we.path.join("b").exists());
+    assert_eq!(team.pull().unwrap(), Pulled::Forward { commits: 1 });
+    assert!(team.we.path.join("b").exists());
+
+    // Changes that are in the way stay.
+    team.theirs("a", "theirs");
+    team.we.write("a", "mine");
+    assert!(matches!(team.pull(), Err(GitError::Local(_))));
+    assert_eq!(fs::read(team.we.path.join("a")).unwrap(), b"mine");
+}
+
+#[test]
+fn both_sides_have_new_commits() {
+    for how in [Join::Merge, Join::Rebase] {
+        let team = Team::new();
+        team.theirs("b", "theirs");
+        team.ours("c", "ours");
+        // Must not get in the way of what the user has chosen.
+        team.we.git(&["config", "merge.ff", "only"]);
+        assert!(matches!(team.push(), Err(GitError::Behind(name)) if name == "origin/main"));
+        assert_eq!(team.join(how).unwrap(), Joined::Done);
+        assert!(team.we.path.join("b").exists());
+        let ahead = if how == Join::Merge { 2 } else { 1 };
+        assert_eq!(team.we.status().head.ahead_behind, Some((ahead, 0)));
+        assert_eq!(team.push().unwrap(), Pushed::Done);
+        assert_eq!(team.push().unwrap(), Pushed::Nothing);
+    }
+}
+
+#[test]
+fn conflicts_are_solved_or_given_up() {
+    for how in [Join::Merge, Join::Rebase] {
+        let team = Team::new();
+        team.theirs("a", "theirs\n");
+        team.ours("a", "ours\n");
+        assert_eq!(team.join(how).unwrap(), Joined::Conflicts);
+        let repo = team.we.place().repo;
+        assert!(repo.activity().is_some());
+        assert!(matches!(team.pull(), Err(GitError::Unfinished(_))));
+        assert!(matches!(team.push(), Err(GitError::Unfinished(_))));
+        let go_on = || quietly(|talk| git().go_on(&repo, true, talk));
+        assert_eq!(go_on().unwrap(), Joined::Conflicts);
+
+        quietly(|talk| git().abort(&repo, true, talk)).unwrap();
+        assert_eq!(repo.activity(), None);
+        assert_eq!(fs::read(team.we.path.join("a")).unwrap(), b"ours\n");
+        assert!(matches!(go_on(), Err(GitError::NothingOpen)));
+
+        assert_eq!(team.join(how).unwrap(), Joined::Conflicts);
+        team.we.write("a", "both\n");
+        team.we.stage(&["a"]);
+        assert_eq!(go_on().unwrap(), Joined::Done);
+        assert_eq!(repo.activity(), None);
+        assert_eq!(team.push().unwrap(), Pushed::Done);
+    }
+}
+
+#[test]
+fn where_a_push_goes() {
+    let team = Team::new();
+    let repo = team.we.place().repo;
+    let names = || match git().destination(&repo).unwrap() {
+        Push::To(to) => (false, vec![to.name()]),
+        Push::New(to) => (true, to.iter().map(|to| to.name()).collect()),
+    };
+    let list = |names: &[&str]| names.iter().map(|n| (*n).to_owned()).collect::<Vec<_>>();
+    assert_eq!(names(), (false, list(&["origin/main"])));
+
+    // Follows `origin/main`, and must not go there.
+    team.we
+        .git(&["checkout", "-q", "--track", "-b", "topic", "origin/main"]);
+    assert_eq!(names(), (true, list(&["origin/topic"])));
+    team.we.git(&["config", "push.default", "upstream"]);
+    assert_eq!(names(), (false, list(&["origin/main"])));
+    team.we.git(&["config", "--unset", "push.default"]);
+
+    team.we.git(&["checkout", "-q", "--no-track", "-b", "new"]);
+    assert!(matches!(team.pull(), Err(GitError::NoUpstream(name)) if name == "new"));
+    team.we.git(&["remote", "add", "backup", "/nowhere"]);
+    assert_eq!(names(), (true, list(&["origin/new", "backup/new"])));
+    assert_eq!(team.push().unwrap(), Pushed::Done);
+    assert_eq!(names(), (false, list(&["origin/new"])));
+    assert!(
+        team.server
+            .try_git(&["rev-parse", "--verify", "refs/heads/new"])
+    );
+    // `+` in the settings would overwrite the server's commits.
+    team.we
+        .git(&["config", "remote.origin.push", "+refs/heads/*:refs/heads/*"]);
+    team.they.git(&["fetch", "-q"]);
+    team.they.git(&["checkout", "-q", "new"]);
+    team.theirs("b", "theirs");
+    team.ours("c", "ours");
+    assert!(matches!(team.push(), Err(GitError::Behind(_))));
+    team.we.git(&["config", "--unset", "remote.origin.push"]);
+
+    team.server.git(&["branch", "-D", "new"]);
+    team.we.git(&["fetch", "-q", "--prune"]);
+    assert!(matches!(
+        team.pull(),
+        Err(GitError::Failed(_) | GitError::Gone(_))
+    ));
+    assert_eq!(team.push().unwrap(), Pushed::Done);
+    team.we.git(&["checkout", "-q", "--detach"]);
+    assert!(matches!(team.push(), Err(GitError::NoBranch)));
+
+    let alone = Folder::repository(&["a"]);
+    let repo = alone.place().repo;
+    assert!(matches!(git().destination(&repo), Err(GitError::NoRemote)));
+    let fetched = quietly(|talk| git().fetch(&repo, true, talk));
+    assert!(matches!(fetched, Err(GitError::NoRemote)));
+}
+
 /// Programs a repository from somewhere else can name. Each test first sees
 /// that git by itself does run it.
 #[cfg(unix)]
@@ -743,6 +942,85 @@ mod foreign {
         };
         assert_eq!(text, "no good");
         assert!(sprung.exists());
+    }
+
+    #[test]
+    fn a_server_is_asked_only_when_trusted() {
+        let team = Team::new();
+        let we = &team.we;
+        let repo = we.place().repo;
+        let (sprung, program) = trap(we, "exit 1");
+        let refused = |done: Result<(), GitError>| match done {
+            Err(GitError::WouldRun(programs)) => programs,
+            other => panic!("{other:?}"),
+        };
+        let fetch = |trusted| quietly(|talk| git().fetch(&repo, trusted, talk));
+        let pull = || quietly(|talk| git().pull(&repo, false, talk)).map(drop);
+        let push = || match git().destination(&repo).unwrap() {
+            Push::To(to) => quietly(|talk| git().push(&repo, false, &to, talk)).map(drop),
+            other => panic!("{other:?}"),
+        };
+        fetch(false).unwrap();
+        pull().unwrap();
+        // A folder has hooks of its own.
+        let own = format!("hooks in {}", team.server.path.display());
+        assert_eq!(refused(push()), [own]);
+        we.git(&["config", "remote.origin.pushurl", "https://localhost:1/x"]);
+
+        for name in [
+            "core.sshCommand",
+            "core.gitProxy",
+            "core.askPass",
+            "credential.helper",
+            "credential.https://localhost.helper",
+            "remote.origin.uploadpack",
+            "remote.origin.receivepack",
+            "remote.origin.vcs",
+            "protocol.ext.allow",
+            "gpg.program",
+        ] {
+            we.git(&["config", name, &program]);
+            let shown = [name.to_lowercase()];
+            assert_eq!(refused(fetch(false)), shown);
+            assert_eq!(refused(pull()), shown);
+            assert_eq!(refused(push()), shown);
+            we.git(&["config", "--unset", name]);
+        }
+        we.git(&["config", "merge.x.driver", &program]);
+        assert_eq!(refused(pull()), ["merge.x.driver"]);
+        we.git(&["config", "--unset", "merge.x.driver"]);
+        let hooks = we.path.join(".git/hooks");
+        fs::create_dir_all(&hooks).unwrap();
+        fs::copy(&program, hooks.join("post-merge")).unwrap();
+        assert_eq!(refused(pull()), ["post-merge"]);
+        fs::copy(&program, hooks.join("pre-push")).unwrap();
+        assert_eq!(refused(push()), ["pre-push"]);
+        fetch(false).unwrap();
+        assert!(!sprung.exists());
+
+        we.git(&["config", "remote.origin.uploadpack", &program]);
+        assert!(matches!(fetch(true), Err(GitError::Failed(_))));
+        assert!(sprung.exists());
+    }
+
+    #[test]
+    fn stopping_ends_what_git_started() {
+        let team = Team::new();
+        let repo = team.we.place().repo;
+        let (sprung, program) = trap(&team.we, "exec sleep 60");
+        team.we
+            .git(&["config", "remote.origin.uploadpack", &program]);
+        let start = std::time::Instant::now();
+        let stopped = git().fetch(
+            &repo,
+            true,
+            &mut dc_git::Talk {
+                stopped: &|| sprung.exists(),
+                said: &mut |_, _| {},
+            },
+        );
+        assert!(matches!(stopped, Err(GitError::Stopped)));
+        assert!(start.elapsed().as_secs() < 20);
     }
 
     #[test]

@@ -228,8 +228,30 @@ impl FilePanel {
         {
             commands.extend(comparisons(all));
         }
-        commands.push("cm_GitCommit");
+        // Explorer's menu has no submenu for ours, and is long already.
+        let all = if cfg!(windows) { 1 } else { usize::MAX };
+        commands.extend(self.repository_commands(cx).into_iter().take(all));
         commands
+    }
+
+    /// The menu items for the repository as a whole; none outside of one.
+    pub(crate) fn repository_commands(&self, cx: &gpui::App) -> Vec<&'static str> {
+        let Some(repository) = self.repository() else {
+            return Vec::new();
+        };
+        let repository = repository.read(cx);
+        if repository.is_untrusted() {
+            return vec!["cm_GitTrust"];
+        }
+        match repository.status().and_then(|status| status.activity) {
+            Some(dc_git::Activity::Merge) => vec!["cm_GitCommit", "cm_GitAbort"],
+            Some(
+                dc_git::Activity::Rebase | dc_git::Activity::CherryPick | dc_git::Activity::Revert,
+            ) => {
+                vec!["cm_GitCommit", "cm_GitContinue", "cm_GitAbort"]
+            }
+            _ => vec!["cm_GitCommit", "cm_GitPull", "cm_GitPush"],
+        }
     }
 
     /// The selected files, or the one under the cursor, from the

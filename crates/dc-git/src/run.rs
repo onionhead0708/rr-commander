@@ -20,7 +20,7 @@ pub enum GitError {
     /// status would run.
     #[error("the repository's configuration names programs to run")]
     NotTrusted,
-    /// Committing would run these, which the repository brings along.
+    /// The command would run these, which the repository brings along.
     #[error("this runs programs of the repository: {}", .0.join(", "))]
     WouldRun(Vec<String>),
     /// git refuses folders of other users (`safe.directory`).
@@ -33,6 +33,31 @@ pub enum GitError {
     Conflict,
     #[error("another git is at work in this repository")]
     Busy,
+    #[error("stopped")]
+    Stopped,
+    /// A merge or the like waits to be finished.
+    #[error("there is something unfinished in this repository")]
+    Unfinished(crate::Activity),
+    #[error("there is nothing to continue or to abort")]
+    NothingOpen,
+    #[error("there is no current branch")]
+    NoBranch,
+    #[error("there is no commit yet")]
+    NoCommit,
+    #[error("the repository has no server (remote)")]
+    NoRemote,
+    /// The branch follows none of a server.
+    #[error("{0} follows no branch of a server")]
+    NoUpstream(String),
+    /// The server's branch that the current one follows is not there.
+    #[error("{0} is not on the server")]
+    Gone(String),
+    /// The server has commits that are not here.
+    #[error("{0} has commits that are not here")]
+    Behind(String),
+    /// What git printed when it was not about the server.
+    #[error("{0}")]
+    Local(String),
     #[error("git cannot be started: {0}")]
     Start(#[from] io::Error),
     /// What git printed.
@@ -93,6 +118,10 @@ impl Git {
             }
         }
         Some(Self { program })
+    }
+
+    pub fn program(&self) -> &std::path::Path {
+        &self.program
     }
 
     /// A git command in `repo` that only looks. It asks nothing, connects to

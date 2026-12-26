@@ -55,6 +55,9 @@ pub struct Progress {
     pub total_bytes: u64,
     /// Bytes done.
     pub done_bytes: u64,
+    /// What is going on, in place of files: `done_files` of `total_files`
+    /// are then parts of this.
+    pub step: String,
 }
 
 /// How an operation ended without being cancelled.
