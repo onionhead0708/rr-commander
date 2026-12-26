@@ -24,6 +24,7 @@ pub mod drag;
 mod drive_bar;
 mod favorites;
 mod favorites_editor;
+mod file_box;
 pub mod file_systems;
 mod file_tools;
 mod file_types_page;

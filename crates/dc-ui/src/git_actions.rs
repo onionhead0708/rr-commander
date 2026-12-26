@@ -13,14 +13,12 @@ use gpui::{Context, Entity, Window};
 
 use crate::{
     config::Config,
+    file_box::FileBox,
     git::{NO_GIT, NO_REPOSITORY, Repository, error_text, git, is_trusted},
     i18n::{tr, trf},
     ops::Planned,
     workspace::Workspace,
 };
-
-/// How many files a question names.
-const NAMED: usize = 10;
 
 /// What can be done with the selected files.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -116,13 +114,11 @@ impl Workspace {
             return self.git_write(&job, changes, Git::stage, cx);
         }
         // Easily done by staging a folder, and git then no longer knows.
-        let question = format!(
-            "{}\n\n{}",
-            tr("Staging marks these files as resolved. Are their conflicts solved?"),
-            names(conflicts.iter().map(|change| change.path.as_path()))
-        );
+        let files = FileBox::new(conflicts.iter().map(|change| ("", change.path.as_path())));
         self.git_ask(
-            question,
+            tr("Mark these files as resolved?").into(),
+            files,
+            tr("They were in conflict. Staging tells git that this is solved.").into(),
             move |this, _, cx| this.git_write(&job, changes.clone(), Git::stage, cx),
             window,
             cx,
@@ -179,7 +175,8 @@ impl Workspace {
             };
             return self.show_message(text.into(), cx);
         }
-        let question = question(&what);
+        let (question, note) = question(&what);
+        let files = FileBox::new(listed(&what));
         let panel = self.active_panel().clone();
         let run = move |this: &mut Self, _: &mut Window, cx: &mut Context<Self>| {
             let planned = Planned {
@@ -202,68 +199,58 @@ impl Workspace {
             };
             this.start_operation(planned, false, Some(panel.clone()), None, cx);
         };
-        self.git_ask(question, run, window, cx);
+        self.git_ask(question, files, note, run, window, cx);
     }
 
     /// Asks Yes/No, unless something else was opened while git was working.
+    #[allow(clippy::too_many_arguments)]
     fn git_ask(
         &mut self,
         question: String,
+        files: FileBox,
+        note: String,
         on_yes: impl Fn(&mut Self, &mut Window, &mut Context<Self>) + 'static,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
         if self.dialog.is_none() {
-            self.open_confirm(question, on_yes, window, cx);
+            self.open_confirm_files(question, files, note, on_yes, window, cx);
         }
     }
 }
 
-/// One in each line, the first [`NAMED`].
-fn names<'a>(paths: impl ExactSizeIterator<Item = &'a Path>) -> String {
-    let more = paths.len().saturating_sub(NAMED);
-    let mut lines: Vec<String> = paths
-        .take(NAMED)
-        .map(|path| path.display().to_string())
-        .collect();
-    if more > 0 {
-        lines.push(trf!("… and {more} more", more));
-    }
-    lines.join("\n")
+/// The files of the question, with what is the matter with each.
+fn listed(what: &Discard) -> impl Iterator<Item = (&'static str, &Path)> {
+    [
+        (tr("changed"), &what.changed),
+        (tr("deleted"), &what.gone),
+        (tr("new"), &what.untracked),
+    ]
+    .into_iter()
+    .flat_map(|(kind, paths)| paths.iter().map(move |path| (kind, path.as_path())))
 }
 
-fn question(what: &Discard) -> String {
-    let mut parts = Vec::new();
-    let back: Vec<&Path> = what
-        .changed
-        .iter()
-        .chain(&what.gone)
-        .map(PathBuf::as_path)
-        .collect();
-    if !back.is_empty() {
-        parts.push(tr("Discard the changes in these files?").to_owned());
-        parts.push(names(back.into_iter()));
+/// What stands above and below the files.
+fn question(what: &Discard) -> (String, String) {
+    let question = match listed(what).count() {
+        1 => tr("Discard the changes in this file?").to_owned(),
+        count => trf!("Discard the changes in these {count} files?", count),
+    };
+    let mut note = Vec::new();
+    if !what.changed.is_empty() || !what.untracked.is_empty() {
+        note.push(tr("Your versions go to the trash. What is staged stays.").to_owned());
     }
-    if !what.untracked.is_empty() {
-        parts.push(match parts.is_empty() {
-            true => tr("Discard these new files?").to_owned(),
-            false => tr("And these new files?").to_owned(),
-        });
-        parts.push(names(what.untracked.iter().map(PathBuf::as_path)));
-    }
-    if what.changed.is_empty() && what.untracked.is_empty() {
-        parts.push(tr("They were deleted and come back.").to_owned());
-    } else {
-        parts.push(tr("Your versions go to the trash. What is staged stays.").to_owned());
+    if !what.gone.is_empty() {
+        note.push(tr("Deleted files come back.").to_owned());
     }
     if what.left_out > 0 {
         let count = what.left_out;
-        parts.push(trf!(
+        note.push(trf!(
             "Left out, as in conflict or repositories: {count}",
             count
         ));
     }
-    parts.join("\n\n")
+    (question, note.join("\n"))
 }
 
 /// Puts the user's versions in the trash and has git write the staged ones.
@@ -446,18 +433,20 @@ mod tests {
     #[test]
     fn the_question() {
         let paths = |list: &[&str]| list.iter().map(PathBuf::from).collect::<Vec<_>>();
-        let both = question(&Discard {
+        let both = Discard {
             changed: paths(&["a"]),
-            untracked: paths(&["new"]),
+            untracked: paths(&["n"]),
+            left_out: 2,
             ..Discard::default()
-        });
-        assert!(both.contains("changes in these files?\n\na\n\nAnd these new files?\n\nnew\n"));
-        let gone = question(&Discard {
+        };
+        let list: Vec<_> = listed(&both).collect();
+        assert_eq!(list, [("changed", Path::new("a")), ("new", Path::new("n"))]);
+        let (text, note) = question(&both);
+        assert!(text.contains("2 files") && note.contains("trash") && note.ends_with(": 2"));
+        let (_, note) = question(&Discard {
             gone: paths(&["a"]),
             ..Discard::default()
         });
-        assert!(gone.contains("come back") && !gone.contains("trash"));
-        let many: Vec<PathBuf> = (0..12).map(|i| i.to_string().into()).collect();
-        assert!(names(many.iter().map(PathBuf::as_path)).ends_with("9\n… and 2 more"));
+        assert_eq!(note, "Deleted files come back.");
     }
 }

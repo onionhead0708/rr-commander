@@ -24,6 +24,7 @@ use gpui_component::{
 
 use crate::{
     actions::dialog::ToggleCheck,
+    file_box::{self, FileBox},
     format,
     i18n::{self, tr, trf},
     workspace::Workspace,
@@ -106,7 +107,12 @@ pub(crate) enum Dialog {
         on_submit: OnSubmit,
     },
     /// Yes / No.
-    Confirm { title: SharedString, on_yes: OnYes },
+    Confirm {
+        title: SharedString,
+        /// The files it is about, and what is said below them.
+        files: Option<(FileBox, SharedString)>,
+        on_yes: OnYes,
+    },
     /// Pick one row (drive list); with `at`, a popup menu there (context
     /// menu, drop menu, histories) instead of a centred list.
     Choose {
@@ -441,6 +447,26 @@ impl Workspace {
     ) {
         self.dialog = Some(Dialog::Confirm {
             title: title.into(),
+            files: None,
+            on_yes: Box::new(on_yes),
+        });
+        window.focus(&self.dialog_focus, cx);
+        cx.notify();
+    }
+
+    /// [`Self::open_confirm`] with a list of files, and `note` below it.
+    pub(crate) fn open_confirm_files(
+        &mut self,
+        title: impl Into<SharedString>,
+        files: FileBox,
+        note: impl Into<SharedString>,
+        on_yes: impl Fn(&mut Workspace, &mut Window, &mut Context<Workspace>) + 'static,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        self.dialog = Some(Dialog::Confirm {
+            title: title.into(),
+            files: Some((files, note.into())),
             on_yes: Box::new(on_yes),
         });
         window.focus(&self.dialog_focus, cx);
@@ -709,7 +735,10 @@ impl Workspace {
             Some(Dialog::Trash(_)) => true,
             // With buttons only, Enter comes here and not from the field.
             Some(Dialog::Plugin(_) | Dialog::About(_)) => matches!(key, "enter" | "escape"),
-            Some(Dialog::Confirm { .. }) => matches!(key, "enter" | "escape" | "y" | "n"),
+            Some(Dialog::Confirm { files, .. }) => {
+                matches!(key, "enter" | "escape" | "y" | "n")
+                    || files.is_some() && file_box::is_key(key)
+            }
             Some(_) => matches!(key, "enter" | "escape" | "up" | "down" | "home" | "end"),
         };
         if stop {
@@ -720,10 +749,15 @@ impl Workspace {
             Some(Dialog::Drives(_)) => self.on_drives_key(event, window, cx),
             #[cfg(not(target_os = "macos"))]
             Some(Dialog::Trash(_)) => self.on_trash_key(event, window, cx),
-            Some(Dialog::Confirm { .. }) => match key {
+            Some(Dialog::Confirm { files, .. }) => match key {
                 "enter" | "y" => self.confirm(true, window, cx),
                 "escape" | "n" => self.confirm(false, window, cx),
-                _ => {}
+                _ => {
+                    if let Some((files, _)) = files {
+                        files.on_key(key);
+                        cx.notify();
+                    }
+                }
             },
             Some(Dialog::Question {
                 pending: Some(pending),
@@ -1017,23 +1051,27 @@ impl Workspace {
             Dialog::Properties(p) => self.render_properties(p, body, cx),
             Dialog::Server(question) => self.render_server_question(question, body, cx),
             Dialog::Plugin(question) => self.render_plugin_question(question, body, cx),
-            Dialog::Confirm { title, .. } => body.child(title.clone()).child(
-                div()
-                    .flex()
-                    .flex_row()
-                    .gap_2()
-                    .justify_end()
-                    .child(
-                        button("yes".into(), tr("Yes").into(), true).on_click(cx.listener(
-                            |this, _: &ClickEvent, window, cx| this.confirm(true, window, cx),
-                        )),
-                    )
-                    .child(
-                        button("no".into(), tr("No").into(), false).on_click(cx.listener(
-                            |this, _: &ClickEvent, window, cx| this.confirm(false, window, cx),
-                        )),
-                    ),
-            ),
+            Dialog::Confirm { title, files, .. } => body
+                .child(title.clone())
+                .children(files.as_ref().map(|(files, _)| files.render(&theme)))
+                .children(files.as_ref().map(|(_, note)| note.clone()))
+                .child(
+                    div()
+                        .flex()
+                        .flex_row()
+                        .gap_2()
+                        .justify_end()
+                        .child(
+                            button("yes".into(), tr("Yes").into(), true).on_click(cx.listener(
+                                |this, _: &ClickEvent, window, cx| this.confirm(true, window, cx),
+                            )),
+                        )
+                        .child(
+                            button("no".into(), tr("No").into(), false).on_click(cx.listener(
+                                |this, _: &ClickEvent, window, cx| this.confirm(false, window, cx),
+                            )),
+                        ),
+                ),
             Dialog::Question {
                 operation,
                 pending,

@@ -296,7 +296,10 @@ discarding it.
 Good value for little work:
 - **Show changed files**: all of them in the panel as a flat list, as search
   results are shown today. Copy, view, pack only what changed.
-- **Git status column**, to sort by status.
+- **State column** *(user, wanted; to do)*: in a repository the panel shows the
+  state of each file in words. The flat view already puts in a column of its
+  own the same way (`shown_columns`). To be settled with the user: when it
+  shows, its words, sorting by it.
 - **Switch branch** by a click on the branch name.
 - **Add to .gitignore**.
 - **Mark changed files** in the panel, for use with every other command.
