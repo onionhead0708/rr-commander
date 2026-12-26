@@ -275,6 +275,9 @@ impl FilePanel {
 
     /// The menu items for the repository as a whole; none outside of one.
     pub(crate) fn repository_commands(&self, cx: &gpui::App) -> Vec<&'static str> {
+        if self.location.git().is_some() {
+            return vec!["cm_GitCompareFolder", "cm_GitOpenVersion"];
+        }
         let Some(repository) = self.repository() else {
             return Vec::new();
         };
@@ -297,8 +300,15 @@ impl FilePanel {
                 "cm_GitStashSave",
                 "cm_GitStashList",
                 "cm_GitShowChanged",
+                "cm_GitCompareFolder",
+                "cm_GitOpenVersion",
             ],
         }
+    }
+
+    /// The folder, from the repository's root.
+    pub(crate) fn git_prefix(&self) -> Option<&Path> {
+        self.git.as_ref()?.prefix.as_deref()
     }
 
     /// The selected files, or the one under the cursor, from the

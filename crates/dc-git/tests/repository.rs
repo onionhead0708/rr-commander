@@ -910,6 +910,134 @@ fn the_address_of_a_file_on_the_web() {
 }
 
 #[test]
+fn a_commit_as_a_folder() {
+    use dc_core::{EntryKind, FileSource as _};
+    use dc_git::Name;
+    let repo = Folder::new();
+    repo.git(&["init", "-q", "-b", "main"]);
+    repo.write(
+        ".gitattributes",
+        "*.crlf text eol=crlf\nnot export-ignore\n",
+    );
+    repo.write("not", "x");
+    repo.write("dir/a.crlf", "1\n2\n");
+    repo.write("dir/deep/ü ' (1)", "old");
+    for i in 0..30 {
+        repo.write(&format!("many/{i}/f"), &format!("{i}"));
+    }
+    repo.git(&["add", "."]);
+    repo.git(&["commit", "-qm", "first"]);
+    repo.git(&["tag", "-a", "v1", "-m", "a tag"]);
+    repo.write("dir/deep/ü ' (1)", "new");
+    repo.git(&["commit", "-qam", "second"]);
+    let place = repo.place().repo;
+
+    let names = git().named(&place, 10).unwrap();
+    let names: Vec<_> = names.iter().map(|n| (n.kind, n.subject.as_str())).collect();
+    assert_eq!(
+        names,
+        [
+            (Name::Branch, "second"),
+            (Name::Tag, "a tag"),
+            (Name::Commit, "second"),
+            (Name::Commit, "first")
+        ]
+    );
+    for bad in ["nothing", "", "--all", "HEAD:dir"] {
+        let found = git().snapshot(&place, bad);
+        assert!(matches!(found, Err(GitError::NoSuchVersion(_))), "{bad}");
+    }
+
+    let old = git().snapshot(&place, "v1").unwrap();
+    let list = |dir: &str| -> Result<Vec<String>, String> {
+        let batches = old.list(Path::new(dir), 2).map_err(|err| err.to_string())?;
+        let entries = batches.flat_map(|batch| batch.unwrap());
+        Ok(entries.map(|e| e.name.into_string().unwrap()).collect())
+    };
+    assert_eq!(list("/").unwrap(), [".gitattributes", "dir", "many", "not"]);
+    assert_eq!(list("/dir/deep").unwrap(), ["ü ' (1)"]);
+    assert!(list("/nowhere").is_err());
+    assert!(list("/not").is_err());
+    assert!(old.is_folder(Path::new("/dir")) && !old.is_folder(Path::new("/not")));
+    // More than are asked for one by one.
+    for i in 0..30 {
+        assert_eq!(list(&format!("/many/{i}")).unwrap(), ["f"]);
+    }
+    assert!(list("/nowhere").is_err());
+    assert_eq!(list("/dir").unwrap(), ["a.crlf", "deep"]);
+    let batch = old.list(Path::new("/"), 9).unwrap().next().unwrap();
+    let entries = batch.unwrap();
+    assert_eq!(entries[1].kind, EntryKind::Dir);
+    assert_eq!((&entries[3].kind, entries[3].size), (&EntryKind::File, 1));
+    assert_eq!(entries[3].modified, Some(old.time()));
+
+    let read = |file: &str| old.read(Path::new(file)).unwrap();
+    assert_eq!(read("/dir/deep/ü ' (1)"), b"old");
+    assert_eq!(read("/dir/a.crlf"), b"1\n2\n");
+    assert!(old.read(Path::new("/dir")).is_err());
+
+    let export = |wanted: &[&str]| {
+        let out = Folder::new();
+        let dest = out.path.join("to");
+        fs::create_dir(&dest).unwrap();
+        let wanted: Vec<_> = wanted.iter().map(PathBuf::from).collect();
+        old.export(false, &wanted, &dest, &|| false).map(|()| out)
+    };
+    let out = export(&["/dir/a.crlf", "/dir/deep", "/not"]).unwrap();
+    let to = |file: &str| fs::read_to_string(out.path.join("to").join(file));
+    // As in the working folder, and `export-ignore` does not matter.
+    assert_eq!(to("dir/a.crlf").unwrap(), "1\r\n2\r\n");
+    assert_eq!(to("dir/deep/ü ' (1)").unwrap(), "old");
+    assert_eq!(to("not").unwrap(), "x");
+    assert!(to("many/1/f").is_err());
+    assert_eq!(fs::read_dir(&out.path).unwrap().count(), 1);
+    let all = export(&["/"]).unwrap();
+    assert!(all.path.join("to/many/29/f").is_file());
+    assert!(export(&["/nowhere"]).is_err());
+    assert!(repo.short().is_empty());
+}
+
+#[cfg(unix)]
+#[test]
+fn links_and_submodules_in_a_commit() {
+    use dc_core::{EntryKind, FileSource as _};
+    use std::os::unix::fs::PermissionsExt as _;
+    let repo = Folder::repository(&["run"]);
+    let run = repo.path.join("run");
+    fs::set_permissions(run, fs::Permissions::from_mode(0o755)).unwrap();
+    std::os::unix::fs::symlink("../away", repo.path.join("link")).unwrap();
+    repo.git(&["init", "-q", "sub"]);
+    repo.git(&["-C", "sub", "commit", "-q", "--allow-empty", "-m", "s"]);
+    repo.git(&["add", "."]);
+    repo.git(&["commit", "-qm", "2"]);
+    let now = git().snapshot(&repo.place().repo, "HEAD").unwrap();
+    let list = |dir: &str| {
+        let batches = now.list(Path::new(dir), 9).unwrap();
+        batches.flat_map(|b| b.unwrap()).collect::<Vec<_>>()
+    };
+    let entries = list("/");
+    let link = EntryKind::Symlink {
+        target: "../away".into(),
+        target_is_dir: None,
+    };
+    let kinds: Vec<_> = entries.iter().map(|e| e.kind.clone()).collect();
+    assert_eq!(kinds, [link, EntryKind::File, EntryKind::Dir]);
+    assert_eq!(entries[1].mode, Some(0o100755));
+    assert!(list("/sub").is_empty());
+    let out = Folder::new();
+    let dest = out.path.join("to");
+    fs::create_dir(&dest).unwrap();
+    now.export(false, &["/".into()], &dest, &|| false).unwrap();
+    let mode = dest.join("run").metadata().unwrap().permissions().mode();
+    assert_eq!(mode & 0o111, 0o111);
+    assert_eq!(
+        fs::read_link(dest.join("link")).unwrap(),
+        Path::new("../away")
+    );
+    assert!(dest.join("sub").is_dir());
+}
+
+#[test]
 fn stashing() {
     use dc_git::Applied;
     let repo = Folder::repository(&["a", "b", "c"]);
@@ -1126,6 +1254,36 @@ mod foreign {
         springs(&repo, &sprung);
         repo.read(true).unwrap();
         assert!(!sprung.exists());
+    }
+
+    #[test]
+    fn a_commit_runs_filters_only_when_trusted() {
+        use dc_core::FileSource as _;
+        let repo = Folder::repository(&["a"]);
+        repo.write(".gitattributes", "a filter=evil\n");
+        repo.git(&["add", "."]);
+        repo.git(&["commit", "-qm", "2"]);
+        let (sprung, program) = trap(&repo, "cat");
+        repo.git(&["config", "filter.evil.smudge", &program]);
+        // Hooks git runs whenever it writes an index.
+        fs::create_dir_all(repo.path.join(".git/hooks")).unwrap();
+        fs::copy(&program, repo.path.join(".git/hooks/post-index-change")).unwrap();
+        let now = git().snapshot(&repo.place().repo, "HEAD").unwrap();
+        now.list(Path::new("/"), 9).unwrap().count();
+        now.read(Path::new("/a")).unwrap();
+        let out = Folder::new();
+        let dest = out.path.join("to");
+        fs::create_dir(&dest).unwrap();
+        let export = |trusted| now.export(trusted, &["/a".into()], &dest, &|| false);
+        assert!(matches!(export(false), Err(GitError::NotTrusted)));
+        assert!(!sprung.exists());
+        repo.git(&["config", "--unset", "filter.evil.smudge"]);
+        export(false).unwrap();
+        assert!(!sprung.exists(), "a hook was run");
+        repo.git(&["config", "filter.evil.smudge", &program]);
+        fs::remove_file(dest.join("a")).unwrap();
+        export(true).unwrap();
+        assert!(sprung.exists());
     }
 
     #[test]

@@ -108,16 +108,18 @@ fn mark_differences(
     }
 }
 
-/// The local paths of `panel`'s selection (or cursor entry).
-fn targets(panel: &FilePanel) -> Result<Vec<(PathBuf, bool)>, String> {
-    let Location::Local(dir) = panel.location() else {
+/// The files of `panel`'s selection (or cursor entry), and which are
+/// folders.
+fn targets(panel: &FilePanel) -> Result<Vec<(Location, bool)>, String> {
+    let dir = panel.location();
+    if dir.local_dir().is_none() && dir.git().is_none() {
         return Err(tr("Files inside archives cannot be compared; extract them first").into());
-    };
+    }
     Ok(panel
         .model()
         .targets()
         .iter()
-        .map(|row| (dir.join(&row.entry.name), row.entry.is_dir_like()))
+        .map(|row| (dir.child(&row.entry.name), row.entry.is_dir_like()))
         .collect())
 }
 
@@ -126,7 +128,25 @@ impl Workspace {
     /// external diff tool. With `dir`, the two panels' folders.
     pub(crate) fn compare_contents(&mut self, params: &[String], cx: &mut Context<Self>) {
         match self.compare_list(params, cx) {
-            Ok((paths, folders)) => self.run_differ(&paths, folders, cx),
+            Ok((places, folders)) => {
+                let local = |place: &Location| place.local_dir().map(Path::to_owned);
+                if let Some(paths) = places.iter().map(local).collect::<Option<Vec<_>>>() {
+                    return self.run_differ(&paths, folders, cx);
+                }
+                let work = crate::location::file_task(move || {
+                    let paths = places.iter().map(Location::file_to_compare);
+                    paths.collect::<Result<Vec<_>, _>>()
+                });
+                cx.spawn(async move |this, cx| {
+                    let paths = work.await;
+                    this.update(cx, |this, cx| match paths {
+                        Ok(paths) => this.run_differ(&paths, folders, cx),
+                        Err(err) => this.show_message(err, cx),
+                    })
+                    .ok();
+                })
+                .detach();
+            }
             Err(message) => self.show_message(message, cx),
         }
     }
@@ -137,30 +157,31 @@ impl Workspace {
         &self,
         params: &[String],
         cx: &mut Context<Self>,
-    ) -> Result<(Vec<PathBuf>, bool), String> {
+    ) -> Result<(Vec<Location>, bool), String> {
         let (active, other) = (self.active_panel().read(cx), self.other_panel().read(cx));
         if params.iter().any(|p| p == "dir") {
             let (Some(a), Some(b)) = (active.location().local_dir(), other.location().local_dir())
             else {
                 return Err(tr("Folders inside archives cannot be compared").into());
             };
-            return Ok((vec![a.to_owned(), b.to_owned()], true));
+            let folders = [a, b].map(|dir| Location::Local(dir.to_owned()));
+            return Ok((folders.into(), true));
         }
         let mut list = targets(active)?;
         if list.len() == 1 {
-            let name = list[0].0.file_name().map(|n| n.to_owned());
+            let name = list[0].0.source_path().file_name().map(|n| n.to_owned());
             // Nothing selected on the other side and another folder there:
             // the file of the same name.
             let same_dir = active.location() == other.location();
             let same_name = (other.model().selected_count() == 0 && !same_dir)
                 .then(|| {
-                    let dir = other.location().local_dir()?;
+                    let dir = other.location();
                     other
                         .model()
                         .entries()
                         .iter()
                         .find(|row| Some(&row.entry.name) == name.as_ref())
-                        .map(|row| (dir.join(&row.entry.name), row.entry.is_dir_like()))
+                        .map(|row| (dir.child(&row.entry.name), row.entry.is_dir_like()))
                 })
                 .flatten();
             let second = match same_name {

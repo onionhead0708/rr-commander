@@ -33,6 +33,7 @@ use crate::{
     config::Config,
     dialog::button,
     format,
+    git_tree::{self, Tracked, TrackedFiles},
     i18n::{tr, trf},
     location::Location,
     ops::{self, Planned, Target, Transfer},
@@ -65,6 +66,27 @@ impl Workspace {
             left.read(cx).location().clone(),
             right.read(cx).location().clone(),
         );
+        self.open_sync_window(locations, selected, false, window, cx);
+    }
+
+    /// Opens the window with these two folders, and compares them at once.
+    pub(crate) fn compare_dirs(
+        &mut self,
+        sides: (Location, Location),
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        self.open_sync_window(sides, Selected::default(), true, window, cx);
+    }
+
+    fn open_sync_window(
+        &mut self,
+        locations: (Location, Location),
+        selected: Selected,
+        compare: bool,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
         let workspace = cx.entity().downgrade();
         let main_window = window.window_handle();
         let bounds = gpui::Bounds::centered(None, size(px(1100.0), px(720.0)), cx);
@@ -73,7 +95,13 @@ impl Workspace {
             |window, cx| {
                 window.set_window_title(tr("Synchronize directories — RR Commander"));
                 let view = cx.new(|cx| {
-                    SyncWindow::new(workspace, main_window, locations, selected, window, cx)
+                    let mut view =
+                        SyncWindow::new(workspace, main_window, locations, selected, window, cx);
+                    if compare {
+                        view.filter.equal = false;
+                        view.compare(window, cx);
+                    }
+                    view
                 });
                 cx.new(|cx| Root::new(view, window, cx))
             },
@@ -94,7 +122,7 @@ struct Confirm {
 enum Message {
     Progress(String),
     /// The tree and the folders it was made from.
-    Done(Result<(Tree, Location, Location), String>),
+    Done(Result<Box<(Tree, Location, Location)>, String>),
 }
 
 /// The window.
@@ -182,16 +210,11 @@ impl SyncWindow {
         }
     }
 
-    /// Both folders are local, so contents can be read (upstream enables
-    /// "by content" only for file system sources).
-    /// Only a guess by the names, as it runs for every frame.
-    fn both_local(&self, cx: &App) -> bool {
+    /// The two folders. Only a guess by the names, as it runs for every
+    /// frame.
+    fn guessed(&self, cx: &App) -> [Location; 2] {
         let base = Location::Local("/".into());
-        [&self.left, &self.right].iter().all(|input| {
-            Location::guess(&input.read(cx).value(), &base)
-                .local_dir()
-                .is_some()
-        })
+        [&self.left, &self.right].map(|input| Location::guess(&input.read(cx).value(), &base))
     }
 
     // --- comparing -----------------------------------------------------------------
@@ -214,10 +237,9 @@ impl SyncWindow {
             .name("sync-dirs".into())
             .spawn(move || {
                 let result = locations(&texts).and_then(|(left, right)| {
-                    let mut flags = flags;
-                    flags.by_content &= left.local_dir().is_some() && right.local_dir().is_some();
+                    let flags = possible(flags, &left, &right);
                     scan(&left, &right, flags, &masks, &selected, &control, &sender)
-                        .map(|tree| (tree, left, right))
+                        .map(|tree| Box::new((tree, left, right)))
                 });
                 let _ = sender.unbounded_send(Message::Done(result));
             })
@@ -230,7 +252,8 @@ impl SyncWindow {
                         Message::Done(result) => {
                             this.control = None;
                             match result {
-                                Ok((mut tree, left, right)) => {
+                                Ok(compared) => {
+                                    let (mut tree, left, right) = *compared;
                                     tree.sort(this.sort.0, this.sort.1);
                                     this.tree = Some((tree, left, right));
                                     this.refilter();
@@ -263,7 +286,7 @@ impl SyncWindow {
 
     /// Upstream's status line: counts by state.
     fn summary(&self) -> String {
-        let Some((tree, ..)) = &self.tree else {
+        let Some((tree, left, right)) = &self.tree else {
             return String::new();
         };
         let mut files = 0;
@@ -281,6 +304,18 @@ impl SyncWindow {
                 State::Unknown => by[4] += 1,
                 _ => {}
             }
+        }
+        if left.git().is_some() || right.git().is_some() {
+            return trf!(
+                "Files: {files}  equal: {}  different: {}  only left: {}  only right: {}  not \
+                 compared: {}",
+                files,
+                by[0],
+                by[1],
+                by[3],
+                by[2],
+                by[4]
+            );
         }
         trf!(
             "Files: {files}  equal: {}  different: {}  newer right: {}  newer left: {}  unknown: {}",
@@ -394,6 +429,10 @@ impl SyncWindow {
         if rec.is_dir || rec.left.is_none() || rec.right.is_none() || rec.state == State::Equal {
             return;
         }
+        let sides = self.tree.as_ref().map(|(_, l, r)| [l, r]);
+        if sides.is_some_and(|sides| sides.iter().any(|side| side.git().is_some())) {
+            return self.compare_versions(index, cx);
+        }
         let Some((a, b)) = self.local_paths(index) else {
             self.status = tr("Comparing files in archives is not supported yet").into();
             return cx.notify();
@@ -403,8 +442,68 @@ impl SyncWindow {
         });
     }
 
+    /// The file of `index` on `side`: its folder and name.
+    fn file_at(&self, index: usize, side: Side) -> Option<(Location, OsString)> {
+        let (tree, left, right) = self.tree.as_ref()?;
+        let row = *self.rows.get(index)?;
+        let rec = tree.rec(row);
+        if rec.is_dir || rec.side(side).is_none() {
+            return None;
+        }
+        let base = if side == Side::Left { left } else { right };
+        let path = tree.path(row);
+        let dir = path.rsplit_once('/').map_or("", |(dir, _)| dir);
+        Some((below(base, dir), OsString::from(&rec.name)))
+    }
+
+    /// The external diff tool with a file of a commit on at least one side.
+    fn compare_versions(&mut self, index: usize, cx: &mut Context<Self>) {
+        let sides = [Side::Left, Side::Right].map(|side| self.file_at(index, side));
+        let [Some(left), Some(right)] = sides else {
+            return;
+        };
+        let work = crate::location::file_task(move || {
+            let path = |(dir, name): (Location, OsString)| dir.child(&name).file_to_compare();
+            Ok::<_, String>([path(left)?, path(right)?])
+        });
+        cx.spawn(async move |this, cx| {
+            let paths = work.await;
+            this.update(cx, |this, cx| match paths {
+                Ok(paths) => this.with_workspace(cx, move |workspace, cx| {
+                    workspace.run_differ(&paths, false, cx)
+                }),
+                Err(err) => {
+                    this.status = err.into();
+                    cx.notify();
+                }
+            })
+            .ok();
+        })
+        .detach();
+    }
+
     /// "View left" / "View right": the same as F3 in a panel.
     fn view(&mut self, side: Side, cx: &mut Context<Self>) {
+        if let Some((dir, name)) = self.file_at(self.cursor, side)
+            && dir.git().is_some()
+        {
+            let file = crate::copies::Original {
+                dir,
+                name,
+                size: 0,
+                modified: None,
+            };
+            let workspace = self.workspace.clone();
+            self.main_window
+                .update(cx, |_, window, cx| {
+                    let view = |workspace: &mut Workspace, cx: &mut Context<Workspace>| {
+                        workspace.view_or_edit_copy(file, false, window, cx)
+                    };
+                    workspace.update(cx, view).ok();
+                })
+                .ok();
+            return;
+        }
         let Some((a, b)) = self.local_paths(self.cursor) else {
             return;
         };
@@ -478,10 +577,15 @@ impl SyncWindow {
             self.status = tr("Nothing to synchronize").into();
             return cx.notify();
         }
+        // git cannot bring back what was never committed.
+        let from_git = self
+            .tree
+            .as_ref()
+            .is_some_and(|(_, left, right)| left.git().is_some() || right.git().is_some());
         self.confirm = Some(Confirm {
             count,
             flags,
-            confirm_overwrites: false,
+            confirm_overwrites: from_git,
         });
         cx.notify();
     }
@@ -705,6 +809,39 @@ fn locations(texts: &[String; 2]) -> Result<(Location, Location), String> {
     Ok((parse(&texts[0])?, parse(&texts[1])?))
 }
 
+/// `flags` as far as they make sense for these folders.
+fn possible(mut flags: Flags, left: &Location, right: &Location) -> Flags {
+    let readable = |side: &Location| side.local_dir().is_some() || side.git().is_some();
+    let contents = readable(left) && readable(right);
+    flags.by_content &= contents;
+    if left.git().is_some() || right.git().is_some() {
+        // git has no times of files.
+        flags.ignore_date = true;
+        flags.by_content = contents;
+        flags.sizes_vary = contents;
+        flags.fixed_left = left.git().is_some();
+        flags.fixed_right = right.git().is_some();
+    }
+    flags
+}
+
+/// Opens both sides. The working folder of a commit is shown without files
+/// that git ignores.
+fn open_sides(
+    left: &Location,
+    right: &Location,
+) -> Result<[Arc<dyn dc_core::FileSource>; 2], String> {
+    let open = |side: &Location, other: &Location| {
+        if let (Some(dir), Location::Git { version, path }) = (side.local_dir(), other)
+            && let Some(tracked) = Tracked::open(dir, version, path)?
+        {
+            return Ok(Arc::new(TrackedFiles(tracked)) as Arc<dyn dc_core::FileSource>);
+        }
+        side.open_source().map_err(|err| format!("{side}: {err}"))
+    };
+    Ok([open(left, right)?, open(right, left)?])
+}
+
 /// The compare thread: both trees, then contents.
 fn scan(
     left: &Location,
@@ -715,8 +852,7 @@ fn scan(
     control: &Control,
     sender: &mpsc::UnboundedSender<Message>,
 ) -> Result<Tree, String> {
-    let open = |l: &Location| l.open_source().map_err(|e| format!("{l}: {e}"));
-    let (ls, rs): (Arc<dyn dc_core::FileSource>, _) = (open(left)?, open(right)?);
+    let [ls, rs] = open_sides(left, right)?;
     let sides = Sides {
         left: (ls.as_ref(), left.source_path()),
         right: (rs.as_ref(), right.source_path()),
@@ -725,6 +861,45 @@ fn scan(
         let _ = sender.unbounded_send(Message::Progress(trf!("Comparing… {percent}%", percent)));
     })
     .map_err(|e| e.to_string())?;
+    if flags.by_content && (left.git().is_some() || right.git().is_some()) {
+        let todo = tree.unknown_files();
+        let files: Vec<String> = todo.iter().map(|(_, rel, _)| rel.clone()).collect();
+        let mut done = 0;
+        let mut last = std::time::Instant::now();
+        let mut found = |at: usize, same: bool| {
+            tree.set_content_equal(todo[at].0, same);
+            done += 1;
+            if last.elapsed().as_millis() >= 200 {
+                last = std::time::Instant::now();
+                let _ = sender.unbounded_send(Message::Progress(trf!(
+                    "Comparing contents… {} of {}",
+                    done,
+                    files.len()
+                )));
+            }
+        };
+        match (left, right) {
+            (
+                Location::Git { version, path },
+                Location::Git {
+                    version: other,
+                    path: there,
+                },
+            ) => git_tree::compare_commits(
+                (version, path),
+                (other, there),
+                &files,
+                control,
+                &mut found,
+            )?,
+            (Location::Git { version, path }, Location::Local(dir))
+            | (Location::Local(dir), Location::Git { version, path }) => {
+                git_tree::compare_with_local((version, path), dir, &files, control, &mut found)?
+            }
+            _ => {}
+        }
+        return Ok(tree);
+    }
     if let (true, Some(l), Some(r)) = (flags.by_content, left.local_dir(), right.local_dir()) {
         let todo = tree.unknown_files();
         let total: u64 = todo.iter().map(|(_, _, size)| size).sum();
@@ -759,7 +934,14 @@ fn scan(
 impl Render for SyncWindow {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let theme = cx.theme().clone();
-        let content_ok = self.both_local(cx);
+        let [left, right] = self.guessed(cx);
+        // A commit is always compared by content.
+        let git = left.git().is_some() || right.git().is_some();
+        let every = Flags {
+            by_content: true,
+            ..Flags::default()
+        };
+        let content_ok = possible(every, &left, &right).by_content;
         let row = || div().flex().flex_row().items_center().gap_2();
         let check = |id: &'static str,
                      label: &'static str,
@@ -809,20 +991,23 @@ impl Render for SyncWindow {
             .child(
                 Checkbox::new("by-content")
                     .label(tr("by content"))
-                    .checked(f.by_content && content_ok)
-                    .disabled(!content_ok)
+                    .checked((f.by_content || git) && content_ok)
+                    .disabled(!content_ok || git)
                     .on_click(cx.listener(|this, on: &bool, _, cx| {
                         this.flags.by_content = *on;
                         cx.notify();
                     })),
             )
-            .child(check(
-                "ignore-date",
-                "ignore date",
-                f.ignore_date,
-                |f| &mut f.ignore_date,
-                cx,
-            ));
+            .child(
+                check(
+                    "ignore-date",
+                    "ignore date",
+                    f.ignore_date || git,
+                    |f| &mut f.ignore_date,
+                    cx,
+                )
+                .disabled(git),
+            );
 
         let toggle = |id: &'static str,
                       label: &'static str,
@@ -1329,5 +1514,132 @@ impl SyncWindow {
             .child(text(rs).w(px(SIZE_W)).flex_none().flex().justify_end())
             .child(text(rn).flex_1().min_w_0())
             .into_any_element()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::path::Path;
+
+    #[test]
+    fn a_commit_and_the_working_folder() {
+        let temp = tempfile::tempdir().unwrap();
+        let root = temp.path().canonicalize().unwrap().join("r");
+        std::fs::create_dir(&root).unwrap();
+        let run = |args: &[&str]| {
+            let mut git = std::process::Command::new("git");
+            git.args(["-c", "user.name=t", "-c", "user.email=t@t"]);
+            git.args(["-c", "core.autocrlf=false"]).args(args);
+            let out = git.current_dir(&root).output().unwrap();
+            assert!(out.status.success(), "{args:?}: {out:?}");
+        };
+        let write = |name: &str, text: &str| {
+            let path = root.join("dir").join(name);
+            std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+            std::fs::write(path, text).unwrap();
+        };
+        run(&["init", "-q"]);
+        write("same", "1");
+        write("changed", "1");
+        write("gone", "1");
+        write("deep/ends.crlf", "1\n");
+        write("once followed", "of the commit");
+        std::fs::write(root.join(".gitattributes"), "*.crlf text eol=crlf\n").unwrap();
+        run(&["add", "."]);
+        run(&["commit", "-qm", "1"]);
+        run(&["rm", "-q", "--cached", "dir/once followed"]);
+        std::fs::write(root.join(".gitignore"), "once followed\nbuilt\n").unwrap();
+        write("once followed", "mine");
+        write("built", "x");
+        write("changed", "2");
+        write("new", "x");
+        write("deep/ends.crlf", "1\r\n");
+        std::fs::remove_file(root.join("dir/gone")).unwrap();
+        run(&["init", "-q", "dir/other repository"]);
+
+        let id = {
+            let mut git = std::process::Command::new("git");
+            let out = git.args(["rev-parse", "HEAD"]).current_dir(&root).output();
+            String::from_utf8(out.unwrap().stdout).unwrap()
+        };
+        let version = crate::git_tree::GitVersion {
+            root: dc_git::find(&root).unwrap().repo.root,
+            name: "main".into(),
+            id: id[..12].to_owned(),
+        };
+        let commit = Location::Git {
+            version,
+            path: "/dir".into(),
+        };
+        let local = Location::Local(root.join("dir"));
+        let flags = Flags {
+            subdirs: true,
+            empty_dirs: true,
+            ..Flags::default()
+        };
+        let compared = |left: &Location, right: &Location| {
+            let (sender, _receiver) = mpsc::unbounded();
+            let tree = scan(
+                left,
+                right,
+                possible(flags, left, right),
+                &MaskList::new("*"),
+                &Selected::default(),
+                &Control::new(),
+                &sender,
+            )
+            .unwrap();
+            let rows = tree.rows(Filter::default());
+            let rows = rows.into_iter().map(|row| {
+                let rec = tree.rec(row);
+                (tree.path(row), rec.state, rec.action)
+            });
+            let mut rows: Vec<_> = rows.collect();
+            rows.sort_by(|a, b| a.0.cmp(&b.0));
+            rows
+        };
+        use State::*;
+        let row = |name: &str, state, action| (name.to_owned(), state, action);
+        assert_eq!(
+            compared(&commit, &local),
+            [
+                row("changed", NotEqual, NotEqual),
+                row("deep", DoNothing, DoNothing),
+                row("deep/ends.crlf", Equal, Equal),
+                row("gone", CopyToRight, CopyToRight),
+                row("new", CopyToLeft, DoNothing),
+                // Ignored, but seen, or it would be overwritten unasked.
+                row("once followed", NotEqual, NotEqual),
+                row("same", Equal, Equal),
+            ]
+        );
+        let same = compared(&commit, &commit);
+        assert!(same.iter().all(|(_, state, _)| *state != NotEqual));
+
+        // Copying is only possible out of it.
+        let settings = dc_config::FileOperations::default();
+        let copy = |from: &Location, to: &Location| {
+            let into = Target::Into(to.clone());
+            ops::plan_transfer(Transfer::Copy, from, &["same".into()], &into, &settings)
+        };
+        assert!(copy(&commit, &local).is_ok());
+        assert!(copy(&local, &commit).is_err());
+        assert!(ops::plan_mkdir(&commit, "x").is_err());
+        assert!(ops::plan_delete(&commit, &["same".into()], false, &settings).is_err());
+        assert!(ops::can_put_back(&commit).is_err());
+
+        let out = temp.path().join("out");
+        std::fs::create_dir(&out).unwrap();
+        let Location::Git { version, path } = &commit else {
+            unreachable!()
+        };
+        let names = ["deep".into(), "gone".into()];
+        crate::git_tree::copy_out(version, path, &names, &out, &|| false).unwrap();
+        let read = |name: &str| std::fs::read_to_string(out.join(name)).unwrap();
+        assert_eq!(read("deep/ends.crlf"), "1\r\n");
+        assert_eq!(read("gone"), "1");
+        assert_eq!(std::fs::read_dir(&out).unwrap().count(), 2);
+        assert_eq!(commit.parent().unwrap().0.source_path(), Path::new("/"));
     }
 }

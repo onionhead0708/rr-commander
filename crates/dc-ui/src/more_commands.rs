@@ -394,6 +394,14 @@ impl Workspace {
             cx.listener(|this, _: &cm_GitCopyWebAddress, _, cx| this.git_copy_web_address(cx)),
         )
         .on_action(
+            cx.listener(|this, _: &cm_GitOpenVersion, window, cx| {
+                this.git_open_version(window, cx)
+            }),
+        )
+        .on_action(cx.listener(|this, _: &cm_GitCompareFolder, window, cx| {
+            this.git_compare_folder(window, cx)
+        }))
+        .on_action(
             cx.listener(|this, _: &cm_GitStashSave, window, cx| this.git_stash_save(window, cx)),
         )
         .on_action(
@@ -864,6 +872,9 @@ impl Workspace {
     /// `cm_EditNew` (Shift+F4, `doublecmd/src/umaincommands.pas:3909`): asks
     /// for a name, makes the file unless it exists, and edits it.
     fn edit_new_dialog(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.refuses_changes(cx) {
+            return;
+        }
         let panel = self.active_panel().read(cx);
         let Some(dir) = panel.location().local_dir().map(Path::to_path_buf) else {
             return self.show_message(tr("This works with local files only").into(), cx);

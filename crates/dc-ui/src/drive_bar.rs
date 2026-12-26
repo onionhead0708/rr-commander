@@ -121,6 +121,7 @@ impl Workspace {
         let path = match &location {
             Location::Local(path) => path,
             Location::Archive { archive, .. } => archive,
+            Location::Git { version, .. } => &version.root,
             // Upstream's virtual drive `//`, after the others.
             Location::Plugin { .. } => return Some(self.drives.len()),
             Location::Remote { .. } => return None,
@@ -585,6 +586,7 @@ impl Workspace {
         let path = match key.0.outermost() {
             Location::Local(path) => Some(path),
             Location::Archive { archive, .. } => archive.parent().map(PathBuf::from),
+            Location::Git { version, .. } => Some(version.root),
             // Servers and plugins: no free space (yet).
             Location::Remote { .. } | Location::Plugin { .. } => None,
         };

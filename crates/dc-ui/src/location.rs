@@ -19,6 +19,8 @@ use dc_vfs_local::LocalFileSource;
 use dc_vfs_net::{Network, RemoteFileSource, Server};
 use futures::channel::oneshot;
 
+use crate::git_tree::{self, GitVersion};
+
 /// A directory shown in a panel.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub enum Location {
@@ -45,6 +47,12 @@ pub enum Location {
         /// of all plugins.
         name: String,
         /// The absolute path there.
+        path: PathBuf,
+    },
+    /// A folder as it was in a commit, only to read.
+    Git {
+        version: GitVersion,
+        /// The absolute path there; `/` is the top of the repository.
         path: PathBuf,
     },
 }
@@ -170,6 +178,16 @@ impl Location {
                 None => Err(format!("There is no file system plugin called {name}")),
             };
         }
+        if let Some(rest) = text.strip_prefix(git_tree::SCHEME) {
+            return match GitVersion::parse(rest) {
+                Some((version, path)) => Ok(Self::Git { version, path }),
+                None => Err(
+                    "To see an earlier version of a repository, use Commands ▸ Git ▸ Open a \
+                     version"
+                        .into(),
+                ),
+            };
+        }
         match Server::parse_url(text) {
             Some((server, path)) => Ok(Self::Remote {
                 server,
@@ -198,6 +216,29 @@ impl Location {
         matches!(self, Self::Remote { .. } | Self::Plugin { .. })
     }
 
+    /// The commit, if this is in one.
+    pub fn git(&self) -> Option<&GitVersion> {
+        match self {
+            Self::Git { version, .. } => Some(version),
+            _ => None,
+        }
+    }
+
+    /// This file for another program: itself, or a copy of a file in a
+    /// commit. Blocks.
+    pub fn file_to_compare(&self) -> Result<PathBuf, String> {
+        match self {
+            Self::Local(path) => Ok(path.clone()),
+            Self::Git { version, path } => git_tree::to_look_at(version, path),
+            _ => Err(crate::i18n::tr("Comparing files in archives is not supported yet").into()),
+        }
+    }
+
+    /// Whether files can only be read through the file source.
+    pub fn needs_source(&self) -> bool {
+        self.is_remote() || self.git().is_some()
+    }
+
     /// The key under which this folder's sorting and view are remembered
     /// (ADR-000100); none where there is nothing to say yet (a server's
     /// login directory, the list of plugins). No disk access.
@@ -213,6 +254,11 @@ impl Location {
                 .then(|| FolderKey::scoped(format!("server:{server}"), &dc_core::slashes(path))),
             Self::Plugin { name, path } => (!name.is_empty())
                 .then(|| FolderKey::scoped(format!("wfx:{name}"), &dc_core::slashes(path))),
+            // The same for all commits.
+            Self::Git { version, path } => Some(FolderKey::scoped(
+                format!("git:{}", version.root.display()),
+                &dc_core::slashes(path),
+            )),
         }
     }
 
@@ -249,6 +295,7 @@ impl Location {
             (Self::Archive { archive: a, .. }, Self::Archive { archive: b, .. }) => a == b,
             (Self::Remote { server: a, .. }, Self::Remote { server: b, .. }) => a == b,
             (Self::Plugin { name: a, .. }, Self::Plugin { name: b, .. }) => a == b,
+            (Self::Git { version: a, .. }, Self::Git { version: b, .. }) => a == b,
             _ => false,
         }
     }
@@ -260,7 +307,8 @@ impl Location {
             Self::Local(old)
             | Self::Archive { inner: old, .. }
             | Self::Remote { path: old, .. }
-            | Self::Plugin { path: old, .. } => *old = path,
+            | Self::Plugin { path: old, .. }
+            | Self::Git { path: old, .. } => *old = path,
         }
         location
     }
@@ -278,7 +326,7 @@ impl Location {
         match self {
             Self::Local(path) => path,
             Self::Archive { inner, .. } => inner,
-            Self::Remote { path, .. } | Self::Plugin { path, .. } => path,
+            Self::Remote { path, .. } | Self::Plugin { path, .. } | Self::Git { path, .. } => path,
         }
     }
 
@@ -325,6 +373,11 @@ impl Location {
                 _ if !name.is_empty() => Some((Self::plugin_list(), name.into())),
                 _ => None,
             },
+            Self::Git { version, path } => match (path.parent(), path.file_name()) {
+                (Some(parent), Some(name)) => Some((self.at(parent.to_owned()), name.to_owned())),
+                // Back to the working folder.
+                _ => Some((Self::Local(version.root.clone()), OsString::new())),
+            },
         }
     }
 
@@ -334,6 +387,9 @@ impl Location {
         let mut parts = Vec::new();
         let mut current = self.clone();
         while let Some((parent, name)) = current.parent() {
+            if current.git().is_some() && parent.git().is_none() {
+                break;
+            }
             parts.push((name.to_string_lossy().into_owned(), current));
             current = parent;
         }
@@ -342,6 +398,7 @@ impl Location {
             Self::Archive { archive, .. } => format!("{}/", archive.display()),
             Self::Remote { server, .. } => format!("{server}/"),
             Self::Plugin { .. } => PLUGIN_SCHEME.to_owned(),
+            Self::Git { version, .. } => format!("{version}/"),
         };
         parts.push((root, current));
         parts.reverse();
@@ -387,6 +444,7 @@ impl Location {
                 path: "/".into(),
             },
             Self::Plugin { name, .. } => Self::plugin_root(name.clone()),
+            Self::Git { .. } => self.at("/".into()),
         }
     }
 
@@ -422,6 +480,7 @@ impl Location {
                 name: plugin.clone(),
                 path: path.join(name),
             },
+            Self::Git { path, .. } => self.at(path.join(name)),
         }
     }
 
@@ -435,7 +494,7 @@ impl Location {
     pub fn local_dir(&self) -> Option<&Path> {
         match self {
             Self::Local(path) => Some(path),
-            Self::Archive { .. } | Self::Remote { .. } | Self::Plugin { .. } => None,
+            _ => None,
         }
     }
 
@@ -452,6 +511,7 @@ impl Location {
             )),
             // Loads the plugin with the first listing.
             Self::Plugin { name, .. } => crate::file_systems::open(name)?,
+            Self::Git { version, .. } => git_tree::open(version)?,
         })
     }
 
@@ -485,7 +545,14 @@ impl Location {
         let base = Self::Local("/".into());
         let mut place = Some(self);
         while let Some(here) = place {
-            if let Some(found) = Self::parse(&here.to_string(), &base) {
+            let there = match &here {
+                Self::Git { version, path } => {
+                    let snapshot = git_tree::snapshot(version);
+                    snapshot.is_ok_and(|snapshot| snapshot.is_folder(path))
+                }
+                _ => true,
+            };
+            if there && let Some(found) = Self::parse(&here.to_string(), &base) {
                 return Some(found);
             }
             place = here.parent().map(|(parent, _)| parent);
@@ -555,6 +622,11 @@ impl Location {
                 path: normalize(&path.join(text)),
             });
         }
+        if let Location::Git { path, .. } = base
+            && !names_local(text)
+        {
+            return Some(base.at(normalize(&path.join(text))));
+        }
         let expanded = if text == "~" {
             home_dir()?
         } else if let Some(rest) = text.strip_prefix("~/") {
@@ -577,7 +649,7 @@ impl Location {
                     full.join(expanded)
                 }
                 // `~user` is nothing we know.
-                Location::Remote { .. } | Location::Plugin { .. } => return None,
+                _ => return None,
             }
         };
         let path = normalize(&joined);
@@ -620,6 +692,7 @@ impl fmt::Display for Location {
             Self::Plugin { name, path } => {
                 write!(f, "{PLUGIN_SCHEME}{name}{}", dc_core::slashes(path))
             }
+            Self::Git { version, path } => write!(f, "{version}{}", dc_core::slashes(path)),
         }
     }
 }

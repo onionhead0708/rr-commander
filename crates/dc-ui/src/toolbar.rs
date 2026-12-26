@@ -484,9 +484,9 @@ impl Workspace {
                     archive.join(inner.strip_prefix("/").unwrap_or(inner))
                 }
                 // Upstream splits this into address and path.
-                remote @ (Location::Remote { .. } | Location::Plugin { .. }) => {
-                    remote.to_string().into()
-                }
+                remote @ (Location::Remote { .. }
+                | Location::Plugin { .. }
+                | Location::Git { .. }) => remote.to_string().into(),
             };
             let model = panel.model();
             let file = |row: &crate::model::Row| {

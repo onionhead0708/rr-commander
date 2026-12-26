@@ -506,7 +506,9 @@ impl Workspace {
                         }
                     }
                     // Kept as its URL.
-                    remote @ (Location::Remote { .. } | Location::Plugin { .. }) => {
+                    remote @ (Location::Remote { .. }
+                    | Location::Plugin { .. }
+                    | Location::Git { .. }) => {
                         crate::history::remember(&mut self.dir_history, remote.to_string().into());
                     }
                     Location::Archive { .. } => {}
@@ -2755,6 +2757,9 @@ impl Render for Workspace {
                 }),
             )
             .on_action(cx.listener(|this, action: &cm_RenameOnly, window, cx| {
+                if this.refuses_changes(cx) {
+                    return;
+                }
                 let with_ext = !matches!(
                     crate::actions::param(&action.params, "extension"),
                     Some("0" | "false" | "off" | "no")

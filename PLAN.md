@@ -597,7 +597,8 @@ action names → hotkey files and toolbars can be imported.
       (ADR-000165). G6.1 to G6.4: switching branches (ADR-000166), changed files,
       .gitignore, web address, clone (ADR-000167). G6.5, an external
       merge tool (ADR-000168). G6.6, git's stash
-      (ADR-000169). To do: G6.7 and G6.8 (section 13).*
+      (ADR-000169). G6.7, a commit as a folder (ADR-000170). To do: G6.8
+      (section 13).*
 
 ---
 

@@ -41,6 +41,7 @@ mod git_merge;
 mod git_more;
 mod git_remote;
 mod git_stash;
+mod git_tree;
 mod history;
 mod hotkeys_page;
 mod hotlist;
@@ -65,6 +66,7 @@ pub mod panel;
 mod panel_colors;
 mod panel_colors_page;
 mod panel_preview;
+mod pick_list;
 mod plugin_prompts;
 mod plugins_editor;
 mod progress_window;
@@ -176,6 +178,7 @@ pub fn run(options: Options) -> anyhow::Result<()> {
     format::configure(&config.settings.files_view);
     archives::configure(&config);
     file_systems::configure(&config);
+    git_tree::configure(&config);
     content::configure(&config);
     drag::init();
     log_file::configure(&config);
@@ -197,6 +200,8 @@ pub fn run(options: Options) -> anyhow::Result<()> {
                 )));
             }
             cx.set_global(config);
+            cx.observe_global::<Config>(|cx| git_tree::configure(Config::get(cx)))
+                .detach();
             keymap::install(cx, &hotkeys);
             menubar::install(cx);
             style::dress_new_windows(cx);

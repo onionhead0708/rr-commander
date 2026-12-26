@@ -339,7 +339,7 @@ be released by itself.
 | **G6.4** *(done)* | Clone, copy web address | small |
 | **G6.5** *(done)* | External merge tool for conflicts | medium |
 | **G6.6** *(done)* | git's stash | medium |
-| **G6.7** | Commit, branch or tag as a folder; compare folders with it | large |
+| **G6.7** *(done)* | Commit, branch or tag as a folder; compare folders with it | large |
 | **G6.8** | History of a file | medium |
 
 G6.5 comes early because pulls (G5) bring conflicts now. G6.8 comes last
@@ -414,7 +414,7 @@ In the menu of a file in conflict, and as Enter in the commit window.
 - Switching a branch offers it when changes are in the way.
 - "Stash" is already our file collection. These are always called **git stash**.
 
-### G6.7 A commit as a folder
+### G6.7 A commit as a folder *(done)*
 
 - `cm_GitOpenVersion`: choose a branch, tag, one of the last commits, or type a
   name. The panel shows `git://REPOSITORY@VERSION/folder`, read-only.

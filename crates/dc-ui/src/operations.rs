@@ -700,6 +700,9 @@ impl Workspace {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
+        if transfer == Transfer::Move && self.refuses_changes(cx) {
+            return;
+        }
         let source = self.active_panel().clone();
         let (from, names) = {
             let panel = source.read(cx);
@@ -1238,7 +1241,22 @@ impl Workspace {
     }
 
     /// F7 (upstream `cm_MakeDir`): the cursor's name as a suggestion.
+    /// Says so if nothing can be changed where the active panel is, before
+    /// anything is asked.
+    pub(crate) fn refuses_changes(&mut self, cx: &mut Context<Self>) -> bool {
+        let location = self.active_panel().read(cx).location();
+        if location.git().is_none() {
+            return false;
+        }
+        let message = ops::read_only(location);
+        self.show_message(message, cx);
+        true
+    }
+
     pub(crate) fn make_dir_dialog(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.refuses_changes(cx) {
+            return;
+        }
         let panel = self.active_panel().clone();
         let (location, suggestion) = {
             let p = panel.read(cx);
@@ -1272,6 +1290,9 @@ impl Workspace {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
+        if self.refuses_changes(cx) {
+            return;
+        }
         let panel = self.active_panel().clone();
         let (location, names) = {
             let p = panel.read(cx);
@@ -1321,6 +1342,9 @@ impl Workspace {
     /// `cm_Wipe`: overwrite and delete the selection, after a confirmation
     /// (upstream always asks, `rsMsgWipeSel`). Local files only.
     pub(crate) fn wipe_dialog(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.refuses_changes(cx) {
+            return;
+        }
         let panel = self.active_panel().clone();
         let (dir, names) = {
             let p = panel.read(cx);
@@ -1507,6 +1531,9 @@ impl Workspace {
     /// `cm_MultiRename` (Ctrl+M) on the selection (or the cursor's
     /// entry), on the local disk or a server.
     pub(crate) fn open_multi_rename(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.refuses_changes(cx) {
+            return;
+        }
         let panel = self.active_panel().clone();
         let (items, server): (Vec<dc_core::rename::RenameItem>, _) = {
             let p = panel.read(cx);

@@ -73,11 +73,11 @@ impl Workspace {
         let name = row.entry.name.clone();
         let Location::Local(dir) = &location else {
             let mut items = vec![Item::Command("cm_Open"), Item::Command("cm_View")];
+            items.extend([Item::Separator, Item::Command("cm_Copy")]);
+            if location.git().is_none() {
+                items.extend([Item::Command("cm_Rename"), Item::Command("cm_Delete")]);
+            }
             items.extend([
-                Item::Separator,
-                Item::Command("cm_Copy"),
-                Item::Command("cm_Rename"),
-                Item::Command("cm_Delete"),
                 Item::Separator,
                 Item::Command("cm_FileProperties"),
                 Item::CopyPath(location.child(&name).to_string()),
@@ -289,7 +289,10 @@ impl Workspace {
             return;
         }
         let location = self.active_panel().read(cx).location().clone();
-        let mut items = vec![Item::Command("cm_MakeDir")];
+        let mut items = match location.git() {
+            Some(_) => Vec::new(),
+            None => vec![Item::Command("cm_MakeDir")],
+        };
         if location.local_dir().is_some() {
             items.extend([
                 Item::Command("cm_EditNew"),

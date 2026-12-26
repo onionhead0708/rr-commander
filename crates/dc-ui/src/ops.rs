@@ -43,7 +43,7 @@ use dc_vfs_trash::{TrashOperation, TrashOptions};
 
 use crate::{
     archives::{self, Extract, can_create, is_archive, plugin_cannot},
-    copies,
+    copies, git_tree,
     i18n::{tr, trf},
     location::Location,
 };
@@ -113,10 +113,19 @@ fn nested(name: &str) -> String {
     format!("{name}: an archive inside another one cannot be changed; copy it out first (F5)")
 }
 
-/// An error if `location` is a copy, or in an archive left to a plugin that cannot do
+/// Why nothing can be changed in a commit.
+pub(crate) fn read_only(location: &Location) -> String {
+    trf!(
+        "This is a version from git, and only to read: {location}",
+        location
+    )
+}
+
+/// An error if `location` is a commit, a copy, or in an archive left to a plugin that cannot do
 /// `what`.
 fn require(location: &Location, what: PackerCaps) -> Result<(), String> {
     match location {
+        Location::Git { .. } => Err(read_only(location)),
         Location::Archive { archive, .. } if copies::origin(archive).is_some() => {
             Err(nested(&location.to_string()))
         }
@@ -163,10 +172,20 @@ pub fn plan_transfer(
     };
     let name = format!("{verb} {} to {target_dir}", items(names.len()));
     require(target_dir, PackerCaps::MODIFY)?;
+    if from.git().is_some() {
+        if transfer == Transfer::Move {
+            return Err(read_only(from));
+        }
+        return via_temp(transfer, from, names, target, settings);
+    }
     if transfer == Transfer::Move {
         require(from, PackerCaps::DELETE)?;
     }
     let operation: Box<dyn Operation> = match (from, target_dir) {
+        // Seen to above.
+        (git @ Location::Git { .. }, _) | (_, git @ Location::Git { .. }) => {
+            return Err(read_only(git));
+        }
         (
             Location::Plugin {
                 name,
@@ -414,7 +433,7 @@ fn place(location: &Location) -> Option<Place> {
     match location {
         Location::Local(dir) => Some(Place::Local(dir.clone())),
         Location::Remote { server, path } => Some(Place::Remote(server.clone(), path.clone())),
-        Location::Archive { .. } | Location::Plugin { .. } => None,
+        _ => None,
     }
 }
 
@@ -527,6 +546,18 @@ impl Operation for ViaTemp {
         let here = Location::Local(temp.path().to_owned());
         let into = Target::Into(here.clone());
         let mut step = |from: &Location, names: &[OsString], target: &Target| {
+            if let Location::Git { version, path } = from {
+                let control = ctx.control().clone();
+                let stopped = || control.is_cancelled();
+                return match git_tree::copy_out(version, path, names, temp.path(), &stopped) {
+                    Ok(()) => Ok(OpOutcome { complete: true }),
+                    Err(_) if stopped() => Err(OpError::Aborted),
+                    Err(source) => Err(OpError::Io {
+                        path: from.to_string().into(),
+                        source,
+                    }),
+                };
+            }
             plan_transfer(Transfer::Copy, from, names, target, &self.settings)
                 .map_err(OpError::Invalid)?
                 .operation
@@ -745,6 +776,7 @@ pub fn plan_delete(
     let confirm_read_only_hidden =
         settings.confirmations.delete_read_only || settings.confirmations.delete_hidden_system;
     match dir {
+        Location::Git { .. } => Err(read_only(dir)),
         Location::Plugin { name, path } => Ok(Planned {
             name: trf!("Delete {} from {dir}", items(names.len()), dir),
             operation: Box::new(WfxDeleteOperation::new(
@@ -818,6 +850,9 @@ pub fn plan_mkdir(dir: &Location, name: &str) -> Result<(Planned, OsString), Str
     let name = name.trim();
     if name.is_empty() {
         return Err(tr("No name given").into());
+    }
+    if dir.git().is_some() {
+        return Err(read_only(dir));
     }
     if dir.is_remote() {
         let path = dir.source_path();

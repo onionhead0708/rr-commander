@@ -438,6 +438,13 @@ impl FilePanel {
                 }
                 path.as_path()
             }
+            Location::Git { version, path } => {
+                if path.file_name().is_none() {
+                    let name = version.root.file_name().unwrap_or_default();
+                    return format!("{}@{}", name.to_string_lossy(), version.title());
+                }
+                path.as_path()
+            }
         };
         path.file_name()
             .map(|name| name.to_string_lossy().into_owned())
@@ -2672,7 +2679,9 @@ fn list_location(
     }
     // A plugin's own path does not say which plugin.
     let message = |err: dc_core::SourceError| match err {
-        dc_core::SourceError::Io { source, .. } if location.plugin().is_some() => {
+        dc_core::SourceError::Io { source, .. }
+            if location.plugin().is_some() || location.git().is_some() =>
+        {
             format!("{location}: {source}")
         }
         err => err.to_string(),

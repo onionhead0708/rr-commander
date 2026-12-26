@@ -60,6 +60,11 @@ pub enum GitError {
     /// Files that bringing back a stash entry would write over.
     #[error("these files are in the way: {}", list(.0))]
     InTheWay(Vec<PathBuf>),
+    /// A folder that a commit does not have.
+    #[error("this folder is not in that version")]
+    NotThere,
+    #[error("there is no version called {0}")]
+    NoSuchVersion(String),
     #[error("there are no changes")]
     NoChanges,
     #[error("this is not in git's stash any more")]
