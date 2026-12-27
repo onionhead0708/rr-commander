@@ -559,15 +559,14 @@ pub fn pack(
 ) -> i32 {
     let changes = changes();
     // With the system's separators; in the script it is always `/`.
-    let names: Vec<Vec<u8>> = names
-        .iter()
-        .map(|name| {
-            assert!(!cfg!(windows) || !name.contains(&b'/'));
-            let slash = |&b| if cfg!(windows) && b == b'\\' { b'/' } else { b };
-            name.iter().map(slash).collect()
-        })
-        .collect();
+    let slashes = |name: &Vec<u8>| -> Vec<u8> {
+        assert!(!cfg!(windows) || !name.contains(&b'/'));
+        let slash = |&b| if cfg!(windows) && b == b'\\' { b'/' } else { b };
+        name.iter().map(slash).collect()
+    };
+    let names: Vec<Vec<u8>> = names.iter().map(slashes).collect();
     let names = &names[..];
+    let sub_path = sub_path.as_ref().map(slashes);
     let sub = sub_path.as_ref().map(|s| s.escape_ascii().to_string());
     log(format!("pack {sub:?} {} {flags}", show(names)));
     assert!(
