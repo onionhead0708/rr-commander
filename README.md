@@ -8,7 +8,7 @@ team.
 RR is said "double R": a Commander written in Rust. The program, its files and
 its settings folder are called `dblcmdr`.
 
-> **Status:** 0.8.0, close to complete. Tested on Linux (GNOME Wayland) and
+> **Status:** 0.9.0, close to complete. Tested on Linux (GNOME Wayland) and
 > macOS (Apple silicon); the Windows version is new and less tested.
 
 ## Installing

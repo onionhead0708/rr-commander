@@ -23,7 +23,7 @@ use crate::{
     blob::{Object, git_name},
     repo::Repo,
     run::{Git, GitError, failed},
-    status::path,
+    status::{path, time},
 };
 
 /// After so many folders the rest is read at once: a git for each of
@@ -57,10 +57,6 @@ impl Git {
     /// The branches and tags, and the last `commits` commits of the current
     /// branch.
     pub fn named(&self, repo: &Repo, commits: usize) -> Result<Vec<Named>, GitError> {
-        let seconds = |text: &str| {
-            let time = Duration::from_secs(text.parse().ok()?);
-            Some(SystemTime::UNIX_EPOCH + time)
-        };
         let mut command = self.look(repo);
         command.args(["for-each-ref", "--sort=-creatordate"]);
         command.arg("--format=%(refname)%00%(symref)%00%(creatordate:unix)%00%(contents:subject)");
@@ -88,7 +84,7 @@ impl Git {
                     name: name.to_owned(),
                     kind,
                     subject: subject.to_owned(),
-                    time: seconds(time),
+                    time: self::time(time),
                 });
             }
         }
@@ -113,7 +109,7 @@ impl Git {
                         name: id.to_owned(),
                         kind: Name::Commit,
                         subject: subject.to_owned(),
-                        time: seconds(time),
+                        time: self::time(time),
                     });
                 }
             }
@@ -146,12 +142,12 @@ impl Git {
         if !out.status.success() {
             return Err(failed(&out));
         }
-        let seconds = String::from_utf8_lossy(&out.stdout).trim().parse();
+        let made = time(&String::from_utf8_lossy(&out.stdout));
         Ok(Snapshot {
             git: self.clone(),
             repo: repo.clone(),
             id,
-            time: SystemTime::UNIX_EPOCH + Duration::from_secs(seconds.unwrap_or(0)),
+            time: made.unwrap_or(SystemTime::UNIX_EPOCH),
             known: Mutex::default(),
             reader: Mutex::default(),
         })
