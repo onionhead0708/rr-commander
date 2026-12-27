@@ -1,6 +1,23 @@
-# RR Commander
+<p align="center">
+  <img src="assets/icon/dblcmdr.svg" width="144" height="144" alt="RR Commander icon: a blue folder holding two lists side by side">
+</p>
 
-A fast, keyboard-first, twin-panel file manager written in Rust, inspired by
+<h1 align="center">RR Commander</h1>
+
+<p align="center">
+  <b>A fast, keyboard-first, twin-panel file manager written in Rust.</b><br>
+  Linux · macOS · Windows
+</p>
+
+<p align="center">
+  <a href="https://github.com/onionhead0708/rr-commander/releases"><b>Download</b></a> ·
+  <a href="#features">Features</a> ·
+  <a href="#installing">Installing</a> ·
+  <a href="#building">Building</a> ·
+  <a href="#licence">Licence</a>
+</p>
+
+RR Commander is inspired by
 [Double Commander](https://github.com/doublecmd/doublecmd) and Total Commander.
 It is an independent project, not made or supported by the Double Commander
 team.
@@ -8,8 +25,40 @@ team.
 RR is said "double R": a Commander written in Rust. The program, its files and
 its settings folder are called `dblcmdr`.
 
+> [!NOTE]
 > **Status:** 0.8.1, close to complete. Tested on Linux (GNOME Wayland) and
 > macOS (Apple silicon); the Windows version is new and less tested.
+
+## Why
+
+Double Commander is great, but its Free Pascal / Lazarus stack sits on five
+different widget toolkits, and some things never work reliably — most of all
+**drag and drop on Linux (especially Wayland) and macOS**. RR Commander
+rebuilds the design in Rust with a native, GPU-rendered UI and treats drag and
+drop as a core feature rather than an add-on.
+
+## Features
+
+| Area | What you get |
+|---|---|
+| **Panels** | Two panels with tabs; column, brief and thumbnail views |
+| **Drag and drop** | Works with every app, including files inside archives and on remote servers (delivered as file promises) |
+| **File operations** | Run in the background, can be queued, paused and resumed |
+| **Archives and servers** | Zip, tar and 7z archives, SFTP, SCP, FTP and Windows shares open as folders |
+| **Git** | Status on the icons of files and folders, comparing with the last commit, staging, discarding, committing, pulling, pushing, cloning and switching branches ([pictures and icons](docs/git.md)) |
+| **Tools** | Find files, multi-rename, synchronize directories, split and combine files, checksums |
+| **External programs** | Viewing, editing and comparing in the programs you choose |
+| **Plugins** | Total Commander plugins: WCX (archivers), WFX (file systems), WDX (columns), DSX (search) |
+| **Scripts** | Lua scripts as commands |
+| **Moving over** | Import of existing Double Commander settings and hotkeys |
+| **Systems** | Linux (Wayland and X11), macOS and Windows |
+
+## Git
+
+[![A folder in a git repository](docs/images/git/panel.png)](docs/git.md)
+
+The signs on the icons, the git toolbar and the windows are explained in
+[docs/git.md](docs/git.md).
 
 ## Installing
 
@@ -24,60 +73,46 @@ Take the file for your system from the
 | Other Linux systems | `….flatpak` |
 
 `SHA256SUMS` there has the checksums. The programs are not signed with a paid
-certificate, so Windows and macOS warn before the first start:
+certificate, so Windows and macOS warn before the first start.
 
-- **Windows** ("Windows protected your PC"): choose *More info*, then *Run
-  anyway*. The installer needs no administrator rights. The portable copy keeps
-  its settings in its own `settings` folder.
-- **macOS** ("RR Commander" was not opened):
-  1. Unpack the zip and move `RR Commander.app` to *Applications*.
-  2. Run this in *Terminal*. It removes the mark macOS puts on downloaded
-     files, so that the program opens without the warning:
+### Windows
 
-     ```sh
-     xattr -dr com.apple.quarantine "/Applications/RR Commander.app"
-     ```
-  3. Open *RR Commander*.
+At "Windows protected your PC", choose *More info*, then *Run anyway*. The
+installer needs no administrator rights. The portable copy keeps its settings
+in its own `settings` folder.
 
-  Without Terminal: open it once and close the message, then choose *Open
-  Anyway* in *System Settings ▸ Privacy & Security*.
-- **Ubuntu, Debian:** `sudo apt install ./dblcmdr_*_amd64.deb`
-- **Flatpak:** `flatpak install --user ./dblcmdr_*.flatpak`. It has access to
-  all files and starts programs outside the sandbox. The system's `/usr` and
-  `/etc` are at `/run/host/usr` and `/run/host/etc` in there; where the `.deb`
-  works, take that ([ADR-000127](docs/adr/adr-000127.md)).
+### macOS
 
-## Why
+1. Unpack the zip and move `RR Commander.app` to *Applications*.
+2. Run this in *Terminal*. It removes the mark macOS puts on downloaded files,
+   so that the program opens without the warning ("RR Commander" was not
+   opened):
 
-Double Commander is great, but its Free Pascal / Lazarus stack sits on five
-different widget toolkits, and some things never work reliably — most of all
-**drag and drop on Linux (especially Wayland) and macOS**. RR Commander
-rebuilds the design in Rust with a native, GPU-rendered UI and treats drag and
-drop as a core feature rather than an add-on.
+   ```sh
+   xattr -dr com.apple.quarantine "/Applications/RR Commander.app"
+   ```
+3. Open *RR Commander*.
 
-## Features
+Without Terminal: open it once and close the message, then choose *Open
+Anyway* in *System Settings ▸ Privacy & Security*.
 
-- Two panels with tabs, column / brief / thumbnail views
-- Drag and drop that works with every app, including files inside archives and
-  on remote servers (delivered as file promises)
-- Background, queueable file operations with pause / resume
-- Archives (zip, tar, 7z) and remote file systems (SFTP, SCP, FTP, Windows shares) as folders
-- Total Commander plugins: WCX (archivers), WFX (file systems), WDX (columns), DSX (search)
-- Git status on the icons of files and folders, comparing with the last commit,
-  staging, discarding, committing, pulling, pushing, cloning and switching branches
-  ([pictures and icons](docs/git.md))
-- Find files, multi-rename, synchronize directories; viewing, editing and
-  comparing in external programs
-- Import of existing Double Commander settings and hotkeys
-- Lua scripts as commands; split and combine files, checksums
-- Linux (Wayland and X11), macOS and Windows
+### Linux
 
-## Git
+Ubuntu, Debian:
 
-[![A folder in a git repository](docs/images/git/panel.png)](docs/git.md)
+```sh
+sudo apt install ./dblcmdr_*_amd64.deb
+```
 
-The signs on the icons, the git toolbar and the windows are explained in
-[docs/git.md](docs/git.md).
+Flatpak:
+
+```sh
+flatpak install --user ./dblcmdr_*.flatpak
+```
+
+The Flatpak has access to all files and starts programs outside the sandbox.
+The system's `/usr` and `/etc` are at `/run/host/usr` and `/run/host/etc` in
+there; where the `.deb` works, take that ([ADR-000127](docs/adr/adr-000127.md)).
 
 ## Technology
 
@@ -132,5 +167,7 @@ draft release page (`.github/workflows/release.yml`).
 
 ## Licence
 
-Copyright (C) 2026 Raymond Chiu, [GPL-3.0-or-later](LICENSE). Upstream Double Commander is GPL-2.0-or-later, so its logic
-can be reused. GPLv3 is also compatible with GPUI's Apache-2.0 licence.
+Copyright (C) 2026 Raymond Chiu, [GPL-3.0-or-later](LICENSE).
+
+Upstream Double Commander is GPL-2.0-or-later, so its logic can be reused.
+GPLv3 is also compatible with GPUI's Apache-2.0 licence.
