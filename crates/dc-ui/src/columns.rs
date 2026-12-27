@@ -431,6 +431,7 @@ fn function_text(function: FileFunction, param: &str, row: RowRef) -> String {
     let entry = &row.entry;
     let dir = entry.is_dir_like();
     match function {
+        FileFunction::Size | FileFunction::CompressedSize if row.gone => String::new(),
         // Upstream `gDirBrackets`: directories in square brackets.
         FileFunction::Name if dir => format::dir_name(&row.name),
         FileFunction::Name => row.name.clone(),

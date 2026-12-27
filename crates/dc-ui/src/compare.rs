@@ -180,7 +180,7 @@ impl Workspace {
                         .model()
                         .entries()
                         .iter()
-                        .find(|row| Some(&row.entry.name) == name.as_ref())
+                        .find(|row| !row.gone && Some(&row.entry.name) == name.as_ref())
                         .map(|row| (dir.child(&row.entry.name), row.entry.is_dir_like()))
                 })
                 .flatten();
@@ -262,7 +262,8 @@ impl Workspace {
         let rows = |panel: &Entity<FilePanel>, cx: &Context<Self>| {
             let model = panel.read(cx).model();
             (0..model.len())
-                .filter_map(|i| model.entry_row(i).map(|row| (i, row.entry.clone())))
+                .filter_map(|i| Some((i, model.entry_row(i).filter(|row| !row.gone)?)))
+                .map(|(i, row)| (i, row.entry.clone()))
                 .collect::<Vec<_>>()
         };
         let (mut a, mut b) = (rows(&active, cx), rows(&other, cx));
@@ -334,12 +335,9 @@ impl Workspace {
         if now.parent() == Some(previous.as_path()) {
             // Into a subfolder: the other panel's listing must have it.
             let name = now.file_name().map(|n| n.to_owned());
-            let has_it = other
-                .read(cx)
-                .model()
-                .entries()
-                .iter()
-                .any(|row| Some(&row.entry.name) == name.as_ref() && row.entry.is_dir_like());
+            let has_it = other.read(cx).model().entries().iter().any(|row| {
+                Some(&row.entry.name) == name.as_ref() && row.entry.is_dir_like() && !row.gone
+            });
             match name.filter(|_| has_it) {
                 Some(name) => {
                     let target = other_dir.join(name);

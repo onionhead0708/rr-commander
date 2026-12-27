@@ -2,7 +2,7 @@
 
 What the git integration looks like and what its icons mean. Why it is built
 this way is in [git-integration.md](git-integration.md) and the
-[decision records](adr/index.md) 161 to 174.
+[decision records](adr/index.md) 161 to 175.
 
 It uses the `git` installed on your computer, with your own settings, keys and
 saved logins.
@@ -25,6 +25,7 @@ In a git repository you see:
 | <img src="images/git/sign-changed.svg" width="20" alt="dot"> | changed | Changed, and not staged |
 | <img src="images/git/sign-staged.svg" width="20" alt="check"> | staged | Goes into the next commit |
 | <img src="images/git/sign-mixed.svg" width="20" alt="check, half amber"> | staged + changed | Staged, then changed again |
+| <img src="images/git/sign-deleted.svg" width="20" alt="minus"> | deleted | Not there any more, but still in the last commit; *deleted, staged* goes into the next one |
 | <img src="images/git/sign-untracked.svg" width="20" alt="plus"> | untracked | New, git does not know it yet |
 | <img src="images/git/sign-conflict.svg" width="20" alt="exclamation mark"> | conflict | Both sides of a merge changed it; to be solved by you |
 | <img src="images/git/sign-repository.svg" width="20" alt="branch"> | repository | The folder is a git repository of its own |
@@ -33,6 +34,10 @@ In a git repository you see:
 
 A folder shows what matters most of what is in it: a conflict first, then
 changed, staged, untracked.
+
+A deleted file or folder is shown paler, and only git's commands work on it:
+*Discard* brings it back, *Stage* puts the deletion into the next commit. It goes
+away when the deletion is committed.
 
 The signs are the same in a dark theme; the toolbar is light grey there:
 

@@ -4,7 +4,7 @@
 //! What a panel shows of git (ADR-000172).
 
 use std::{
-    collections::HashSet,
+    collections::{HashMap, HashSet},
     ffi::OsString,
     path::{Path, PathBuf},
     sync::Arc,
@@ -30,12 +30,18 @@ pub(super) struct InRepository {
     prefix: Option<PathBuf>,
     /// What the rows were last sorted for.
     sorted: Option<Sorted>,
+    /// What the deleted files were last shown for.
+    gone: Option<Gone>,
     _observed: Subscription,
 }
 
 /// The status, the panel's folder, its rows and how many repositories are
 /// among them.
 type Sorted = (Option<Arc<Status>>, Option<PathBuf>, u64, usize);
+
+/// The status, the panel's folder, its rows, and whether they are the
+/// changed files of the whole repository.
+type Gone = (Option<Arc<Status>>, PathBuf, u64, bool);
 
 impl FilePanel {
     /// The repository shown, if any.
@@ -89,6 +95,7 @@ impl FilePanel {
                             repository,
                             prefix: Some(place.prefix),
                             sorted: None,
+                            gone: None,
                         });
                     }
                 }
@@ -142,7 +149,7 @@ impl FilePanel {
             .model
             .entries()
             .iter()
-            .filter(|row| row.entry.is_dir_like())
+            .filter(|row| row.entry.is_dir_like() && !row.gone)
             .map(|row| &row.entry.name)
             .filter(|name| names.as_ref().is_none_or(|names| names.contains(*name)))
             .cloned()
@@ -197,7 +204,7 @@ impl FilePanel {
 
     /// The file under the cursor from the repository's root, and its state.
     pub(crate) fn git_file(&self, cx: &gpui::App) -> Option<(PathBuf, State)> {
-        let name = Path::new(&self.model.cursor_row()?.entry.name);
+        let name = Path::new(&self.model.cursor_or_gone()?.entry.name);
         let path = self.git.as_ref()?.prefix.as_ref()?.join(name);
         Some((path, self.git_state(name, cx)))
     }
@@ -206,7 +213,7 @@ impl FilePanel {
     /// shown.
     pub(crate) fn git_place(&self) -> Option<PathBuf> {
         let folder = self.git.as_ref()?.prefix.as_ref()?;
-        Some(match self.model.cursor_row() {
+        Some(match self.model.cursor_or_gone() {
             Some(row) => folder.join(&row.entry.name),
             None => folder.clone(),
         })
@@ -248,7 +255,7 @@ impl FilePanel {
     /// Asked for each frame: of a very large selection anything may be.
     pub(crate) fn selection_state(&self, cx: &gpui::App) -> State {
         const MOST: usize = 2000;
-        let targets = self.model.targets();
+        let targets = self.model.targets_or_gone();
         if targets.len() > MOST {
             return State {
                 conflict: true,
@@ -269,13 +276,13 @@ impl FilePanel {
         if repository.read(cx).is_untrusted() {
             return vec!["cm_GitTrust"];
         }
-        let targets = self.model.targets();
+        let targets = self.model.targets_or_gone();
         let all = self.state_of(&targets, cx);
         let mut commands = actions(all);
         if let [row] = targets[..]
             && !row.entry.is_dir_like()
             // Which they work on.
-            && self.model.cursor_row().is_some_and(|c| c.entry.name == row.entry.name)
+            && self.model.cursor_or_gone().is_some_and(|c| c.entry.name == row.entry.name)
         {
             if all.conflict {
                 commands.insert(0, "cm_GitResolve");
@@ -345,7 +352,7 @@ impl FilePanel {
         let Some(prefix) = self.git.as_ref().and_then(|git| git.prefix.as_ref()) else {
             return Vec::new();
         };
-        let targets = self.model.targets().into_iter();
+        let targets = self.model.targets_or_gone().into_iter();
         targets.map(|row| prefix.join(&row.entry.name)).collect()
     }
 
@@ -358,6 +365,9 @@ impl FilePanel {
             return None;
         };
         let state = self.git_state(Path::new(&row.entry.name), cx);
+        if row.gone && !state.conflict {
+            return Some(Sign::Deleted);
+        }
         let mark = state.mark(row.entry.is_dir_like()).map(Sign::Status);
         mark.or_else(|| {
             self.repositories
@@ -376,6 +386,13 @@ impl FilePanel {
     fn word(&self, row: &Row, cx: &gpui::App) -> Word {
         let name = &row.entry.name;
         let state = self.git_state(Path::new(name), cx);
+        if row.gone && !state.conflict {
+            // Of a folder some files may be staged only.
+            return match state.staged && !state.changed {
+                true => Word::DeletedStaged,
+                false => Word::Deleted,
+            };
+        }
         Word::of(
             state,
             row.entry.is_dir_like(),
@@ -421,6 +438,49 @@ impl FilePanel {
         }
     }
 
+    /// Shows the deleted files that git still knows, and folders that were
+    /// deleted with such files in them. Called for every drawing.
+    pub(super) fn show_gone(&mut self, cx: &gpui::App) {
+        // The listing tells what is there.
+        if self.loading {
+            return;
+        }
+        let Some(git) = &self.git else {
+            return self.model.set_gone(&HashMap::new());
+        };
+        // On the way to another folder.
+        let Some(prefix) = &git.prefix else {
+            return;
+        };
+        let status = git.repository.read(cx).status().cloned();
+        let all = self.shows_changed();
+        let same = |(old, folder, revision, whole): &Gone| {
+            old.as_ref().map(Arc::as_ptr) == status.as_ref().map(Arc::as_ptr)
+                && folder == prefix
+                && *revision == self.model.revision()
+                && *whole == all
+        };
+        if git.gone.as_ref().is_some_and(same) {
+            return;
+        }
+        let prefix = prefix.clone();
+        let names = match &status {
+            Some(status) if all || !self.flat => gone_in(status.gone(), &prefix, all),
+            _ => HashMap::new(),
+        };
+        self.model.set_gone(&names);
+        let revision = self.model.revision();
+        if let Some(git) = &mut self.git {
+            git.gone = Some((status, prefix, revision, all));
+        }
+    }
+
+    /// Whether the name in row `index` is drawn paler: git leaves out the
+    /// file, or it is deleted.
+    pub(super) fn is_pale(&self, index: usize, cx: &gpui::App) -> bool {
+        self.model.entry_row(index).is_some_and(|row| row.gone) || self.is_ignored(index, cx)
+    }
+
     /// Whether git leaves out the file in row `index`, which is then drawn
     /// paler.
     pub(super) fn is_ignored(&self, index: usize, cx: &gpui::App) -> bool {
@@ -432,13 +492,32 @@ impl FilePanel {
     }
 }
 
+/// What to show in `folder` for the deleted files `gone`, and whether it is a
+/// folder; with `all`, every file by its path.
+fn gone_in(gone: &[PathBuf], folder: &Path, all: bool) -> HashMap<OsString, bool> {
+    let paths = gone
+        .iter()
+        .filter_map(|path| path.strip_prefix(folder).ok());
+    if all {
+        return paths.map(|path| (path.into(), false)).collect();
+    }
+    paths
+        .filter_map(|path| {
+            let mut parts = path.iter();
+            Some((parts.next()?.to_owned(), parts.next().is_some()))
+        })
+        .collect()
+}
+
 /// What the State column says, in the order it is sorted by.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 enum Word {
     Conflict,
     Changed,
+    Deleted,
     Mixed,
     Staged,
+    DeletedStaged,
     Untracked,
     Repository,
     Unchanged,
@@ -464,6 +543,8 @@ impl Word {
         match self {
             Self::Conflict => tr("conflict"),
             Self::Changed => tr("changed"),
+            Self::Deleted => tr("deleted"),
+            Self::DeletedStaged => tr("deleted, staged"),
             Self::Mixed => tr("staged + changed"),
             Self::Staged => tr("staged"),
             Self::Untracked => tr("untracked"),
@@ -509,6 +590,26 @@ pub(crate) fn comparisons(state: State) -> Vec<&'static str> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn deleted_files_and_folders() {
+        let gone = ["a", "src/b", "src/old/c", "src/old/deep/d"].map(PathBuf::from);
+        let of = |folder: &str, all| {
+            let mut names: Vec<_> = gone_in(&gone, Path::new(folder), all).into_iter().collect();
+            names.sort();
+            let names = names.into_iter();
+            names
+                .map(|(name, folder)| (name.into_string().unwrap(), folder))
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(of("", false), [("a".into(), false), ("src".into(), true)]);
+        assert_eq!(
+            of("src", false),
+            [("b".into(), false), ("old".into(), true)]
+        );
+        assert_eq!(of("docs", false), []);
+        assert_eq!(of("", true).len(), 4);
+    }
 
     #[test]
     fn words_for_states() {

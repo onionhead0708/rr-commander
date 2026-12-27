@@ -112,16 +112,14 @@ impl Workspace {
                 .map(|change| change.path);
             // A file can be taken out of git and be there still.
             let mut known = HashSet::new();
-            let (there, gone): (Vec<_>, Vec<_>) = paths
-                .filter(|path| known.insert(path.clone()))
-                .partition(|path| repo.root.join(path).symlink_metadata().is_ok());
-            Ok::<_, String>((there, gone.len()))
+            let paths = paths.filter(|path| known.insert(path.clone()));
+            Ok::<_, String>(paths.collect::<Vec<_>>())
         });
         let side = self.active;
         cx.spawn_in(window, async move |this, cx| {
             let found = work.await;
             this.update_in(cx, |this, window, cx| {
-                let (there, gone) = match found {
+                let found = match found {
                     Ok(found) => found,
                     Err(err) => return this.show_message(err, cx),
                 };
@@ -130,17 +128,12 @@ impl Workspace {
                 if this.active != side || panel.read(cx).repository() != Some(&repository) {
                     return;
                 }
-                let message = match (there.len(), gone) {
-                    (0, 0) => tr("No files have changed").to_owned(),
-                    (count, 0) => trf!("Changed files: {count}", count),
-                    (count, gone) => trf!(
-                        "Changed files: {count}. Deleted, only in the commit window: {gone}",
-                        count,
-                        gone
-                    ),
+                let message = match found.len() {
+                    0 => tr("No files have changed").to_owned(),
+                    count => trf!("Changed files: {count}", count),
                 };
-                if !there.is_empty() {
-                    this.update_active(cx, |panel, cx| panel.show_changed(root, there, cx));
+                if !found.is_empty() {
+                    this.update_active(cx, |panel, cx| panel.show_changed(root, found, cx));
                     this.focus_active(window, cx);
                 }
                 this.show_message(message, cx);

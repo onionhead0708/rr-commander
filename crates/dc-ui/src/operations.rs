@@ -715,7 +715,7 @@ impl Workspace {
             (panel.location().clone(), names)
         };
         if names.is_empty() {
-            return;
+            return self.tell_if_gone(cx);
         }
         let target_location = self.other_panel().read(cx).location().clone();
         let confirm = {
@@ -1305,7 +1305,7 @@ impl Workspace {
             (p.location().clone(), names)
         };
         if names.is_empty() {
-            return;
+            return self.tell_if_gone(cx);
         }
         let file_operations = Config::get(cx).settings.file_operations.clone();
         let mut trash = file_operations.use_trash;
@@ -1632,6 +1632,14 @@ impl Workspace {
         self.focus_active(window, cx);
     }
 
+    /// Nothing to work on: if that is because the file is deleted, says so.
+    fn tell_if_gone(&mut self, cx: &mut Context<Self>) {
+        let model = self.active_panel().read(cx).model();
+        if !model.targets_or_gone().is_empty() {
+            self.show_message(tr(crate::panel::IS_GONE).into(), cx);
+        }
+    }
+
     /// Find Files "Feed to panel".
     pub(crate) fn show_results(
         &mut self,
@@ -1721,7 +1729,7 @@ impl Workspace {
     pub(crate) fn view_or_edit(&mut self, edit: bool, window: &mut Window, cx: &mut Context<Self>) {
         let panel = self.active_panel().read(cx);
         let Some(row) = panel.model().cursor_row() else {
-            return;
+            return self.tell_if_gone(cx);
         };
         if row.entry.is_dir_like() {
             return;

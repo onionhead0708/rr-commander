@@ -106,7 +106,7 @@ fn missing(
 
 fn situation(panel: &FilePanel, cx: &gpui::App) -> Option<Situation> {
     let status = panel.repository()?.read(cx).status()?;
-    let row = panel.model().cursor_row();
+    let row = panel.model().cursor_or_gone();
     let on_file = row.is_some_and(|row| !row.entry.is_dir_like());
     Some(Situation {
         selection: panel.selection_state(cx),
@@ -287,6 +287,7 @@ mod tests {
             ("sign-untracked", Sign::Status(Mark::Untracked)),
             ("sign-conflict", Sign::Status(Mark::Conflict)),
             ("sign-repository", Sign::Repository),
+            ("sign-deleted", Sign::Deleted),
         ] {
             write(name, sign.picture(false, 40).bytes());
         }

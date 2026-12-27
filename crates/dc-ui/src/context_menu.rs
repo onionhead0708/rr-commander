@@ -58,6 +58,18 @@ impl Workspace {
         cx: &mut Context<Self>,
     ) {
         let panel = self.active_panel().read(cx);
+        if let Some(row) = panel.model().cursor_or_gone().filter(|row| row.gone) {
+            // Only git can do something with it.
+            let name = row.entry.name.clone();
+            let mut items: Vec<Item> = Vec::new();
+            let git = panel.git_commands(cx);
+            if !git.is_empty() {
+                items.extend([Item::Git(git), Item::Separator]);
+            }
+            let path = panel.location().child(&name).to_string();
+            items.push(Item::CopyPath(path));
+            return self.show_items(name.to_string_lossy().into(), items, at, window, cx);
+        }
         if panel.model().cursor_row().is_none() {
             return self.folder_menu(at, window, cx);
         }

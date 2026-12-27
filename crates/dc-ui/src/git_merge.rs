@@ -297,7 +297,7 @@ impl Workspace {
         let file = panel.git_file(cx).filter(|(_, state)| state.conflict);
         let is_file = panel
             .model()
-            .cursor_row()
+            .cursor_or_gone()
             .is_some_and(|row| !row.entry.is_dir_like());
         let Some((file, _)) = file.filter(|_| is_file) else {
             return self.show_message(tr("Put the cursor on a file in conflict").into(), cx);

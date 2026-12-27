@@ -475,7 +475,7 @@ impl FilePanel {
     /// The preview to ask for the file in row `index`: files of the local
     /// file system only (upstream `fspDirectAccess`).
     fn preview_key(&self, index: usize, scale: u32, cx: &Context<Self>) -> Option<Key> {
-        let row = self.model.entry_row(index)?;
+        let row = self.model.entry_row(index).filter(|row| !row.gone)?;
         let options = Config::get(cx).settings.thumbnails;
         let (width, height) = options.size();
         Some(Key {
@@ -640,7 +640,7 @@ impl FilePanel {
             .w(px(ICON_COLUMN))
             .h(px(ICON_SIZE as f32))
             .flex_none()
-            .child(match self.is_ignored(index, cx) {
+            .child(match self.is_pale(index, cx) {
                 true => div().opacity(PALE).children(icon),
                 false => div().children(icon),
             })

@@ -250,6 +250,10 @@ pub struct FilePanel {
     repositories: HashSet<OsString>,
 }
 
+/// What the user hears who does something with a deleted file.
+pub(crate) const IS_GONE: &str =
+    "This is deleted. Git brings it back: Unstage if it is staged, then Discard changes.";
+
 /// What a flat view lists.
 enum Flat {
     /// Every file below the directory.
@@ -660,6 +664,7 @@ impl FilePanel {
             .model
             .entries()
             .iter()
+            .filter(|row| !row.gone)
             .map(|row| row.entry.clone())
             .collect();
         self.calc_dir_sizes(entries, cx);
@@ -1127,6 +1132,9 @@ impl FilePanel {
             return;
         }
         let Some(row) = self.model.cursor_row() else {
+            if self.model.cursor_or_gone().is_some() {
+                cx.emit(PanelEvent::Message(tr(IS_GONE).into()));
+            }
             return;
         };
         let name = row.entry.name.clone();
@@ -1842,7 +1850,8 @@ impl FilePanel {
         let rows: Vec<&crate::model::Row> = if self.model.is_selected(row) {
             self.model.targets()
         } else {
-            self.model.entry_row(row).into_iter().collect()
+            let row = self.model.entry_row(row).filter(|row| !row.gone);
+            row.into_iter().collect()
         };
         let entries: Vec<crate::drag::DragEntry> = rows
             .iter()
@@ -1871,7 +1880,7 @@ impl FilePanel {
     ) {
         let target = match row.and_then(|row| self.model.row(row)) {
             Some(RowRef::Parent) => self.location.parent().map(|(parent, _)| parent),
-            Some(RowRef::Entry(row)) if row.entry.is_dir_like() => {
+            Some(RowRef::Entry(row)) if row.entry.is_dir_like() && !row.gone => {
                 Some(self.location.child(&row.entry.name))
             }
             _ => None,
@@ -1897,6 +1906,9 @@ impl FilePanel {
                     return Some(RowIcon::Picture(icon));
                 }
                 let content = || {
+                    if row.gone {
+                        return None;
+                    }
                     Some(crate::icons::Content {
                         path: self.location.local_dir()?.join(&row.entry.name),
                         size: row.entry.size,
@@ -1918,7 +1930,7 @@ impl FilePanel {
         let drop_bg = theme.list_active_border.opacity(0.25);
         let drop_target = match self.model.row(index) {
             Some(RowRef::Parent) => true,
-            Some(RowRef::Entry(row)) => row.entry.is_dir_like(),
+            Some(RowRef::Entry(row)) => row.entry.is_dir_like() && !row.gone,
             None => false,
         };
         let config = Config::get(cx);
@@ -1951,7 +1963,7 @@ impl FilePanel {
                     tip.push_str("\nModified: ");
                     tip.push_str(&crate::format::time(entry.modified));
                 }
-                if !entry.is_dir_like() {
+                if !entry.is_dir_like() && !row.gone {
                     tip.push_str("\nSize: ");
                     tip.push_str(&crate::format::size(entry.size));
                 }
@@ -1968,7 +1980,7 @@ impl FilePanel {
         };
         let row = div()
             .id(ElementId::Integer(index as u64))
-            .text_color(match self.is_ignored(index, cx) && !cursor && !selected {
+            .text_color(match self.is_pale(index, cx) && !cursor && !selected {
                 true => look.text.opacity(PALE),
                 false => look.text,
             })
@@ -1997,7 +2009,7 @@ impl FilePanel {
             MouseButton::Middle,
             cx.listener(move |this, _: &MouseDownEvent, _, cx| {
                 let folder = this.model.entry_row(index);
-                if let Some(row) = folder.filter(|row| row.entry.is_dir_like()) {
+                if let Some(row) = folder.filter(|row| row.entry.is_dir_like() && !row.gone) {
                     let location = this.location.child(&row.entry.name);
                     cx.emit(PanelEvent::OpenInTab(location));
                 }
@@ -2153,11 +2165,11 @@ impl FilePanel {
             return error.clone();
         }
         let (files, bytes) = self.model.totals();
-        let selected = self.model.selected_count();
+        let selected = self.model.selected_there();
         // Upstream shows the cursor file's relative path in a flat view.
         if self.flat
             && selected == 0
-            && let Some(row) = self.model.cursor_row()
+            && let Some(row) = self.model.cursor_or_gone()
         {
             let tag = if self.shows_stash() {
                 tr("Stash")
@@ -2277,7 +2289,7 @@ fn plugin_fields(shown: &[Shown]) -> Vec<PluginField> {
 
 /// What to ask for `row`, if something is missing.
 fn job(index: usize, row: &crate::model::Row, fields: &[PluginField]) -> Option<Job> {
-    let missing = |field: &&PluginField| row.value(**field).is_none();
+    let missing = |field: &&PluginField| row.value(**field).is_none() && !row.gone;
     let fields: Vec<PluginField> = fields.iter().filter(missing).copied().collect();
     (!fields.is_empty()).then(|| Job {
         index,
@@ -2309,6 +2321,7 @@ impl Render for FilePanel {
             self.font = font;
         }
         self.check_rename(window, cx);
+        self.show_gone(cx);
         self.sort_by_state(cx);
         let active = self.active;
         let scale = window.scale_factor().ceil().max(1.0) as u32;

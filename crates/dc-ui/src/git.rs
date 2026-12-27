@@ -320,6 +320,8 @@ pub(crate) enum Sign {
     Status(Mark),
     /// The folder is a repository of its own.
     Repository,
+    /// The file is not there any more.
+    Deleted,
 }
 
 impl Sign {
@@ -327,6 +329,7 @@ impl Sign {
     pub(crate) fn text(self, folder: bool) -> &'static str {
         match self {
             Self::Repository => tr("repository"),
+            Self::Deleted => tr("deleted"),
             Self::Status(mark) => match (mark, folder) {
                 (Mark::Conflict, false) => tr("conflict"),
                 (Mark::Conflict, true) => tr("has conflicts"),
@@ -355,6 +358,7 @@ impl Sign {
             Self::Status(Mark::Mixed) => (GREEN, 3.2, CHECK),
             Self::Status(Mark::Staged) => (GREEN, 3.2, CHECK),
             Self::Status(Mark::Untracked) => ("#7c3aed", 3.2, "M12 7v10M7 12h10"),
+            Self::Deleted => ("#dc2626", 3.2, "M7 12h10"),
             Self::Repository => ("#0f766e", 2.8, "M8.5 6.8v10.4M15.5 7v.8c0 3.4-7 2.6-7 6.2"),
         };
         // Its right half is amber.
@@ -510,7 +514,7 @@ impl Workspace {
         let Some(repository) = panel.repository() else {
             return self.show_message(no_repository(cx).into(), cx);
         };
-        let row = panel.model().cursor_row();
+        let row = panel.model().cursor_or_gone();
         let is_file = row.is_some_and(|row| !row.entry.is_dir_like());
         let Some((file, _)) = panel.git_file(cx).filter(|_| is_file) else {
             return self.show_message(tr("Put the cursor on a file to compare").into(), cx);

@@ -88,6 +88,8 @@ pub struct Status {
     states: HashMap<PathBuf, State>,
     /// Folders git names instead of every file in them (untracked, ignored).
     whole: HashMap<PathBuf, State>,
+    /// Files git follows that are not in the working folder.
+    gone: Vec<PathBuf>,
 }
 
 /// A path as git prints it.
@@ -131,6 +133,7 @@ impl Status {
                 // XY sub m1 m2 m3 mW h1 h2 h3 path
                 b"u " => {
                     if let Some(name) = rest.splitn(10, |b| *b == b' ').nth(9) {
+                        out.note_gone(rest, 5, name);
                         let conflict = State {
                             conflict: true,
                             ..State::default()
@@ -188,6 +191,21 @@ impl Status {
             ..State::default()
         };
         self.insert(name, state);
+        self.note_gone(rest, 4, name);
+    }
+
+    /// Notes the file `name` if the field `at` of `rest`, its mode in the
+    /// working folder, says that it is not there.
+    fn note_gone(&mut self, rest: &[u8], at: usize, name: &[u8]) {
+        if rest.split(|b| *b == b' ').nth(at) == Some(b"000000") {
+            self.gone.extend(path(name));
+        }
+    }
+
+    /// Files git follows that are not in the working folder, by their path
+    /// from the root: deleted, staged or not.
+    pub fn gone(&self) -> &[PathBuf] {
+        &self.gone
     }
 
     fn insert(&mut self, name: &[u8], state: State) {
@@ -274,6 +292,20 @@ mod tests {
         assert_eq!(mark(&status, "merge", true), Some(Mark::Conflict));
         assert_eq!(mark(&status, "", true), Some(Mark::Conflict));
         assert_eq!(mark(&status, "src/other.rs", false), None);
+    }
+
+    #[test]
+    fn files_that_are_gone() {
+        let status = parse(&[
+            "1 .D N... 100644 100644 000000 7898 7898 src/a b.rs".into(),
+            "1 D. N... 100644 000000 000000 7898 0000 staged".into(),
+            "1 D. N... 100644 000000 100644 7898 0000 only-taken-out".into(),
+            "1 .M N... 100644 100644 100644 7898 7898 changed".into(),
+            "u DD N... 100644 000000 000000 000000 d004 0000 0000 both".into(),
+            "u UD N... 100644 100644 000000 100644 d004 28ce 0000 kept".into(),
+        ]);
+        let gone: Vec<_> = status.gone().iter().map(|p| p.to_str().unwrap()).collect();
+        assert_eq!(gone, ["src/a b.rs", "staged", "both"]);
     }
 
     #[test]

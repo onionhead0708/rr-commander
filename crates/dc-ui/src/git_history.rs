@@ -46,7 +46,7 @@ impl Workspace {
     /// in an earlier version, those up to it.
     pub(crate) fn git_history(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let panel = self.active_panel().read(cx);
-        let row = panel.model().cursor_row();
+        let row = panel.model().cursor_or_gone();
         let file = row.filter(|row| !row.entry.is_dir_like());
         let file = file.map(|row| row.entry.name.clone());
         let place = if let Location::Git { version, path } = panel.location() {

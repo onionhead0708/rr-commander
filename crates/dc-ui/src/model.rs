@@ -48,6 +48,9 @@ pub struct Row {
     /// In a flat view, the folder below the panel's directory, with a
     /// trailing `/` (`sub/dir/`); empty for top-level entries.
     pub path: String,
+    /// Not there any more: a deleted file that git still knows. Only git's
+    /// commands can do something with it.
+    pub gone: bool,
 }
 
 impl Row {
@@ -71,6 +74,7 @@ impl Row {
             values: Vec::new(),
             state: 0,
             path,
+            gone: false,
         }
     }
 
@@ -452,6 +456,11 @@ impl PanelModel {
             .iter()
             .filter_map(|row| Some((row.entry.name.clone(), row.dir_size?)))
             .collect();
+        let mut gone: Vec<Row> = self.entries.extract_if(.., |row| row.gone).collect();
+        if !gone.is_empty() {
+            let names: HashSet<&OsStr> = entries.iter().map(|e| e.name.as_os_str()).collect();
+            gone.retain(|row| !names.contains(row.entry.name.as_os_str()));
+        }
         self.entries = entries
             .into_iter()
             .map(|entry| {
@@ -466,6 +475,7 @@ impl PanelModel {
                 }
                 row
             })
+            .chain(gone)
             .collect();
         self.rebuild(cursor.as_deref());
         let names: HashSet<&OsStr> = self
@@ -475,6 +485,55 @@ impl PanelModel {
             .collect();
         self.selected
             .retain(|name| names.contains(name.as_os_str()));
+    }
+
+    /// Shows the files (`false`) and folders (`true`) called `names` as
+    /// deleted, except those that are there, and no others.
+    pub fn set_gone(&mut self, names: &std::collections::HashMap<OsString, bool>) {
+        let mut missing = names.clone();
+        let mut wrong = false;
+        for row in &self.entries {
+            let wanted = missing.remove(&row.entry.name);
+            wrong |= row.gone && wanted != Some(row.entry.is_dir_like());
+        }
+        if missing.is_empty() && !wrong {
+            return;
+        }
+        let cursor = self.cursor_name();
+        let mut removed = HashSet::new();
+        self.entries.retain(|row| {
+            let keep = !row.gone || names.get(&row.entry.name) == Some(&row.entry.is_dir_like());
+            if !keep {
+                removed.insert(row.entry.name.clone());
+            }
+            keep
+        });
+        for (name, folder) in names {
+            if !missing.contains_key(name) && !removed.remove(name) {
+                continue;
+            }
+            let mut row = self.new_row(FileEntry {
+                name: name.clone(),
+                kind: match folder {
+                    true => dc_core::EntryKind::Dir,
+                    false => dc_core::EntryKind::File,
+                },
+                size: 0,
+                modified: None,
+                accessed: None,
+                created: None,
+                mode: None,
+                uid: None,
+                gid: None,
+                attributes: None,
+            });
+            row.gone = true;
+            self.entries.push(row);
+        }
+        for name in removed {
+            self.selected.remove(&name);
+        }
+        self.rebuild(cursor.as_deref());
     }
 
     fn new_row(&self, entry: FileEntry) -> Row {
@@ -622,9 +681,11 @@ impl PanelModel {
         let cursor = self.cursor_name();
         let removed: HashSet<&OsStr> = removed.iter().map(OsString::as_os_str).collect();
         self.entries
-            .retain(|row| !removed.contains(row.entry.name.as_os_str()));
+            .retain(|row| row.gone || !removed.contains(row.entry.name.as_os_str()));
         for name in &removed {
-            self.selected.remove(*name);
+            if !self.contains(name) {
+                self.selected.remove(*name);
+            }
         }
         for entry in upserts {
             match self
@@ -855,8 +916,14 @@ impl PanelModel {
         self.set_cursor(target);
     }
 
-    /// The entry under the cursor (`None` on `..` or in an empty panel).
+    /// The entry under the cursor (`None` on `..`, on a file that is
+    /// [gone](Row::gone) or in an empty panel).
     pub fn cursor_row(&self) -> Option<&Row> {
+        self.cursor_or_gone().filter(|row| !row.gone)
+    }
+
+    /// The same, but a file that is gone too: for git's commands.
+    pub fn cursor_or_gone(&self) -> Option<&Row> {
         self.entry_row(self.cursor)
     }
 
@@ -866,7 +933,7 @@ impl PanelModel {
     }
 
     fn cursor_name(&self) -> Option<OsString> {
-        self.cursor_row().map(|row| row.entry.name.clone())
+        self.cursor_or_gone().map(|row| row.entry.name.clone())
     }
 
     /// Puts the cursor on the entry `name`; false if it is not shown.
@@ -1096,10 +1163,18 @@ impl PanelModel {
 
     /// What an operation works on: the selected entries in display order,
     /// or the cursor's entry when nothing is selected (upstream
-    /// `CloneSelectedOrActiveFiles`). Never `..`.
+    /// `CloneSelectedOrActiveFiles`). Never `..`, nor files that are
+    /// [gone](Row::gone).
     pub fn targets(&self) -> Vec<&Row> {
+        let mut targets = self.targets_or_gone();
+        targets.retain(|row| !row.gone);
+        targets
+    }
+
+    /// The same, with files that are gone: for git's commands.
+    pub fn targets_or_gone(&self) -> Vec<&Row> {
         if self.selected.is_empty() {
-            return self.cursor_row().into_iter().collect();
+            return self.cursor_or_gone().into_iter().collect();
         }
         self.view
             .iter()
@@ -1135,15 +1210,23 @@ impl PanelModel {
     pub fn visible_dirs(&self) -> usize {
         self.view
             .iter()
-            .filter(|&&i| self.entries[i].entry.is_dir_like())
+            .filter(|&&i| self.entries[i].entry.is_dir_like() && !self.entries[i].gone)
             .count()
+    }
+
+    /// How many of the selected entries are there.
+    pub fn selected_there(&self) -> usize {
+        let gone = self.entries.iter().filter(|row| row.gone);
+        let gone = gone.filter(|row| self.selected.contains(&row.entry.name));
+        self.selected.len() - gone.count()
     }
 
     /// How many of the selected entries are directories.
     pub fn selected_dirs(&self) -> usize {
         self.entries
             .iter()
-            .filter(|row| row.entry.is_dir_like() && self.selected.contains(&row.entry.name))
+            .filter(|row| row.entry.is_dir_like() && !row.gone)
+            .filter(|row| self.selected.contains(&row.entry.name))
             .count()
     }
 
@@ -1152,7 +1235,7 @@ impl PanelModel {
         self.view
             .iter()
             .map(|&i| &self.entries[i])
-            .filter(|row| !row.entry.is_dir_like())
+            .filter(|row| !row.entry.is_dir_like() && !row.gone)
             .fold((0, 0), |(n, bytes), row| (n + 1, bytes + row.entry.size))
     }
 }
@@ -1568,6 +1651,48 @@ mod tests {
         assert_eq!(model.cursor_row().unwrap().name, "c");
         model.replace(vec![file("c", 20), file("new", 1)]);
         assert_eq!(model.cursor_row().unwrap().name, "c");
+    }
+
+    #[test]
+    fn deleted_files_are_only_for_git() {
+        let mut model = PanelModel::new(Sort::default(), false);
+        model.reset(true);
+        model.extend(vec![file("a", 1), file("c", 1)]);
+        let gone = |names: &[&str]| names.iter().map(|n| (OsString::from(n), false)).collect();
+        // "a" is there again.
+        model.set_gone(&gone(&["a", "b"]));
+        assert_eq!(names(&model), ["..", "a", "b", "c"]);
+        assert!(model.set_cursor_name(OsStr::new("b")));
+        assert!(model.cursor_row().is_none() && model.targets().is_empty());
+        assert_eq!(model.targets_or_gone()[0].name, "b");
+        assert_eq!(model.totals().0, 2);
+        let revision = model.revision();
+        model.set_gone(&gone(&["b"]));
+        assert_eq!(model.revision(), revision);
+
+        // Selected with others, those are what an operation gets.
+        model.select_all();
+        let targets: Vec<_> = model.targets().iter().map(|r| r.name.clone()).collect();
+        assert_eq!(targets, ["a", "c"]);
+        assert_eq!(
+            (model.targets_or_gone().len(), model.selected_there()),
+            (3, 2)
+        );
+
+        // It stays in a refresh, and under the cursor.
+        model.replace(vec![file("a", 1), file("c", 1)]);
+        assert_eq!(names(&model), ["..", "a", "b", "c"]);
+        assert_eq!(model.cursor_or_gone().unwrap().name, "b");
+        // Brought back.
+        model.apply_changes(vec![file("b", 5)], &[]);
+        assert_eq!(model.cursor_row().unwrap().entry.size, 5);
+        model.set_gone(&gone(&["b"]));
+        assert!(!model.cursor_row().unwrap().gone);
+        // Its deletion was committed.
+        model.set_gone(&gone(&["d"]));
+        model.select_all();
+        model.set_gone(&gone(&[]));
+        assert_eq!((names(&model).len(), model.selected_count()), (4, 3));
     }
 
     #[test]

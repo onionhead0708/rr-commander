@@ -63,14 +63,15 @@ so that they can be told apart without seeing colours.
 | Changed, not staged | <img src="images/git/sign-changed.svg" width="16" alt=""> amber tile with a dot | 2nd |
 | Staged and changed again | <img src="images/git/sign-mixed.svg" width="16" alt=""> tick, half green, half amber | 2nd, as "changed" |
 | Staged | <img src="images/git/sign-staged.svg" width="16" alt=""> green tile with a tick | 3rd |
+| Deleted | <img src="images/git/sign-deleted.svg" width="16" alt=""> red tile with `-`, the row is dimmed | as "changed" or "staged" |
 | Untracked | <img src="images/git/sign-untracked.svg" width="16" alt=""> violet tile with `+` (blue is lost on blue folders) | 4th |
 | Ignored | none, the row is dimmed | none |
 | Unchanged | none | none |
 
 - 11 logical pixels over the 16-pixel icon, with a thin light or dark edge; in
   thumbnails 16 pixels in the corner of the frame.
-- A folder shows the strongest status below it. A deleted file has no row, so
-  it shows as "changed" on its folder; the commit window lists it.
+- A folder shows the strongest status below it. A deleted file
+  has a row of its own that only git's commands work on (ADR-000175).
 - A folder that is itself a repository gets a small git mark (<img src="images/git/sign-repository.svg" width="16" alt="">). That needs only
   a look for `.git` in it. Its status is not read: a folder of 200 projects
   would start 200 processes.
@@ -362,8 +363,7 @@ and `post-checkout`, so it asks for trust as pull does.
 
 `cm_GitShowChanged` puts them all in the panel through
 `FilePanel::show_results`, as Find Files does; `cm_GitMarkChanged` selects those
-of the current folder. Deleted files cannot be shown; the message says how many
-there are, and they are in the commit window.
+of the current folder. Deleted files are rows only git's commands work on.
 
 ### G6.3 Add to .gitignore
 
