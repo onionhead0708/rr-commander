@@ -7,6 +7,7 @@
 use std::{
     collections::HashMap,
     path::{Path, PathBuf},
+    time::{Duration, SystemTime},
 };
 
 use crate::repo::Activity;
@@ -93,6 +94,12 @@ pub struct Status {
     whole: HashMap<PathBuf, State>,
     /// Files git follows that are not in the working folder.
     gone: Vec<PathBuf>,
+}
+
+/// A time as git prints it, in seconds since 1970. `None` for one this system
+/// cannot count: a commit can have any number there.
+pub(crate) fn time(text: &str) -> Option<SystemTime> {
+    SystemTime::UNIX_EPOCH.checked_add(Duration::from_secs(text.trim().parse().ok()?))
 }
 
 /// A path as git prints it.
@@ -371,6 +378,15 @@ mod tests {
             head(&["branch.oid 2550", "branch.head (detached)"]).branch,
             None
         );
+    }
+
+    #[test]
+    fn times() {
+        let day = Duration::from_secs(86400);
+        assert_eq!(time("86400\n"), Some(SystemTime::UNIX_EPOCH + day));
+        for text in ["", "-1", "x", "18446744073709551615"] {
+            assert_eq!(time(text), None, "{text}");
+        }
     }
 
     #[test]

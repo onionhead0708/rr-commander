@@ -6,7 +6,7 @@
 use std::{
     collections::{BTreeSet, HashSet},
     path::{Path, PathBuf},
-    time::{Duration, SystemTime},
+    time::SystemTime,
 };
 
 use crate::{
@@ -14,7 +14,7 @@ use crate::{
     remote::{CONNECTORS, WRITERS, never},
     repo::Repo,
     run::{Git, GitError, failed},
-    status::path,
+    status::{path, time},
     talk::Talk,
 };
 
@@ -54,10 +54,10 @@ impl Git {
         let entry = |line: &str| {
             let mut fields = line.splitn(3, '\0');
             let id = fields.next()?.to_owned();
-            let time = Duration::from_secs(fields.next()?.parse().ok()?);
+            let time = time(fields.next()?)?;
             Some(Stashed {
                 id,
-                time: SystemTime::UNIX_EPOCH + time,
+                time,
                 text: fields.next()?.to_owned(),
             })
         };

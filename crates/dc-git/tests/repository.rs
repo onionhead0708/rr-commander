@@ -1498,6 +1498,7 @@ mod foreign {
             "core.sshCommand",
             "core.gitProxy",
             "core.askPass",
+            "core.alternateRefsCommand",
             "credential.helper",
             "credential.https://localhost.helper",
             "remote.origin.uploadpack",

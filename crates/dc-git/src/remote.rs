@@ -16,8 +16,9 @@ use crate::{
 };
 
 /// Settings that name programs connecting to a server runs, or that allow
-/// addresses that are programs (`ext::`).
-pub(crate) const CONNECTORS: &str = r"core\.(sshcommand|gitproxy|askpass)|credential\.(.*\.)?helper|remote\..*\.(uploadpack|receivepack|vcs)|protocol\.(.*\.)?allow";
+/// addresses that are programs (`ext::`). `core.alternateRefsCommand` is run
+/// by a fetch if the repository borrows from another one.
+pub(crate) const CONNECTORS: &str = r"core\.(sshcommand|gitproxy|askpass|alternaterefscommand)|credential\.(.*\.)?helper|remote\..*\.(uploadpack|receivepack|vcs)|protocol\.(.*\.)?allow";
 /// Those that writing the files of a merge runs.
 pub(crate) const WRITERS: &str = r"filter\..*\.(clean|smudge|process)|merge\..*\.driver";
 

@@ -7,7 +7,7 @@ use std::{
     io::{self, BufRead, BufReader},
     path::{Path, PathBuf},
     process::Stdio,
-    time::{Duration, SystemTime},
+    time::SystemTime,
 };
 
 use dc_core::host::{self, Lifetime};
@@ -16,7 +16,7 @@ use crate::{
     blob::git_name,
     repo::Repo,
     run::{Git, GitError},
-    status::path,
+    status::{path, time},
 };
 
 /// A commit that changed a file. Paths are from the repository's root.
@@ -110,10 +110,7 @@ fn parse(mut out: impl BufRead, found: &mut dyn FnMut(Revision) -> bool) -> io::
                 id: id.to_owned(),
                 parent: parents.split(' ').next().map(str::to_owned),
                 author: text()?,
-                time: text()?
-                    .parse()
-                    .ok()
-                    .map(|seconds| SystemTime::UNIX_EPOCH + Duration::from_secs(seconds)),
+                time: time(&text()?),
                 subject: text()?,
                 path: None,
                 before: None,
