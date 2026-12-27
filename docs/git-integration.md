@@ -297,7 +297,7 @@ discarding it.
 ## 11. Further ideas
 
 Good value for little work:
-- **Show changed files**: all of them in the panel as a flat list, as search
+- **Show changed files** (once more, or `[..]`: back to the folder): all of them in the panel as a flat list, as search
   results are shown today. Copy, view, pack only what changed.
 - **State column** *(user; done, [ADR-000163](adr/adr-000163.md))*.
 - **Switch branch** by a click on the branch name.

@@ -86,8 +86,14 @@ fn choices(files: &[(PathBuf, bool)]) -> Vec<Choice> {
 
 impl Workspace {
     /// `cm_GitShowChanged`: all changed files of the repository in the panel,
-    /// as Find Files shows its results.
+    /// as Find Files shows its results; shown already, back to the folder.
     pub(crate) fn git_show_changed(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.active_panel().read(cx).shows_changed() {
+            self.update_active(cx, |panel, cx| {
+                panel.leave_changed(cx);
+            });
+            return self.focus_active(window, cx);
+        }
         let Some(repository) = self.active_panel().read(cx).repository().cloned() else {
             return self.show_message(no_repository(cx).into(), cx);
         };
@@ -134,7 +140,8 @@ impl Workspace {
                     ),
                 };
                 if !there.is_empty() {
-                    this.show_results(root, there, window, cx);
+                    this.update_active(cx, |panel, cx| panel.show_changed(root, there, cx));
+                    this.focus_active(window, cx);
                 }
                 this.show_message(message, cx);
             })

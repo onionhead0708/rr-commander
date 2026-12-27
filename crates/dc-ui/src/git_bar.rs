@@ -95,6 +95,8 @@ fn missing(
         return (!works).then(|| tr("not in an old version"));
     }
     match panel.repository() {
+        // Back from the list, whatever became of the files.
+        _ if command == "cm_GitShowChanged" && panel.shows_changed() => None,
         None => Some(no_repository(cx)),
         Some(repository) if repository.read(cx).is_untrusted() => Some(tr("git: not trusted")),
         // Without a status yet, the command finds out itself.
@@ -161,7 +163,11 @@ impl Workspace {
             }
             for &command in group {
                 let missing = missing(command, panel.read(cx), now.as_ref(), cx);
-                let hint = command_hint(command);
+                let on = command == "cm_GitShowChanged" && panel.read(cx).shows_changed();
+                let hint = match on {
+                    true => tr("Back from the changed files to the folder").to_owned(),
+                    false => command_hint(command),
+                };
                 let hint = match missing {
                     Some(why) => format!("{hint} ({why})"),
                     None => hint,
@@ -177,6 +183,7 @@ impl Workspace {
                     .justify_center()
                     .size(px(size))
                     .rounded_sm()
+                    .when(on, |b| b.bg(crate::style::pressed(&theme)))
                     .when(!flat, |b| b.border_1().border_color(theme.border))
                     .children(icon.map(|icon| icon.element(shown)))
                     .tooltip(move |window, cx| {

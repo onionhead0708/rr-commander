@@ -1079,6 +1079,7 @@ impl Workspace {
         match command {
             "cm_ShowSysFiles" => Config::get(cx).show_hidden,
             "cm_FlatView" => self.active_panel().read(cx).is_flat(),
+            "cm_GitShowChanged" => self.active_panel().read(cx).shows_changed(),
             "cm_HorizontalFilePanels" => Config::get(cx).settings.layout.horizontal_panels,
             "cm_QuickView" => self.panel_preview_open(),
             "cm_QuickView window" => self.quick_view_open(),

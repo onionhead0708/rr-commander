@@ -200,6 +200,9 @@ pub struct FilePanel {
     results: Option<Arc<Vec<PathBuf>>>,
     /// [`Self::results`] are the stash.
     stash: bool,
+    /// [`Self::results`] are git's changed files: the folder shown before,
+    /// and the file under the cursor there.
+    before_changed: Option<(Location, Option<OsString>)>,
     /// The column set's name (upstream `ActiveColm`); unknown names show
     /// the first set.
     column_set: String,
@@ -311,6 +314,7 @@ impl FilePanel {
             flat: false,
             results: None,
             stash: false,
+            before_changed: None,
             column_set: String::new(),
             in_plugin: None,
             opening: None,
@@ -553,8 +557,47 @@ impl FilePanel {
         }
         self.flat = true;
         self.stash = false;
+        self.before_changed = None;
         self.results = Some(Arc::new(results));
         self.load_inner(location, None, false, cx);
+    }
+
+    /// Shows git's changed files, `listed` from the repository's `root`.
+    pub(crate) fn show_changed(
+        &mut self,
+        root: Location,
+        listed: Vec<PathBuf>,
+        cx: &mut Context<Self>,
+    ) {
+        let name = self.model.cursor_row().map(|row| row.entry.name.clone());
+        let before = self.before_changed.take();
+        let before = before.unwrap_or_else(|| (self.location.clone(), name));
+        self.show_results(root, listed, cx);
+        self.before_changed = Some(before);
+    }
+
+    /// Whether the panel shows git's changed files.
+    pub(crate) fn shows_changed(&self) -> bool {
+        self.before_changed.is_some()
+    }
+
+    /// From git's changed files back to the folder shown before; `false` if
+    /// they are not shown.
+    pub(crate) fn leave_changed(&mut self, cx: &mut Context<Self>) -> bool {
+        let Some((location, name)) = self.before_changed.take() else {
+            return false;
+        };
+        // Rather a step back than one more in the history.
+        let last = self.history_pos.checked_sub(1);
+        if location != self.location && last.is_some_and(|at| self.history[at] == location) {
+            self.history_pos -= 1;
+        } else if location != self.location {
+            self.navigate(location, name, cx);
+            return true;
+        }
+        self.apply_view = true;
+        self.load(location, name, cx);
+        true
     }
 
     /// Shows the stash, whose paths are `listed`.
@@ -720,6 +763,7 @@ impl FilePanel {
     fn end_flat(&mut self) {
         self.flat = false;
         self.stash = false;
+        self.before_changed = None;
         self.results = None;
         if self.model.sort().place(SortColumn::Path).is_some() {
             self.model.set_sort(Default::default());
@@ -1039,6 +1083,10 @@ impl FilePanel {
 
     /// Up one level, cursor on the directory we came from.
     pub fn go_parent(&mut self, cx: &mut Context<Self>) {
+        // The folder above the repository would be a surprise.
+        if self.leave_changed(cx) {
+            return;
+        }
         if let Some((parent, name)) = self.location.parent() {
             self.navigate(parent, Some(name), cx);
         }

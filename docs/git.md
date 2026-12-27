@@ -57,7 +57,7 @@ tooltip then says why.
 | <img src="images/git/button-stashlist.svg" width="20" alt=""> | **git stash...**: bring them back | |
 | <img src="images/git/button-diffhead.svg" width="20" alt=""> | **Compare with last commit** in your diff tool | the cursor is not on a changed file |
 | <img src="images/git/button-history.svg" width="20" alt=""> | **File history...** | the cursor is not on a file git knows |
-| <img src="images/git/button-showchanged.svg" width="20" alt=""> | **Show changed files** of the repository in the panel | nothing is changed |
+| <img src="images/git/button-showchanged.svg" width="20" alt=""> | **Show changed files** of the repository in the panel; once more, or `[..]`: back to the folder | nothing is changed |
 | <img src="images/git/button-openversion.svg" width="20" alt=""> | **Open a version...**: a commit, branch or tag as a folder | |
 | <img src="images/git/button-clone.svg" width="20" alt=""> | **Clone a repository...** | |
 
