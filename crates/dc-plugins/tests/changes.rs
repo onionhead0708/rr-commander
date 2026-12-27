@@ -272,8 +272,8 @@ fn packs_into_new_and_existing_archives() {
 
         // Into a directory of the archive, one that is not there yet.
         complete(&mut setup.pack("x/y", &[&one]));
-        // Plugins get the separator of the system; this shows `\` as two.
-        let folder = if cfg!(windows) { r"x\\y" } else { "x/y" };
+        // Plugins get the separator of the system; `\` is escaped twice here.
+        let folder = if cfg!(windows) { r"x\\\\y" } else { "x/y" };
         assert_eq!(
             setup.calls(),
             [format!(r#"pack Some("{folder}") ["one"] 2"#)]
