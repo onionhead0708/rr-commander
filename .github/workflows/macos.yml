@@ -8,6 +8,9 @@ on:
       target:
         type: string
         default: aarch64-apple-darwin
+      runner:
+        type: string
+        default: macos-15
   workflow_dispatch:
     inputs:
       target:
@@ -17,6 +20,15 @@ on:
         options:
           - aarch64-apple-darwin
           - x86_64-apple-darwin
+      # Each builds for both. GitHub is often short of the Apple Silicon ones
+      # (macos-15); an Intel one cannot start an Apple Silicon app to check it.
+      runner:
+        description: Machine to build on
+        type: choice
+        default: macos-15-intel
+        options:
+          - macos-15-intel
+          - macos-15
 
 permissions:
   contents: read
@@ -34,8 +46,8 @@ env:
 
 jobs:
   build:
-    runs-on: macos-15
-    timeout-minutes: 60
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
 
@@ -54,10 +66,10 @@ jobs:
             ~/.cargo/registry/cache
             target/${{ inputs.target }}/release
             target/release
-          key: macos-${{ inputs.target }}-${{ hashFiles('Cargo.lock') }}-${{ github.run_id }}
+          key: macos-${{ runner.arch }}-${{ inputs.target }}-${{ hashFiles('Cargo.lock') }}-${{ github.run_id }}
           restore-keys: |
-            macos-${{ inputs.target }}-${{ hashFiles('Cargo.lock') }}-
-            macos-${{ inputs.target }}-
+            macos-${{ runner.arch }}-${{ inputs.target }}-${{ hashFiles('Cargo.lock') }}-
+            macos-${{ runner.arch }}-${{ inputs.target }}-
 
       - name: Build
         run: cargo build --release --locked -p dc-ui --target "$TARGET"
@@ -86,9 +98,9 @@ jobs:
           path: dist/dblcmdr-*.zip
           retention-days: 5
 
-      # An Intel program would need Rosetta on this machine.
+      # Only what the machine runs by itself (no Rosetta).
       - name: Start the app
-        if: inputs.target == 'aarch64-apple-darwin'
+        if: (inputs.target == 'aarch64-apple-darwin') == (runner.arch == 'ARM64')
         run: |
           mkdir -p check/thumbs/folder
           # Files for the thumbnails, shown by tabs "of the last run" beside

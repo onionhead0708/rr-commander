@@ -136,6 +136,7 @@ pub(crate) enum Page {
     Viewer,
     Editor,
     Differ,
+    Merge,
     Terminal,
     FileOperations,
     DragDrop,
@@ -155,6 +156,7 @@ pub(crate) enum Page {
     Misc,
     AutoRefresh,
     IgnoreList,
+    Git,
     Archivers,
     FileAssociations,
     PanelColors,
@@ -240,13 +242,14 @@ fn parse_number(
 
 /// The page tree: label, the page it shows, indent.
 /// In upstream's order (`doublecmd/src/frames/foptionsframe.pas:368`).
-const TREE: [(&str, Page, u8); 36] = [
+const TREE: [(&str, Page, u8); 38] = [
     ("Language", Page::Language, 0),
     ("Behaviors", Page::Behaviors, 0),
     ("Tools", Page::Viewer, 0),
     ("Viewer", Page::Viewer, 1),
     ("Editor", Page::Editor, 1),
     ("Differ", Page::Differ, 1),
+    ("Merge", Page::Merge, 1),
     ("Terminal", Page::Terminal, 1),
     ("Fonts", Page::Fonts, 0),
     ("Colors", Page::PanelColors, 0),
@@ -273,6 +276,8 @@ const TREE: [(&str, Page, u8); 36] = [
     ("Miscellaneous", Page::Misc, 0),
     ("Auto refresh", Page::AutoRefresh, 0),
     ("Ignore list", Page::IgnoreList, 0),
+    // Ours.
+    ("Git", Page::Git, 0),
     ("Archivers", Page::Archivers, 0),
     ("Tooltips", Page::Tooltips, 0),
     ("File associations", Page::FileAssociations, 0),
@@ -332,6 +337,7 @@ pub struct OptionsWindow {
     viewer: ToolForm,
     editor: ToolForm,
     differ: ToolForm,
+    merge: ToolForm,
     /// Just run, run and close, run and stay open.
     terminal: [TerminalForm; 3],
     /// The File operations page: its switches live here, its numbers in
@@ -382,6 +388,10 @@ pub struct OptionsWindow {
     date_format: Entity<InputState>,
     /// Tooltips over files.
     file_tooltips: bool,
+    /// Git repositories, the program, and whether to forget the trusted ones.
+    git: dc_config::Git,
+    git_program: Entity<InputState>,
+    git_forget: bool,
     /// The language's code; empty for the system's.
     language: String,
     /// Keyboard ▸ Hot keys.
@@ -485,6 +495,12 @@ impl OptionsWindow {
         let viewer = tool(&settings.viewer, cx);
         let editor = tool(&settings.editor, cx);
         let differ = tool(&settings.differ, cx);
+        let mut merge = tool(&settings.merge, cx);
+        merge.parameters = text(
+            &settings.merge.parameters,
+            "such as {mine} {base} {theirs} {result}",
+            cx,
+        );
         let mut line = |command: &TerminalCommand, cx: &mut Context<Self>| TerminalForm {
             command: text(&command.command, "found on the system", cx),
             parameters: text(&command.parameters, "{command} for the command", cx),
@@ -543,6 +559,12 @@ impl OptionsWindow {
                 .default_value(settings.behavior.hidden_drives.clone())
         });
         subscriptions.push(cx.observe(&hidden_drives, |_, _, cx| cx.notify()));
+        let git_program = cx.new(|cx| {
+            InputState::new(window, cx)
+                .placeholder("git")
+                .default_value(settings.git.program.clone())
+        });
+        subscriptions.push(cx.observe(&git_program, |_, _, cx| cx.notify()));
         let date_format = cx.new(|cx| {
             InputState::new(window, cx)
                 .placeholder("yyyy-mm-dd hh:nn")
@@ -559,12 +581,16 @@ impl OptionsWindow {
             files_view: settings.files_view.clone(),
             date_format,
             file_tooltips: settings.tooltips.files,
+            git: settings.git.clone(),
+            git_program,
+            git_forget: false,
             language: settings.language.clone(),
             page: Page::Viewer,
             fonts,
             viewer,
             editor,
             differ,
+            merge,
             terminal,
             file_ops: settings.file_operations.clone(),
             buffer_kib,
@@ -747,7 +773,7 @@ impl OptionsWindow {
     }
 
     /// The form's settings, or the first thing wrong with them.
-    fn values(&self, cx: &gpui::App) -> Result<(Fonts, [ExternalTool; 3], Terminal), String> {
+    fn values(&self, cx: &gpui::App) -> Result<(Fonts, [ExternalTool; 4], Terminal), String> {
         let mut fonts = Fonts::default();
         for row in &self.fonts {
             *row.place.setting_mut(&mut fonts) = Self::row_font(row, cx)?;
@@ -756,11 +782,17 @@ impl OptionsWindow {
             Self::tool_value(&self.viewer, cx),
             Self::tool_value(&self.editor, cx),
             Self::tool_value(&self.differ, cx),
+            Self::tool_value(&self.merge, cx),
         ];
-        for (tool, name) in tools.iter().zip([tr("Viewer"), tr("Editor"), tr("Differ")]) {
+        let names = [tr("Viewer"), tr("Editor"), tr("Differ"), tr("Merge")];
+        for (tool, name) in tools.iter().zip(names) {
             if tool.enabled && tool.path.is_empty() {
                 return Err(format!("{name}: enter the program, or do not use one"));
             }
+        }
+        let merge = &tools[3];
+        if merge.enabled && !merge.parameters.is_empty() && !merge.parameters.contains("{result}") {
+            return Err(tr("Merge: the parameters need {result}, the file to write").to_owned());
         }
         let line = |form: &TerminalForm| TerminalCommand {
             command: form.command.read(cx).value().trim().to_owned(),
@@ -776,7 +808,7 @@ impl OptionsWindow {
 
     /// Stores the form in the settings: whether it could.
     fn apply(&mut self, cx: &mut Context<Self>) -> bool {
-        let (fonts, [viewer, editor, differ], terminal) = match self.values(cx) {
+        let (fonts, [viewer, editor, differ, merge], terminal) = match self.values(cx) {
             Ok(values) => values,
             Err(message) => {
                 self.status = Some(message);
@@ -876,6 +908,9 @@ impl OptionsWindow {
         files_view.date_format = self.date_format.read(cx).value().trim().to_owned();
         crate::format::configure(&files_view);
         let file_tooltips = self.file_tooltips;
+        let mut git = self.git.clone();
+        git.program = self.git_program.read(cx).value().trim().to_owned();
+        let forget = std::mem::take(&mut self.git_forget);
         let language = self.language.clone();
         let mut auto_refresh = self.auto_refresh.clone();
         auto_refresh.exclude_dirs = self.exclude_dirs.read(cx).value().trim().to_owned();
@@ -909,6 +944,12 @@ impl OptionsWindow {
             let log_changed = s.log != log;
             s.log = log;
             s.tooltips.files = file_tooltips;
+            // Trusted in the main window, perhaps since this one opened.
+            git.trusted = match forget {
+                true => Vec::new(),
+                false => std::mem::take(&mut s.git.trusted),
+            };
+            s.git = git;
             s.language = language;
             // Changed in the main window, perhaps since this one opened.
             s.layout = dc_config::Layout {
@@ -928,6 +969,7 @@ impl OptionsWindow {
             s.viewer = viewer;
             s.editor = editor;
             s.differ = differ;
+            s.merge = merge;
             s.terminal = terminal;
             if ignore_changed {
                 config.update_ignore();
@@ -998,6 +1040,7 @@ impl OptionsWindow {
             Page::Viewer => Some(&mut self.viewer),
             Page::Editor => Some(&mut self.editor),
             Page::Differ => Some(&mut self.differ),
+            Page::Merge => Some(&mut self.merge),
             _ => None,
         }
     }
@@ -1094,6 +1137,10 @@ impl OptionsWindow {
         let (form, what) = match page {
             Page::Viewer => (&self.viewer, tr("Use an external viewer (F3)")),
             Page::Editor => (&self.editor, tr("Use an external editor (F4)")),
+            Page::Merge => (
+                &self.merge,
+                tr("Use an external merge tool for git's conflicts"),
+            ),
             _ => (&self.differ, tr("Use an external differ")),
         };
         let fallback = match page {
@@ -1103,6 +1150,11 @@ impl OptionsWindow {
             Page::Editor => {
                 tr("When not used, F4 opens the file with the default application for text.")
             }
+            Page::Merge => tr(
+                "When not used, the differ merges if it is OxideMerge, Meld, KDiff3 or WinMerge, \
+                 else one of these found on the system. They need no parameters. For others, \
+                 {mine}, {base}, {theirs} and {result} stand for the files.",
+            ),
             _ => tr("When not used, a differ found on the system is started."),
         };
         let label = |text: &'static str| {
@@ -1157,18 +1209,21 @@ impl OptionsWindow {
                     .child(label(tr("Parameters")))
                     .child(div().flex_1().child(Input::new(&form.parameters))),
             )
-            .child(check(
-                "terminal",
-                tr("Run in terminal"),
-                form.run_in_terminal,
-                |f| &mut f.run_in_terminal,
-            ))
-            .child(check(
-                "keep",
-                tr("Keep the terminal open afterwards"),
-                form.keep_terminal_open,
-                |f| &mut f.keep_terminal_open,
-            ))
+            // We wait for the merge tool, which a terminal does not let us.
+            .when(page != Page::Merge, |tool| {
+                tool.child(check(
+                    "terminal",
+                    tr("Run in terminal"),
+                    form.run_in_terminal,
+                    |f| &mut f.run_in_terminal,
+                ))
+                .child(check(
+                    "keep",
+                    tr("Keep the terminal open afterwards"),
+                    form.keep_terminal_open,
+                    |f| &mut f.keep_terminal_open,
+                ))
+            })
             .child(div().text_color(theme.muted_foreground).child(fallback))
             .into_any_element()
     }
@@ -2461,6 +2516,114 @@ impl OptionsWindow {
             .into_any_element()
     }
 
+    /// Git repositories (ADR-000172); upstream has no such page.
+    fn render_git(&self, cx: &mut Context<Self>) -> gpui::AnyElement {
+        let theme = cx.theme().clone();
+        let git = &self.git;
+        let check = |id: &'static str,
+                     text: &'static str,
+                     on: bool,
+                     disabled: bool,
+                     which: fn(&mut dc_config::Git) -> &mut bool| {
+            Checkbox::new(id)
+                .label(text)
+                .checked(on)
+                .disabled(disabled)
+                .on_click(cx.listener(move |this, _: &bool, _, cx| {
+                    let value = which(&mut this.git);
+                    *value = !*value;
+                    cx.notify();
+                }))
+        };
+        let trusted = Config::get(cx).settings.git.trusted.len();
+        div()
+            .flex()
+            .flex_col()
+            .gap_2()
+            .child(check(
+                "git-enabled",
+                tr("Git integration"),
+                git.enabled,
+                false,
+                |g| &mut g.enabled,
+            ))
+            .child(
+                div()
+                    .pl_4()
+                    .flex()
+                    .flex_col()
+                    .gap_2()
+                    .child(check(
+                        "git-toolbar",
+                        tr("A git toolbar under the toolbar"),
+                        git.toolbar,
+                        !git.enabled,
+                        |g| &mut g.toolbar,
+                    ))
+                    .child(check(
+                        "git-marks",
+                        tr("Signs on the icons of changed files"),
+                        git.marks,
+                        !git.enabled,
+                        |g| &mut g.marks,
+                    ))
+                    .child(check(
+                        "git-ignored",
+                        tr("Files ignored by git are paler"),
+                        git.dim_ignored,
+                        !git.enabled,
+                        |g| &mut g.dim_ignored,
+                    ))
+                    .child(check(
+                        "git-column",
+                        tr("A State column in git folders"),
+                        git.column,
+                        !git.enabled,
+                        |g| &mut g.column,
+                    ))
+                    .child(check(
+                        "git-network",
+                        tr("Also on network drives (can be slow)"),
+                        git.network,
+                        !git.enabled,
+                        |g| &mut g.network,
+                    )),
+            )
+            .child(
+                div()
+                    .pt_2()
+                    .child(tr("The git program (empty: the installed one):")),
+            )
+            .child(
+                div()
+                    .pl_4()
+                    .w(px(480.0))
+                    .child(Input::new(&self.git_program).disabled(!git.enabled)),
+            )
+            .when(trusted > 0, |page| {
+                page.child(
+                    div().pt_2().child(
+                        Checkbox::new("git-forget")
+                            .label(trf!(
+                                "Forget which repositories I trust ({trusted})",
+                                trusted
+                            ))
+                            .checked(self.git_forget)
+                            .on_click(cx.listener(|this, _: &bool, _, cx| {
+                                this.git_forget = !this.git_forget;
+                                cx.notify();
+                            })),
+                    ),
+                )
+            })
+            .child(div().pt_2().text_color(theme.muted_foreground).child(tr(
+                "A repository can name programs that git runs just to show the status. \
+                 For such a repository nothing is shown until you click on \
+                 \"git: not trusted\" under the panel and say that you trust it.",
+            )))
+            .into_any_element()
+    }
+
     /// Upstream `TfrmOptionsIgnoreList`; the list is kept in the settings
     /// rather than a file of its own (ADR-000101).
     fn render_ignore_list(&self, cx: &mut Context<Self>) -> gpui::AnyElement {
@@ -2851,6 +3014,7 @@ impl Render for OptionsWindow {
             Page::FilesViews => self.render_files_views(cx),
             Page::AutoRefresh => self.render_auto_refresh(cx),
             Page::IgnoreList => self.render_ignore_list(cx),
+            Page::Git => self.render_git(cx),
             Page::Archivers => self.archivers.clone().into_any_element(),
             Page::FileAssociations => self.associations.clone().into_any_element(),
             Page::PanelColors => self.panel_colors.clone().into_any_element(),

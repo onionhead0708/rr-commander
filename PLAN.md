@@ -589,6 +589,16 @@ action names → hotkey files and toolbars can be imported.
         `macos-input-check.sh` run once: it finds the app by its id now
   - [x] credits and links (ADR-000159)
   - [ ] public repository `rr-commander`, a trial of `release.yml`
+- [x] Git: status icons, stage/commit/pull/push, comparing with the repository.
+      *Design and phases: [docs/git-integration.md](docs/git-integration.md). Done: G1,
+      status icons, ignored files paler, branch (ADR-000172); G2, comparing (ADR-000161);
+      G3, stage, unstage, discard (ADR-000162). A State column (ADR-000163).
+      G4, the commit window (ADR-000164). G5, fetch, pull and push
+      (ADR-000165). G6.1 to G6.4: switching branches (ADR-000166), changed files,
+      .gitignore, web address, clone (ADR-000167). G6.5, an external
+      merge tool (ADR-000168). G6.6, git's stash
+      (ADR-000169). G6.7, a commit as a folder (ADR-000170). G6.8, the
+      history of a file (ADR-000171). A git toolbar, one switch, new signs (ADR-000173).*
 
 ---
 

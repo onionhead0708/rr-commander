@@ -578,7 +578,7 @@ impl Workspace {
                 };
                 return self.start_operation(planned, false, Some(panel), None, cx);
             }
-            Location::Archive { .. } | Location::Plugin { .. } => return,
+            _ => return,
         };
         let paths: Vec<PathBuf> = p.names.iter().map(|name| dir.join(name)).collect();
         let operation =

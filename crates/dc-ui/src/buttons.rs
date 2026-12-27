@@ -92,6 +92,7 @@ icons! {
     Trash => "trash", Stop, "Delete.";
     PutBack => "put-back", Go, "Out of the trash.";
     Connect => "connect", Go, "Connect.";
+    Upload => "upload", Neutral, "To the server.";
     Trust => "trust", Go, "Trust from now on.";
     Compare => "compare", Neutral, "Compare.";
     Sync => "sync", Neutral, "Synchronize.";
@@ -226,6 +227,10 @@ impl ButtonRow {
 
     pub(crate) fn other(self, button: impl IntoElement) -> Self {
         self.button(Role::Other, button)
+    }
+
+    pub(crate) fn others(self, buttons: impl IntoIterator<Item = impl IntoElement>) -> Self {
+        buttons.into_iter().fold(self, Self::other)
     }
 
     pub(crate) fn apply(self, button: impl IntoElement) -> Self {

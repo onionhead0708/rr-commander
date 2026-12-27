@@ -49,7 +49,7 @@ pub use plugins::{
 };
 pub use settings::{
     Align, AutoRefresh, Behavior, Checksums, Column, ColumnSet, ConfigError, Confirmations,
-    ExternalTool, FileColor, FileOperations, FilesView, FolderSorting, Font, Fonts, Hotkey,
+    ExternalTool, FileColor, FileOperations, FilesView, FolderSorting, Font, Fonts, Git, Hotkey,
     IgnoreList, Layout, Log, Misc, ProgressKind, QuickItems, QuickSearch, Session, Settings,
     Terminal, TerminalCommand, Tooltips,
 };

@@ -25,7 +25,10 @@ use gpui::{
     Point, Render, ScrollHandle, ScrollStrategy, SharedString, Size, Stateful, Task,
     UniformListScrollHandle, Window, div, prelude::*, px, uniform_list,
 };
-use gpui_component::ActiveTheme as _;
+use gpui_component::{
+    ActiveTheme as _,
+    scroll::{Scrollbar, ScrollbarMode},
+};
 
 use crate::{
     actions::panel as act,
@@ -41,11 +44,14 @@ use crate::{
 };
 
 mod folder_view;
+mod git;
+pub(crate) use git::OnEnter;
+pub(crate) use git::{actions, comparisons};
 mod plugin;
 mod rename;
 mod views;
 
-use views::{Step, icon_place};
+use views::Step;
 
 /// Height of one row (logical pixels).
 /// The height of a row at the default font; see [`FilePanel::row_height`].
@@ -68,6 +74,8 @@ pub enum PanelEvent {
     SwitchPanel,
     /// Enter on a file that is not an archive: open it.
     OpenFile(PathBuf),
+    /// Enter on a file with changes in git, which is under the cursor.
+    OpenChanged(OnEnter),
     /// Enter on a file that is in an archive, on a server or an archive in a
     /// plugin: its name.
     OpenCopy(OsString),
@@ -195,6 +203,9 @@ pub struct FilePanel {
     results: Option<Arc<Vec<PathBuf>>>,
     /// [`Self::results`] are the stash.
     stash: bool,
+    /// [`Self::results`] are git's changed files: the folder shown before,
+    /// and the file under the cursor there.
+    before_changed: Option<(Location, Option<OsString>)>,
     /// The column set's name (upstream `ActiveColm`); unknown names show
     /// the first set.
     column_set: String,
@@ -237,7 +248,14 @@ pub struct FilePanel {
     values_sorted: (Instant, Duration),
     /// The next time.
     values_sort: Option<Task<()>>,
+    /// The repository the panel is in, and the folders shown that are one.
+    git: Option<git::InRepository>,
+    repositories: HashSet<OsString>,
 }
+
+/// What the user hears who does something with a deleted file.
+pub(crate) const IS_GONE: &str =
+    "This is deleted. Git brings it back: Unstage if it is staged, then Discard changes.";
 
 /// What a flat view lists.
 enum Flat {
@@ -303,6 +321,7 @@ impl FilePanel {
             flat: false,
             results: None,
             stash: false,
+            before_changed: None,
             column_set: String::new(),
             in_plugin: None,
             opening: None,
@@ -323,6 +342,8 @@ impl FilePanel {
             values_for: None,
             values_sorted: (Instant::now(), Duration::ZERO),
             values_sort: None,
+            git: None,
+            repositories: HashSet::new(),
         }
     }
 
@@ -383,6 +404,11 @@ impl FilePanel {
         self.apply_ignore(cx);
         let rules = crate::model::SortRules::new(&Config::get(cx).settings.files_view);
         self.model.set_rules(rules);
+        // Its settings may have changed too.
+        if !self.asleep {
+            self.find_repository(true, cx);
+            self.find_inner_repositories(None, cx);
+        }
         cx.notify();
     }
 
@@ -424,6 +450,13 @@ impl FilePanel {
                         "" => tr("Plugins").into(),
                         name => name.into(),
                     };
+                }
+                path.as_path()
+            }
+            Location::Git { version, path } => {
+                if path.file_name().is_none() {
+                    let name = version.root.file_name().unwrap_or_default();
+                    return format!("{}@{}", name.to_string_lossy(), version.title());
                 }
                 path.as_path()
             }
@@ -531,8 +564,47 @@ impl FilePanel {
         }
         self.flat = true;
         self.stash = false;
+        self.before_changed = None;
         self.results = Some(Arc::new(results));
         self.load_inner(location, None, false, cx);
+    }
+
+    /// Shows git's changed files, `listed` from the repository's `root`.
+    pub(crate) fn show_changed(
+        &mut self,
+        root: Location,
+        listed: Vec<PathBuf>,
+        cx: &mut Context<Self>,
+    ) {
+        let name = self.model.cursor_row().map(|row| row.entry.name.clone());
+        let before = self.before_changed.take();
+        let before = before.unwrap_or_else(|| (self.location.clone(), name));
+        self.show_results(root, listed, cx);
+        self.before_changed = Some(before);
+    }
+
+    /// Whether the panel shows git's changed files.
+    pub(crate) fn shows_changed(&self) -> bool {
+        self.before_changed.is_some()
+    }
+
+    /// From git's changed files back to the folder shown before; `false` if
+    /// they are not shown.
+    pub(crate) fn leave_changed(&mut self, cx: &mut Context<Self>) -> bool {
+        let Some((location, name)) = self.before_changed.take() else {
+            return false;
+        };
+        // Rather a step back than one more in the history.
+        let last = self.history_pos.checked_sub(1);
+        if location != self.location && last.is_some_and(|at| self.history[at] == location) {
+            self.history_pos -= 1;
+        } else if location != self.location {
+            self.navigate(location, name, cx);
+            return true;
+        }
+        self.apply_view = true;
+        self.load(location, name, cx);
+        true
     }
 
     /// Shows the stash, whose paths are `listed`.
@@ -595,6 +667,7 @@ impl FilePanel {
             .model
             .entries()
             .iter()
+            .filter(|row| !row.gone)
             .map(|row| row.entry.clone())
             .collect();
         self.calc_dir_sizes(entries, cx);
@@ -698,6 +771,7 @@ impl FilePanel {
     fn end_flat(&mut self) {
         self.flat = false;
         self.stash = false;
+        self.before_changed = None;
         self.results = None;
         if self.model.sort().place(SortColumn::Path).is_some() {
             self.model.set_sort(Default::default());
@@ -826,6 +900,7 @@ impl FilePanel {
                 }
             }
         }));
+        self.find_repository(refresh, cx);
         cx.emit(PanelEvent::Navigated);
         cx.notify();
     }
@@ -873,6 +948,7 @@ impl FilePanel {
                 self.focus_name = None;
                 self.scroll_to_cursor();
                 self.load_comments(cx);
+                self.find_inner_repositories(None, cx);
                 cx.emit(PanelEvent::Listed);
             }
             Loaded::Failed(message) => {
@@ -907,7 +983,10 @@ impl FilePanel {
                 if self.loading {
                     self.early_changes.push((upserts, removed));
                 } else {
+                    let names = upserts.iter().map(|e| &e.name).chain(&removed);
+                    let names = names.cloned().collect();
                     self.model.apply_changes(upserts, &removed);
+                    self.files_changed(names, cx);
                     // A name an operation just made may come in only now.
                     self.place_focus_name();
                     cx.emit(PanelEvent::Listed);
@@ -1012,6 +1091,10 @@ impl FilePanel {
 
     /// Up one level, cursor on the directory we came from.
     pub fn go_parent(&mut self, cx: &mut Context<Self>) {
+        // The folder above the repository would be a surprise.
+        if self.leave_changed(cx) {
+            return;
+        }
         if let Some((parent, name)) = self.location.parent() {
             self.navigate(parent, Some(name), cx);
         }
@@ -1045,13 +1128,20 @@ impl FilePanel {
         }
     }
 
-    /// Enter on the cursor: into directories and archives, else open.
+    /// Enter on the cursor: into directories and archives, files with
+    /// changes in git to the diff tool, else open.
     pub fn activate(&mut self, cx: &mut Context<Self>) {
         if self.model.cursor_on_parent() {
             self.go_parent(cx);
             return;
         }
+        if let Some(what) = self.on_enter(cx) {
+            return cx.emit(PanelEvent::OpenChanged(what));
+        }
         let Some(row) = self.model.cursor_row() else {
+            if self.model.cursor_or_gone().is_some() {
+                cx.emit(PanelEvent::Message(tr(IS_GONE).into()));
+            }
             return;
         };
         let name = row.entry.name.clone();
@@ -1123,7 +1213,7 @@ impl FilePanel {
     }
 
     /// The columns to draw: the set's, plus a Path column in a flat view
-    /// when the set has none (ADR-000044).
+    /// when the set has none (ADR-000044), and one for git's state.
     fn shown_columns(&self, cx: &App) -> Vec<Shown> {
         let (layout, stretch) = self.layout(cx);
         let mut shown: Vec<Shown> = layout
@@ -1139,6 +1229,26 @@ impl FilePanel {
                 sizing: Sizing::Set(i),
             })
             .collect();
+        let git = &Config::get(cx).settings.git;
+        if git.enabled && git.column && self.has_git_status(cx) {
+            // Beside the name, or in a narrow panel it would be out of sight.
+            let after = layout
+                .columns
+                .iter()
+                .rposition(|c| c.shows_name() || c.shows_ext());
+            let column = crate::columns::state_column(git.column_width);
+            shown.insert(
+                after.map_or(0, |at| at + 1),
+                Shown {
+                    width: match &self.resize {
+                        Some(r) if r.column == Sizing::State => r.width,
+                        _ => column.width,
+                    },
+                    column,
+                    sizing: Sizing::State,
+                },
+            );
+        }
         if self.flat && !layout.columns.iter().any(|c| c.shows_path()) {
             let column = crate::columns::flat_path_column(Config::get(cx).settings.flat_path_width);
             shown.insert(
@@ -1171,11 +1281,18 @@ impl FilePanel {
         let line = |row: &crate::model::Row| {
             shown
                 .iter()
-                .map(|c| c.column.text(RowRef::Entry(row)))
+                .map(|c| self.cell_text(c, RowRef::Entry(row), cx))
                 .collect::<Vec<_>>()
                 .join("\t")
         };
         Some(targets.into_iter().map(line).collect())
+    }
+
+    fn cell_text(&self, shown: &Shown, row: RowRef, cx: &App) -> String {
+        match (shown.sizing, row) {
+            (Sizing::State, RowRef::Entry(row)) => self.state_text(row, cx).to_owned(),
+            _ => shown.column.text(row),
+        }
     }
 
     // --- plugin columns (ADR-000071) --------------------------------------
@@ -1343,7 +1460,11 @@ impl FilePanel {
         let unsaved = self.unsaved_column_set(cx);
         cx.update_global::<Config, _>(|config, _| {
             let Sizing::Set(index) = resize.column else {
-                config.settings.flat_path_width = resize.width as u32;
+                let width = match resize.column {
+                    Sizing::State => &mut config.settings.git.column_width,
+                    _ => &mut config.settings.flat_path_width,
+                };
+                *width = resize.width as u32;
                 if let Err(err) = config.save() {
                     tracing::warn!("saving column width: {err}");
                 }
@@ -1736,7 +1857,8 @@ impl FilePanel {
         let rows: Vec<&crate::model::Row> = if self.model.is_selected(row) {
             self.model.targets()
         } else {
-            self.model.entry_row(row).into_iter().collect()
+            let row = self.model.entry_row(row).filter(|row| !row.gone);
+            row.into_iter().collect()
         };
         let entries: Vec<crate::drag::DragEntry> = rows
             .iter()
@@ -1765,7 +1887,7 @@ impl FilePanel {
     ) {
         let target = match row.and_then(|row| self.model.row(row)) {
             Some(RowRef::Parent) => self.location.parent().map(|(parent, _)| parent),
-            Some(RowRef::Entry(row)) if row.entry.is_dir_like() => {
+            Some(RowRef::Entry(row)) if row.entry.is_dir_like() && !row.gone => {
                 Some(self.location.child(&row.entry.name))
             }
             _ => None,
@@ -1791,6 +1913,9 @@ impl FilePanel {
                     return Some(RowIcon::Picture(icon));
                 }
                 let content = || {
+                    if row.gone {
+                        return None;
+                    }
                     Some(crate::icons::Content {
                         path: self.location.local_dir()?.join(&row.entry.name),
                         size: row.entry.size,
@@ -1812,7 +1937,7 @@ impl FilePanel {
         let drop_bg = theme.list_active_border.opacity(0.25);
         let drop_target = match self.model.row(index) {
             Some(RowRef::Parent) => true,
-            Some(RowRef::Entry(row)) => row.entry.is_dir_like(),
+            Some(RowRef::Entry(row)) => row.entry.is_dir_like() && !row.gone,
             None => false,
         };
         let config = Config::get(cx);
@@ -1845,9 +1970,16 @@ impl FilePanel {
                     tip.push_str("\nModified: ");
                     tip.push_str(&crate::format::time(entry.modified));
                 }
-                if !entry.is_dir_like() {
+                if !entry.is_dir_like() && !row.gone {
                     tip.push_str("\nSize: ");
                     tip.push_str(&crate::format::size(entry.size));
+                }
+                if let Some(sign) = self.sign(index, cx) {
+                    tip.push_str("\nGit: ");
+                    tip.push_str(sign.text(entry.is_dir_like()));
+                } else if self.is_ignored(index, cx) {
+                    tip.push_str("\nGit: ");
+                    tip.push_str(tr("ignored"));
                 }
                 Some(tip.into())
             }
@@ -1855,7 +1987,10 @@ impl FilePanel {
         };
         let row = div()
             .id(ElementId::Integer(index as u64))
-            .text_color(look.text)
+            .text_color(match self.is_pale(index, cx) && !cursor && !selected {
+                true => look.text.opacity(PALE),
+                false => look.text,
+            })
             .when_some(look.background, |row, color| row.bg(color))
             .border_1()
             .border_color(look.border.unwrap_or(gpui::transparent_black()))
@@ -1881,7 +2016,7 @@ impl FilePanel {
             MouseButton::Middle,
             cx.listener(move |this, _: &MouseDownEvent, _, cx| {
                 let folder = this.model.entry_row(index);
-                if let Some(row) = folder.filter(|row| row.entry.is_dir_like()) {
+                if let Some(row) = folder.filter(|row| row.entry.is_dir_like() && !row.gone) {
                     let location = this.location.child(&row.entry.name);
                     cx.emit(PanelEvent::OpenInTab(location));
                 }
@@ -1907,7 +2042,7 @@ impl FilePanel {
     ) -> impl IntoElement + use<> {
         let icon = self.row_icon(index, (crate::icons::ICON_SIZE, scale), cx);
         let texts: Vec<String> = match self.model.row(index) {
-            Some(row) => shown.iter().map(|c| c.column.text(row)).collect(),
+            Some(row) => shown.iter().map(|c| self.cell_text(c, row, cx)).collect(),
             None => Vec::new(),
         };
         let field = self.rename_field(index, cx);
@@ -1923,7 +2058,7 @@ impl FilePanel {
             .flex_row()
             .items_center()
             .px_1()
-            .child(icon_place(icon))
+            .child(self.icon_place(index, icon, scale, cx))
             .children(texts.into_iter().zip(shown).enumerate().filter_map(
                 |(at, (text, column))| match covered.contains(&at) {
                     true => field.take(),
@@ -2037,11 +2172,11 @@ impl FilePanel {
             return error.clone();
         }
         let (files, bytes) = self.model.totals();
-        let selected = self.model.selected_count();
+        let selected = self.model.selected_there();
         // Upstream shows the cursor file's relative path in a flat view.
         if self.flat
             && selected == 0
-            && let Some(row) = self.model.cursor_row()
+            && let Some(row) = self.model.cursor_or_gone()
         {
             let tag = if self.shows_stash() {
                 tr("Stash")
@@ -2087,6 +2222,8 @@ enum Sizing {
     Set(usize),
     /// The Path column the flat view adds.
     FlatPath,
+    /// The State column in a git repository.
+    State,
 }
 
 /// A column as the panel draws it.
@@ -2096,15 +2233,42 @@ pub(crate) struct Shown {
     width: f32,
 }
 
+/// How strong a file is drawn that git ignores.
+const PALE: f32 = 0.5;
 /// Room for the icon in front of the first column.
 const ICON_COLUMN: f32 = crate::icons::ICON_SIZE as f32 + 4.0;
 /// The rows' horizontal padding (`px_1` on both sides).
 const ROW_PADDING: f32 = 8.0;
 
-/// Width of a row: the columns, or the panel when that is wider.
-fn row_width(shown: &[Shown], viewport: f32) -> f32 {
-    let columns: f32 = shown.iter().map(|c| c.width).sum();
-    (ICON_COLUMN + ROW_PADDING + columns).max(viewport)
+/// How the rows and their scrollbars share the place of the list.
+#[derive(Clone, Copy, Debug, PartialEq)]
+struct Room {
+    /// The width of a row.
+    row: f32,
+    /// The columns are wider than the panel: a scrollbar has a strip of its
+    /// own below the rows, or it would cover the last one.
+    sideways: bool,
+}
+
+impl Room {
+    /// For columns `columns` wide and rows `rows` high together.
+    fn new(columns: f32, rows: f32, viewport: Size<Pixels>) -> Self {
+        let (width, height) = (f32::from(viewport.width), f32::from(viewport.height));
+        let columns = ICON_COLUMN + ROW_PADDING + columns;
+        // Columns stretched to the panel may be a rounding error wider.
+        let sideways = columns > width + 0.5;
+        let tall = rows > height - views::SCROLLBAR;
+        Self {
+            row: match sideways {
+                // Scrolled to the end, the last column is clear of the
+                // other scrollbar.
+                true if tall => columns + views::SCROLLBAR,
+                true => columns,
+                false => width,
+            },
+            sideways,
+        }
+    }
 }
 
 impl Shown {
@@ -2132,7 +2296,7 @@ fn plugin_fields(shown: &[Shown]) -> Vec<PluginField> {
 
 /// What to ask for `row`, if something is missing.
 fn job(index: usize, row: &crate::model::Row, fields: &[PluginField]) -> Option<Job> {
-    let missing = |field: &&PluginField| row.value(**field).is_none();
+    let missing = |field: &&PluginField| row.value(**field).is_none() && !row.gone;
     let fields: Vec<PluginField> = fields.iter().filter(missing).copied().collect();
     (!fields.is_empty()).then(|| Job {
         index,
@@ -2164,6 +2328,8 @@ impl Render for FilePanel {
             self.font = font;
         }
         self.check_rename(window, cx);
+        self.show_gone(cx);
+        self.sort_by_state(cx);
         let active = self.active;
         let scale = window.scale_factor().ceil().max(1.0) as u32;
         let count = self.model.len();
@@ -2186,13 +2352,19 @@ impl Render for FilePanel {
         if self.model.sort().by_plugin() {
             self.want_shown_values(0..0, &[], cx);
         }
-        let viewport = f32::from(self.scroll.0.borrow().base_handle.bounds().size.width);
-        let width = row_width(&shown, viewport);
+        let room = Room::new(
+            shown.iter().map(|c| c.width).sum(),
+            count as f32 * self.row_height(),
+            self.viewport,
+        );
+        let width = room.row;
         let list = match self.view {
             PanelView::Brief => self.render_brief(active, scale, window, cx),
             PanelView::Thumbnails => self.render_thumbnails(active, scale, cx),
             PanelView::Columns => div()
                 .size_full()
+                .flex()
+                .flex_col()
                 .child(
                     uniform_list(
                         "rows",
@@ -2212,12 +2384,25 @@ impl Render for FilePanel {
                     .with_horizontal_sizing_behavior(
                         gpui::ListHorizontalSizingBehavior::Unconstrained,
                     )
-                    .size_full(),
+                    .w_full()
+                    .flex_1()
+                    .min_h_0(),
                 )
-                .child(
-                    gpui_component::scroll::Scrollbar::new(&self.scroll)
-                        .mode(gpui_component::scroll::ScrollbarMode::Always),
-                )
+                .child(Scrollbar::vertical(&self.scroll).mode(ScrollbarMode::Always))
+                .when(room.sideways, |list| {
+                    list.child(
+                        div()
+                            .relative()
+                            .flex_none()
+                            .w_full()
+                            .h(px(views::SCROLLBAR))
+                            .child(
+                                Scrollbar::horizontal(&self.scroll)
+                                    .viewport_from_layout()
+                                    .mode(ScrollbarMode::Always),
+                            ),
+                    )
+                })
                 .into_any_element(),
         };
         div()
@@ -2610,7 +2795,9 @@ fn list_location(
     }
     // A plugin's own path does not say which plugin.
     let message = |err: dc_core::SourceError| match err {
-        dc_core::SourceError::Io { source, .. } if location.plugin().is_some() => {
+        dc_core::SourceError::Io { source, .. }
+            if location.plugin().is_some() || location.git().is_some() =>
+        {
             format!("{location}: {source}")
         }
         err => err.to_string(),
@@ -2665,4 +2852,24 @@ fn changes(dir: &Path, events: Vec<WatchEvent>) -> Loaded {
     // A name both removed and re-created (rename onto it) stays.
     removed.retain(|name| !upserts.iter().any(|entry: &FileEntry| &entry.name == name));
     Loaded::Changes { upserts, removed }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn scrollbars_do_not_cover_files() {
+        let view = gpui::size(px(500.0), px(200.0));
+        // The columns fit: the rows are as wide as the panel.
+        let fits = Room::new(400.0, 1000.0, view);
+        assert_eq!((fits.row, fits.sideways), (500.0, false));
+        let start = ICON_COLUMN + ROW_PADDING;
+        assert!(!Room::new(500.0 - start, 1000.0, view).sideways);
+        // They do not, with few files and with many.
+        let few = Room::new(600.0, 100.0, view);
+        assert_eq!((few.row, few.sideways), (600.0 + start, true));
+        let many = Room::new(600.0, 1000.0, view);
+        assert_eq!(many.row, 600.0 + start + views::SCROLLBAR);
+    }
 }

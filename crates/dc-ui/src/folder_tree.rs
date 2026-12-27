@@ -599,7 +599,7 @@ impl Render for FolderTree {
 /// The folders among a listing's entries, for [`FolderTree::listed`].
 pub(crate) fn folders_of(rows: &[crate::model::Row]) -> Vec<OsString> {
     rows.iter()
-        .filter(|row| row.entry.is_dir_like() && row.entry.name != OsStr::new(".."))
+        .filter(|row| row.entry.is_dir_like() && !row.gone && row.entry.name != OsStr::new(".."))
         .map(|row| row.entry.name.clone())
         .collect()
 }

@@ -22,6 +22,8 @@ enum Item {
     Open(std::path::PathBuf, bool),
     OpenWith(dc_platform::apps::DesktopEntry, std::path::PathBuf),
     CopyPath(String),
+    /// The sub-menu of git's commands.
+    Git(Vec<&'static str>),
     /// One of the user's own, for this file or for the selection.
     Action(dc_config::FileAction, Option<std::path::PathBuf>),
     /// The Options page with this file's type.
@@ -56,6 +58,18 @@ impl Workspace {
         cx: &mut Context<Self>,
     ) {
         let panel = self.active_panel().read(cx);
+        if let Some(row) = panel.model().cursor_or_gone().filter(|row| row.gone) {
+            // Only git can do something with it.
+            let name = row.entry.name.clone();
+            let mut items: Vec<Item> = Vec::new();
+            let git = panel.git_commands(cx);
+            if !git.is_empty() {
+                items.extend([Item::Git(git), Item::Separator]);
+            }
+            let path = panel.location().child(&name).to_string();
+            items.push(Item::CopyPath(path));
+            return self.show_items(name.to_string_lossy().into(), items, at, window, cx);
+        }
         if panel.model().cursor_row().is_none() {
             return self.folder_menu(at, window, cx);
         }
@@ -71,11 +85,13 @@ impl Workspace {
         let name = row.entry.name.clone();
         let Location::Local(dir) = &location else {
             let mut items = vec![Item::Command("cm_Open"), Item::Command("cm_View")];
+            items.extend([Item::Separator, Item::Command("cm_Copy")]);
+            if location.git().is_none() {
+                items.extend([Item::Command("cm_Rename"), Item::Command("cm_Delete")]);
+            } else if !is_dir {
+                items.extend([Item::Separator, Item::Command("cm_GitHistory")]);
+            }
             items.extend([
-                Item::Separator,
-                Item::Command("cm_Copy"),
-                Item::Command("cm_Rename"),
-                Item::Command("cm_Delete"),
                 Item::Separator,
                 Item::Command("cm_FileProperties"),
                 Item::CopyPath(location.child(&name).to_string()),
@@ -92,6 +108,7 @@ impl Workspace {
             .map(|action| Item::Action(action.clone(), (!selected).then(|| path.clone())))
             .collect();
         let is_archive = !is_dir && crate::archives::is_archive(&name);
+        let git = panel.git_commands(cx);
         let file = path.clone();
         let apps = crate::location::file_task(move || dc_platform::apps::apps_for_file(&file));
         cx.spawn_in(window, async move |this, cx| {
@@ -111,6 +128,9 @@ impl Workspace {
                     items.push(Item::Command("cm_OpenDirInNewTab"));
                 } else {
                     items.extend([Item::Command("cm_View"), Item::Command("cm_Edit")]);
+                }
+                if !git.is_empty() {
+                    items.extend([Item::Separator, Item::Git(git)]);
                 }
                 items.extend([
                     Item::Separator,
@@ -167,6 +187,12 @@ impl Workspace {
                 let is_dir = first.entry.is_dir_like();
                 let shown = first.entry.name.to_string_lossy();
                 items.extend([Item::Command("cm_View"), Item::Command("cm_Edit")]);
+                // No sub-menus of ours in there.
+                let git = panel.git_commands(cx);
+                if !git.is_empty() {
+                    items.push(Item::Separator);
+                    items.extend(git.into_iter().map(Item::Command));
+                }
                 let actions = dc_config::file_types::menu_actions(types, &shown, is_dir);
                 if !actions.is_empty() {
                     items.push(Item::Separator);
@@ -277,7 +303,10 @@ impl Workspace {
             return;
         }
         let location = self.active_panel().read(cx).location().clone();
-        let mut items = vec![Item::Command("cm_MakeDir")];
+        let mut items = match location.git() {
+            Some(_) => Vec::new(),
+            None => vec![Item::Command("cm_MakeDir")],
+        };
         if location.local_dir().is_some() {
             items.extend([
                 Item::Command("cm_EditNew"),
@@ -286,6 +315,12 @@ impl Workspace {
                 Item::Separator,
                 Item::Command("cm_RunTerm"),
             ]);
+        }
+        let git = self.active_panel().read(cx).repository_commands(cx);
+        if !git.is_empty() {
+            items.push(Item::Separator);
+            items.extend(git.into_iter().map(Item::Command));
+            items.push(Item::Separator);
         }
         items.extend([
             Item::Command("cm_Refresh"),
@@ -324,6 +359,7 @@ impl Workspace {
             Item::OpenWith(app, _) => (trf!("Open with {}", app.name), String::new()),
             Item::CopyPath(_) => (tr("Copy path").to_owned(), String::new()),
             Item::Action(action, _) => (action.name.replace('&', ""), String::new()),
+            Item::Git(_) => ("Git".to_owned(), "▸".to_owned()),
             Item::Configure => (tr("Actions for this file type…").to_owned(), String::new()),
         }
     }
@@ -339,6 +375,10 @@ impl Workspace {
             }
             Item::Open(path, false) => this.open_by_type(path.clone(), window, cx),
             Item::Action(action, file) => this.run_file_action(action, file.clone(), window, cx),
+            Item::Git(commands) => {
+                let items = commands.iter().copied().map(Item::Command).collect();
+                this.show_items("Git".to_owned(), items, None, window, cx);
+            }
             Item::Configure => this.open_file_types(window, cx),
             Item::OpenWith(app, path) => {
                 let (app, file) = (app.clone(), path.clone());

@@ -15,9 +15,10 @@ use gpui_component::{ActiveTheme as _, scroll::Scrollbar, scroll::ScrollbarMode}
 
 #[cfg(test)]
 use super::ROW_HEIGHT;
-use super::{FilePanel, ICON_COLUMN, cell};
+use super::{FilePanel, ICON_COLUMN, PALE, cell};
 use crate::{
     config::Config,
+    git::Sign,
     i18n::tr,
     icons::{ICON_SIZE, RowIcon},
     model::{RowRef, SortColumn},
@@ -25,7 +26,7 @@ use crate::{
 };
 
 /// Room kept free for the scrollbar.
-const SCROLLBAR: f32 = 16.0;
+pub(super) const SCROLLBAR: f32 = 16.0;
 /// Text size of the rows.
 const TEXT_SIZE: f32 = 13.0;
 /// What a thumbnail's cell is larger than the picture (upstream
@@ -37,6 +38,9 @@ const WORKERS: usize = 4;
 /// Smaller pictures are enlarged to this (upstream `zoomInSmallPreview`,
 /// to the icon size).
 const SMALLEST_PICTURE: f32 = 32.0;
+/// Git's sign on an icon, and on a thumbnail.
+const SIGN: f32 = 11.0;
+const THUMB_SIGN: f32 = 16.0;
 
 /// A cursor key.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -234,8 +238,8 @@ impl FilePanel {
                         panel.viewport = bounds.size;
                         if panel.view != PanelView::Columns {
                             panel.reveal.set(true);
-                            cx.notify();
                         }
+                        cx.notify();
                     })
                 })
             },
@@ -407,7 +411,7 @@ impl FilePanel {
             .flex()
             .flex_row()
             .items_center()
-            .child(icon_place(icon))
+            .child(self.icon_place(index, icon, scale, cx))
             .child(match field {
                 Some(field) => div().flex_1().min_w_0().child(field),
                 None => cell(name).flex_1().min_w_0(),
@@ -471,7 +475,7 @@ impl FilePanel {
     /// The preview to ask for the file in row `index`: files of the local
     /// file system only (upstream `fspDirectAccess`).
     fn preview_key(&self, index: usize, scale: u32, cx: &Context<Self>) -> Option<Key> {
-        let row = self.model.entry_row(index)?;
+        let row = self.model.entry_row(index).filter(|row| !row.gone)?;
         let options = Config::get(cx).settings.thumbnails;
         let (width, height) = options.size();
         Some(Key {
@@ -557,7 +561,8 @@ impl FilePanel {
             .overflow_hidden()
             .border_1()
             .border_color(theme.border)
-            .children(icon);
+            .children(icon)
+            .when(self.is_ignored(index, cx), |frame| frame.opacity(PALE));
         let frame = match &thumb {
             Some(Thumb::Image(p)) => frame.child(picture(p)),
             Some(Thumb::Folder(p)) => frame.child(
@@ -592,7 +597,20 @@ impl FilePanel {
             .h(px(grid.height))
             .flex()
             .flex_col()
-            .child(frame)
+            .child(
+                div()
+                    .relative()
+                    .flex()
+                    .flex_1()
+                    .min_h_0()
+                    .w_full()
+                    .child(frame)
+                    .children(self.sign(index, cx).map(|sign| {
+                        sign_picture(sign, THUMB_SIGN, scale, cx)
+                            .right(px(3.0))
+                            .bottom(px(3.0))
+                    })),
+            )
             .child(
                 match field {
                     Some(field) => div().child(field),
@@ -607,11 +625,40 @@ impl FilePanel {
 }
 
 /// The icon in front of a name.
-pub(super) fn icon_place(icon: Option<RowIcon>) -> impl IntoElement {
-    div()
-        .w(px(ICON_COLUMN))
-        .flex_none()
-        .children(icon.map(|icon| icon.draw(ICON_SIZE as f32)))
+impl FilePanel {
+    /// The icon of row `index` in front of the name, with git's sign on it.
+    pub(super) fn icon_place(
+        &self,
+        index: usize,
+        icon: Option<RowIcon>,
+        scale: u32,
+        cx: &Context<Self>,
+    ) -> impl IntoElement + use<> {
+        let icon = icon.map(|icon| icon.draw(ICON_SIZE as f32));
+        div()
+            .relative()
+            .w(px(ICON_COLUMN))
+            .h(px(ICON_SIZE as f32))
+            .flex_none()
+            .child(match self.is_pale(index, cx) {
+                true => div().opacity(PALE).children(icon),
+                false => div().children(icon),
+            })
+            .children(self.sign(index, cx).map(|sign| {
+                let left = ICON_SIZE as f32 - SIGN + 3.0;
+                sign_picture(sign, SIGN, scale, cx)
+                    .left(px(left))
+                    .bottom(px(-2.0))
+            }))
+    }
+}
+
+/// Git's sign, `size` logical pixels wide and high, to be put into a corner.
+fn sign_picture(sign: Sign, size: f32, scale: u32, cx: &Context<FilePanel>) -> gpui::Img {
+    let pixels = crate::line_icons::device_pixels(size, scale as f32);
+    gpui::img(sign.picture(cx.theme().is_dark(), pixels))
+        .absolute()
+        .size(px(size))
 }
 
 /// The logical size to draw a picture at; small ones are enlarged up to

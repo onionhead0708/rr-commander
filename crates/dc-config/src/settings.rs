@@ -76,6 +76,8 @@ pub struct Settings {
     pub multi_rename: crate::rename::MultiRename,
     /// The external diff tool (upstream `Tools/Differ`).
     pub differ: ExternalTool,
+    /// The merge tool for git's conflicts; when not enabled, the differ.
+    pub merge: ExternalTool,
     /// The external viewer for F3 (upstream `Tools/Viewer`); when not
     /// enabled, the desktop's default application.
     pub viewer: ExternalTool,
@@ -116,6 +118,8 @@ pub struct Settings {
     pub behavior: Behavior,
     /// Tooltips over files (upstream `ToolTips`).
     pub tooltips: Tooltips,
+    /// Git repositories (ADR-000172).
+    pub git: Git,
     /// Width of the Path column the flat view adds to a set without one
     /// (0: the default).
     #[serde(skip_serializing_if = "is_zero")]
@@ -266,6 +270,48 @@ impl Default for Log {
             successes: true,
             errors: true,
             info: true,
+        }
+    }
+}
+
+/// Git repositories in the panels (ADR-000172; upstream has none).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default, rename_all = "kebab-case")]
+pub struct Git {
+    /// All of it: without, nothing of git is shown, and git is not run.
+    pub enabled: bool,
+    /// A bar with git's commands under the toolbar.
+    pub toolbar: bool,
+    /// Signs on the icons of changed files.
+    pub marks: bool,
+    /// Files left out by `.gitignore` are drawn paler.
+    pub dim_ignored: bool,
+    /// A column with the state in words.
+    pub column: bool,
+    /// Its width (0: the default).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub column_width: u32,
+    /// Also on network drives.
+    pub network: bool,
+    /// The program; empty: the installed one.
+    pub program: String,
+    /// Repositories that may name programs for git to run.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub trusted: Vec<String>,
+}
+
+impl Default for Git {
+    fn default() -> Self {
+        Self {
+            enabled: true,
+            toolbar: true,
+            marks: true,
+            dim_ignored: true,
+            column: true,
+            column_width: 0,
+            network: false,
+            program: String::new(),
+            trusted: Vec::new(),
         }
     }
 }

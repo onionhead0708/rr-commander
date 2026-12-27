@@ -16,6 +16,9 @@ use gpui::{App, BorrowAppContext as _, Context, InteractiveElement, Window};
 use crate::{
     actions::{self, *},
     config::Config,
+    git::Comparison,
+    git_actions::GitAction,
+    git_remote::Remote,
     i18n::{tr, trf},
     location::{Location, file_task},
     model::{Sort, SortColumn},
@@ -190,6 +193,10 @@ impl Workspace {
             cm_AddToStash => |this, p, cx| this.add_to_stash(cx),
             cm_RemoveFromStash => |this, p, cx| this.remove_from_stash(cx),
             cm_EmptyStash => |this, p, cx| this.empty_stash(cx),
+            // Git
+            cm_GitDiffHead => |this, p, cx| this.git_compare(Comparison::Head, cx),
+            cm_GitDiffIndex => |this, p, cx| this.git_compare(Comparison::Index, cx),
+            cm_GitDiffStaged => |this, p, cx| this.git_compare(Comparison::Staged, cx),
             cm_ShellExecute => |this, p, cx| this.shell_execute(p, cx),
             // Names
             cm_CopyPathOfFilesToClip => |this, p, cx| this.paths_to_clipboard(true, cx),
@@ -341,6 +348,70 @@ impl Workspace {
         .on_action(
             cx.listener(|this, _: &cm_ClearLogFile, window, cx| this.clear_log_file(window, cx)),
         )
+        .on_action(cx.listener(|this, _: &cm_GitStage, window, cx| {
+            this.git_action(GitAction::Stage, window, cx)
+        }))
+        .on_action(cx.listener(|this, _: &cm_GitUnstage, window, cx| {
+            this.git_action(GitAction::Unstage, window, cx)
+        }))
+        .on_action(cx.listener(|this, _: &cm_GitDiscard, window, cx| {
+            this.git_action(GitAction::Discard, window, cx)
+        }))
+        .on_action(
+            cx.listener(|this, _: &cm_GitCommit, window, cx| this.open_commit_window(window, cx)),
+        )
+        .on_action(cx.listener(|this, _: &cm_GitFetch, window, cx| {
+            this.git_remote(Remote::Fetch, window, cx)
+        }))
+        .on_action(
+            cx.listener(|this, _: &cm_GitPull, window, cx| {
+                this.git_remote(Remote::Pull, window, cx)
+            }),
+        )
+        .on_action(
+            cx.listener(|this, _: &cm_GitPush, window, cx| {
+                this.git_remote(Remote::Push, window, cx)
+            }),
+        )
+        .on_action(cx.listener(|this, _: &cm_GitResolve, window, cx| this.git_resolve(window, cx)))
+        .on_action(cx.listener(|this, _: &cm_GitContinue, window, cx| {
+            this.git_remote(Remote::Continue, window, cx)
+        }))
+        .on_action(cx.listener(|this, _: &cm_GitAbort, window, cx| {
+            this.git_remote(Remote::Abort, window, cx)
+        }))
+        .on_action(
+            cx.listener(|this, _: &cm_GitSwitch, window, cx| this.git_switch(None, window, cx)),
+        )
+        .on_action(
+            cx.listener(|this, _: &cm_GitShowChanged, window, cx| {
+                this.git_show_changed(window, cx)
+            }),
+        )
+        .on_action(cx.listener(|this, _: &cm_GitMarkChanged, _, cx| this.git_mark_changed(cx)))
+        .on_action(cx.listener(|this, _: &cm_GitHistory, window, cx| this.git_history(window, cx)))
+        .on_action(cx.listener(|this, _: &cm_GitIgnore, window, cx| this.git_ignore(window, cx)))
+        .on_action(
+            cx.listener(|this, _: &cm_GitCopyWebAddress, _, cx| this.git_copy_web_address(cx)),
+        )
+        .on_action(
+            cx.listener(|this, _: &cm_GitOpenVersion, window, cx| {
+                this.git_open_version(window, cx)
+            }),
+        )
+        .on_action(cx.listener(|this, _: &cm_GitCompareFolder, window, cx| {
+            this.git_compare_folder(window, cx)
+        }))
+        .on_action(
+            cx.listener(|this, _: &cm_GitStashSave, window, cx| this.git_stash_save(window, cx)),
+        )
+        .on_action(
+            cx.listener(|this, _: &cm_GitStashList, window, cx| this.git_stash_list(window, cx)),
+        )
+        .on_action(cx.listener(|this, _: &cm_GitClone, window, cx| this.git_clone(window, cx)))
+        .on_action(cx.listener(|this, _: &cm_GitTrust, window, cx| {
+            this.show_git_problem(this.active, window, cx)
+        }))
         // Searches and tabs
         .on_action(cx.listener(|this, a: &cm_AddNewSearch, window, cx| {
             this.open_find(&a.params, window, cx)
@@ -802,6 +873,9 @@ impl Workspace {
     /// `cm_EditNew` (Shift+F4, `doublecmd/src/umaincommands.pas:3909`): asks
     /// for a name, makes the file unless it exists, and edits it.
     fn edit_new_dialog(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.refuses_changes(cx) {
+            return;
+        }
         let panel = self.active_panel().read(cx);
         let Some(dir) = panel.location().local_dir().map(Path::to_path_buf) else {
             return self.show_message(tr("This works with local files only").into(), cx);

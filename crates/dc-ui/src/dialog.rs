@@ -25,6 +25,7 @@ use gpui_component::{
 use crate::{
     actions::dialog::ToggleCheck,
     buttons::{ButtonIcon, ButtonRow, Role, icon_button},
+    file_box::{self, FileBox},
     format,
     i18n::{self, tr, trf},
     workspace::Workspace,
@@ -33,6 +34,12 @@ use crate::{
 /// What a prompt does with the text: `(workspace, text, queued, checks)`.
 pub(crate) type OnSubmit =
     Box<dyn Fn(&mut Workspace, String, bool, &[bool], &mut Window, &mut Context<Workspace>)>;
+/// How long the pointer rests on a row before its sub-menu opens.
+const SUBMENU_DELAY: std::time::Duration = std::time::Duration::from_millis(200);
+
+/// A menu row (level, row), and what waits to open or close a sub-menu.
+pub(crate) type MenuHover = ((usize, usize), Option<gpui::Task<()>>);
+
 /// What a list does with the chosen row.
 pub(crate) type OnChoose = Box<dyn Fn(&mut Workspace, usize, &mut Window, &mut Context<Workspace>)>;
 /// A popup menu that opened the one shown now and stays visible beside it
@@ -107,7 +114,12 @@ pub(crate) enum Dialog {
         on_submit: OnSubmit,
     },
     /// Yes / No.
-    Confirm { title: SharedString, on_yes: OnYes },
+    Confirm {
+        title: SharedString,
+        /// The files it is about, and what is said below them.
+        files: Option<(FileBox, SharedString)>,
+        on_yes: OnYes,
+    },
     /// Pick one row (drive list); with `at`, a popup menu there (context
     /// menu, drop menu, histories) instead of a centred list.
     Choose {
@@ -126,6 +138,8 @@ pub(crate) enum Dialog {
     About(crate::about::About),
     /// `cm_DoAnyCmCommand`.
     Commands(crate::command_list::CommandList),
+    /// A long list.
+    Pick(crate::pick_list::PickList),
     /// `cm_OpenTrash`.
     #[cfg(not(target_os = "macos"))]
     Trash(crate::trash_view::TrashList),
@@ -462,6 +476,26 @@ impl Workspace {
     ) {
         self.dialog = Some(Dialog::Confirm {
             title: title.into(),
+            files: None,
+            on_yes: Box::new(on_yes),
+        });
+        window.focus(&self.dialog_focus, cx);
+        cx.notify();
+    }
+
+    /// [`Self::open_confirm`] with a list of files, and `note` below it.
+    pub(crate) fn open_confirm_files(
+        &mut self,
+        title: impl Into<SharedString>,
+        files: FileBox,
+        note: impl Into<SharedString>,
+        on_yes: impl Fn(&mut Workspace, &mut Window, &mut Context<Workspace>) + 'static,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        self.dialog = Some(Dialog::Confirm {
+            title: title.into(),
+            files: Some((files, note.into())),
             on_yes: Box::new(on_yes),
         });
         window.focus(&self.dialog_focus, cx);
@@ -540,9 +574,11 @@ impl Workspace {
             Some(beside) => Some(beside),
             None => {
                 self.menu_parents.clear();
+                self.menu_hover = None;
                 at
             }
         };
+        self.choose_scroll.scroll_to_item(selected);
         self.dialog = Some(Dialog::Choose {
             title: title.into(),
             selected,
@@ -614,6 +650,64 @@ impl Workspace {
                 self.focus_active(window, cx);
                 on_choose(self, row, window, cx);
             }
+        }
+        cx.notify();
+    }
+
+    /// The pointer moves over row `row` of the menu `level`. A sub-menu
+    /// opens, or one of another row closes, after a moment: the way into a
+    /// sub-menu may cross other rows.
+    fn hover_menu(
+        &mut self,
+        level: usize,
+        row: usize,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let top = level == self.menu_parents.len();
+        let Some(Dialog::Choose { selected, rows, .. }) = &mut self.dialog else {
+            return;
+        };
+        if top && *selected != row {
+            *selected = row;
+            cx.notify();
+        }
+        if self
+            .menu_hover
+            .as_ref()
+            .is_some_and(|h| h.0 == (level, row))
+        {
+            return;
+        }
+        let change = match self.menu_parents.get(level) {
+            Some(parent) => parent.selected != row,
+            None => rows.get(row).is_some_and(is_submenu),
+        };
+        let wait = change.then(|| {
+            cx.spawn_in(window, async move |this, cx| {
+                cx.background_executor().timer(SUBMENU_DELAY).await;
+                this.update_in(cx, |this, window, cx| this.hovered(level, row, window, cx))
+                    .ok();
+            })
+        });
+        self.menu_hover = Some(((level, row), wait));
+    }
+
+    /// The pointer stayed on a row for a moment.
+    fn hovered(&mut self, level: usize, row: usize, window: &mut Window, cx: &mut Context<Self>) {
+        self.back_to_menu(level, window, cx);
+        let Some(Dialog::Choose {
+            selected,
+            rows,
+            at: Some(_),
+            ..
+        }) = &mut self.dialog
+        else {
+            return;
+        };
+        *selected = row;
+        if rows.get(row).is_some_and(is_submenu) {
+            self.choose(row, window, cx);
         }
         cx.notify();
     }
@@ -725,12 +819,15 @@ impl Workspace {
         let stop = match &self.dialog {
             None => false,
             Some(Dialog::Prompt { .. } | Dialog::Server(_)) => key == "escape",
-            Some(Dialog::Commands(_) | Dialog::Drives(_)) => true,
+            Some(Dialog::Commands(_) | Dialog::Pick(_) | Dialog::Drives(_)) => true,
             #[cfg(not(target_os = "macos"))]
             Some(Dialog::Trash(_)) => true,
             // With buttons only, Enter comes here and not from the field.
             Some(Dialog::Plugin(_) | Dialog::About(_)) => matches!(key, "enter" | "escape"),
-            Some(Dialog::Confirm { .. }) => matches!(key, "enter" | "escape" | "y" | "n"),
+            Some(Dialog::Confirm { files, .. }) => {
+                matches!(key, "enter" | "escape" | "y" | "n")
+                    || files.is_some() && file_box::is_key(key)
+            }
             Some(_) => matches!(key, "enter" | "escape" | "up" | "down" | "home" | "end"),
         };
         if stop {
@@ -738,13 +835,19 @@ impl Workspace {
         }
         match &self.dialog {
             Some(Dialog::Commands(_)) => self.on_command_key(event, window, cx),
+            Some(Dialog::Pick(_)) => self.on_pick_key(event, window, cx),
             Some(Dialog::Drives(_)) => self.on_drives_key(event, window, cx),
             #[cfg(not(target_os = "macos"))]
             Some(Dialog::Trash(_)) => self.on_trash_key(event, window, cx),
-            Some(Dialog::Confirm { .. }) => match key {
+            Some(Dialog::Confirm { files, .. }) => match key {
                 "enter" | "y" => self.confirm(true, window, cx),
                 "escape" | "n" => self.confirm(false, window, cx),
-                _ => {}
+                _ => {
+                    if let Some((files, _)) = files {
+                        files.on_key(key);
+                        cx.notify();
+                    }
+                }
             },
             Some(Dialog::Question {
                 pending: Some(pending),
@@ -837,6 +940,7 @@ impl Workspace {
                         if let Some(Dialog::Choose { selected, .. }) = &mut self.dialog {
                             *selected = next;
                         }
+                        self.choose_scroll.scroll_to_item(next);
                         cx.notify();
                     }
                     _ => {}
@@ -1001,69 +1105,78 @@ impl Workspace {
                 selected,
                 at: None,
                 ..
-            } => body
-                .child(title.clone())
-                .children(rows.iter().enumerate().map(|(index, (label, detail))| {
-                    let current = index == *selected;
-                    div()
-                        .id(("choose", index))
-                        .flex()
-                        .flex_row()
-                        .gap_3()
-                        .px_2()
-                        .cursor_pointer()
-                        .when(current, |row| {
-                            row.bg(theme.list_active)
-                                .border_1()
-                                .border_color(theme.list_active_border)
-                        })
-                        .when(!current, |row| row.hover(|row| row.bg(theme.list_hover)))
-                        .child(
-                            div()
-                                .w(px(240.0))
-                                .flex_none()
-                                .overflow_hidden()
-                                .whitespace_nowrap()
-                                .child(label.clone()),
-                        )
-                        .child(
-                            div()
-                                .flex_1()
-                                .overflow_hidden()
-                                .whitespace_nowrap()
-                                .text_ellipsis()
-                                .text_color(theme.muted_foreground)
-                                .child(detail.clone()),
-                        )
-                        .on_click(cx.listener(move |this, _: &ClickEvent, window, cx| {
-                            this.choose(index, window, cx)
-                        }))
-                })),
+            } => body.child(title.clone()).child(
+                div()
+                    .id("choose-rows")
+                    .max_h(px(400.0))
+                    .overflow_y_scroll()
+                    .track_scroll(&self.choose_scroll)
+                    .children(rows.iter().enumerate().map(|(index, (label, detail))| {
+                        let current = index == *selected;
+                        div()
+                            .id(("choose", index))
+                            .flex()
+                            .flex_row()
+                            .gap_3()
+                            .px_2()
+                            .cursor_pointer()
+                            .when(current, |row| {
+                                row.bg(theme.list_active)
+                                    .border_1()
+                                    .border_color(theme.list_active_border)
+                            })
+                            .when(!current, |row| row.hover(|row| row.bg(theme.list_hover)))
+                            .child(
+                                div()
+                                    .w(px(240.0))
+                                    .flex_none()
+                                    .overflow_hidden()
+                                    .whitespace_nowrap()
+                                    .child(label.clone()),
+                            )
+                            .child(
+                                div()
+                                    .flex_1()
+                                    .overflow_hidden()
+                                    .whitespace_nowrap()
+                                    .text_ellipsis()
+                                    .text_color(theme.muted_foreground)
+                                    .child(detail.clone()),
+                            )
+                            .on_click(cx.listener(move |this, _: &ClickEvent, window, cx| {
+                                this.choose(index, window, cx)
+                            }))
+                    })),
+            ),
             Dialog::Drives(list) => return Some(self.render_drive_list(list, scale, cx)),
             Dialog::About(about) => self.render_about(about, body, cx),
             Dialog::Commands(list) => self.render_commands(list, body, cx),
+            Dialog::Pick(list) => self.render_pick_list(list, body, cx),
             #[cfg(not(target_os = "macos"))]
             Dialog::Trash(list) => self.render_trash(list, body, cx),
             Dialog::Properties(p) => self.render_properties(p, body, cx),
             Dialog::Server(question) => self.render_server_question(question, body, cx),
             Dialog::Plugin(question) => self.render_plugin_question(question, body, cx),
-            Dialog::Confirm { title, .. } => body.child(title.clone()).child(
-                ButtonRow::new()
-                    .accept(
-                        icon_button(&theme, "yes", ButtonIcon::Check, tr("Yes"), true).on_click(
-                            cx.listener(|this, _: &ClickEvent, window, cx| {
-                                this.confirm(true, window, cx)
-                            }),
-                        ),
+            Dialog::Confirm { title, files, .. } => {
+                body.child(title.clone())
+                    .children(files.as_ref().map(|(files, _)| files.render(&theme)))
+                    .children(files.as_ref().map(|(_, note)| note.clone()))
+                    .child(
+                        ButtonRow::new()
+                            .accept(
+                                icon_button(&theme, "yes", ButtonIcon::Check, tr("Yes"), true)
+                                    .on_click(cx.listener(|this, _: &ClickEvent, window, cx| {
+                                        this.confirm(true, window, cx)
+                                    })),
+                            )
+                            .cancel(
+                                icon_button(&theme, "no", ButtonIcon::No, tr("No"), false)
+                                    .on_click(cx.listener(|this, _: &ClickEvent, window, cx| {
+                                        this.confirm(false, window, cx)
+                                    })),
+                            ),
                     )
-                    .cancel(
-                        icon_button(&theme, "no", ButtonIcon::No, tr("No"), false).on_click(
-                            cx.listener(|this, _: &ClickEvent, window, cx| {
-                                this.confirm(false, window, cx)
-                            }),
-                        ),
-                    ),
-            ),
+            }
             Dialog::Question {
                 operation,
                 pending,
@@ -1287,15 +1400,18 @@ impl Workspace {
                                 .child(detail.clone()),
                         )
                     })
-                    .on_mouse_move(cx.listener(move |this, _, _, cx| {
-                        if !top {
-                            return;
-                        }
-                        if let Some(Dialog::Choose { selected, .. }) = &mut this.dialog
-                            && *selected != index
+                    .on_mouse_move(cx.listener(move |this, _, window, cx| {
+                        this.hover_menu(level, index, window, cx)
+                    }))
+                    .on_hover(cx.listener(move |this, over: &bool, _, _| {
+                        let left = !over;
+                        if left
+                            && this
+                                .menu_hover
+                                .as_ref()
+                                .is_some_and(|h| h.0 == (level, index))
                         {
-                            *selected = index;
-                            cx.notify();
+                            this.menu_hover = None;
                         }
                     }))
                     .on_mouse_up(

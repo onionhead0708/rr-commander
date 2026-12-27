@@ -700,6 +700,9 @@ impl Workspace {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
+        if transfer == Transfer::Move && self.refuses_changes(cx) {
+            return;
+        }
         let source = self.active_panel().clone();
         let (from, names) = {
             let panel = source.read(cx);
@@ -712,7 +715,7 @@ impl Workspace {
             (panel.location().clone(), names)
         };
         if names.is_empty() {
-            return;
+            return self.tell_if_gone(cx);
         }
         let target_location = self.other_panel().read(cx).location().clone();
         let confirm = {
@@ -1238,7 +1241,22 @@ impl Workspace {
     }
 
     /// F7 (upstream `cm_MakeDir`): the cursor's name as a suggestion.
+    /// Says so if nothing can be changed where the active panel is, before
+    /// anything is asked.
+    pub(crate) fn refuses_changes(&mut self, cx: &mut Context<Self>) -> bool {
+        let location = self.active_panel().read(cx).location();
+        if location.git().is_none() {
+            return false;
+        }
+        let message = ops::read_only(location);
+        self.show_message(message, cx);
+        true
+    }
+
     pub(crate) fn make_dir_dialog(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.refuses_changes(cx) {
+            return;
+        }
         let panel = self.active_panel().clone();
         let (location, suggestion) = {
             let p = panel.read(cx);
@@ -1272,6 +1290,9 @@ impl Workspace {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
+        if self.refuses_changes(cx) {
+            return;
+        }
         let panel = self.active_panel().clone();
         let (location, names) = {
             let p = panel.read(cx);
@@ -1284,7 +1305,7 @@ impl Workspace {
             (p.location().clone(), names)
         };
         if names.is_empty() {
-            return;
+            return self.tell_if_gone(cx);
         }
         let file_operations = Config::get(cx).settings.file_operations.clone();
         let mut trash = file_operations.use_trash;
@@ -1321,6 +1342,9 @@ impl Workspace {
     /// `cm_Wipe`: overwrite and delete the selection, after a confirmation
     /// (upstream always asks, `rsMsgWipeSel`). Local files only.
     pub(crate) fn wipe_dialog(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.refuses_changes(cx) {
+            return;
+        }
         let panel = self.active_panel().clone();
         let (dir, names) = {
             let p = panel.read(cx);
@@ -1507,6 +1531,9 @@ impl Workspace {
     /// `cm_MultiRename` (Ctrl+M) on the selection (or the cursor's
     /// entry), on the local disk or a server.
     pub(crate) fn open_multi_rename(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.refuses_changes(cx) {
+            return;
+        }
         let panel = self.active_panel().clone();
         let (items, server): (Vec<dc_core::rename::RenameItem>, _) = {
             let p = panel.read(cx);
@@ -1605,6 +1632,14 @@ impl Workspace {
         self.focus_active(window, cx);
     }
 
+    /// Nothing to work on: if that is because the file is deleted, says so.
+    fn tell_if_gone(&mut self, cx: &mut Context<Self>) {
+        let model = self.active_panel().read(cx).model();
+        if !model.targets_or_gone().is_empty() {
+            self.show_message(tr(crate::panel::IS_GONE).into(), cx);
+        }
+    }
+
     /// Find Files "Feed to panel".
     pub(crate) fn show_results(
         &mut self,
@@ -1694,7 +1729,7 @@ impl Workspace {
     pub(crate) fn view_or_edit(&mut self, edit: bool, window: &mut Window, cx: &mut Context<Self>) {
         let panel = self.active_panel().read(cx);
         let Some(row) = panel.model().cursor_row() else {
-            return;
+            return self.tell_if_gone(cx);
         };
         if row.entry.is_dir_like() {
             return;
@@ -2032,6 +2067,10 @@ impl Workspace {
             .map(|row| {
                 let id = row.id;
                 let (fraction, detail) = match &row.progress {
+                    Some(p) if !p.step.is_empty() => (
+                        p.done_files as f32 / p.total_files.max(1) as f32,
+                        p.step.clone(),
+                    ),
                     Some(p) if p.total_bytes > 0 => (
                         p.done_bytes as f32 / p.total_bytes as f32,
                         format!(
@@ -2060,6 +2099,7 @@ impl Workspace {
                     (true, _) => format!("{:.0}%", fraction * 100.0),
                 };
                 let paused = row.state == Some(OperationState::Paused);
+                let can_pause = row.progress.as_ref().is_none_or(|p| p.step.is_empty());
                 let small = |label: &'static str| {
                     div()
                         .id((label, id as usize))
@@ -2114,7 +2154,8 @@ impl Workspace {
                             .text_color(theme.muted_foreground)
                             .child(detail),
                     )
-                    .child(
+                    // Another program cannot be paused.
+                    .children(can_pause.then(|| {
                         small(if paused { tr("Resume") } else { tr("Pause") }).on_click(
                             cx.listener(move |this, _: &ClickEvent, _, cx| {
                                 if let Some(control) = this.operations.manager.control(id) {
@@ -2126,8 +2167,8 @@ impl Workspace {
                                 }
                                 cx.notify();
                             }),
-                        ),
-                    )
+                        )
+                    }))
                     .child(small(tr("Cancel")).on_click(cx.listener(
                         move |this, _: &ClickEvent, window, cx| {
                             this.cancel_operation(id, window, cx);

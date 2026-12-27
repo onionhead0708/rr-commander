@@ -163,3 +163,19 @@ One line per decision; newest last. Add a new decision as
 - [ADR-000158](adr-000158.md): The name people see is "RR Commander"; the rest of ADR-000157 stays.
 - [ADR-000159](adr-000159.md): Credits name Raymond Chiu; the public repository is `rr-commander`, linked from About.
 - [ADR-000160](adr-000160.md): Dialog buttons in the order of the desktop (macOS, GNOME: OK last; Windows, KDE: OK first), with icons of our own.
+- [ADR-000161](adr-000161.md): Comparing the working, staged and committed versions of a file in the external diff tool.
+- [ADR-000162](adr-000162.md): Staging, unstaging, and discarding with a copy in the trash.
+- [ADR-000163](adr-000163.md): A State column in git folders, in words.
+- [ADR-000164](adr-000164.md): The commit window: ticks that stage, hooks only from trusted repositories.
+- [ADR-000165](adr-000165.md): Fetch, pull and push as operations; no force, and a question when both sides have commits.
+- [ADR-000166](adr-000166.md): Switching branches from a list; never forced, and no commit is left behind.
+- [ADR-000167](adr-000167.md): Showing and marking changed files, adding to .gitignore, web addresses, cloning.
+- [ADR-000168](adr-000168.md): Solving conflicts in an external merge tool, and how we know that it is done.
+- [ADR-000169](adr-000169.md): git's stash: nothing half brought back, and switching branches with changes in the way.
+- [ADR-000170](adr-000170.md): A commit as a read-only folder, and comparing folders with it.
+- [ADR-000171](adr-000171.md): The history of a file: comparing with old versions and bringing them back.
+- [ADR-000172](adr-000172.md): Git status on the icons, read with the user's git; nothing a foreign repository names is run unasked.
+- [ADR-000173](adr-000173.md): A git toolbar, one switch for all of git, status signs as tiles in the toolbar's style; sub-menus open under the pointer.
+- [ADR-000174](adr-000174.md): Git toolbar buttons are grey when they have nothing to do for the selected files or the repository.
+- [ADR-000175](adr-000175.md): Deleted files that git still knows are rows in the panel, for git's commands only.
+- [ADR-000176](adr-000176.md): Enter and double click compare a file with changes in git instead of opening it.

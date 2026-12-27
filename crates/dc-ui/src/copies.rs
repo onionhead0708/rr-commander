@@ -157,7 +157,7 @@ fn with_read_only(mut permissions: Permissions, read_only: bool) -> Permissions 
     permissions
 }
 
-fn make_private_dir(dir: &Path) -> io::Result<()> {
+pub(crate) fn make_private_dir(dir: &Path) -> io::Result<()> {
     let mut builder = std::fs::DirBuilder::new();
     builder.recursive(true);
     #[cfg(unix)]

@@ -98,7 +98,117 @@ pub struct KnownDiffer {
     pub folder_args: &'static [&'static str],
     /// The program inside a macOS `/Applications` bundle.
     pub mac_app: Option<&'static str>,
+    /// How to merge with it.
+    pub merge: Merge,
 }
+
+/// How a tool is called to merge; see [`MergeFiles`] for what is filled in.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Merge {
+    /// Its arguments.
+    pub args: &'static [&'static str],
+    /// Those for two files without a common ancestor, if they are others.
+    pub args_without_base: Option<&'static [&'static str]>,
+    /// Whether it ends without success if conflicts are left.
+    pub tells: bool,
+}
+
+/// The files of a merge.
+#[derive(Clone, Copy, Debug)]
+pub struct MergeFiles<'a> {
+    /// `{base}`: what both began with.
+    pub base: &'a str,
+    /// `{mine}`
+    pub mine: &'a str,
+    /// `{theirs}`
+    pub theirs: &'a str,
+    /// `{result}`: where to write.
+    pub result: &'a str,
+}
+
+impl MergeFiles<'_> {
+    /// `args` with the names of the files.
+    pub fn fill_in(&self, args: &[String]) -> Vec<String> {
+        args.iter().map(|arg| self.fill_in_one(arg)).collect()
+    }
+
+    fn fill_in_one(&self, mut arg: &str) -> String {
+        let names = [
+            ("{base}", self.base),
+            ("{mine}", self.mine),
+            ("{theirs}", self.theirs),
+            ("{result}", self.result),
+        ];
+        let mut out = String::new();
+        // In one go: a file can be called `{mine}` too.
+        while let Some(at) = arg.find('{') {
+            out.push_str(&arg[..at]);
+            arg = &arg[at..];
+            match names.iter().find(|(key, _)| arg.starts_with(key)) {
+                Some((key, name)) => {
+                    out.push_str(name);
+                    arg = &arg[key.len()..];
+                }
+                None => {
+                    out.push('{');
+                    arg = &arg[1..];
+                }
+            }
+        }
+        out + arg
+    }
+}
+
+const OXIDEMERGE: Merge = Merge {
+    args: &[
+        "{mine}", "{base}", "{theirs}", "-o", "{result}", "--dl", "Mine", "--dr", "Theirs", "--wl",
+        "--wr",
+    ],
+    args_without_base: None,
+    // Since 0.9.13.
+    tells: true,
+};
+
+const MELD: Merge = Merge {
+    args: &["--output={result}", "{mine}", "{base}", "{theirs}"],
+    args_without_base: None,
+    tells: false,
+};
+
+/// As git's own `mergetools/winmerge`: the third pane is the result.
+#[cfg(windows)]
+const WINMERGE: Merge = Merge {
+    args: &[
+        "-u", "-e", "-dl", "Mine", "-dr", "Theirs", "{mine}", "{theirs}", "{result}",
+    ],
+    args_without_base: None,
+    tells: false,
+};
+
+/// Its backup would be a new file in the repository; we make our own.
+#[cfg(not(windows))]
+const KDIFF3: Merge = Merge {
+    args: &[
+        "--auto",
+        "--cs",
+        "CreateBakFiles=0",
+        "-o",
+        "{result}",
+        "{base}",
+        "{mine}",
+        "{theirs}",
+    ],
+    args_without_base: Some(&[
+        "--auto",
+        "--cs",
+        "CreateBakFiles=0",
+        "-o",
+        "{result}",
+        "{mine}",
+        "{theirs}",
+    ]),
+    tells: true,
+};
 
 /// The diff tools we look for, in order of preference for this system.
 #[cfg(not(windows))]
@@ -108,18 +218,21 @@ pub const DIFFERS: &[KnownDiffer] = &[
         programs: &["oxidemerge"],
         folder_args: &["-r"],
         mac_app: Some("OxideMerge.app/Contents/MacOS/oxidemerge"),
+        merge: OXIDEMERGE,
     },
     KnownDiffer {
         name: "Meld",
         programs: &["meld"],
         folder_args: &[],
         mac_app: Some("Meld.app/Contents/MacOS/Meld"),
+        merge: MELD,
     },
     KnownDiffer {
         name: "KDiff3",
         programs: &["kdiff3"],
         folder_args: &[],
         mac_app: Some("kdiff3.app/Contents/MacOS/kdiff3"),
+        merge: KDIFF3,
     },
 ];
 
@@ -131,18 +244,21 @@ pub const DIFFERS: &[KnownDiffer] = &[
         programs: &["WinMergeU.exe"],
         folder_args: &["/r"],
         mac_app: None,
+        merge: WINMERGE,
     },
     KnownDiffer {
         name: "OxideMerge",
         programs: &["oxidemerge.exe"],
         folder_args: &["-r"],
         mac_app: None,
+        merge: OXIDEMERGE,
     },
     KnownDiffer {
         name: "Meld",
         programs: &["Meld.exe", "meld.exe"],
         folder_args: &[],
         mac_app: None,
+        merge: MELD,
     },
 ];
 
@@ -203,6 +319,23 @@ mod tests {
             name: OsStr::new(name),
             is_dir,
             modified,
+        }
+    }
+
+    #[test]
+    fn the_files_of_a_merge() {
+        let files = MergeFiles {
+            base: "b",
+            mine: "{theirs}",
+            theirs: "t",
+            result: "r",
+        };
+        let args = ["--output={result}", "{mine}", "{x}{base}", "{", "plain"];
+        let args = files.fill_in(&args.map(str::to_owned));
+        assert_eq!(args, ["--output=r", "{theirs}", "{x}b", "{", "plain"]);
+        for known in DIFFERS {
+            let args: Vec<String> = known.merge.args.iter().map(|a| (*a).to_owned()).collect();
+            assert!(files.fill_in(&args).iter().any(|arg| arg.ends_with('r')));
         }
     }
 

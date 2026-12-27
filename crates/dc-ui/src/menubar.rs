@@ -99,6 +99,42 @@ const MAIN_MENU: &[(&str, &[(&str, &str)])] = &[
             ("cm_RemoveFromStash", "Remove Stash Items"),
             ("cm_EmptyStash", "Empty Stash"),
             ("}", ""),
+            // Ours.
+            ("{", "Git"),
+            ("cm_GitStage", "Stage"),
+            ("cm_GitUnstage", "Unstage"),
+            ("cm_GitDiscard", "Discard changes..."),
+            ("cm_GitIgnore", "Add to .gitignore..."),
+            ("-", ""),
+            ("cm_GitShowChanged", "Show changed files"),
+            ("cm_GitMarkChanged", "Mark changed files"),
+            ("-", ""),
+            ("cm_GitCommit", "Commit..."),
+            ("cm_GitSwitch", "Switch branch..."),
+            ("cm_GitStashSave", "Save git stash..."),
+            ("cm_GitStashList", "Apply git stash..."),
+            ("cm_GitFetch", "Fetch"),
+            ("cm_GitPull", "Pull"),
+            ("cm_GitPush", "Push"),
+            ("cm_GitResolve", "Solve conflict..."),
+            ("cm_GitContinue", "Continue merge or rebase"),
+            ("cm_GitAbort", "Abort merge or rebase..."),
+            ("-", ""),
+            ("cm_GitDiffHead", "Compare with last commit"),
+            ("cm_GitDiffIndex", "Compare with staged version"),
+            (
+                "cm_GitDiffStaged",
+                "Compare staged version with last commit",
+            ),
+            ("-", ""),
+            ("cm_GitHistory", "File history..."),
+            ("cm_GitCompareFolder", "Compare folder with last commit"),
+            ("cm_GitOpenVersion", "Open a version..."),
+            ("-", ""),
+            ("cm_GitCopyWebAddress", "Copy web address"),
+            ("cm_GitClone", "Clone a repository..."),
+            ("cm_GitTrust", "Trust this git repository..."),
+            ("}", ""),
             ("cm_Exchange", "Swap &Panels"),
             ("cm_TargetEqualSource", "Target &= Source"),
             ("-", ""),
@@ -261,10 +297,14 @@ pub(crate) fn menus(cx: &App, checked: &dyn Fn(&str) -> bool) -> Vec<Menu> {
             })
             .flatten()
     };
+    let git = crate::config::Config::get(cx).settings.git.enabled;
     // A command with parameters after it.
     let mut menus = main_menu(
         &|name| {
             if name == "cm_QuickView window" && !dc_platform::preview::AVAILABLE {
+                return None;
+            }
+            if !git && name.starts_with("cm_Git") {
                 return None;
             }
             let mut words = name.split(' ');

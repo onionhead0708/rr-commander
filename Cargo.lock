@@ -1589,6 +1589,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "dc-git"
+version = "0.8.0"
+dependencies = [
+ "dc-core",
+ "dunce",
+ "libc",
+ "tempfile",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "dc-platform"
 version = "0.8.0"
 dependencies = [
@@ -1649,6 +1660,7 @@ dependencies = [
  "dc-config",
  "dc-core",
  "dc-dnd",
+ "dc-git",
  "dc-platform",
  "dc-plugins",
  "dc-vfs-archive",

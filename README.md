@@ -63,11 +63,21 @@ drop as a core feature rather than an add-on.
 - Background, queueable file operations with pause / resume
 - Archives (zip, tar, 7z) and remote file systems (SFTP, SCP, FTP, Windows shares) as folders
 - Total Commander plugins: WCX (archivers), WFX (file systems), WDX (columns), DSX (search)
+- Git status on the icons of files and folders, comparing with the last commit,
+  staging, discarding, committing, pulling, pushing, cloning and switching branches
+  ([pictures and icons](docs/git.md))
 - Find files, multi-rename, synchronize directories; viewing, editing and
   comparing in external programs
 - Import of existing Double Commander settings and hotkeys
 - Lua scripts as commands; split and combine files, checksums
 - Linux (Wayland and X11), macOS and Windows
+
+## Git
+
+[![A folder in a git repository](docs/images/git/panel.png)](docs/git.md)
+
+The signs on the icons, the git toolbar and the windows are explained in
+[docs/git.md](docs/git.md).
 
 ## Technology
 
@@ -83,6 +93,7 @@ drop as a core feature rather than an add-on.
 crates/dc-core        file model, FileSource trait, operation queue (no UI)
 crates/dc-vfs-*       local, archive, net, trash backends
 crates/dc-plugins     Total Commander plugin ABI host
+crates/dc-git         repositories, through the installed git
 crates/dc-config      settings + Double Commander import
 crates/dc-platform    icons, open-with, mounts, file clipboard
 crates/dc-dnd         drag payloads, formats, file promises

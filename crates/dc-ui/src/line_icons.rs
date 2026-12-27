@@ -75,6 +75,24 @@ const ICONS: &[(&str, &str, Kind)] = &[
     ("cm_comparecontents", "file-diff", Kind::Tool),
     ("cm_dirhotlist", "bookmark", Kind::Tool),
     ("cm_exit", "log-out", Kind::Tool),
+    ("cm_gitfetch", "cloud-sync", Kind::Network),
+    ("cm_gitpull", "arrow-down-to-line", Kind::Network),
+    ("cm_gitpush", "arrow-up-from-line", Kind::Network),
+    ("cm_gitstage", "circle-plus", Kind::Mark),
+    ("cm_gitunstage", "circle-minus", Kind::Mark),
+    ("cm_gitdiscard", "undo-2", Kind::File),
+    ("cm_gitcommit", "git-commit-horizontal", Kind::Mark),
+    ("cm_gitresolve", "git-merge", Kind::File),
+    ("cm_gitcontinue", "play", Kind::Mark),
+    ("cm_gitabort", "circle-x", Kind::File),
+    ("cm_gitswitch", "git-branch", Kind::Tool),
+    ("cm_gitstashsave", "archive", Kind::Archive),
+    ("cm_gitstashlist", "archive-restore", Kind::Archive),
+    ("cm_gitdiffhead", "git-compare", Kind::View),
+    ("cm_githistory", "file-clock", Kind::View),
+    ("cm_gitshowchanged", "list-checks", Kind::View),
+    ("cm_gitopenversion", "folder-git-2", Kind::View),
+    ("cm_gitclone", "folder-down", Kind::Network),
     // The drive bar's, no commands.
     ("drive-disk", "hard-drive", Kind::View),
     ("drive-removable", "usb", Kind::Mark),
@@ -170,6 +188,66 @@ const LUCIDE: &[(&str, &[u8])] = &[
         include_bytes!("../assets/lucide/text-cursor-input.svg"),
     ),
     ("usb", include_bytes!("../assets/lucide/usb.svg")),
+    (
+        "cloud-sync",
+        include_bytes!("../assets/lucide/cloud-sync.svg"),
+    ),
+    (
+        "arrow-down-to-line",
+        include_bytes!("../assets/lucide/arrow-down-to-line.svg"),
+    ),
+    (
+        "arrow-up-from-line",
+        include_bytes!("../assets/lucide/arrow-up-from-line.svg"),
+    ),
+    (
+        "circle-plus",
+        include_bytes!("../assets/lucide/circle-plus.svg"),
+    ),
+    (
+        "circle-minus",
+        include_bytes!("../assets/lucide/circle-minus.svg"),
+    ),
+    ("undo-2", include_bytes!("../assets/lucide/undo-2.svg")),
+    (
+        "git-commit-horizontal",
+        include_bytes!("../assets/lucide/git-commit-horizontal.svg"),
+    ),
+    (
+        "git-merge",
+        include_bytes!("../assets/lucide/git-merge.svg"),
+    ),
+    ("play", include_bytes!("../assets/lucide/play.svg")),
+    ("circle-x", include_bytes!("../assets/lucide/circle-x.svg")),
+    (
+        "git-branch",
+        include_bytes!("../assets/lucide/git-branch.svg"),
+    ),
+    ("archive", include_bytes!("../assets/lucide/archive.svg")),
+    (
+        "archive-restore",
+        include_bytes!("../assets/lucide/archive-restore.svg"),
+    ),
+    (
+        "git-compare",
+        include_bytes!("../assets/lucide/git-compare.svg"),
+    ),
+    (
+        "file-clock",
+        include_bytes!("../assets/lucide/file-clock.svg"),
+    ),
+    (
+        "list-checks",
+        include_bytes!("../assets/lucide/list-checks.svg"),
+    ),
+    (
+        "folder-git-2",
+        include_bytes!("../assets/lucide/folder-git-2.svg"),
+    ),
+    (
+        "folder-down",
+        include_bytes!("../assets/lucide/folder-down.svg"),
+    ),
 ];
 
 /// The Lucide icon `name`.

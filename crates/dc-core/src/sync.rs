@@ -95,9 +95,32 @@ pub struct Flags {
     pub by_content: bool,
     /// Dates do not matter, only sizes.
     pub ignore_date: bool,
+    /// With `by_content`: files of different sizes may still be the same
+    /// (git changes line ends).
+    pub sizes_vary: bool,
+    /// Nothing can be changed on the left.
+    pub fixed_left: bool,
+    /// Nothing can be changed on the right.
+    pub fixed_right: bool,
 }
 
 impl Flags {
+    /// `action` without what would change a fixed side.
+    fn permitted(self, action: State) -> State {
+        let left = matches!(action, State::CopyToLeft | State::DeleteLeft);
+        let right = matches!(action, State::CopyToRight | State::DeleteRight);
+        match action {
+            State::DeleteBoth => match (self.fixed_left, self.fixed_right) {
+                (true, true) => State::DoNothing,
+                (true, false) => State::DeleteRight,
+                (false, true) => State::DeleteLeft,
+                (false, false) => action,
+            },
+            _ if left && self.fixed_left || right && self.fixed_right => State::DoNothing,
+            _ => action,
+        }
+    }
+
     /// What an entry only on the right gets (upstream `stateWithoutLeft`).
     fn without_left(self) -> State {
         if self.asymmetric {
@@ -219,7 +242,7 @@ impl Rec {
         } else if self.right.is_none() && self.left.is_some() {
             self.state = State::CopyToRight;
         }
-        self.action = self.state;
+        self.action = flags.permitted(self.state);
     }
 
     /// Upstream `TSyncFileRec.updateState` / `TSyncDirRec.updateState`.
@@ -245,7 +268,8 @@ impl Rec {
                 Ordering::Less => State::CopyToLeft,
             }
         };
-        if state == State::Equal && left.size != right.size {
+        let vary = flags.by_content && flags.sizes_vary;
+        if state == State::Equal && left.size != right.size && !vary {
             state = State::NotEqual;
         }
         if state == State::Equal && flags.by_content {
@@ -255,7 +279,7 @@ impl Rec {
             state = State::CopyToRight;
         }
         self.state = state;
-        self.action = state;
+        self.action = flags.permitted(state);
     }
 
     /// Upstream `TSyncRec.getProperAction`: `expect` adjusted to what the
@@ -708,7 +732,17 @@ impl Tree {
     /// Space / a click on the middle column: each record's next action
     /// (upstream `srsNextAction`).
     pub fn next_action(&mut self, rows: &[Row], indexes: &[usize]) {
-        self.apply(rows, indexes, |rec, flags| rec.next_action(flags));
+        self.apply(rows, indexes, |rec, flags| {
+            let mut rec = rec.clone();
+            // Passes over what is not possible.
+            for _ in 0..4 {
+                rec.action = rec.next_action(flags)?;
+                if flags.permitted(rec.action) == rec.action {
+                    return Some(rec.action);
+                }
+            }
+            None
+        });
     }
 
     fn apply(
@@ -724,7 +758,7 @@ impl Tree {
                 return;
             }
             if let Some(action) = action {
-                tree.rec_mut(rows[i]).action = action;
+                tree.rec_mut(rows[i]).action = flags.permitted(action);
             }
         };
         for &index in indexes {
@@ -786,7 +820,7 @@ impl Tree {
             if !std::mem::replace(&mut handled[i], true)
                 && let Some(new) = rec.proper_action(action)
             {
-                self.rec_mut(row).action = new;
+                self.rec_mut(row).action = self.flags.permitted(new);
             }
         }
     }
@@ -818,7 +852,7 @@ impl Tree {
             if !std::mem::replace(&mut handled[i], true)
                 && let Some(new) = rec.proper_action(action)
             {
-                self.rec_mut(row).action = new;
+                self.rec_mut(row).action = self.flags.permitted(new);
             }
         }
     }
@@ -866,7 +900,8 @@ impl Tree {
     /// Stores a content comparison's result (upstream
     /// `TSyncDirsCheckContentThread`).
     pub fn set_content_equal(&mut self, row: Row, equal: bool) {
-        let asymmetric = self.flags.asymmetric;
+        let flags = self.flags;
+        let asymmetric = flags.asymmetric;
         let rec = self.rec_mut(row);
         rec.state = if equal {
             State::Equal
@@ -876,7 +911,7 @@ impl Tree {
             State::NotEqual
         };
         if rec.action == State::Unknown {
-            rec.action = rec.state;
+            rec.action = flags.permitted(rec.state);
         }
     }
 
@@ -1289,6 +1324,73 @@ mod tests {
         // Space on "a" again: copy right.
         tree.next_action(&rows, &[0]);
         assert_eq!(tree.rec(rows[0]).action, State::CopyToRight);
+    }
+
+    #[test]
+    fn a_side_that_cannot_be_changed() {
+        let flags = Flags {
+            by_content: true,
+            ignore_date: true,
+            sizes_vary: true,
+            fixed_left: true,
+            ..Flags::default()
+        };
+        let file = |size| {
+            Some(SideFile {
+                size,
+                modified: None,
+            })
+        };
+        let made = |left, right| {
+            let mut rec = Rec {
+                left,
+                right,
+                ..Rec::new("a".into(), false)
+            };
+            rec.update_state(flags);
+            rec
+        };
+        let states = |rec: &Rec| (rec.state, rec.action);
+        // Line ends can make another size.
+        assert_eq!(made(file(1), file(2)).state, State::Unknown);
+        assert_eq!(
+            states(&made(None, file(1))),
+            (State::CopyToLeft, State::DoNothing)
+        );
+        assert_eq!(
+            states(&made(file(1), None)),
+            (State::CopyToRight, State::CopyToRight)
+        );
+        let mut tree = Tree {
+            dirs: vec![Dir {
+                path: String::new(),
+                rec: Rec::new(String::new(), true),
+                files: vec![made(file(1), file(2)), made(None, file(1))],
+                counts: [0, 0],
+            }],
+            flags,
+        };
+        let row = |file| Row {
+            dir: 0,
+            file: Some(file),
+        };
+        let rows = [row(0), row(1)];
+        tree.set_content_equal(rows[0], false);
+        assert_eq!(tree.rec(rows[0]).action, State::NotEqual);
+        let mut seen = Vec::new();
+        for _ in 0..3 {
+            tree.next_action(&rows, &[0, 1]);
+            seen.push(tree.rec(rows[0]).action);
+            assert_eq!(tree.rec(rows[1]).action, State::DoNothing);
+        }
+        assert_eq!(
+            seen,
+            [State::CopyToRight, State::NotEqual, State::CopyToRight]
+        );
+        tree.set_action(&rows, &[0], State::DeleteBoth);
+        assert_eq!(tree.rec(rows[0]).action, State::DeleteRight);
+        tree.set_action(&rows, &[0], State::CopyToLeft);
+        assert_eq!(tree.rec(rows[0]).action, State::DoNothing);
     }
 
     #[test]

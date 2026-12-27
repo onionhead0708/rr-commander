@@ -36,7 +36,7 @@ use crate::{
     model::{Sort, SortColumn},
     operations::{Operations, Questions},
     ops::Transfer,
-    panel::{FilePanel, PanelEvent},
+    panel::{FilePanel, OnEnter, PanelEvent},
 };
 
 /// Left or right.
@@ -170,10 +170,15 @@ pub struct Workspace {
     pub(crate) command_line: Entity<InputState>,
     pub(crate) dialog: Option<Dialog>,
     pub(crate) dialog_focus: FocusHandle,
+    /// Of a list in a dialog.
+    pub(crate) choose_scroll: gpui::ScrollHandle,
     /// The popup menus under the open one (cascading sub-menus).
     pub(crate) menu_parents: Vec<crate::dialog::ParentMenu>,
     /// Set while a sub-menu row runs its callback: where the sub-menu goes.
     pub(crate) submenu_at: Option<crate::dialog::MenuAt>,
+    /// The menu row the pointer is on (level, row), and what waits to open
+    /// or close a sub-menu because of it.
+    pub(crate) menu_hover: Option<crate::dialog::MenuHover>,
     /// The next menu of files is ours: the system had none.
     pub(crate) no_shell_menu: bool,
     pub(crate) menu_geometry: crate::dialog::SharedGeometry,
@@ -326,6 +331,10 @@ impl Workspace {
                     tab.panel
                         .update(cx, |panel, cx| panel.set_foreground(active, cx));
                 }
+                if active {
+                    side.panel()
+                        .update(cx, |panel, cx| panel.look_at_git_again(cx));
+                }
             }
         }));
         let (operations, mut op_messages) = Operations::new();
@@ -369,8 +378,10 @@ impl Workspace {
             command_line,
             dialog: None,
             dialog_focus: cx.focus_handle(),
+            choose_scroll: gpui::ScrollHandle::new(),
             menu_parents: Vec::new(),
             submenu_at: None,
+            menu_hover: None,
             no_shell_menu: false,
             menu_geometry: Default::default(),
             operations,
@@ -499,7 +510,9 @@ impl Workspace {
                         }
                     }
                     // Kept as its URL.
-                    remote @ (Location::Remote { .. } | Location::Plugin { .. }) => {
+                    remote @ (Location::Remote { .. }
+                    | Location::Plugin { .. }
+                    | Location::Git { .. }) => {
                         crate::history::remember(&mut self.dir_history, remote.to_string().into());
                     }
                     Location::Archive { .. } => {}
@@ -521,6 +534,11 @@ impl Workspace {
                 self.activate_side(other, window, cx);
             }
             PanelEvent::OpenFile(path) => self.open_by_type(path.clone(), window, cx),
+            PanelEvent::OpenChanged(what) => match *what {
+                OnEnter::Resolve => self.git_resolve(window, cx),
+                OnEnter::Compare(comparison) => self.git_compare(comparison, cx),
+                OnEnter::Edit => self.view_or_edit(true, window, cx),
+            },
             PanelEvent::OpenCopy(name) => self.open_copy(panel.clone(), name, Purpose::Open, cx),
             PanelEvent::OpenInPlugin(name, path) => {
                 self.open_in_plugin(panel.clone(), name.clone(), path.clone(), cx)
@@ -639,6 +657,8 @@ impl Workspace {
 
     /// Every panel takes the ignore list from the settings again.
     pub(crate) fn refresh_ignore(&mut self, cx: &mut Context<Self>) {
+        // Without git, its menu goes.
+        self.refresh_main_menu(cx);
         for side in &self.sides {
             for tab in &side.tabs {
                 tab.panel.update(cx, |panel, cx| panel.refresh_ignore(cx));
@@ -1000,6 +1020,8 @@ impl Workspace {
                     panel.update(cx, |panel, cx| panel.navigate(home, None, cx));
                 }
             }
+            let panel = self.sides[side as usize].panel().clone();
+            panel.update(cx, |panel, cx| panel.look_at_git_again(cx));
             self.activate_side(side, window, cx);
         }
     }
@@ -1062,6 +1084,7 @@ impl Workspace {
         match command {
             "cm_ShowSysFiles" => Config::get(cx).show_hidden,
             "cm_FlatView" => self.active_panel().read(cx).is_flat(),
+            "cm_GitShowChanged" => self.active_panel().read(cx).shows_changed(),
             "cm_HorizontalFilePanels" => Config::get(cx).settings.layout.horizontal_panels,
             "cm_QuickView" => self.panel_preview_open(),
             "cm_QuickView window" => self.quick_view_open(),
@@ -1151,6 +1174,14 @@ impl Workspace {
         self.message = Some(message.into());
         self.message_from = None;
         cx.notify();
+    }
+
+    pub(crate) fn message(&self) -> Option<&str> {
+        self.message.as_deref()
+    }
+
+    pub(crate) fn clear_message(&mut self) {
+        self.message = None;
     }
 
     /// [`Self::show_message`] until `panel` goes elsewhere.
@@ -1604,6 +1635,8 @@ impl Workspace {
         let panel = side.panel().clone();
         let location_value = panel.read(cx).location().clone();
         let status = panel.read(cx).status();
+        let git = panel.read(cx).repository();
+        let git = git.and_then(|repository| repository.read(cx).line());
         let has_own_view = panel.read(cx).has_folder_view(cx);
         self.update_drive_space(id, cx);
         let pane = self.pane_over(id, cx);
@@ -1922,9 +1955,24 @@ impl Workspace {
                         .apply(div())
                         .px_2()
                         .text_color(theme.muted_foreground)
+                        .flex()
+                        .flex_row()
+                        .gap_2()
                         .overflow_hidden()
                         .whitespace_nowrap()
-                        .child(status),
+                        .child(div().flex_1().min_w_0().overflow_hidden().child(status))
+                        // The repository's branch, or what is wrong with it.
+                        .children(git.map(|line| {
+                            div()
+                                .id(("git-line", id as usize))
+                                .max_w(gpui::relative(0.5))
+                                .overflow_hidden()
+                                .text_ellipsis()
+                                .child(line)
+                                .on_click(cx.listener(move |this, _, window, cx| {
+                                    this.git_line_clicked(id, window, cx)
+                                }))
+                        })),
                 )
             })
     }
@@ -2260,6 +2308,7 @@ impl Render for Workspace {
         }
         let own_title_bar = crate::chrome::own_title_bar(window);
         let toolbar = self.render_toolbar(window, cx);
+        let git_bar = self.render_git_bar(window, cx);
         let layout = Config::get(cx).settings.layout;
         // The strip stays where it is the only progress shown.
         let operations = operations.filter(|_| {
@@ -2727,6 +2776,9 @@ impl Render for Workspace {
                 }),
             )
             .on_action(cx.listener(|this, action: &cm_RenameOnly, window, cx| {
+                if this.refuses_changes(cx) {
+                    return;
+                }
                 let with_ext = !matches!(
                     crate::actions::param(&action.params, "extension"),
                     Some("0" | "false" | "off" | "no")
@@ -2851,6 +2903,7 @@ impl Render for Workspace {
                 )
             })
             .children(toolbar)
+            .children(git_bar)
             // Upstream without `DriveBar2`: one bar, for the active panel.
             .when(layout.drive_bar && !layout.two_drive_bars, |ws| {
                 ws.child(self.render_drive_bar(self.active, scale, cx))

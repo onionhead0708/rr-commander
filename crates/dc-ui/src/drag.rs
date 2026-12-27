@@ -22,6 +22,7 @@ use gpui::{
     ExternalPaths, Modifiers, MouseButton, Window,
 };
 
+use crate::git_tree::GitPromise;
 use crate::location::Location;
 
 /// Pointer travel (logical pixels) before a press becomes a drag.
@@ -204,6 +205,18 @@ fn items(location: &Location, entries: &[DragEntry]) -> Result<Vec<DragItem>, St
         Location::Remote { server, path } => {
             remote_items(path, entries, || RemotePlace::Server(server.clone()))
         }
+        Location::Git { version, path } => entries
+            .iter()
+            .map(|e| {
+                let name = Path::new(&e.name).file_name().unwrap_or(&e.name);
+                DragItem::Promise(Arc::new(GitPromise {
+                    version: version.clone(),
+                    path: path.join(&e.name),
+                    name: name.to_string_lossy().into_owned(),
+                    is_dir: e.is_dir,
+                }))
+            })
+            .collect(),
         Location::Plugin { name, path } => {
             // As with archives, nobody is asked anything during a drag.
             let session =

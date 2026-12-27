@@ -276,7 +276,7 @@ impl Render for ProgressWindow {
         if snap.waiting > 0 {
             current_op.push_str(&format!(" ({} more in the queue)", snap.waiting));
         }
-        let files = if p.total_files > 0 {
+        let files = if p.total_files > 0 && p.step.is_empty() {
             format!("{} / {}", p.done_files, p.total_files)
         } else {
             String::new()
@@ -294,9 +294,13 @@ impl Render for ProgressWindow {
                 .flex()
                 .flex_col()
                 .child(line(tr("Current operation:"), current_op))
-                .child(line(tr("From:"), p.current_from.display().to_string()))
-                .child(line(tr("To:"), p.current_to.display().to_string()))
-                .child(bar("current", current))
+                .map(|this| match p.step.is_empty() {
+                    true => this
+                        .child(line(tr("From:"), p.current_from.display().to_string()))
+                        .child(line(tr("To:"), p.current_to.display().to_string()))
+                        .child(bar("current", current)),
+                    false => this.child(p.step.clone()),
+                })
                 .child(bar("total", total))
                 .child(
                     div()
@@ -340,12 +344,13 @@ impl Render for ProgressWindow {
                                     |this, _: &ClickEvent, window, cx| this.view_all(window, cx),
                                 )),
                             )
-                            .other(
+                            // Another program cannot be paused.
+                            .others(p.step.is_empty().then(|| {
                                 icon_button(&theme, "pause", pause_icon, pause_label, false)
                                     .on_click(
                                         cx.listener(|this, _: &ClickEvent, _, cx| this.pause(cx)),
-                                    ),
-                            )
+                                    )
+                            }))
                             .cancel(
                                 icon_button(
                                     &theme,

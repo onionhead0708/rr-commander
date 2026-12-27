@@ -791,7 +791,7 @@ impl FindWindow {
     fn query(&self, cx: &App) -> Result<SearchQuery, String> {
         let place = self.start_location(cx)?;
         let start = place.source_path().to_owned();
-        if place.is_remote() {
+        if place.needs_source() {
             let local = [
                 Flag::Replace,
                 Flag::Archives,
@@ -804,7 +804,7 @@ impl FindWindow {
                 .any(|&flag| self.has(flag) && enabled(&self.flags, flag))
             {
                 return Err(tr(
-                    "On servers and in plugins there is no replacing, no search in archives \
+                    "On servers, in plugins and in git versions there is no replacing, no search in archives \
                      or with plugins, and links are not followed: switch that off",
                 )
                 .into());
@@ -996,7 +996,7 @@ impl FindWindow {
                     },
                     None => searcher,
                 };
-                let searcher = if place.is_remote() {
+                let searcher = if place.needs_source() {
                     let tree = PlaceTree::open(place).map_err(|err| err.to_string());
                     let ready = tree.and_then(|tree| {
                         let start = tree.start(&control).map_err(|err| err.to_string())?;
@@ -1135,7 +1135,7 @@ impl FindWindow {
 
     /// Upstream `cm_AddToStash` of this window: everything found.
     fn add_to_stash(&mut self, cx: &mut Context<Self>) {
-        if self.results_start.is_remote() {
+        if self.results_start.needs_source() {
             self.status = tr("Only local files can go into the stash").into();
             return cx.notify();
         }
@@ -1183,7 +1183,7 @@ impl FindWindow {
                 tr("Files inside archives need to be extracted first (Go to file, F5)").into();
             return cx.notify();
         }
-        if self.results_start.is_remote() {
+        if self.results_start.needs_source() {
             // The panel opens a copy, and looks after an edited one.
             let (Some(dir), Some(name)) = (hit.path.parent(), hit.path.file_name()) else {
                 return;

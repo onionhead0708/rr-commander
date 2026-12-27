@@ -79,6 +79,10 @@ impl SearchTree for PlaceTree {
                 let file = std::fs::File::open(&copy)?;
                 Ok(Box::new(TempFile { file, _dir: dir }))
             }
+            Location::Git { version, .. } => {
+                let snapshot = crate::git_tree::snapshot(version).map_err(io::Error::other)?;
+                Ok(Box::new(io::Cursor::new(snapshot.read(path)?)))
+            }
             Location::Local(_) | Location::Archive { .. } => Err(io::ErrorKind::Unsupported.into()),
         }
     }
