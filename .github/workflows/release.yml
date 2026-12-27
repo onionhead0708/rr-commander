@@ -57,6 +57,6 @@ jobs:
           mv parts/packages-*/* files/
           mv parts/dblcmdr-aarch64-apple-darwin/*.zip "files/dblcmdr-$version-macos-arm64.zip"
           (cd files && sha256sum -- * > SHA256SUMS && cat SHA256SUMS)
-          sed "s/@VERSION@/$version/g; s|@REPOSITORY@|$GITHUB_REPOSITORY|" docs/release-notes.md > notes.md
+          sed "s/@VERSION@/$version/g; s|@REPOSITORY@|$GITHUB_REPOSITORY|g" docs/release-notes.md > notes.md
           gh release create "$GITHUB_REF_NAME" --verify-tag --draft \
             --title "RR Commander $version" --notes-file notes.md files/*
