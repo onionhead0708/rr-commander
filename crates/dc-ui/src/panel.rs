@@ -45,6 +45,7 @@ use crate::{
 
 mod folder_view;
 mod git;
+pub(crate) use git::OnEnter;
 pub(crate) use git::{actions, comparisons};
 mod plugin;
 mod rename;
@@ -73,6 +74,8 @@ pub enum PanelEvent {
     SwitchPanel,
     /// Enter on a file that is not an archive: open it.
     OpenFile(PathBuf),
+    /// Enter on a file with changes in git, which is under the cursor.
+    OpenChanged(OnEnter),
     /// Enter on a file that is in an archive, on a server or an archive in a
     /// plugin: its name.
     OpenCopy(OsString),
@@ -1125,11 +1128,15 @@ impl FilePanel {
         }
     }
 
-    /// Enter on the cursor: into directories and archives, else open.
+    /// Enter on the cursor: into directories and archives, files with
+    /// changes in git to the diff tool, else open.
     pub fn activate(&mut self, cx: &mut Context<Self>) {
         if self.model.cursor_on_parent() {
             self.go_parent(cx);
             return;
+        }
+        if let Some(what) = self.on_enter(cx) {
+            return cx.emit(PanelEvent::OpenChanged(what));
         }
         let Some(row) = self.model.cursor_row() else {
             if self.model.cursor_or_gone().is_some() {

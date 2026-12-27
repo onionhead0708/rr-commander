@@ -36,7 +36,7 @@ use crate::{
     model::{Sort, SortColumn},
     operations::{Operations, Questions},
     ops::Transfer,
-    panel::{FilePanel, PanelEvent},
+    panel::{FilePanel, OnEnter, PanelEvent},
 };
 
 /// Left or right.
@@ -534,6 +534,11 @@ impl Workspace {
                 self.activate_side(other, window, cx);
             }
             PanelEvent::OpenFile(path) => self.open_by_type(path.clone(), window, cx),
+            PanelEvent::OpenChanged(what) => match *what {
+                OnEnter::Resolve => self.git_resolve(window, cx),
+                OnEnter::Compare(comparison) => self.git_compare(comparison, cx),
+                OnEnter::Edit => self.view_or_edit(true, window, cx),
+            },
             PanelEvent::OpenCopy(name) => self.open_copy(panel.clone(), name, Purpose::Open, cx),
             PanelEvent::OpenInPlugin(name, path) => {
                 self.open_in_plugin(panel.clone(), name.clone(), path.clone(), cx)

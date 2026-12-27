@@ -401,7 +401,7 @@ pub(crate) const NO_GIT: &str = "git is not installed, or not found";
 
 /// What to compare.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(crate) enum Comparison {
+pub enum Comparison {
     /// The working file with the last commit.
     Head,
     /// The working file with what is staged.

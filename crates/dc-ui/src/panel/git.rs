@@ -18,7 +18,7 @@ use crate::i18n::tr;
 use crate::model::{Row, SortColumn};
 use crate::{
     config::Config,
-    git::{Repository, Sign, on_network, repository},
+    git::{Comparison, Repository, Sign, on_network, repository},
 };
 
 /// The repository a panel is in.
@@ -209,6 +209,20 @@ impl FilePanel {
         Some((path, self.git_state(name, cx)))
     }
 
+    /// What Enter does with the file under the cursor instead of opening it.
+    pub(super) fn on_enter(&self, cx: &gpui::App) -> Option<OnEnter> {
+        let row = self.model.cursor_or_gone()?;
+        let name = &row.entry.name;
+        // A changed archive is still one to look into.
+        if row.entry.kind != dc_core::EntryKind::File
+            || !row.gone && crate::archives::opens_on_enter(name)
+        {
+            return None;
+        }
+        self.repository()?;
+        OnEnter::of(self.git_state(Path::new(name), cx))
+    }
+
     /// The file under the cursor from the repository's root, or the folder
     /// shown.
     pub(crate) fn git_place(&self) -> Option<PathBuf> {
@@ -261,6 +275,7 @@ impl FilePanel {
                 conflict: true,
                 changed: true,
                 staged: true,
+                new: true,
                 untracked: true,
                 ignored: false,
             };
@@ -556,6 +571,38 @@ impl Word {
     }
 }
 
+/// What Enter and a double click do with a file that has changes.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum OnEnter {
+    /// The merge tool.
+    Resolve,
+    /// The diff tool.
+    Compare(Comparison),
+    /// The editor: there is no older version.
+    Edit,
+}
+
+impl OnEnter {
+    /// `None`: the file is opened as any other.
+    fn of(state: State) -> Option<Self> {
+        if state.conflict {
+            Some(Self::Resolve)
+        } else if state.changed && (state.staged || !state.new) {
+            // Without anything staged, that is the last commit.
+            Some(Self::Compare(Comparison::Index))
+        } else if state.staged && state.untracked {
+            // Taken out of git, and there still or again.
+            Some(Self::Compare(Comparison::Head))
+        } else if state.new || state.untracked {
+            Some(Self::Edit)
+        } else if state.staged {
+            Some(Self::Compare(Comparison::Staged))
+        } else {
+            None
+        }
+    }
+}
+
 /// What can be done with files in `state`.
 pub(crate) fn actions(state: State) -> Vec<&'static str> {
     let mut commands = Vec::new();
@@ -590,6 +637,32 @@ pub(crate) fn comparisons(state: State) -> Vec<&'static str> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn enter_on_changed_files() {
+        let of = |lines: &[&str]| {
+            let text = lines.join("\0");
+            OnEnter::of(Status::parse(text.as_bytes()).state(Path::new("f")))
+        };
+        let compare = |comparison| Some(OnEnter::Compare(comparison));
+        let rest = "N... 1 1 1 a b f";
+        assert_eq!(of(&[&format!("1 .M {rest}")]), compare(Comparison::Index));
+        assert_eq!(of(&[&format!("1 MM {rest}")]), compare(Comparison::Index));
+        assert_eq!(of(&[&format!("1 M. {rest}")]), compare(Comparison::Staged));
+        // Deleted.
+        assert_eq!(of(&[&format!("1 .D {rest}")]), compare(Comparison::Index));
+        assert_eq!(of(&[&format!("1 D. {rest}")]), compare(Comparison::Staged));
+        let kept = [&format!("1 D. {rest}"), "? f"];
+        assert_eq!(of(&kept), compare(Comparison::Head));
+        // New.
+        assert_eq!(of(&[&format!("1 A. {rest}")]), Some(OnEnter::Edit));
+        assert_eq!(of(&[&format!("1 .A {rest}")]), Some(OnEnter::Edit));
+        assert_eq!(of(&["? f"]), Some(OnEnter::Edit));
+        assert_eq!(of(&[&format!("1 AM {rest}")]), compare(Comparison::Index));
+        assert_eq!(of(&["u UU N... 1 1 1 1 a b c f"]), Some(OnEnter::Resolve));
+        assert_eq!(of(&["! f"]), None);
+        assert_eq!(of(&[]), None);
+    }
 
     #[test]
     fn deleted_files_and_folders() {

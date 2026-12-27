@@ -2,7 +2,7 @@
 
 What the git integration looks like and what its icons mean. Why it is built
 this way is in [git-integration.md](git-integration.md) and the
-[decision records](adr/index.md) 161 to 175.
+[decision records](adr/index.md) 161 to 176.
 
 It uses the `git` installed on your computer, with your own settings, keys and
 saved logins.
@@ -43,6 +43,18 @@ The signs are the same in a dark theme; the toolbar is light grey there:
 
 <img src="images/git/dark.png" width="600" alt="The same folder in a dark theme">
 
+## Double click and Enter
+
+| On a file that is | they open |
+|---|---|
+| changed, or deleted | your diff tool: what is staged, or else the last commit, and your file |
+| staged, or deleted and staged | your diff tool: the last commit and what is staged |
+| new, staged or not | the editor, as F4 does |
+| in conflict | your merge tool |
+
+All other files, folders and archives open as always. *Open* in the right-click
+menu opens a changed file in its application.
+
 ## The git toolbar
 
 It works on the active panel. A button is grey when it has nothing to do; its
@@ -58,8 +70,8 @@ tooltip then says why.
 | <img src="images/git/button-discard.svg" width="20" alt=""> | **Discard** their changes that are not staged; asks, and keeps a copy in the trash | there are none |
 | <img src="images/git/button-commit.svg" width="20" alt=""> | **Commit...** | |
 | <img src="images/git/button-switch.svg" width="20" alt=""> | **Switch branch...**, or make a new one | |
-| <img src="images/git/button-stashsave.svg" width="20" alt=""> | **Put changes in git stash...** | nothing is changed, or a merge or rebase is not finished |
-| <img src="images/git/button-stashlist.svg" width="20" alt=""> | **git stash...**: bring them back | |
+| <img src="images/git/button-stashsave.svg" width="20" alt=""> | **Save git stash...**: put all changes aside | nothing is changed, or a merge or rebase is not finished |
+| <img src="images/git/button-stashlist.svg" width="20" alt=""> | **Apply git stash...**: bring them back, or delete them | |
 | <img src="images/git/button-diffhead.svg" width="20" alt=""> | **Compare with last commit** in your diff tool | the cursor is not on a changed file |
 | <img src="images/git/button-history.svg" width="20" alt=""> | **File history...** | the cursor is not on a file git knows |
 | <img src="images/git/button-showchanged.svg" width="20" alt=""> | **Show changed files** of the repository in the panel; once more, or `[..]`: back to the folder | nothing is changed |

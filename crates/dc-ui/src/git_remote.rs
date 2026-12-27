@@ -588,13 +588,13 @@ fn said(what: &Remote, end: &End, repository: &Entity<Repository>, cx: &gpui::Ap
         End::Switched => match what {
             Remote::Switch(to) => trf!("Switched to {}", to.name()),
             Remote::StashAndSwitch(to) => trf!(
-                "Switched to {}. Your changes are in git's stash: Commands ▸ Git ▸ git stash",
+                "Switched to {}. Your changes are in git's stash: Commands ▸ Git ▸ Apply git stash",
                 to.name()
             ),
             _ => String::new(),
         },
         End::Stashed => {
-            tr("Your changes are in git's stash. Commands ▸ Git ▸ git stash brings them back")
+            tr("Your changes are in git's stash. Commands ▸ Git ▸ Apply git stash brings them back")
                 .to_owned()
         }
         End::Unstashed(Applied::Done) => tr("Your changes are back").to_owned(),

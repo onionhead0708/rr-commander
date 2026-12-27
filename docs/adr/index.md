@@ -178,3 +178,4 @@ One line per decision; newest last. Add a new decision as
 - [ADR-000173](adr-000173.md): A git toolbar, one switch for all of git, status signs as tiles in the toolbar's style; sub-menus open under the pointer.
 - [ADR-000174](adr-000174.md): Git toolbar buttons are grey when they have nothing to do for the selected files or the repository.
 - [ADR-000175](adr-000175.md): Deleted files that git still knows are rows in the panel, for git's commands only.
+- [ADR-000176](adr-000176.md): Enter and double click compare a file with changes in git instead of opening it.

@@ -20,6 +20,8 @@ pub struct State {
     pub changed: bool,
     /// What is staged is different from the last commit.
     pub staged: bool,
+    /// The last commit does not have it; staged, or noted to be.
+    pub new: bool,
     /// git does not know it.
     pub untracked: bool,
     /// Left out by `.gitignore`. Not set for a folder with such files.
@@ -43,6 +45,7 @@ impl State {
         self.conflict |= other.conflict;
         self.changed |= other.changed;
         self.staged |= other.staged;
+        self.new |= other.new;
         self.untracked |= other.untracked;
     }
 
@@ -188,6 +191,7 @@ impl Status {
         let state = State {
             staged: x != b'.',
             changed: y != b'.',
+            new: x == b'A' || y == b'A',
             ..State::default()
         };
         self.insert(name, state);
