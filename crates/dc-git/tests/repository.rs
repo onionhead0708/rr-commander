@@ -261,12 +261,17 @@ fn old(repo: &Folder, version: Version, file: &str) -> Result<String, GitError> 
 
 #[test]
 fn earlier_versions_of_a_file() {
-    let repo = Folder::repository(&["sub/ü [a]*", "same"]);
-    repo.write("sub/ü [a]*", "staged\n");
+    // Windows has no names with `*`.
+    let file = if cfg!(windows) {
+        "sub/ü [a]"
+    } else {
+        "sub/ü [a]*"
+    };
+    let repo = Folder::repository(&[file, "same"]);
+    repo.write(file, "staged\n");
     repo.git(&["add", "."]);
-    repo.write("sub/ü [a]*", "working\n");
+    repo.write(file, "working\n");
     repo.write("sub/ü a", "not this one\n");
-    let file = "sub/ü [a]*";
     assert_eq!(old(&repo, Version::Head, file).unwrap(), "one\n");
     assert_eq!(old(&repo, Version::Staged, file).unwrap(), "staged\n");
     // git does not know it.
@@ -911,6 +916,8 @@ fn the_address_of_a_file_on_the_web() {
 
 #[test]
 fn the_history_of_a_file() {
+    // Windows has no names with `*`.
+    let first = if cfg!(windows) { "[a]ü" } else { "*ü" };
     let repo = Folder::new();
     repo.git(&["init", "-q", "-b", "main"]);
     let history = |from: Option<&str>, file: &str, most: usize| {
@@ -925,14 +932,14 @@ fn the_history_of_a_file() {
     };
     assert_eq!(history(None, "a", 9).unwrap(), []);
     let text = |last: usize| (0..last).map(|i| format!("{i}\n")).collect::<String>();
-    repo.write("*ü", &text(30));
+    repo.write(first, &text(30));
     repo.write("other", "x");
     repo.git(&["add", "."]);
     repo.git(&["commit", "-qm", "one"]);
     repo.write("other", "y");
     repo.git(&["commit", "-qam", "of another file"]);
     fs::create_dir(repo.path.join("dir")).unwrap();
-    repo.git(&["mv", "*ü", "dir/b"]);
+    repo.git(&["mv", first, "dir/b"]);
     repo.write("dir/b", &text(31));
     repo.git(&["commit", "-qam", "moved"]);
     repo.git(&["rm", "-q", "dir/b"]);
@@ -948,15 +955,15 @@ fn the_history_of_a_file() {
         names,
         [
             ("gone", path("dir/b"), None),
-            ("moved", path("*ü"), path("dir/b")),
-            ("one", None, path("*ü")),
+            ("moved", path(first), path("dir/b")),
+            ("one", None, path(first)),
         ]
     );
     assert_eq!(found[0].parent.as_ref(), Some(&found[1].id));
     assert_eq!(found[2].parent, None);
     assert!(found[0].time.is_some() && !found[0].author.is_empty());
     assert_eq!(history(None, "dir/b", 1).unwrap().len(), 1);
-    assert_eq!(history(Some(&found[2].id), "*ü", 9).unwrap().len(), 1);
+    assert_eq!(history(Some(&found[2].id), first, 9).unwrap().len(), 1);
     assert_eq!(history(None, "never", 9).unwrap(), []);
     assert!(history(Some("0123456"), "dir/b", 9).is_err());
 
